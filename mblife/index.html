@@ -63,6 +63,12 @@ svg.i{width:1em;height:1em;flex-shrink:0}
 .it{cursor:pointer}.it .ed{color:var(--faint);font-size:14px;padding:4px}
 .editbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:color-mix(in srgb,#D4AF6A 14%,transparent);border:1px solid color-mix(in srgb,#D4AF6A 45%,transparent);border-radius:14px;padding:10px 12px;margin:4px 0 10px;font-size:13.5px}
 .editbar b{flex:1;min-width:150px}.editbar button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:6px 10px;font-weight:700;font-size:13px}.editbar .del{color:var(--exp)}
+.photo{display:flex;align-items:center;gap:10px;margin-top:8px}
+.photo label{display:flex;align-items:center;gap:8px;border:1px dashed var(--line);background:var(--s2);border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px;color:var(--muted)}
+.photo label.on{border-style:solid;border-color:var(--gold);color:var(--text)}
+.photo .th{width:46px;height:46px;border-radius:10px;object-fit:cover;border:1px solid var(--line)}
+.photo .rm{border:0;background:none;color:var(--faint);font-size:20px;padding:4px 8px}
+.photo small{color:var(--muted);font-size:12px;line-height:1.3;flex:1}
 .more{width:100%;margin-top:8px;border:1px dashed var(--line);background:none;color:var(--muted);border-radius:12px;padding:8px;font-weight:700;font-size:13px}
 .send{display:flex;align-items:center;gap:10px}
 .send .btn{border:0;border-radius:14px;padding:12px 16px;font-weight:800;background:var(--grad);color:var(--on)}
@@ -103,7 +109,27 @@ function load() {
   const lim = Date.now() - 30 * 864e5; S.items = S.items.filter(i => !i.sent || i.ts > lim);
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { toast('Memoria piena: invia al Mac e svuota'); } }
-let ui = {kind:'expense', amt:'', cat:null, sub:null, acc:null, note:'', sheet:null, edit:null, more:false};
+let ui = {kind:'expense', amt:'', cat:null, sub:null, acc:null, note:'', sheet:null, edit:null, more:false, photo:null};
+/* ---------- foto degli scontrini: restano sul telefono (IndexedDB) finché non le mandi al Mac ---------- */
+const PH = {db:null};
+function phDB() { if (PH.db) return PH.db; PH.db = new Promise((ok, ko) => { const r = indexedDB.open('mbtasca-foto', 1); r.onupgradeneeded = () => r.result.createObjectStore('p'); r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); }); return PH.db; }
+async function phOp(mode, fn) { const d = await phDB(); return new Promise((ok, ko) => { const tx = d.transaction('p', mode); const r = fn(tx.objectStore('p')); tx.oncomplete = () => ok(r && r.result); tx.onerror = () => ko(tx.error); }); }
+const phPut = (id, blob) => phOp('readwrite', st => st.put(blob, id));
+const phGet = id => phOp('readonly', st => st.get(id));
+const phDel = id => phOp('readwrite', st => st.delete(id));
+const phKeys = () => phOp('readonly', st => st.getAllKeys());
+/** tolgo dal telefono le foto dei movimenti che non ci sono più */
+async function phGC() { try { const keep = new Set(S.items.filter(i => i.ph).map(i => i.id)); for (const k of await phKeys() || []) if (!keep.has(k)) await phDel(k); } catch {} }
+/** foto → JPEG leggero (lato lungo 1600 px): basta per leggere il totale e pesa poco */
+async function shrink(file) {
+  const url = URL.createObjectURL(file);
+  try { const img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ko(new Error('foto')); i.src = url; });
+    const r = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)); const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * r); c.height = Math.round(img.naturalHeight * r);
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    return await new Promise(ok => c.toBlob(ok, 'image/jpeg', .78)); } finally { URL.revokeObjectURL(url); }
+}
+async function hashHex(blob) { const h = new Uint8Array(await crypto.subtle.digest('SHA-256', await blob.arrayBuffer())); return [...h].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 32); }
+function setPhoto(p) { if (ui.photo && ui.photo.url) URL.revokeObjectURL(ui.photo.url); ui.photo = p; }
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => { d.style.opacity = '0'; setTimeout(() => d.remove(), 300); }, 1800); }
 const amtCents = () => { if (!ui.amt) return 0; const [i, d = ''] = ui.amt.split(','); return (parseInt(i || '0', 10) * 100) + parseInt((d + '00').slice(0, 2), 10); };
 const amtLabel = () => { if (!ui.amt) return '0'; const [i, d] = ui.amt.split(','); const ii = (i || '0').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return d !== undefined ? ii + ',' + d : ii; };
@@ -117,7 +143,7 @@ function render() {
   const editing = ui.edit ? S.items.find(i => i.id === ui.edit) : null;
   const colorOf = (k, n) => (S.cats[k] || []).find(c => c.name === n.split(' › ')[0]) || {icon:'tags', color:'#94A3B8'};
   const row = i => { const c = colorOf(i.kind, i.cat); const st = i.deleted ? (i.sent ? 'annullato sul Mac' : 'da annullare sul Mac') : i.sent ? 'inviato' : i.rev > 1 ? 'corretto, da rimandare' : '';
-    return `<div class="it ${i.sent ? 'sent' : ''} ${i.deleted ? 'del' : ''}" data-a="${i.deleted && i.sent ? '' : 'edit'}" data-id="${i.id}"><span class="b" style="--c:${c.color}">${ic(c.icon)}</span><div class="m"><div class="t1">${esc(i.note || i.cat)}</div><div class="t2">${i.when.slice(0, 10) !== todayKey ? i.when.slice(8, 10) + '/' + i.when.slice(5, 7) + ' ' : ''}${i.when.slice(11, 16)} · ${esc(i.cat)} · ${esc(i.acc)}${st ? ' · ' + st : ''}</div></div><span class="a ${i.kind === 'income' ? 'inc' : 'exp'}">${i.kind === 'income' ? '+' : '−'}${fmt(i.cents)}</span>${i.deleted && i.sent ? '' : `<span class="ed">${ic('pencil')}</span>`}</div>`; };
+    return `<div class="it ${i.sent ? 'sent' : ''} ${i.deleted ? 'del' : ''}" data-a="${i.deleted && i.sent ? '' : 'edit'}" data-id="${i.id}"><span class="b" style="--c:${c.color}">${ic(c.icon)}</span><div class="m"><div class="t1">${esc(i.note || i.cat)}</div><div class="t2">${i.when.slice(0, 10) !== todayKey ? i.when.slice(8, 10) + '/' + i.when.slice(5, 7) + ' ' : ''}${i.when.slice(11, 16)} · ${esc(i.cat)} · ${esc(i.acc)}${st ? ' · ' + st : ''}</div></div><span class="a ${i.kind === 'income' ? 'inc' : 'exp'}">${i.ph ? '📷 ' : ''}${i.cents ? (i.kind === 'income' ? '+' : '−') + fmt(i.cents) : '<span class="muted" style="font-size:12px">da leggere</span>'}</span>${i.deleted && i.sent ? '' : `<span class="ed">${ic('pencil')}</span>`}</div>`; };
   $('#app').innerHTML = `
     <div class="top"><span class="logo"><img src="icon-180.png" alt=""></span><h1>MB<b>life</b></h1><span class="sp"></span><button class="ib" data-a="settings" aria-label="Impostazioni">${ic('settings')}</button></div>
     ${editing ? `<div class="editbar">✏️ <b>Stai correggendo il movimento del ${editing.when.slice(8, 10)}/${editing.when.slice(5, 7)} alle ${editing.when.slice(11, 16)}${editing.sent ? ' (già mandato: il Mac lo correggerà)' : ''}</b><button data-a="editcancel">Annulla</button><button class="del" data-a="editdel">Elimina</button></div>` : ''}
@@ -129,8 +155,10 @@ function render() {
     <div class="sec">Conto</div>
     <div class="row">${S.accounts.map(a => `<button class="chip ${ui.acc === a ? 'on' : ''}" data-a="acc" data-n="${esc(a)}">${esc(a)}</button>`).join('')}</div>
     <input class="note" id="note" placeholder="Nota (facoltativa)" value="${esc(ui.note)}" autocomplete="off" enterkeyhint="done">
+    <div class="photo"><label class="${ui.photo ? 'on' : ''}">${ic('camera')} ${ui.photo ? 'Rifai foto' : 'Scontrino'}<input type="file" id="ph-in" accept="image/*" hidden></label>
+      ${ui.photo ? `<img class="th" src="${ui.photo.url}" alt=""><button class="rm" data-a="phrm" aria-label="Togli la foto">×</button><small>${amtCents() ? 'La foto va al Mac con il movimento' : 'Puoi lasciare l\'importo vuoto: lo legge il Mac dalla foto'}</small>` : '<small>Foto dello scontrino: il Mac legge il totale</small>'}</div>
     <div class="pad">${['1','2','3','4','5','6','7','8','9',',','0','⌫'].map(k => `<button data-a="key" data-k="${k}">${k}</button>`).join('')}</div>
-    <button class="save" data-a="save" ${amtCents() && ui.cat ? '' : 'disabled'}>${editing ? 'Salva la correzione' : ui.kind === 'expense' ? 'Segna la spesa' : 'Segna l\'entrata'}</button>
+    <button class="save" data-a="save" ${(amtCents() || ui.photo) && ui.cat ? '' : 'disabled'}>${editing ? 'Salva la correzione' : ui.kind === 'expense' ? 'Segna la spesa' : 'Segna l\'entrata'}</button>
     <div class="card">
       <div class="send"><div style="flex:1"><b>${pending.length ? `${pending.length} da mandare al Mac` : 'Tutto mandato al Mac ✓'}</b><div class="muted" style="font-size:12.5px">${pending.length ? 'La sera: Invia → AirDrop → il tuo Mac' : 'Quando segni qualcosa, lo trovi qui'}</div></div>
         ${pending.length ? `<button class="btn" data-a="send">${ic('upload')} Invia</button>` : ''}</div>
@@ -139,6 +167,8 @@ function render() {
     </div>
     ${ui.sheet ? sheetHTML() : ''}`;
   const n = $('#note'); if (n) n.oninput = () => { ui.note = n.value; };
+  const pi = $('#ph-in'); if (pi) pi.onchange = async () => { const f = pi.files[0]; if (!f) return;
+    try { const blob = await shrink(f); setPhoto({blob, url:URL.createObjectURL(blob), h:await hashHex(blob), fresh:true}); render(); } catch { toast('Non riesco a leggere la foto'); } };
   const f = $('#cfgfile'); if (f) f.onchange = () => { const file = f.files[0]; if (!file) return; const r = new FileReader(); r.onload = () => importCfg(r.result); r.readAsText(file); };
 }
 function sheetHTML() {
@@ -147,6 +177,7 @@ function sheetHTML() {
     <label class="btn2" style="display:block">${ic('download')} Carica categorie e conti da MBlife<input type="file" id="cfgfile" accept=".json,application/json" hidden></label>
     <p style="font-size:12.5px">Sul Mac: MBlife → Backup e impostazioni → <b>File per l'iPhone</b> → mandalo con AirDrop → qui scegli il file. Poi cancella quel file da File: contiene la chiave della firma.</p>
     <p style="font-size:12.5px;color:${S.key ? 'var(--inc)' : 'var(--exp)'}">${S.key ? '🔒 Firma attiva: il Mac accetta solo i file di questo iPhone' : '⚠ Firma non attiva: carica il file da MBlife'}</p>
+    <p style="font-size:12.5px">📷 Le foto degli scontrini restano sul telefono finché non le mandi: arrivano al Mac con l'AirDrop della sera e lì vengono salvate cifrate. Dopo 30 giorni si cancellano anche da qui.</p>
     <button class="btn2" data-a="resend">${ic('repeat')} Rimanda al Mac gli ultimi 7 giorni</button>
     <button class="btn2" data-a="clearsent">${ic('trash')} Cancella dal telefono quelli già inviati</button>
     <p style="font-size:12px;margin-top:14px">${S.items.length} movimenti sul telefono · ${S.items.filter(i => !i.sent).length} da inviare</p>
@@ -156,7 +187,7 @@ function sheetHTML() {
 const oldLine = i => [i.when, i.kind === 'income' ? 'Entrata' : 'Spesa', (i.cents / 100).toFixed(2).replace('.', ','), i.cat, i.acc, (i.note || '').replace(/[;\r\n]/g, ' ')].join(';');
 const b64u = t => btoa(unescape(encodeURIComponent(t)));
 /** ogni riga porta id e versione del movimento: se lo correggi dopo averlo mandato, il Mac aggiorna quello giusto invece di aggiungerne un altro */
-function fileText(list) { return list.slice().sort((a, b) => a.ts - b.ts).map(i => [i.when, i.deleted ? 'Annulla' : i.kind === 'income' ? 'Entrata' : 'Spesa', (i.cents / 100).toFixed(2).replace('.', ','), i.cat, i.acc, (i.note || '').replace(/[;\r\n]/g, ' '), 'id:' + i.id, 'v:' + (i.rev || 1), ...(i.prev ? ['p:' + b64u(i.prev)] : [])].join(';')).join('\n') + '\n'; }
+function fileText(list) { return list.slice().sort((a, b) => a.ts - b.ts).map(i => [i.when, i.deleted ? 'Annulla' : i.kind === 'income' ? 'Entrata' : 'Spesa', (i.cents / 100).toFixed(2).replace('.', ','), i.cat, i.acc, (i.note || '').replace(/[;\r\n]/g, ' '), 'id:' + i.id, 'v:' + (i.rev || 1), ...(i.prev ? ['p:' + b64u(i.prev)] : []), ...(i.ph && !i.deleted ? ['f:' + i.ph] : [])].join(';')).join('\n') + '\n'; }
 /** firma il file con la chiave ricevuta da MBlife: così il Mac sa che arriva davvero da questo iPhone */
 async function sign(text) {
   if (!S.key || !(window.crypto && crypto.subtle)) return text;
@@ -164,14 +195,17 @@ async function sign(text) {
     const sig = new Uint8Array(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(text)));
     return text + '#mblife-firma;' + btoa(String.fromCharCode(...sig)) + '\n'; } catch { return text; }
 }
-async function sendList(list) {
+async function sendList(list, allPhotos = false) {
   if (!list.length) return;
   const text = await sign(fileText(list)); const name = 'MBlife-movimenti.txt';
   const file = new File([text], name, {type:'text/plain'});
+  const photos = [];
+  for (const i of list) if (i.ph && !i.deleted && (allPhotos || i.phSent !== i.ph)) { try { const b = await phGet(i.id); if (b) photos.push(new File([b], `MBlife-scontrino-${i.id}.jpg`, {type:'image/jpeg'})); } catch {} }
+  const files = [file, ...photos];
   try {
-    if (navigator.canShare && navigator.canShare({files:[file]})) { await navigator.share({files:[file], title:'MBlife'}); }
-    else { const url = URL.createObjectURL(file); const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000); }
-    list.forEach(i => { i.sent = true; i.fmt = 2; }); save(); ui.sheet = null; render(); toast('Mandato ✓ Apri MBlife sul Mac');
+    if (navigator.canShare && navigator.canShare({files})) { await navigator.share({files, title:'MBlife'}); }
+    else { for (const f of files) { const url = URL.createObjectURL(f); const a = document.createElement('a'); a.href = url; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000); } }
+    list.forEach(i => { i.sent = true; i.fmt = 2; if (i.ph) i.phSent = i.ph; }); save(); ui.sheet = null; render(); toast(photos.length ? `Mandato ✓ con ${photos.length === 1 ? '1 foto' : photos.length + ' foto'} · Apri MBlife sul Mac` : 'Mandato ✓ Apri MBlife sul Mac');
   } catch (e) { if (e && e.name === 'AbortError') return; toast('Invio non riuscito: riprova'); }
 }
 function importCfg(text) {
@@ -197,37 +231,43 @@ document.addEventListener('click', e => {
     else if (k === ',') { if (!v.includes(',')) v = (v || '0') + ','; }
     else { if (v.includes(',') && v.split(',')[1].length >= 2) return; if (v === '0') v = ''; if (v.replace(',', '').length >= 8) return; v += k; }
     ui.amt = v; }
-  else if (a === 'save' && ui.edit) { const cents = amtCents(); const it = S.items.find(i => i.id === ui.edit); if (!cents || !ui.cat || !it) return;
+  else if (a === 'phrm') { setPhoto(null); }
+  else if (a === 'save' && ui.edit) { const cents = amtCents(); const it = S.items.find(i => i.id === ui.edit); if ((!cents && !ui.photo) || !ui.cat || !it) return;
     if (it.sent && !it.fmt && !it.prev) it.prev = oldLine(it);   // mandato con la versione vecchia: il Mac lo ritrova da questa riga
     const wasSent = it.sent;
+    if (ui.photo && ui.photo.fresh) { phPut(it.id, ui.photo.blob).catch(() => toast('Foto non salvata: memoria piena?')); it.ph = ui.photo.h; }
+    else if (!ui.photo && it.ph) { phDel(it.id).catch(() => {}); delete it.ph; }
     Object.assign(it, {kind:ui.kind, cents, cat:ui.sub ? `${ui.cat} › ${ui.sub}` : ui.cat, acc:ui.acc, note:(ui.note || '').trim()});
+    setPhoto(null);
     if (wasSent) { it.sent = false; it.rev = (it.rev || 1) + 1; }
     S.lastAcc = ui.acc; save(); ui.edit = null; ui.amt = ''; ui.note = ''; ui.cat = null; ui.sub = null;
     toast(wasSent ? 'Corretto ✓ Rimandalo al Mac: aggiornerà quello giusto' : 'Corretto ✓'); }
-  else if (a === 'save') { const cents = amtCents(); if (!cents || !ui.cat) return;
+  else if (a === 'save') { const cents = amtCents(); if ((!cents && !ui.photo) || !ui.cat) return;
     const it = {id:Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ts:Date.now(), when:nowStr(), kind:ui.kind, cents, cat:ui.sub ? `${ui.cat} › ${ui.sub}` : ui.cat, acc:ui.acc, note:(ui.note || '').trim(), sent:false, rev:1};
+    if (ui.photo) { it.ph = ui.photo.h; phPut(it.id, ui.photo.blob).catch(() => toast('Foto non salvata: memoria piena?')); }
     S.items.push(it); S.use[ui.kind + '|' + ui.cat] = (S.use[ui.kind + '|' + ui.cat] || 0) + 1; S.lastAcc = ui.acc; save();
-    ui.amt = ''; ui.note = ''; ui.cat = null; ui.sub = null; toast(`Segnato ${fmt(cents)} ✓`); if (navigator.vibrate) navigator.vibrate(15); }
+    ui.amt = ''; ui.note = ''; ui.cat = null; ui.sub = null; setPhoto(null); toast(cents ? `Segnato ${fmt(cents)} ✓` : 'Segnato con la foto ✓ L\'importo lo legge il Mac'); if (navigator.vibrate) navigator.vibrate(15); }
   else if (a === 'edit') { const it = S.items.find(i => i.id === el.dataset.id); if (!it || (it.deleted && it.sent)) return;
     if (it.deleted) { it.deleted = false; }   // tocco su uno “da annullare”: lo riprendo
-    ui.edit = it.id; ui.kind = it.kind; ui.amt = (it.cents / 100).toFixed(2).replace('.', ',').replace(/,00$/, ''); const [c, sub] = it.cat.split(' › '); ui.cat = c; ui.sub = sub || null; ui.acc = it.acc; ui.note = it.note || '';
+    setPhoto(null); if (it.ph) phGet(it.id).then(b => { if (b && ui.edit === it.id) { setPhoto({blob:b, url:URL.createObjectURL(b), h:it.ph, fresh:false}); render(); } }).catch(() => {});
+    ui.edit = it.id; ui.kind = it.kind; ui.amt = it.cents ? (it.cents / 100).toFixed(2).replace('.', ',').replace(/,00$/, '') : ''; const [c, sub] = it.cat.split(' › '); ui.cat = c; ui.sub = sub || null; ui.acc = it.acc; ui.note = it.note || '';
     window.scrollTo({top:0, behavior:'smooth'}); }
-  else if (a === 'editcancel') { ui.edit = null; ui.amt = ''; ui.note = ''; ui.cat = null; ui.sub = null; }
+  else if (a === 'editcancel') { ui.edit = null; ui.amt = ''; ui.note = ''; ui.cat = null; ui.sub = null; setPhoto(null); }
   else if (a === 'editdel') { const it = S.items.find(i => i.id === ui.edit); if (!it) return;
     if (it.sent || it.fmt || it.rev > 1) { if (!confirm('Eliminare questo movimento? Quando lo rimandi, il Mac lo toglie.')) return;
       if (it.sent && !it.fmt && !it.prev) it.prev = oldLine(it); it.deleted = true; it.sent = false; it.rev = (it.rev || 1) + 1; toast('Eliminato ✓ Rimanda al Mac per toglierlo anche lì'); }
     else { if (!confirm('Eliminare questo movimento?')) return; S.items = S.items.filter(i => i.id !== it.id); }
-    save(); ui.edit = null; ui.amt = ''; ui.note = ''; ui.cat = null; ui.sub = null; }
+    save(); ui.edit = null; ui.amt = ''; ui.note = ''; ui.cat = null; ui.sub = null; setPhoto(null); phGC(); }
   else if (a === 'more') ui.more = !ui.more;
   else if (a === 'del') { if (!confirm('Eliminare questo movimento?')) return; S.items = S.items.filter(i => i.id !== el.dataset.id); save(); }
   else if (a === 'send') { sendList(S.items.filter(i => !i.sent)); return; }
-  else if (a === 'resend') { const lim = Date.now() - 7 * 864e5; sendList(S.items.filter(i => i.ts > lim)); return; }
-  else if (a === 'clearsent') { if (!confirm('Cancellare dal telefono i movimenti già mandati al Mac?')) return; S.items = S.items.filter(i => !i.sent); save(); toast('Fatto ✓'); }
+  else if (a === 'resend') { const lim = Date.now() - 7 * 864e5; sendList(S.items.filter(i => i.ts > lim), true); return; }
+  else if (a === 'clearsent') { if (!confirm('Cancellare dal telefono i movimenti già mandati al Mac?')) return; S.items = S.items.filter(i => !i.sent); save(); phGC(); toast('Fatto ✓'); }
   else if (a === 'settings') ui.sheet = 'settings';
   else if (a === 'close') ui.sheet = null;
   render();
 });
-load(); render();
+load(); render(); phGC();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
