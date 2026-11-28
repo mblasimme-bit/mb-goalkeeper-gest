@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-eyPuGfFFa/sKr1ENgryKE9mgWDr41Amk5sNFM6QJ7Wo=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-rvGg2wGDcN4xqvPmje6h+QiFYaritNpM0vCI0US5HB8=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Goalkeeper Academy Gest</title>
@@ -15223,7 +15223,7 @@ Matteo`;
     setView: setView,
     salvaDiario: salvaDiario,
     apriDiario: apriDiario
-  })), /*#__PURE__*/React.createElement(SettimanaCompatta, { portieri, pacchetti, entrate, eventi, aggiungiEntrata, settings, updateSettings, apriSedutaVeloce: () => { setShowQuickSeduta(true); setQuickForm(f => ({ ...f, importo: f.importo || settings.prezzoDefaultSeduta || "" })); try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) {} } }), /*#__PURE__*/React.createElement("div", {
+  })), /*#__PURE__*/React.createElement(DaSegnareHome, { pacchetti, portieri, aggiungiSeduta, setView, confirmAction, segnaSvolte: coppie => persist(PACCHETTI_KEY, pacchetti.map(pk => { const d = coppie.filter(c => c.id === pk.id).map(c => c.data); return d.length ? { ...pk, sedute: [...new Set([...(pk.sedute || []), ...d])].sort() } : pk; }), setPacchetti) }), /*#__PURE__*/React.createElement(SettimanaCompatta, { portieri, pacchetti, entrate, eventi, aggiungiEntrata, settings, updateSettings, apriSedutaVeloce: () => { setShowQuickSeduta(true); setQuickForm(f => ({ ...f, importo: f.importo || settings.prezzoDefaultSeduta || "" })); try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) {} } }), /*#__PURE__*/React.createElement("div", {
     className: "no-print",
     style: {
       display: "flex",
@@ -24114,6 +24114,184 @@ function SettimanaCompatta({
     settings: settings,
     updateSettings: updateSettings
   })));
+}
+// --- Sedute dei pacchetti passate e non segnate (né svolte né assenze): in home, con i bottoni per sistemarle ---
+const DA_SEGNARE_GIORNI = 60;
+function sedutePacchettoDaSegnare(pacchetti, portieri, oggi) {
+  const limite = calIso(calPiu(calData(oggi), -DA_SEGNARE_GIORNI));
+  const out = [];
+  (pacchetti || []).forEach(pk => {
+    const slot = pk.tipo === "speciale" ? (pk.pianificazione || []).filter(x => x && x.data).map(x => ({
+      data: x.data,
+      ora: x.orario || null
+    })) : (pk.datePrestabilite || []).filter(Boolean).map(d => ({
+      data: d,
+      ora: pk.orario || null
+    }));
+    const fatte = new Set(pk.sedute || []);
+    const assenti = new Set((pk.assenze || []).map(a => a.data));
+    const ordine = slot.map(s => s.data).sort();
+    const p = (portieri || []).find(x => String(x.id) === String(pk.portiereId));
+    slot.forEach(s => {
+      if (s.data >= oggi || s.data < limite || fatte.has(s.data) || assenti.has(s.data)) return;
+      out.push({
+        k: `${pk.id}-${s.data}`,
+        pk,
+        p,
+        data: s.data,
+        ora: s.ora,
+        numero: ordine.indexOf(s.data) + 1,
+        tot: Number(pk.numeroSedute) || slot.length
+      });
+    });
+  });
+  return out.sort((a, b) => (a.data + (a.ora || "99")).localeCompare(b.data + (b.ora || "99")));
+}
+function DaSegnareHome({
+  pacchetti,
+  portieri,
+  aggiungiSeduta,
+  segnaSvolte,
+  setView,
+  confirmAction
+}) {
+  const oggi = oggiISO();
+  const lista = useMemo(() => sedutePacchettoDaSegnare(pacchetti, portieri, oggi), [pacchetti, portieri, oggi]);
+  const [tutte, setTutte] = useState(false);
+  if (!lista.length) return null;
+  const MAX = 4;
+  const mostra = tutte ? lista : lista.slice(0, MAX);
+  const GG = ["Dom", "Lun", "Mar", "Mer", "Gio", "Ven", "Sab"];
+  const quando = iso => {
+    const d = calData(iso);
+    return `${GG[d.getDay()]} ${d.getDate()}/${d.getMonth() + 1}`;
+  };
+  const nome = x => x.p ? sgNomeBreve(x.p.nome) : "Portiere";
+  const segnaTutte = () => confirmAction(`Segnare come svolte tutte le ${lista.length} sedute? Fallo solo se le hai fatte davvero tutte: le assenze vanno segnate una per una.`, () => segnaSvolte(lista.map(x => ({
+    id: x.pk.id,
+    data: x.data
+  }))), "Sì, tutte svolte");
+  const btn = {
+    borderRadius: 8,
+    padding: "3px 9px",
+    fontSize: 12,
+    fontWeight: 800,
+    cursor: "pointer",
+    whiteSpace: "nowrap"
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    className: "no-print mb-da-segnare",
+    style: {
+      background: "rgba(217,130,43,.08)",
+      border: "1px solid rgba(217,130,43,.45)",
+      borderRadius: 16,
+      padding: "10px 14px",
+      margin: "10px 0 0",
+      color: textPrimary
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      alignItems: "center",
+      gap: 8,
+      flexWrap: "wrap",
+      marginBottom: 6
+    }
+  }, /*#__PURE__*/React.createElement("b", {
+    style: {
+      fontSize: 14
+    }
+  }, "\uD83D\uDCDD ", lista.length === 1 ? "1 seduta del pacchetto da segnare" : `${lista.length} sedute dei pacchetti da segnare`), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 12,
+      color: textMuted
+    }
+  }, "giorni passati: fatta o assente?"), lista.length > 1 && segnaSvolte && /*#__PURE__*/React.createElement("button", {
+    onClick: segnaTutte,
+    style: {
+      ...btn,
+      marginLeft: "auto",
+      background: "none",
+      border: `1px solid ${border}`,
+      color: textSecondary
+    }
+  }, "\u2713 Tutte svolte")), mostra.map(x => /*#__PURE__*/React.createElement("div", {
+    key: x.k,
+    className: "mb-ds-riga",
+    style: {
+      display: "flex",
+      alignItems: "center",
+      gap: 8,
+      padding: "4px 0",
+      borderTop: `1px solid ${border}`,
+      fontSize: 13,
+      flexWrap: "wrap"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontWeight: 800,
+      color: "#e8a35a",
+      minWidth: 62,
+      fontVariantNumeric: "tabular-nums"
+    }
+  }, quando(x.data)), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontWeight: 700,
+      color: textSecondary,
+      minWidth: 40,
+      fontVariantNumeric: "tabular-nums"
+    }
+  }, x.ora || "--:--"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      flex: "1 1 120px",
+      minWidth: 0,
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap"
+    }
+  }, /*#__PURE__*/React.createElement("b", null, nome(x)), " ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: textMuted,
+      fontSize: 12
+    }
+  }, "seduta ", x.numero, "/", x.tot)), /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: "flex",
+      gap: 6
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    onClick: () => aggiungiSeduta(x.pk.id, x.data),
+    title: "Segna la seduta come fatta",
+    style: {
+      ...btn,
+      background: "#1f9d55",
+      border: "1px solid #1f9d55",
+      color: "#fff"
+    }
+  }, "\u2713 Svolta"), /*#__PURE__*/React.createElement("button", {
+    onClick: () => setView({
+      page: "pacchetto-dettaglio",
+      id: x.pk.id
+    }),
+    title: "Apri il pacchetto per segnare l'assenza (recupero o persa)",
+    style: {
+      ...btn,
+      background: "none",
+      border: `1px solid ${border}`,
+      color: textPrimary
+    }
+  }, "Assente\u2026")))), lista.length > MAX && /*#__PURE__*/React.createElement("button", {
+    onClick: () => setTutte(t => !t),
+    style: {
+      background: "none",
+      border: 0,
+      color: goldSoft,
+      fontSize: 12.5,
+      fontWeight: 700,
+      cursor: "pointer",
+      padding: "4px 0 0"
+    }
+  }, tutte ? "Mostra meno" : `Mostra tutte (${lista.length})`));
 }
 function SettimanaHome({
   portieri,
