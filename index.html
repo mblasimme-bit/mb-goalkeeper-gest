@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-rvGg2wGDcN4xqvPmje6h+QiFYaritNpM0vCI0US5HB8=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-H/7s5F+rwlqUcPk73qCSf8GGjEu8MXNRZRAjMBMRHSU=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Goalkeeper Academy Gest</title>
@@ -27862,6 +27862,62 @@ function CalendarioSedute({
     }, "×")));
   })));
 }
+// --- Contabilità: nel riepilogo del mese, incassi divisi tra Academy (singole + pacchetti) e Materiale ---
+function RiepilogoAcademy({
+  categorie,
+  mostra,
+  etichetta
+}) {
+  const somma = (keys, campo) => (categorie || []).filter(c => keys.includes(c.key)).reduce((s, c) => s + (Number(c[campo]) || 0), 0);
+  const academyM = somma(["manuale", "pacchetto"], "mese"),
+    academyT = somma(["manuale", "pacchetto"], "totale");
+  const matM = somma(["materiale"], "mese"),
+    matT = somma(["materiale"], "totale");
+  const altroM = somma(["evento-incasso", "sponsor"], "mese"),
+    altroT = somma(["evento-incasso", "sponsor"], "totale");
+  const singoleM = somma(["manuale"], "mese"),
+    pacchettiM = somma(["pacchetto"], "mese");
+  const blocco = (titolo, mese, tot, sotto) => /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: "1 1 120px",
+      background: "rgba(31,157,85,.08)",
+      border: "1px solid rgba(31,157,85,.35)",
+      borderRadius: 12,
+      padding: "8px 12px"
+    }
+  }, /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: 0,
+      fontSize: 11,
+      fontWeight: 800,
+      letterSpacing: ".05em",
+      textTransform: "uppercase",
+      color: textMuted
+    }
+  }, titolo), /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: "2px 0 0",
+      fontSize: 18,
+      fontWeight: 800,
+      color: "#1f9d55"
+    }
+  }, mostra(mese)), /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: "1px 0 0",
+      fontSize: 11,
+      color: textMuted
+    }
+  }, sotto ? sotto + " · " : "", "tot. ", mostra(tot)));
+  return /*#__PURE__*/React.createElement("div", {
+    className: "mb-riep-academy",
+    style: {
+      display: "flex",
+      flexWrap: "wrap",
+      gap: 8,
+      marginTop: 12
+    }
+  }, blocco(`⚽ Academy ${etichetta}`, academyM, academyT, `singole ${mostra(singoleM)} + pacchetti ${mostra(pacchettiM)}`), blocco(`🧤 Materiale ${etichetta}`, matM, matT), (altroM > 0.009 || altroT > 0.009) && blocco(`🎟️ Eventi e sponsor`, altroM, altroT));
+}
 function PaginaContabilita({
   spese,
   guanti,
@@ -28632,7 +28688,7 @@ function PaginaContabilita({
       fontSize: 11,
       color: textMuted
     }
-  }, "Saldo ", etichettaMeseRiepilogo, " · tot. ", mostra(riepilogoSaldoTotale))))), /*#__PURE__*/React.createElement("div", {
+  }, "Saldo ", etichettaMeseRiepilogo, " · tot. ", mostra(riepilogoSaldoTotale)))), /*#__PURE__*/React.createElement(RiepilogoAcademy, { categorie: categorieIncassi, mostra, etichetta: etichettaMeseRiepilogo })), /*#__PURE__*/React.createElement("div", {
     className: "no-print",
     style: {
       display: "flex",
