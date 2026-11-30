@@ -39,11 +39,23 @@ svg.i{width:1em;height:1em;flex-shrink:0}
 .amount .v.zero{color:var(--faint)}
 .sec{font-size:10.5px;font-weight:750;letter-spacing:.8px;text-transform:uppercase;color:var(--faint);margin:4px 2px 4px}
 .cats{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;scroll-snap-type:x proximity}.cats::-webkit-scrollbar{display:none}
-.cat{flex:none;width:70px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 3px;border-radius:14px;border:1px solid transparent;background:none;scroll-snap-align:start}
-.cat .b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:19px;background:var(--c);box-shadow:0 5px 14px -4px var(--c)}
-.cat span{font-size:11.5px;font-weight:650;line-height:1.15;text-align:center;color:var(--muted);max-width:70px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cat{flex:none;width:84px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 3px;border-radius:14px;border:1px solid transparent;background:none;scroll-snap-align:start}
+.cat .b{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:22px;background:var(--c);box-shadow:0 5px 14px -4px var(--c)}
+.cat span{font-size:13.5px;font-weight:700;line-height:1.15;text-align:center;color:var(--muted);max-width:84px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .cat.on{background:var(--s3);border-color:var(--gold)}.cat.on span{color:var(--text)}
 .subs{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 4px}
+.subs .chip{font-size:15px;padding:9px 14px}
+.sech{display:flex;align-items:center;justify-content:space-between}
+.srchbtn{display:flex;align-items:center;gap:6px;border:1px solid var(--gold);background:rgba(212,175,106,.12);color:var(--text);border-radius:12px;padding:7px 12px;font:inherit;font-size:15px;font-weight:750}
+.srchbtn svg{width:17px;height:17px}
+.picked{display:flex;align-items:center;gap:10px;margin:4px 0 6px;font-size:18px;font-weight:800}
+.picked .b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:16px;background:var(--c);flex:none}
+.cs-in{width:100%;box-sizing:border-box;background:var(--s2);border:1px solid var(--gold);border-radius:14px;color:var(--text);font:inherit;font-size:20px;font-weight:650;padding:14px 16px;outline:0;margin-bottom:8px}
+.cs-row{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:var(--text);font:inherit;text-align:left;padding:13px 4px}
+.cs-row .b{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;background:var(--c);flex:none}
+.cs-row .n{font-size:19px;font-weight:750;line-height:1.2}.cs-row .n small{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+.cs-row.on{background:rgba(212,175,106,.12);border-radius:12px}
+.sheet.full{align-items:stretch}.sheet.full>div{max-height:none;height:100%;border-radius:0;padding-top:calc(env(safe-area-inset-top) + 14px)}
 .chip{border:1px solid var(--line);background:var(--s2);border-radius:20px;padding:6px 13px;font-weight:650;font-size:13.5px;color:var(--muted)}
 .chip.on{background:var(--grad);color:var(--on);border-color:transparent}
 .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
@@ -104,7 +116,7 @@ function load() {
   S.items = Array.isArray(S.items) ? S.items : [];
   if (!S.cats) S.cats = {expense:DEF.expense.map(([name, icon, color]) => ({name, icon, color, subs:[]})), income:DEF.income.map(([name, icon, color]) => ({name, icon, color, subs:[]}))};
   if (!S.accounts) S.accounts = ['Cash', 'Revolut', 'Poste', 'PayPal'];
-  S.use = S.use || {};
+  S.use = S.use || {}; S.newCats = S.newCats && typeof S.newCats === 'object' ? S.newCats : {};
   // tengo gli inviati solo 30 giorni
   const lim = Date.now() - 30 * 864e5; S.items = S.items.filter(i => !i.sent || i.ts > lim);
 }
@@ -149,8 +161,9 @@ function render() {
     ${editing ? `<div class="editbar">✏️ <b>Stai correggendo il movimento del ${editing.when.slice(8, 10)}/${editing.when.slice(5, 7)} alle ${editing.when.slice(11, 16)}${editing.sent ? ' (già mandato: il Mac lo correggerà)' : ''}</b><button data-a="editcancel">Annulla</button><button class="del" data-a="editdel">Elimina</button></div>` : ''}
     <div class="seg"><button class="${ui.kind === 'expense' ? 'on exp' : ''}" data-a="kind" data-k="expense">Spesa</button><button class="${ui.kind === 'income' ? 'on inc' : ''}" data-a="kind" data-k="income">Entrata</button></div>
     <div class="amount"><span class="cur">€</span><span class="v ${ui.amt ? '' : 'zero'}">${amtLabel()}</span></div>
-    <div class="sec">Categoria</div>
+    <div class="sec sech"><span>Categoria</span><button class="srchbtn" data-a="catsearch">${ic('search')} Cerca</button></div>
     <div class="cats">${cats.map(c => `<button class="cat ${ui.cat === c.name ? 'on' : ''}" data-a="cat" data-n="${esc(c.name)}" style="--c:${c.color}"><span class="b">${ic(c.icon)}</span><span>${esc(c.name)}</span></button>`).join('')}</div>
+    ${sel ? `<div class="picked"><span class="b" style="--c:${sel.color}">${ic(sel.icon)}</span>${esc(sel.name)}${ui.sub ? ` <span class="muted">›</span> ${esc(ui.sub)}` : ''}</div>` : ''}
     ${sel && sel.subs && sel.subs.length ? `<div class="subs">${sel.subs.map(s => `<button class="chip ${ui.sub === s ? 'on' : ''}" data-a="sub" data-n="${esc(s)}">${esc(s)}</button>`).join('')}</div>` : ''}
     <div class="sec">Conto</div>
     <div class="row">${S.accounts.map(a => `<button class="chip ${ui.acc === a ? 'on' : ''}" data-a="acc" data-n="${esc(a)}">${esc(a)}</button>`).join('')}</div>
@@ -171,7 +184,41 @@ function render() {
     try { const blob = await shrink(f); setPhoto({blob, url:URL.createObjectURL(blob), h:await hashHex(blob), fresh:true}); render(); } catch { toast('Non riesco a leggere la foto'); } };
   const f = $('#cfgfile'); if (f) f.onchange = () => { const file = f.files[0]; if (!file) return; const r = new FileReader(); r.onload = () => importCfg(r.result); r.readAsText(file); };
 }
+/** la categoria è nata sul telefono? allora la riga lo dice al Mac (nc:1), che la crea se non c'è */
+const isNewCat = (k, cat, sub) => !!(S.newCats[k + '|' + cat] || (sub && S.newCats[k + '|' + cat + ' › ' + sub])) || undefined;
+/** dopo aver caricato le categorie dal Mac: rimetto quelle nate qui che il Mac non ha ancora */
+function mergeNewCats() {
+  for (const key of Object.keys(S.newCats || {})) { const [k, full] = [key.slice(0, key.indexOf('|')), key.slice(key.indexOf('|') + 1)]; const [top, sub] = full.split(' › ');
+    const list = S.cats[k] = S.cats[k] || []; let c = list.find(x => nrmS(x.name) === nrmS(top));
+    if (!sub) { if (c) { delete S.newCats[key]; continue; } list.push({name:top, icon:'tags', color:'#94A3B8', subs:[]}); continue; }
+    if (!c) continue; c.subs = c.subs || []; if (c.subs.some(x => nrmS(x) === nrmS(sub))) delete S.newCats[key]; else c.subs.push(sub); }
+}
+const cleanCat = x => String(x || '').replace(/[;›>\/\\\r\n\t<]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40).replace(/^./, c => c.toUpperCase());
+const nrmS = x => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+/** righe della ricerca categorie: categorie e sottocategorie, grandi, le più usate prima */
+function catRows(q) {
+  const w = nrmS(q), out = [];
+  for (const c of catsSorted()) {
+    const hitC = !w || nrmS(c.name).includes(w);
+    if (hitC) out.push({c, sub:null});
+    for (const sb of c.subs || []) if ((w && nrmS(sb).includes(w)) || (w && hitC)) out.push({c, sub:sb});
+  }
+  const name = cleanCat(q);
+  const exact = name && catsSorted().some(c => nrmS(c.name) === nrmS(name) || (c.subs || []).some(x => nrmS(x) === nrmS(name)));
+  const addBtn = name && !exact ? `<button class="cs-row" data-a="newcat" data-n="${esc(name)}" style="--c:#D4AF6A"><span class="b">＋</span><span class="n">Aggiungi “${esc(name)}”<small>categoria nuova: arriva anche sul Mac</small></span></button>` : '';
+  if (!out.length) return `<p style="font-size:16px;text-align:center;margin:24px 0 10px">Nessuna categoria con “${esc(q)}”</p>${addBtn}`;
+  return addBtn + out.map(({c, sub}) => `<button class="cs-row ${ui.cat === c.name && (ui.sub || null) === sub ? 'on' : ''}" data-a="pickcat" data-n="${esc(c.name)}" data-s="${esc(sub || '')}" style="--c:${c.color}${sub ? ';padding-left:26px' : ''}"><span class="b">${ic(c.icon)}</span><span class="n">${sub ? `${esc(sub)}<small>in ${esc(c.name)}</small>` : esc(c.name)}</span></button>`).join('');
+}
 function sheetHTML() {
+  if (ui.sheet === 'newcat') return `<div class="sheet full"><div data-stop="1">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><h2 style="margin:0;flex:1">Dove metto “${esc(ui.newName)}”?</h2><button class="srchbtn" data-a="catsearch" style="border-color:var(--line);background:none">Indietro</button></div>
+    <p style="font-size:15px">Come <b>categoria nuova</b>, oppure <b>dentro</b> una categoria che c'è già (sottocategoria). Quando mandi i movimenti, MBlife sul Mac la crea uguale.</p>
+    <button class="cs-row" data-a="mkcat" data-p="" style="--c:#D4AF6A"><span class="b">＋</span><span class="n">Categoria nuova<small>${ui.kind === 'income' ? 'tra le entrate' : 'tra le spese'}</small></span></button>
+    ${catsSorted().map(c => `<button class="cs-row" data-a="mkcat" data-p="${esc(c.name)}" style="--c:${c.color}"><span class="b">${ic(c.icon)}</span><span class="n"><small>dentro</small>${esc(c.name)}</span></button>`).join('')}</div></div>`;
+  if (ui.sheet === 'cats') return `<div class="sheet full"><div data-stop="1">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><h2 style="margin:0;flex:1">${ui.kind === 'income' ? 'Categoria dell\'entrata' : 'Categoria della spesa'}</h2><button class="srchbtn" data-a="close" style="border-color:var(--line);background:none">Chiudi</button></div>
+    <input class="cs-in" id="cs-in" type="search" placeholder="Scrivi: benzina, spesa, academy…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+    <div id="cs-list">${catRows('')}</div></div></div>`;
   if (ui.sheet === 'settings') return `<div class="sheet" data-a="close"><div data-stop="1"><h2>Impostazioni</h2>
     <p>Le spese restano <b>solo su questo iPhone</b>: nessun dato va su internet. Le mandi al Mac con AirDrop e MBlife le aggiunge da sola.</p>
     <label class="btn2" style="display:block">${ic('download')} Carica categorie e conti da MBlife<input type="file" id="cfgfile" accept=".json,application/json" hidden></label>
@@ -187,7 +234,7 @@ function sheetHTML() {
 const oldLine = i => [i.when, i.kind === 'income' ? 'Entrata' : 'Spesa', (i.cents / 100).toFixed(2).replace('.', ','), i.cat, i.acc, (i.note || '').replace(/[;\r\n]/g, ' ')].join(';');
 const b64u = t => btoa(unescape(encodeURIComponent(t)));
 /** ogni riga porta id e versione del movimento: se lo correggi dopo averlo mandato, il Mac aggiorna quello giusto invece di aggiungerne un altro */
-function fileText(list) { return list.slice().sort((a, b) => a.ts - b.ts).map(i => [i.when, i.deleted ? 'Annulla' : i.kind === 'income' ? 'Entrata' : 'Spesa', (i.cents / 100).toFixed(2).replace('.', ','), i.cat, i.acc, (i.note || '').replace(/[;\r\n]/g, ' '), 'id:' + i.id, 'v:' + (i.rev || 1), ...(i.prev ? ['p:' + b64u(i.prev)] : []), ...(i.ph && !i.deleted ? ['f:' + i.ph] : [])].join(';')).join('\n') + '\n'; }
+function fileText(list) { return list.slice().sort((a, b) => a.ts - b.ts).map(i => [i.when, i.deleted ? 'Annulla' : i.kind === 'income' ? 'Entrata' : 'Spesa', (i.cents / 100).toFixed(2).replace('.', ','), i.cat, i.acc, (i.note || '').replace(/[;\r\n]/g, ' '), 'id:' + i.id, 'v:' + (i.rev || 1), ...(i.prev ? ['p:' + b64u(i.prev)] : []), ...(i.ph && !i.deleted ? ['f:' + i.ph] : []), ...(i.nc && !i.deleted ? ['nc:1'] : [])].join(';')).join('\n') + '\n'; }
 /** firma il file con la chiave ricevuta da MBlife: così il Mac sa che arriva davvero da questo iPhone */
 async function sign(text) {
   if (!S.key || !(window.crypto && crypto.subtle)) return text;
@@ -212,7 +259,7 @@ function importCfg(text) {
   try {
     const o = JSON.parse(text); if (!o || o.kind !== 'mblife-phone-config') throw 0;
     const map = k => (Array.isArray(o.categories[k]) ? o.categories[k] : []).filter(c => c && typeof c.name === 'string').map(c => ({name:c.name.slice(0, 60), icon:ICONS[c.icon] ? c.icon : 'tags', color:/^#[0-9a-fA-F]{3,8}$/.test(c.color) ? c.color : '#94A3B8', subs:Array.isArray(c.subs) ? c.subs.filter(x => typeof x === 'string').map(x => x.slice(0, 60)) : []}));
-    S.cats = {expense:map('expense'), income:map('income')}; if (Array.isArray(o.accounts) && o.accounts.length) S.accounts = o.accounts.filter(a => typeof a === 'string').map(a => a.slice(0, 40));
+    S.cats = {expense:map('expense'), income:map('income')}; mergeNewCats(); if (Array.isArray(o.accounts) && o.accounts.length) S.accounts = o.accounts.filter(a => typeof a === 'string').map(a => a.slice(0, 40));
     if (o.cash && S.accounts.includes(o.cash)) S.lastAcc = S.lastAcc || o.cash;
     if (typeof o.key === 'string' && o.key.length >= 40) S.key = o.key;
     save(); ui.sheet = null; ui.cat = null; render(); toast(`Caricate ${S.cats.expense.length + S.cats.income.length} categorie ✓`);
@@ -237,13 +284,13 @@ document.addEventListener('click', e => {
     const wasSent = it.sent;
     if (ui.photo && ui.photo.fresh) { phPut(it.id, ui.photo.blob).catch(() => toast('Foto non salvata: memoria piena?')); it.ph = ui.photo.h; }
     else if (!ui.photo && it.ph) { phDel(it.id).catch(() => {}); delete it.ph; }
-    Object.assign(it, {kind:ui.kind, cents, cat:ui.sub ? `${ui.cat} › ${ui.sub}` : ui.cat, acc:ui.acc, note:(ui.note || '').trim()});
+    Object.assign(it, {kind:ui.kind, cents, cat:ui.sub ? `${ui.cat} › ${ui.sub}` : ui.cat, acc:ui.acc, note:(ui.note || '').trim(), nc:isNewCat(ui.kind, ui.cat, ui.sub)});
     setPhoto(null);
     if (wasSent) { it.sent = false; it.rev = (it.rev || 1) + 1; }
     S.lastAcc = ui.acc; save(); ui.edit = null; ui.amt = ''; ui.note = ''; ui.cat = null; ui.sub = null;
     toast(wasSent ? 'Corretto ✓ Rimandalo al Mac: aggiornerà quello giusto' : 'Corretto ✓'); }
   else if (a === 'save') { const cents = amtCents(); if ((!cents && !ui.photo) || !ui.cat) return;
-    const it = {id:Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ts:Date.now(), when:nowStr(), kind:ui.kind, cents, cat:ui.sub ? `${ui.cat} › ${ui.sub}` : ui.cat, acc:ui.acc, note:(ui.note || '').trim(), sent:false, rev:1};
+    const it = {id:Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ts:Date.now(), when:nowStr(), kind:ui.kind, cents, cat:ui.sub ? `${ui.cat} › ${ui.sub}` : ui.cat, acc:ui.acc, note:(ui.note || '').trim(), sent:false, rev:1, nc:isNewCat(ui.kind, ui.cat, ui.sub)};
     if (ui.photo) { it.ph = ui.photo.h; phPut(it.id, ui.photo.blob).catch(() => toast('Foto non salvata: memoria piena?')); }
     S.items.push(it); S.use[ui.kind + '|' + ui.cat] = (S.use[ui.kind + '|' + ui.cat] || 0) + 1; S.lastAcc = ui.acc; save();
     ui.amt = ''; ui.note = ''; ui.cat = null; ui.sub = null; setPhoto(null); toast(cents ? `Segnato ${fmt(cents)} ✓` : 'Segnato con la foto ✓ L\'importo lo legge il Mac'); if (navigator.vibrate) navigator.vibrate(15); }
@@ -264,6 +311,13 @@ document.addEventListener('click', e => {
   else if (a === 'resend') { const lim = Date.now() - 7 * 864e5; sendList(S.items.filter(i => i.ts > lim), true); return; }
   else if (a === 'clearsent') { if (!confirm('Cancellare dal telefono i movimenti già mandati al Mac?')) return; S.items = S.items.filter(i => !i.sent); save(); phGC(); toast('Fatto ✓'); }
   else if (a === 'settings') ui.sheet = 'settings';
+  else if (a === 'catsearch') { ui.sheet = 'cats'; render(); const i = $('#cs-in'); if (i) { i.focus(); i.oninput = () => { $('#cs-list').innerHTML = catRows(i.value); }; i.onkeydown = e => { if (e.key === 'Enter') { const b = $('#cs-list .cs-row'); if (b) b.click(); } }; } return; }
+  else if (a === 'newcat') { ui.newName = el.dataset.n; ui.sheet = 'newcat'; }
+  else if (a === 'mkcat') { const name = cleanCat(ui.newName); const list = S.cats[ui.kind] = S.cats[ui.kind] || []; const par = el.dataset.p; if (!name) return;
+    if (!par) { if (!list.some(c => nrmS(c.name) === nrmS(name))) list.push({name, icon:'tags', color:'#94A3B8', subs:[]}); ui.cat = name; ui.sub = null; S.newCats[ui.kind + '|' + name] = 1; }
+    else { const c = list.find(x => x.name === par); if (!c) return; c.subs = c.subs || []; if (!c.subs.some(x => nrmS(x) === nrmS(name))) c.subs.push(name); ui.cat = par; ui.sub = name; S.newCats[ui.kind + '|' + par + ' › ' + name] = 1; }
+    S.use[ui.kind + '|' + ui.cat] = (S.use[ui.kind + '|' + ui.cat] || 0) + 1; save(); ui.sheet = null; toast(`“${name}” aggiunta ✓`); }
+  else if (a === 'pickcat') { ui.cat = el.dataset.n; ui.sub = el.dataset.s || null; ui.sheet = null; if (navigator.vibrate) navigator.vibrate(10); }
   else if (a === 'close') ui.sheet = null;
   render();
 });
