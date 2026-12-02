@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-2c2kf+AGE0SQQrZgUTziB9UElOAPY7xmZIwxyY6aJfw=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-5vZwAOHFYeDZoTxVteBL7iDdYm38Hj16Eqkbnnr4Eh4=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Goalkeeper Academy Gest</title>
@@ -190,6 +190,10 @@
   @media (min-width: 1500px) {
     html:not([data-giornata="chiusa"]) .mb-home > .mb-sett-compatta { grid-column: 1 / -1; }
   }
+
+  /* --- In campo --- */
+  .mb-solo-tel { display: none !important; }
+  @media (max-width: 900px) { .mb-solo-tel { display: flex !important; } }
 </style>
 </head>
 <body>
@@ -1457,6 +1461,7 @@ const sectionLabelStyle = {
   margin: "0 0 10px"
 };
 const ICONE_MENU = {
+  "campo": "<path d=\"M3 20V8l9-4 9 4v12\"/><path d=\"M7 20v-7h10v7\"/>",
   "partite-live": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7l4 3-1.5 5h-5L8 10z\"/>",
   "dati-fattura": "<path d=\"M6 2h9l3 3v17H6z\"/><path d=\"M9 8h6M9 12h6M9 16h4\"/>",
   "messaggio-inattivi": "<path d=\"M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z\"/><path d=\"M9 11h.01M12 11h.01M15 11h.01\"/>",
@@ -5906,6 +5911,39 @@ function GestionalePortieri() {
     } : pk);
     persist(PACCHETTI_KEY, next, setPacchetti);
   };
+  // Presenze "al contrario": dal giorno in cui è attiva, le sedute dei pacchetti dei giorni passati
+  // non toccate (né svolte né assenze) diventano svolte. Il passato prima di quel giorno non si tocca.
+  useEffect(() => {
+    if (loading || loadError || !Array.isArray(pacchetti) || !settings) return;
+    const oggi = oggiISO();
+    if (settings.autoSvolte === false) return;
+    if (!settings.autoSvolteDal) { updateSettings({ autoSvolteDal: oggi }); return; }
+    const dal = settings.autoSvolteDal;
+    let cambiati = 0;
+    const next = pacchetti.map(pk => {
+      const slot = pk.tipo === "speciale" ? (pk.pianificazione || []).filter(x => x && x.data).map(x => x.data) : (pk.datePrestabilite || []).filter(Boolean);
+      const fatte = new Set(pk.sedute || []);
+      const assenti = new Set((pk.assenze || []).map(a => a.data));
+      const nuove = slot.filter(d => d >= dal && d < oggi && !fatte.has(d) && !assenti.has(d));
+      if (!nuove.length) return pk;
+      cambiati += nuove.length;
+      return { ...pk, sedute: [...new Set([...(pk.sedute || []), ...nuove])].sort() };
+    });
+    if (cambiati) persist(PACCHETTI_KEY, next, setPacchetti);
+  }, [loading, loadError, pacchetti, settings && settings.autoSvolte, settings && settings.autoSvolteDal]);
+  // Sul telefono, se apri il gestionale nell'orario delle sedute di oggi, parte da "In campo" (una volta per apertura)
+  useEffect(() => {
+    if (loading || loadError || !Array.isArray(pacchetti) || window.__mbCampoAuto) return;
+    window.__mbCampoAuto = true;
+    try {
+      if (!window.matchMedia || !window.matchMedia("(max-width: 900px)").matches) return;
+      if (/(^|[?&])calendario=1/.test(window.location.search)) return;
+      const ag = sgAgenda(oggiISO(), { portieri: portieri || [], pacchetti, entrate: entrate || [], eventi: eventi || [], garePending: [] }).filter(x => x.tipo === "pacchetto");
+      const f = campoFasciaOggi(ag);
+      const d = new Date(), ora = d.getHours() * 60 + d.getMinutes();
+      if (f && ora >= f[0] && ora <= f[1]) setView(v => v && v.page === "lista" ? { page: "campo" } : v);
+    } catch (e) {}
+  }, [loading, loadError, pacchetti]);
   const rimuoviPacchetto = id => {
     persist(PACCHETTI_KEY, pacchetti.filter(pk => pk.id !== id), setPacchetti, {
       saltaFusione: true
@@ -6858,7 +6896,7 @@ function GestionalePortieri() {
       flexDirection: "column",
       overflowY: "auto"
     }
-  }, /*#__PURE__*/React.createElement("div", { className: "mb-brand", style: { display: "flex", alignItems: "center", gap: 12, padding: "2px 4px 18px", whiteSpace: "nowrap" } }, /*#__PURE__*/React.createElement("img", { src: "icon-1024.png?v=2", alt: "", width: 40, height: 40, style: { width: 40, height: 40, borderRadius: 11, flexShrink: 0, boxShadow: "0 6px 18px rgba(0,0,0,0.45), 0 0 0 1px rgba(233,209,159,0.18)" } }), /*#__PURE__*/React.createElement("span", { className: "mb-tx", style: { fontSize: 24, fontWeight: 800, letterSpacing: "-0.8px", color: textPrimary } }, "MB", /*#__PURE__*/React.createElement("span", { style: { background: "linear-gradient(135deg,#F3DDA4 0%,#D4AF6A 48%,#A47C3B 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } }, "gest"))), [["Gestione", [["lista", "🧤 Portieri", pitch, pitchDim], ["guanti", "🧰 Materiale", goldSoft, goldDim], ["pacchetti", "📦 Pacchetti", sky, skyDim], ["allenamento-mirato", "🎯 Allenamento mirato", coral, coralDim], ["calendario", "📅 Calendario", "#1f9d55", "rgba(31,157,85,0.12)"], ["appuntamenti-pacchetti", "📋 A che punto sono i pacchetti", sky, skyDim], ["storico-assenze", "🚫 Storico assenze", coral, coralDim]]], ["Amministrazione", [["contabilita", "📊 Contabilità", "#1f9d55", "rgba(31,157,85,0.12)"], ["analisi", "📈 Analisi", "#3987e5", "rgba(57,135,229,0.12)"], ["classifica-presenze", "🏆 Classifica presenze", "#3b82f6", "rgba(59,130,246,0.12)"], ["collega-entrate", "🔗 Ricollega entrate", "#f59e0b", "rgba(245,158,11,0.12)"], ["profili-incompleti", "📋 Profili da completare", "#f59e0b", "rgba(245,158,11,0.12)"], ["estratto-conto", "📑 Estratto conto", "#3b82f6", "rgba(59,130,246,0.12)"], ["spese", "💼 Spese Academy", coral, coralDim], ["insoluti", "⚠️ Insoluti", "#c9522f", coralDim], ["certificati", "🩺 Certificati", "#c9522f", coralDim], ["sponsor", "🤝 Sponsor", "#7a4fa0", "rgba(122,79,160,0.12)"], ["eventi", "🗓️ Eventi", "#7a4fa0", "rgba(122,79,160,0.12)"]]], ["Comunicazioni", [["iscrizioni", "📋 Iscrizioni", sky, skyDim], ["messaggio-inattivi", "👋 Scrivi agli inattivi", whatsapp, whatsappDim], ["dati-fattura", "🧾 Dati per le fatture", goldSoft, goldDim], ["partite-live", "⚽ Partite live", goldSoft, goldDim], ["verifiche", "📈 Verifiche periodiche", whatsapp, whatsappDim], ["richieste", "💬 Richieste e informazioni", gold, goldDim], ["gare", "⚽ Valutazioni gara", pitch, pitchDim], ["note", "📝 Note veloci", lilla, lillaDim], ["documenti", "📄 Documenti", "#c9522f", "rgba(201,82,47,0.12)"]]], ["Sistema", [["database", "☁️ Database", "#3b82f6", "rgba(59,130,246,0.12)"], ["impostazioni", "⚙️ Impostazioni", "#8b5cf6", "rgba(139,92,246,0.12)"]]]].map(([gruppo, voci]) => /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", { className: "mb-brand", style: { display: "flex", alignItems: "center", gap: 12, padding: "2px 4px 18px", whiteSpace: "nowrap" } }, /*#__PURE__*/React.createElement("img", { src: "icon-1024.png?v=2", alt: "", width: 40, height: 40, style: { width: 40, height: 40, borderRadius: 11, flexShrink: 0, boxShadow: "0 6px 18px rgba(0,0,0,0.45), 0 0 0 1px rgba(233,209,159,0.18)" } }), /*#__PURE__*/React.createElement("span", { className: "mb-tx", style: { fontSize: 24, fontWeight: 800, letterSpacing: "-0.8px", color: textPrimary } }, "MB", /*#__PURE__*/React.createElement("span", { style: { background: "linear-gradient(135deg,#F3DDA4 0%,#D4AF6A 48%,#A47C3B 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } }, "gest"))), [["Gestione", [["lista", "🧤 Portieri", pitch, pitchDim], ["guanti", "🧰 Materiale", goldSoft, goldDim], ["pacchetti", "📦 Pacchetti", sky, skyDim], ["allenamento-mirato", "🎯 Allenamento mirato", coral, coralDim], ["calendario", "📅 Calendario", "#1f9d55", "rgba(31,157,85,0.12)"], ["appuntamenti-pacchetti", "📋 A che punto sono i pacchetti", sky, skyDim], ["storico-assenze", "🚫 Storico assenze", coral, coralDim]]], ["Amministrazione", [["contabilita", "📊 Contabilità", "#1f9d55", "rgba(31,157,85,0.12)"], ["analisi", "📈 Analisi", "#3987e5", "rgba(57,135,229,0.12)"], ["classifica-presenze", "🏆 Classifica presenze", "#3b82f6", "rgba(59,130,246,0.12)"], ["collega-entrate", "🔗 Ricollega entrate", "#f59e0b", "rgba(245,158,11,0.12)"], ["profili-incompleti", "📋 Profili da completare", "#f59e0b", "rgba(245,158,11,0.12)"], ["estratto-conto", "📑 Estratto conto", "#3b82f6", "rgba(59,130,246,0.12)"], ["spese", "💼 Spese Academy", coral, coralDim], ["insoluti", "⚠️ Insoluti", "#c9522f", coralDim], ["certificati", "🩺 Certificati", "#c9522f", coralDim], ["sponsor", "🤝 Sponsor", "#7a4fa0", "rgba(122,79,160,0.12)"], ["eventi", "🗓️ Eventi", "#7a4fa0", "rgba(122,79,160,0.12)"]]], ["Comunicazioni", [["iscrizioni", "📋 Iscrizioni", sky, skyDim], ["messaggio-inattivi", "👋 Scrivi agli inattivi", whatsapp, whatsappDim], ["dati-fattura", "🧾 Dati per le fatture", goldSoft, goldDim], ["campo", "🥅 In campo", goldSoft, goldDim], ["partite-live", "⚽ Partite live", goldSoft, goldDim], ["verifiche", "📈 Verifiche periodiche", whatsapp, whatsappDim], ["richieste", "💬 Richieste e informazioni", gold, goldDim], ["gare", "⚽ Valutazioni gara", pitch, pitchDim], ["note", "📝 Note veloci", lilla, lillaDim], ["documenti", "📄 Documenti", "#c9522f", "rgba(201,82,47,0.12)"]]], ["Sistema", [["database", "☁️ Database", "#3b82f6", "rgba(59,130,246,0.12)"], ["impostazioni", "⚙️ Impostazioni", "#8b5cf6", "rgba(139,92,246,0.12)"]]]].map(([gruppo, voci]) => /*#__PURE__*/React.createElement("div", {
     key: gruppo,
     style: {
       marginBottom: 14
@@ -10187,6 +10225,11 @@ function GestionalePortieri() {
       TopBar: TopBar,
       printStyle: printStyle
     });
+  }
+  if (view.page === "campo") {
+    return /*#__PURE__*/React.createElement(ModalitaCampo, { portieri, pacchetti, entrate, eventi, settings, aggiungiSeduta, modificaPacchetto, rimuoviEntrata, modificaEntrata, updateSettings,
+      aggiungiEntrataConId: entry => { const id = generaId(); persist(ENTRATE_KEY, [...entrate, { ...entry, id }], setEntrate); return id; },
+      chiudi: () => setView({ page: "lista" }), apriPacchetto: id => setView({ page: "pacchetto-dettaglio", id }) });
   }
   if (view.page === "partite-live") {
     return /*#__PURE__*/React.createElement(PaginaPartiteLive, { id: view.id, portieri, dbConfig, session, updatePortiere, setView, Menu, TopBar, printStyle, fetchConTimeout, authHeaders });
@@ -14987,7 +15030,7 @@ Matteo`;
       color: "#1f9d55",
       fontWeight: 700
     }
-  }, "✅ Registrata!")))), /*#__PURE__*/React.createElement("div", {
+  }, "✅ Registrata!")))), /*#__PURE__*/React.createElement(BottoneCampo, { portieri, pacchetti, entrate, eventi, onApri: () => setView({ page: "campo" }) }), /*#__PURE__*/React.createElement("div", {
     className: "no-print mb-kpis",
     style: {
       display: "flex",
@@ -28042,6 +28085,747 @@ function AccessoTesta() {
   }), /*#__PURE__*/React.createElement("path", {
     d: "M8 11V8a4 4 0 0 1 8 0v3"
   }))));
+}
+// =====================================================================
+// IN CAMPO: schermata veloce per il telefono durante gli allenamenti
+// - sedute dei pacchetti di oggi: ✓ c'era / ✗ assente (da recuperare o persa)
+// - incasso del pacchetto se è ancora da saldare
+// - seduta singola con un tocco sul nome (+ Annulla, + segna pagata)
+// Usa le stesse regole delle pagine Pacchetto e Seduta veloce.
+// =====================================================================
+const CAMPO_METODI = ["Contanti", "Bonifico", "Satispay", "PayPal"];
+const campoEuro = n => "€" + (Math.round((Number(n) || 0) * 100) / 100).toLocaleString("it-IT", {
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 2
+});
+
+// Bottone grande in cima alla home (solo telefono)
+function BottoneCampo({
+  portieri,
+  pacchetti,
+  entrate,
+  eventi,
+  onApri
+}) {
+  const ag = sgAgenda(oggiISO(), {
+    portieri: portieri || [],
+    pacchetti: pacchetti || [],
+    entrate: entrate || [],
+    eventi: eventi || [],
+    garePending: []
+  }).filter(x => x.tipo === "pacchetto");
+  return /*#__PURE__*/React.createElement("button", {
+    className: "mb-solo-tel no-print",
+    onClick: onApri,
+    style: {
+      width: "100%",
+      alignItems: "center",
+      gap: 12,
+      justifyContent: "space-between",
+      background: "linear-gradient(135deg,#F3DDA4 0%,#D4AF6A 48%,#A47C3B 100%)",
+      color: "#17140e",
+      border: 0,
+      borderRadius: 16,
+      padding: "14px 18px",
+      margin: "4px 0 12px",
+      cursor: "pointer",
+      boxShadow: "0 10px 26px rgba(212,175,106,.25)"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 19,
+      fontWeight: 900
+    }
+  }, "\u26BD In campo"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13.5,
+      fontWeight: 800,
+      opacity: .85
+    }
+  }, ag.length ? `${ag.length} ${ag.length === 1 ? "seduta" : "sedute"} oggi ›` : "segna presenze e singole ›"));
+}
+
+// Fascia in cui il telefono apre da solo "In campo": da 30' prima della prima seduta a 90' dopo l'ultima
+function campoFasciaOggi(agenda) {
+  const min = (agenda || []).map(x => calMin(x.ora)).filter(m => m != null);
+  if (!min.length) return null;
+  return [Math.min(...min) - 30, Math.max(...min) + 90];
+}
+function ModalitaCampo({
+  portieri,
+  pacchetti,
+  entrate,
+  eventi,
+  settings,
+  aggiungiSeduta,
+  modificaPacchetto,
+  aggiungiEntrataConId,
+  rimuoviEntrata,
+  modificaEntrata,
+  updateSettings,
+  chiudi,
+  apriPacchetto
+}) {
+  const oggi = oggiISO();
+  const [adesso, setAdesso] = useState(() => new Date());
+  useEffect(() => {
+    const t = setInterval(() => setAdesso(new Date()), 30000);
+    return () => clearInterval(t);
+  }, []);
+  // fotografia delle sedute di oggi all'apertura: così una seduta segnata "da recuperare" resta visibile qui
+  const agendaOra = sgAgenda(oggi, {
+    portieri: portieri || [],
+    pacchetti: pacchetti || [],
+    entrate: entrate || [],
+    eventi: eventi || [],
+    garePending: []
+  });
+  const [base, setBase] = useState(() => agendaOra.filter(x => x.tipo === "pacchetto" && !x.recupero));
+  useEffect(() => {
+    setBase(b => {
+      const ci = new Set(b.map(x => x.pk.id));
+      const nuove = agendaOra.filter(x => x.tipo === "pacchetto" && !x.recupero && !ci.has(x.pk.id));
+      return nuove.length ? [...b, ...nuove] : b;
+    });
+  }, [pacchetti]);
+  const recuperiOggi = agendaOra.filter(x => x.tipo === "pacchetto" && x.recupero);
+  const righe = [...base, ...recuperiOggi].map(x => ({
+    ...x,
+    pk: (pacchetti || []).find(k => k.id === x.pk.id) || x.pk
+  })).sort((a, b) => (a.ora || "99").localeCompare(b.ora || "99") || String(a.p && a.p.nome).localeCompare(String(b.p && b.p.nome)));
+  const singoleOggi = (entrate || []).filter(e => e.data === oggi && e.fonte === "Seduta singola" && e.portiereId != null && e.portiereId !== "").sort((a, b) => String(a.orario || "").localeCompare(String(b.orario || "")));
+  const [chiede, setChiede] = useState(null); // { k, cosa: "assenza" | "paga" }
+  const [toast, setToast] = useState(null);
+  const [cerca, setCerca] = useState("");
+  const [mostraCerca, setMostraCerca] = useState(false);
+  const trovaP = id => (portieri || []).find(p => String(p.id) === String(id));
+  const nome = p => p ? sgNomeBreve(p.nome) : "Portiere";
+  const breve = p => {
+    const n = nome(p).split(/\s+/);
+    return n.length > 1 ? `${n[0]} ${n[1][0]}.` : n[0];
+  };
+  const prezzo = Number(settings && settings.prezzoDefaultSeduta) || 0;
+  const auto = !settings || settings.autoSvolte !== false;
+
+  // stato di una seduta del pacchetto, letto sempre dal pacchetto aggiornato
+  const statoDi = x => {
+    const a = (x.pk.assenze || []).find(z => z.data === oggi);
+    if (a) return a.tipo === "persa" ? "persa" : "recupero";
+    if ((x.pk.sedute || []).includes(oggi)) return "fatta";
+    return "";
+  };
+  const daSaldare = pk => {
+    const residuo = (Number(pk.importoTotale) || 0) - (Number(pk.acconto) || 0);
+    return pk.importoTotale && eNonPagato(pk.pagato) && residuo > 0.009 ? residuo : 0;
+  };
+  const segnaFatta = x => {
+    aggiungiSeduta(x.pk.id, oggi);
+    setChiede(null);
+  };
+  const togliFatta = x => modificaPacchetto(x.pk.id, {
+    sedute: (x.pk.sedute || []).filter(d => d !== oggi)
+  });
+  const segnaAssenza = (x, tipo) => {
+    const pk = x.pk;
+    const assenze = pk.assenze || [];
+    if (tipo === "persa") {
+      modificaPacchetto(pk.id, {
+        sedute: (pk.sedute || []).includes(oggi) ? pk.sedute : [...(pk.sedute || []), oggi].sort(),
+        assenze: [...assenze, {
+          data: oggi,
+          tipo: "persa",
+          bonus: false,
+          registrataIl: oggi
+        }]
+      });
+    } else {
+      modificaPacchetto(pk.id, {
+        datePrestabilite: (pk.datePrestabilite || []).filter(d => d !== oggi),
+        sedute: (pk.sedute || []).filter(d => d !== oggi),
+        assenze: [...assenze, {
+          data: oggi,
+          tipo: "recuperata",
+          bonus: riepilogoAssenze(pacchetti, pk).disponibili > 0,
+          dataRecupero: null,
+          recuperoNuovo: false,
+          registrataIl: oggi
+        }]
+      });
+    }
+    setChiede(null);
+  };
+  const incassa = (pk, metodo) => {
+    modificaPacchetto(pk.id, {
+      pagato: true,
+      dataPagamento: oggi,
+      metodoPagamento: metodo
+    });
+    setChiede(null);
+  };
+  const orario = () => `${String(adesso.getHours()).padStart(2, "0")}:${String(adesso.getMinutes()).padStart(2, "0")}`;
+  const singola = p => {
+    const ora = orario();
+    const id = aggiungiEntrataConId({
+      portiereId: Number(p.id),
+      importo: prezzo,
+      data: oggi,
+      orario: ora,
+      note: "",
+      metodoPagamento: null,
+      pagato: false,
+      fonte: "Seduta singola",
+      tipoSeduta: "Singola esclusiva"
+    });
+    setToast({
+      id,
+      nome: breve(p),
+      ora,
+      importo: prezzo,
+      pagata: false
+    });
+    setMostraCerca(false);
+    setCerca("");
+  };
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(null), 9000);
+    return () => clearTimeout(t);
+  }, [toast]);
+
+  // i portieri delle singole più frequenti negli ultimi 4 mesi
+  const frequenti = useMemo(() => {
+    const da = calIso(calPiu(calData(oggi), -120));
+    const conta = {};
+    (entrate || []).forEach(e => {
+      if (e.fonte === "Seduta singola" && e.data >= da && e.portiereId != null && e.portiereId !== "") {
+        const k = String(e.portiereId);
+        conta[k] = conta[k] || {
+          n: 0,
+          ultima: ""
+        };
+        conta[k].n++;
+        if (e.data > conta[k].ultima) conta[k].ultima = e.data;
+      }
+    });
+    return Object.entries(conta).sort((a, b) => b[1].n - a[1].n || b[1].ultima.localeCompare(a[1].ultima)).map(([k]) => trovaP(k)).filter(Boolean).slice(0, 6);
+  }, [entrate, portieri]);
+  const trovati = cerca.trim().length >= 2 ? (portieri || []).filter(p => String(p.nome || "").toLowerCase().includes(cerca.trim().toLowerCase())).slice(0, 8) : [];
+  const C = {
+    card: "rgba(26,22,16,.92)",
+    line: "rgba(233,209,159,.10)",
+    ok: "#1f9d55",
+    no: "#c9522f",
+    warn: "#d9822b"
+  };
+  const sez = (t, dx) => /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      alignItems: "baseline",
+      padding: "14px 4px 8px",
+      fontSize: 12,
+      fontWeight: 800,
+      letterSpacing: ".09em",
+      textTransform: "uppercase",
+      color: textMuted
+    }
+  }, /*#__PURE__*/React.createElement("span", null, t), dx && /*#__PURE__*/React.createElement("span", {
+    style: {
+      textTransform: "none",
+      letterSpacing: 0,
+      fontWeight: 600
+    }
+  }, dx));
+  const bGrande = (bg, bordo, col) => ({
+    minWidth: 58,
+    height: 50,
+    borderRadius: 14,
+    border: `1.5px solid ${bordo}`,
+    background: bg,
+    color: col,
+    fontSize: 20,
+    fontWeight: 900,
+    cursor: "pointer"
+  });
+  const bPiccolo = on => ({
+    borderRadius: 11,
+    padding: "9px 12px",
+    fontSize: 14,
+    fontWeight: 800,
+    border: `1px solid ${on ? goldSoft : "rgba(233,209,159,.22)"}`,
+    background: on ? "rgba(233,209,159,.18)" : surface2,
+    color: on ? goldSoft : textPrimary,
+    cursor: "pointer"
+  });
+  const fatte = righe.filter(x => statoDi(x) === "fatta").length;
+  const assenti = righe.filter(x => ["persa", "recupero"].includes(statoDi(x))).length;
+  const GG = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
+  const MM = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+  return /*#__PURE__*/React.createElement("div", {
+    className: "mb-campo",
+    style: {
+      minHeight: "100dvh",
+      padding: "calc(env(safe-area-inset-top, 0px) + 14px) 12px 120px",
+      maxWidth: 560,
+      margin: "0 auto",
+      color: textPrimary,
+      fontFamily: "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", system-ui, sans-serif"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "space-between",
+      gap: 10,
+      padding: "6px 4px 4px"
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h1", {
+    style: {
+      margin: 0,
+      fontSize: 26,
+      fontWeight: 850,
+      letterSpacing: "-.4px"
+    }
+  }, "\u26BD In campo"), /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: "2px 0 0",
+      fontSize: 13.5,
+      color: textSecondary,
+      fontWeight: 600
+    }
+  }, GG[adesso.getDay()], " ", adesso.getDate(), " ", MM[adesso.getMonth()], " \xB7 ", orario())), /*#__PURE__*/React.createElement("button", {
+    onClick: chiudi,
+    style: {
+      border: "1px solid rgba(233,209,159,.22)",
+      background: surface2,
+      color: goldSoft,
+      borderRadius: 12,
+      padding: "10px 12px",
+      fontSize: 14,
+      fontWeight: 800,
+      cursor: "pointer"
+    }
+  }, "\u2190 Gestionale")), sez(`Oggi · ${righe.length} ${righe.length === 1 ? "seduta" : "sedute"}`, righe.length ? `${fatte} fatt${fatte === 1 ? "a" : "e"}${assenti ? ` · ${assenti} assent${assenti === 1 ? "e" : "i"}` : ""}` : null), righe.length === 0 && /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: "0 4px 6px",
+      fontSize: 15,
+      color: textMuted
+    }
+  }, "Oggi non ci sono sedute dei pacchetti."), righe.map(x => {
+    const k = `${x.pk.id}`;
+    const st = statoDi(x);
+    const saldo = daSaldare(x.pk);
+    const speciale = x.pk.tipo === "speciale";
+    const bordo = st === "fatta" ? "rgba(31,157,85,.55)" : st ? "rgba(201,82,47,.6)" : C.line;
+    const sfondo = st === "fatta" ? "rgba(31,157,85,.10)" : st ? "rgba(201,82,47,.10)" : C.card;
+    return /*#__PURE__*/React.createElement("div", {
+      key: k,
+      className: "mb-campo-riga",
+      style: {
+        background: sfondo,
+        border: `1px solid ${bordo}`,
+        borderRadius: 18,
+        padding: "12px 12px 12px 14px",
+        marginBottom: 8
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        display: "flex",
+        alignItems: "center",
+        gap: 10
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontSize: 21,
+        fontWeight: 850,
+        fontVariantNumeric: "tabular-nums",
+        minWidth: 58
+      }
+    }, x.ora || "--:--"), /*#__PURE__*/React.createElement("div", {
+      style: {
+        flex: 1,
+        minWidth: 0
+      }
+    }, /*#__PURE__*/React.createElement("b", {
+      style: {
+        display: "block",
+        fontSize: 17,
+        whiteSpace: "nowrap",
+        overflow: "hidden",
+        textOverflow: "ellipsis"
+      }
+    }, nome(x.p)), /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontSize: 12.5,
+        color: textMuted
+      }
+    }, x.recupero ? "Recupero" : `Pacchetto · ${x.numero}ª di ${x.tot}${x.ultima ? " · ultima" : ""}`)), st === "fatta" && /*#__PURE__*/React.createElement("button", {
+      onClick: () => togliFatta(x),
+      title: "Tocca per annullare",
+      style: {
+        background: "none",
+        border: 0,
+        color: "#4cc27f",
+        fontSize: 15,
+        fontWeight: 850,
+        cursor: "pointer"
+      }
+    }, "\u2713 C'era"), (st === "persa" || st === "recupero") && /*#__PURE__*/React.createElement("button", {
+      onClick: () => apriPacchetto(x.pk.id),
+      title: "Apri il pacchetto per cambiare",
+      style: {
+        background: "none",
+        border: 0,
+        color: "#f19a7b",
+        fontSize: 14,
+        fontWeight: 850,
+        cursor: "pointer",
+        textAlign: "right"
+      }
+    }, "\u2717 Assente", /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontSize: 11.5,
+        fontWeight: 700
+      }
+    }, st === "persa" ? "persa" : "da recuperare")), !st && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("button", {
+      "aria-label": `${nome(x.p)} c'era`,
+      onClick: () => segnaFatta(x),
+      style: bGrande(C.ok, C.ok, "#fff")
+    }, "\u2713"), /*#__PURE__*/React.createElement("button", {
+      "aria-label": `${nome(x.p)} assente`,
+      onClick: () => speciale ? apriPacchetto(x.pk.id) : setChiede(chiede && chiede.k === k && chiede.cosa === "assenza" ? null : {
+        k,
+        cosa: "assenza"
+      }),
+      style: bGrande("transparent", "rgba(201,82,47,.75)", "#f19a7b")
+    }, "\u2717"))), chiede && chiede.k === k && chiede.cosa === "assenza" && !st && /*#__PURE__*/React.createElement("div", {
+      style: {
+        display: "flex",
+        gap: 8,
+        marginTop: 10,
+        flexWrap: "wrap",
+        alignItems: "center"
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontSize: 13,
+        color: textSecondary,
+        fontWeight: 700
+      }
+    }, "Assente:"), /*#__PURE__*/React.createElement("button", {
+      onClick: () => segnaAssenza(x, "recupero"),
+      style: bPiccolo(true)
+    }, "Da recuperare"), /*#__PURE__*/React.createElement("button", {
+      onClick: () => segnaAssenza(x, "persa"),
+      style: bPiccolo(false)
+    }, "Persa"), /*#__PURE__*/React.createElement("button", {
+      onClick: () => setChiede(null),
+      style: {
+        ...bPiccolo(false),
+        background: "none",
+        border: 0,
+        color: textMuted
+      }
+    }, "Annulla")), saldo > 0 && /*#__PURE__*/React.createElement("div", {
+      style: {
+        marginTop: 10,
+        border: "1px solid rgba(217,130,43,.6)",
+        background: "rgba(217,130,43,.12)",
+        borderRadius: 12,
+        padding: "8px 10px",
+        display: "flex",
+        alignItems: "center",
+        gap: 8,
+        flexWrap: "wrap"
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontSize: 14,
+        fontWeight: 800,
+        color: "#f0b56f"
+      }
+    }, "\uD83D\uDCB6 Da saldare ", campoEuro(saldo)), !(chiede && chiede.k === k && chiede.cosa === "paga") ? /*#__PURE__*/React.createElement("button", {
+      onClick: () => setChiede({
+        k,
+        cosa: "paga"
+      }),
+      style: {
+        marginLeft: "auto",
+        border: 0,
+        background: C.warn,
+        color: "#17140e",
+        borderRadius: 9,
+        padding: "7px 12px",
+        fontSize: 14,
+        fontWeight: 850,
+        cursor: "pointer"
+      }
+    }, "Incassato") : /*#__PURE__*/React.createElement("div", {
+      style: {
+        display: "flex",
+        gap: 6,
+        flexWrap: "wrap",
+        width: "100%"
+      }
+    }, CAMPO_METODI.map(m => /*#__PURE__*/React.createElement("button", {
+      key: m,
+      onClick: () => incassa(x.pk, m),
+      style: bPiccolo(false)
+    }, m)), /*#__PURE__*/React.createElement("button", {
+      onClick: () => setChiede(null),
+      style: {
+        ...bPiccolo(false),
+        background: "none",
+        border: 0,
+        color: textMuted
+      }
+    }, "Annulla"))), !saldo && x.pk.importoTotale && eDavveroPagato(x.pk.pagato) && x.pk.dataPagamento === oggi && /*#__PURE__*/React.createElement("div", {
+      style: {
+        marginTop: 8,
+        fontSize: 13.5,
+        fontWeight: 800,
+        color: "#7ee2a6"
+      }
+    }, "\u2713 Saldato oggi", x.pk.metodoPagamento ? ` · ${x.pk.metodoPagamento.toLowerCase()}` : ""));
+  }), righe.length > 0 && /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: "2px 6px 4px",
+      fontSize: 12.5,
+      color: textMuted,
+      lineHeight: 1.45
+    }
+  }, auto ? /*#__PURE__*/React.createElement(React.Fragment, null, "Se non tocchi niente, domani le sedute di oggi risultano ", /*#__PURE__*/React.createElement("b", {
+    style: {
+      color: textSecondary
+    }
+  }, "svolte da sole"), ": tocca \u2717 solo per chi manca.") : "Ricordati di segnare le sedute: la segnatura automatica è spenta."), sez("+ Seduta singola", prezzo ? `${campoEuro(prezzo)} · da pagare` : "un tocco sul nome"), !prezzo && /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: "0 4px 8px",
+      fontSize: 12.5,
+      color: "#f0b56f"
+    }
+  }, "Il prezzo della singola non \xE8 impostato: mettilo in Impostazioni."), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "grid",
+      gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+      gap: 8
+    }
+  }, frequenti.map(p => /*#__PURE__*/React.createElement("button", {
+    key: p.id,
+    onClick: () => singola(p),
+    style: {
+      background: surface2,
+      border: "1px solid rgba(233,209,159,.18)",
+      borderRadius: 14,
+      padding: "14px 6px",
+      fontSize: 15,
+      fontWeight: 750,
+      color: textPrimary,
+      cursor: "pointer",
+      whiteSpace: "nowrap",
+      overflow: "hidden",
+      textOverflow: "ellipsis"
+    }
+  }, breve(p))), /*#__PURE__*/React.createElement("button", {
+    onClick: () => setMostraCerca(v => !v),
+    style: {
+      gridColumn: "1 / -1",
+      background: surface2,
+      border: "1px solid rgba(233,209,159,.18)",
+      borderRadius: 14,
+      padding: "14px 6px",
+      fontSize: 15,
+      fontWeight: 750,
+      color: goldSoft,
+      cursor: "pointer"
+    }
+  }, "\uD83D\uDD0D ", frequenti.length ? "Altro portiere…" : "Cerca il portiere…")), mostraCerca && /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 8
+    }
+  }, /*#__PURE__*/React.createElement("input", {
+    autoFocus: true,
+    value: cerca,
+    onChange: e => setCerca(e.target.value),
+    placeholder: "Scrivi almeno 2 lettere del nome",
+    style: {
+      ...inputStyle,
+      height: 50,
+      fontSize: 16
+    }
+  }), trovati.map(p => /*#__PURE__*/React.createElement("button", {
+    key: p.id,
+    onClick: () => singola(p),
+    style: {
+      display: "block",
+      width: "100%",
+      textAlign: "left",
+      marginTop: 6,
+      background: C.card,
+      border: `1px solid ${C.line}`,
+      borderRadius: 12,
+      padding: "12px 14px",
+      fontSize: 15.5,
+      fontWeight: 700,
+      color: textPrimary,
+      cursor: "pointer"
+    }
+  }, nome(p), p.squadra ? /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontWeight: 500,
+      fontSize: 13,
+      color: textMuted
+    }
+  }, " \xB7 ", p.squadra) : null)), cerca.trim().length >= 2 && trovati.length === 0 && /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: "8px 4px 0",
+      fontSize: 13.5,
+      color: textMuted
+    }
+  }, "Nessun portiere con questo nome.")), singoleOggi.length > 0 && /*#__PURE__*/React.createElement(React.Fragment, null, sez("Singole di oggi", `${singoleOggi.length}`), singoleOggi.map(e => {
+    const p = trovaP(e.portiereId);
+    const pagata = !eNonPagato(e.pagato);
+    return /*#__PURE__*/React.createElement("div", {
+      key: e.id,
+      style: {
+        display: "flex",
+        alignItems: "center",
+        gap: 10,
+        background: C.card,
+        border: `1px solid ${C.line}`,
+        borderRadius: 14,
+        padding: "10px 12px",
+        marginBottom: 6
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontWeight: 800,
+        fontVariantNumeric: "tabular-nums",
+        minWidth: 46
+      }
+    }, e.orario || "--:--"), /*#__PURE__*/React.createElement("span", {
+      style: {
+        flex: 1,
+        minWidth: 0,
+        fontWeight: 700,
+        whiteSpace: "nowrap",
+        overflow: "hidden",
+        textOverflow: "ellipsis"
+      }
+    }, nome(p)), pagata ? /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontSize: 13,
+        fontWeight: 800,
+        color: "#7ee2a6"
+      }
+    }, "\u2713 Pagata") : /*#__PURE__*/React.createElement("button", {
+      onClick: () => modificaEntrata(e.id, {
+        pagato: true,
+        metodoPagamento: e.metodoPagamento || "Contanti"
+      }),
+      style: {
+        border: "1px solid rgba(217,130,43,.6)",
+        background: "rgba(217,130,43,.12)",
+        color: "#f0b56f",
+        borderRadius: 9,
+        padding: "7px 10px",
+        fontSize: 13,
+        fontWeight: 800,
+        cursor: "pointer"
+      }
+    }, "\uD83D\uDCB6 ", campoEuro(Number(e.importo) || 0), " \xB7 pagata?"));
+  })), /*#__PURE__*/React.createElement("label", {
+    style: {
+      display: "flex",
+      gap: 10,
+      alignItems: "center",
+      margin: "22px 4px 0",
+      fontSize: 13,
+      color: textMuted,
+      cursor: "pointer"
+    }
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "checkbox",
+    checked: auto,
+    onChange: e => updateSettings({
+      autoSvolte: e.target.checked
+    }),
+    style: {
+      width: 18,
+      height: 18
+    }
+  }), "Segna da sole le sedute dei pacchetti non toccate (il giorno dopo)"), toast && /*#__PURE__*/React.createElement("div", {
+    role: "status",
+    style: {
+      position: "fixed",
+      left: 12,
+      right: 12,
+      bottom: "calc(env(safe-area-inset-bottom, 0px) + 16px)",
+      maxWidth: 536,
+      margin: "0 auto",
+      background: "#1d3b2a",
+      border: "1px solid #1f9d55",
+      borderRadius: 16,
+      padding: "12px 14px",
+      display: "flex",
+      alignItems: "center",
+      gap: 10,
+      boxShadow: "0 12px 30px rgba(0,0,0,.5)",
+      zIndex: 50
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 20
+    }
+  }, "\u2705"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      flex: 1,
+      minWidth: 0
+    }
+  }, /*#__PURE__*/React.createElement("b", {
+    style: {
+      color: "#7ee2a6"
+    }
+  }, "Singola \xB7 ", toast.nome), /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: "#cfe9d9"
+    }
+  }, "oggi ", toast.ora, toast.importo ? ` · ${campoEuro(toast.importo)}` : "", " \xB7 ", toast.pagata ? "pagata" : "da pagare")), !toast.pagata && /*#__PURE__*/React.createElement("button", {
+    onClick: () => {
+      modificaEntrata(toast.id, {
+        pagato: true,
+        metodoPagamento: "Contanti"
+      });
+      setToast(t => ({
+        ...t,
+        pagata: true
+      }));
+    },
+    style: {
+      border: 0,
+      background: "#1f9d55",
+      color: "#fff",
+      borderRadius: 9,
+      padding: "8px 10px",
+      fontSize: 13,
+      fontWeight: 850,
+      cursor: "pointer"
+    }
+  }, "\uD83D\uDCB6 Pagata"), /*#__PURE__*/React.createElement("button", {
+    onClick: () => {
+      rimuoviEntrata(toast.id);
+      setToast(null);
+    },
+    style: {
+      border: 0,
+      background: "none",
+      color: goldSoft,
+      fontSize: 14,
+      fontWeight: 850,
+      cursor: "pointer"
+    }
+  }, "Annulla")));
 }
 function PaginaContabilita({
   spese,
