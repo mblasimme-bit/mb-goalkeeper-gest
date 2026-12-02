@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-sglEZk+wKbs4kKg5r7GVlgGHNLncolMhlknE1Vbv4TM=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-no9T+afBuJHHA673Z7i2uBqFuVYqsw9r0BiWGO6LmWQ=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Goalkeeper Academy Gest</title>
@@ -215,6 +215,9 @@
   .hn-sub { font-size: 13px; color: #ab9f88; margin-top: 3px; }
   .hn-kpis { display: flex; }
   .hn-kpiwrap { min-width: 0; }
+  .hn-c6 { grid-column: span 6; }
+  .hn-tot { display: flex; align-items: baseline; gap: 10px; margin: -2px 0 6px; } .hn-tot b { font-size: 28px; font-weight: 850; letter-spacing: -.8px; }
+  @media (max-width: 760px) { .hn-c6 { grid-column: span 12; } }
   .hn-pill-riga { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .hn-oggi { display: block; background: rgba(31,157,85,.12); border: 1px solid rgba(31,157,85,.5); color: #6fdc9c; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; font-family: inherit; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
   .hn-futuri { background: rgba(74,158,234,.12); border-color: rgba(74,158,234,.5); color: #8cc4ef; }
@@ -15236,7 +15239,7 @@ Matteo`;
       color: "#1f9d55",
       fontWeight: 700
     }
-  }, "✅ Registrata!")))), /*#__PURE__*/React.createElement(HomeNuova, { portieri, pacchetti, entrate, eventi, settings, noteVeloci: noteVeloci || [], aggiungiNota, rimuoviNota, salvaNote: l => persist(NOTE_VELOCI_KEY, l, setNoteVeloci), setView, aggiungiEntrata, updateSettings, apriSedutaVeloce: () => { setShowQuickSeduta(true); setQuickForm(f => ({ ...f, importo: f.importo || settings.prezzoDefaultSeduta || "" })); try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) {} }, numeri: { oggi: { incassato: incassatoOggi, speso: spesoOggi, n: transazioniOggi.length }, incassiMese: incassiMeseCorrente, daIncassare: prossimiIncassiList.reduce((s, i) => s + i.importo, 0), nProssimi: prossimiIncassiList.length, pacchettiAttivi, inChiusura: pacchettiInEsaurimento.length || pacchetti.filter(pk => { const f = new Set(pk.sedute || []).size; const t = Number(pk.numeroSedute) || 0; return t && f < t && t - f <= 1; }).length, insoluti: { n: insolutiList.length, tot: insolutiTotale }, certificati: certificatiInScadenza.length, eventi: eventiImminenti.length, compleanni: compleanniImminenti } }), /*#__PURE__*/React.createElement("div", {
+  }, "✅ Registrata!")))), /*#__PURE__*/React.createElement(HomeNuova, { portieri, pacchetti, entrate, eventi, settings, noteVeloci: noteVeloci || [], aggiungiNota, rimuoviNota, salvaNote: l => persist(NOTE_VELOCI_KEY, l, setNoteVeloci), setView, aggiungiEntrata, updateSettings, apriSedutaVeloce: () => { setShowQuickSeduta(true); setQuickForm(f => ({ ...f, importo: f.importo || settings.prezzoDefaultSeduta || "" })); try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) {} }, numeri: { oggi: { incassato: incassatoOggi, speso: spesoOggi, n: transazioniOggi.length }, oggiLista: transazioniOggi, prossimiLista: prossimiIncassiList, incassiMese: incassiMeseCorrente, daIncassare: prossimiIncassiList.reduce((s, i) => s + i.importo, 0), nProssimi: prossimiIncassiList.length, pacchettiAttivi, inChiusura: pacchettiInEsaurimento.length || pacchetti.filter(pk => { const f = new Set(pk.sedute || []).size; const t = Number(pk.numeroSedute) || 0; return t && f < t && t - f <= 1; }).length, insoluti: { n: insolutiList.length, tot: insolutiTotale }, certificati: certificatiInScadenza.length, eventi: eventiImminenti.length, compleanni: compleanniImminenti } }), /*#__PURE__*/React.createElement("div", {
     className: "no-print mb-kpis",
     style: {
       display: "flex",
@@ -29591,21 +29594,7 @@ function HomeNuova({
     className: "hn-vl"
   }, seduteSettimana), /*#__PURE__*/React.createElement("div", {
     className: "hn-sub"
-  }, "sedute in programma"))), /*#__PURE__*/React.createElement("div", {
-    className: "hn-pill-riga"
-  }, /*#__PURE__*/React.createElement("button", {
-    className: "hn-oggi",
-    onClick: e => {
-      setView({
-        page: "recap-giorno"
-      });
-    }
-  }, "\uD83D\uDCC5 Incasso di oggi: ", N.oggi && N.oggi.n ? `${hnEuro(N.oggi.incassato, nascondi)}${N.oggi.speso > 0 ? ` · spese ${hnEuro(N.oggi.speso, nascondi)}` : ""}` : hnEuro(0, nascondi), " \xB7 recap \u203A"), /*#__PURE__*/React.createElement("button", {
-    className: "hn-oggi hn-futuri",
-    onClick: () => setView({
-      page: "prossimi-incassi"
-    })
-  }, "\uD83D\uDCB0 Prossimi incassi", N.nProssimi ? ` (${N.nProssimi})` : "", ": ", hnEuro(N.daIncassare || 0, nascondi), " \u203A"))), /*#__PURE__*/React.createElement("div", {
+  }, "sedute in programma")))), /*#__PURE__*/React.createElement("div", {
     className: "hn-azioni"
   }, /*#__PURE__*/React.createElement("button", {
     className: "hn-gold",
@@ -29869,7 +29858,124 @@ function HomeNuova({
     onClick: () => setView({
       page: "calendario"
     })
-  }, "altri ", vociGiorno.length - 6, " nel calendario \u203A"))), mac && /*#__PURE__*/React.createElement("div", {
+  }, "altri ", vociGiorno.length - 6, " nel calendario \u203A"))), /*#__PURE__*/React.createElement("div", {
+    className: "hn-card hn-c6"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "hn-ch"
+  }, hnBub("linear-gradient(135deg,#5fd08f,#1f9d55)", "€"), /*#__PURE__*/React.createElement("h3", null, "Incassi di oggi"), /*#__PURE__*/React.createElement("button", {
+    className: "hn-lnk",
+    onClick: () => setView({
+      page: "recap-giorno"
+    })
+  }, "recap \u203A")), /*#__PURE__*/React.createElement("div", {
+    className: "hn-tot"
+  }, /*#__PURE__*/React.createElement("b", {
+    style: {
+      color: "#5fd08f"
+    }
+  }, hnEuro(N.oggi && N.oggi.incassato || 0, nascondi)), N.oggi && N.oggi.speso > 0 && /*#__PURE__*/React.createElement("span", {
+    className: "hn-mini"
+  }, "spese ", hnEuro(N.oggi.speso, nascondi))), (N.oggiLista || []).slice(0, 6).map((t, k) => /*#__PURE__*/React.createElement("div", {
+    key: k,
+    className: "hn-r",
+    style: {
+      cursor: "pointer"
+    },
+    onClick: () => setView({
+      page: "recap-giorno"
+    })
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "hn-pt",
+    style: {
+      background: t.movimento === "spesa" ? "#c9522f" : "#1f9d55"
+    }
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "hn-nome",
+    style: {
+      fontWeight: 650
+    }
+  }, t.causale, t.doppione ? " ⚠️" : ""), /*#__PURE__*/React.createElement("b", {
+    style: {
+      marginLeft: "auto",
+      color: t.movimento === "spesa" ? "#f19a7b" : undefined
+    }
+  }, t.movimento === "spesa" ? "−" : "+", hnEuro(t.importo, nascondi)))), (N.oggiLista || []).length > 6 && /*#__PURE__*/React.createElement("button", {
+    className: "hn-lnk",
+    style: {
+      marginTop: 6
+    },
+    onClick: () => setView({
+      page: "recap-giorno"
+    })
+  }, "altri ", (N.oggiLista || []).length - 6, " \u203A"), !(N.oggiLista || []).length && /*#__PURE__*/React.createElement("p", {
+    className: "hn-vuoto"
+  }, "Nessun incasso registrato oggi.")), /*#__PURE__*/React.createElement("div", {
+    className: "hn-card hn-c6"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "hn-ch"
+  }, hnBub("linear-gradient(135deg,#8cc4ef,#4a9eea)", "💰"), /*#__PURE__*/React.createElement("h3", null, "Incassi in arrivo"), /*#__PURE__*/React.createElement("button", {
+    className: "hn-lnk",
+    onClick: () => setView({
+      page: "prossimi-incassi"
+    })
+  }, "tutti \u203A")), /*#__PURE__*/React.createElement("div", {
+    className: "hn-tot"
+  }, /*#__PURE__*/React.createElement("b", {
+    style: {
+      color: "#8cc4ef"
+    }
+  }, hnEuro(N.daIncassare || 0, nascondi)), /*#__PURE__*/React.createElement("span", {
+    className: "hn-mini"
+  }, (N.prossimiLista || []).length, " da incassare")), (N.prossimiLista || []).slice(0, 6).map(v => /*#__PURE__*/React.createElement("div", {
+    key: v.tipo + v.id,
+    className: "hn-r",
+    style: {
+      cursor: "pointer"
+    },
+    onClick: () => setView(v.tipo === "pacchetto" ? {
+      page: "pacchetto-dettaglio",
+      id: v.id
+    } : {
+      page: "prossimi-incassi"
+    })
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "hn-mini",
+    style: {
+      width: 44
+    }
+  }, v.data ? `${v.data.slice(8, 10)}/${v.data.slice(5, 7)}` : "--/--"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      minWidth: 0,
+      flex: 1,
+      overflow: "hidden"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "hn-nome",
+    style: {
+      display: "block"
+    }
+  }, v.nome), /*#__PURE__*/React.createElement("span", {
+    className: "hn-mini",
+    style: {
+      display: "block",
+      overflow: "hidden",
+      textOverflow: "ellipsis"
+    }
+  }, v.dettaglio)), /*#__PURE__*/React.createElement("b", {
+    style: {
+      marginLeft: "auto"
+    }
+  }, hnEuro(v.importo, nascondi)))), (N.prossimiLista || []).length > 6 && /*#__PURE__*/React.createElement("button", {
+    className: "hn-lnk",
+    style: {
+      marginTop: 6
+    },
+    onClick: () => setView({
+      page: "prossimi-incassi"
+    })
+  }, "altri ", (N.prossimiLista || []).length - 6, " \u203A"), !(N.prossimiLista || []).length && /*#__PURE__*/React.createElement("p", {
+    className: "hn-vuoto"
+  }, "Niente in arrivo.")), mac && /*#__PURE__*/React.createElement("div", {
     className: "hn-card hn-c12 mb-cal-mac-home"
   }, /*#__PURE__*/React.createElement("div", {
     className: "hn-ch"
