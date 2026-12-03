@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-no9T+afBuJHHA673Z7i2uBqFuVYqsw9r0BiWGO6LmWQ=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-6u5xwoHMB4ue/8PEliWBXt5xOXHHpVjIntyqyKuhvIw=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Goalkeeper Academy Gest</title>
@@ -293,6 +293,30 @@
     #root .mb-annate > * p[style*="font-size: 11px"] { font-size: 10px !important; }
     #root .mb-annate > * span[style*="font-size: 10.5px"] { font-size: 9.5px !important; padding: 0 6px !important; }
   }
+  /* --- home personalizzabile --- */
+  .mb-home-nuova .hn-lay { grid-auto-flow: row dense; }
+  .hw-corpo { display: contents; }
+  .hw-edit { position: relative; outline: 2px dashed rgba(212,175,106,.45); outline-offset: -2px; cursor: grab; }
+  .hw-edit.hw-drag { opacity: .45; }
+  .hw-edit.hw-sopra { outline: 2px solid #F3DDA4; box-shadow: 0 0 0 6px rgba(243,221,164,.15); }
+  .hw-corpo-off { pointer-events: none; opacity: .5; max-height: 260px; overflow: hidden; -webkit-mask-image: linear-gradient(180deg,#000 70%,transparent); mask-image: linear-gradient(180deg,#000 70%,transparent); }
+  .hw-tool { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -4px 0 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(233,209,159,.12); }
+  .hw-nome { font-weight: 850; font-size: 14px; flex-basis: 100%; }
+  .hw-tool .hw-togli { margin-left: auto; }
+  .hw-tool button { background: #2a2318; color: var(--text-primary, #f7f1e4); border: 1px solid rgba(233,209,159,.22); border-radius: 10px; min-width: 38px; height: 34px; padding: 0 10px; font-size: 14px; font-weight: 800; cursor: pointer; font-family: inherit; }
+  .hw-tool button:disabled { opacity: .3; cursor: default; }
+  .hw-tool .hw-togli { color: #f19a7b; border-color: rgba(201,82,47,.5); }
+  .hw-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border-color: rgba(212,175,106,.5); background: linear-gradient(135deg, rgba(243,221,164,.16), rgba(164,124,59,.06)); }
+  .hw-tray { border-style: dashed; }
+  .hw-agg { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+  .hw-add { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; background: #211c14; border: 1px dashed rgba(233,209,159,.3); border-radius: 16px; padding: 12px; color: var(--text-primary, #f7f1e4); font-family: inherit; font-weight: 800; font-size: 14px; cursor: pointer; }
+  .hw-add span { font-size: 22px; } .hw-add b { font-size: 12px; color: #5fd08f; }
+  .hw-add.on { border-style: solid; border-color: rgba(31,157,85,.45); } .hw-add.on b { color: #ab9f88; }
+  .hw-piede { text-align: center; }
+  .hw-pers { background: none; border: 1px solid rgba(233,209,159,.18); color: #ab9f88; border-radius: 999px; padding: 8px 16px; font-size: 13px; font-weight: 750; cursor: pointer; font-family: inherit; }
+  .hw-pers:hover { color: #F3DDA4; border-color: rgba(212,175,106,.5); }
+  html.mb-hw-no-portieri #root .mb-statini, html.mb-hw-no-annate #root .mb-annate { display: none !important; }
+  @media (max-width: 760px) { .hw-solo-pc { display: none !important; } .hn-lay > .hn-c12.hw-piede { grid-column: span 12; } }
 
   /* --- PAGINA PACCHETTO a riquadri --- */
   .hn-c8 { grid-column: span 8; }
@@ -400,6 +424,62 @@
     .sp-t { min-height: 88px; padding: 12px; border-radius: 16px; }
     .sp-t:first-child { grid-column: span 2; min-height: 0; flex-direction: row; align-items: center; gap: 10px; }
     .sp-t:first-child .ico { margin: 0; }
+  }
+
+  /* --- CAMP --- */
+  .cw-camp { cursor: pointer; padding: 4px 0 10px; }
+  .cw-camp + .cw-camp { border-top: 1px solid rgba(233,209,159,.08); padding-top: 12px; }
+  .cw-tit { font-size: 16px; font-weight: 850; }
+  .cw-giorni { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; margin: 10px 0 8px; }
+  .cw-g { background: #211c14; border: 1px solid rgba(233,209,159,.12); border-radius: 12px; padding: 7px 8px; display: flex; flex-direction: column; gap: 2px; }
+  .cw-g span { font-size: 11px; font-weight: 750; color: #ab9f88; text-transform: capitalize; }
+  .cw-g b { font-size: 18px; font-weight: 850; }
+  .cw-g small { font-size: 10.5px; color: #ab9f88; font-weight: 650; }
+  .cw-g i, .camp-g i { display: block; height: 5px; border-radius: 9px; background: #2a2318; overflow: hidden; }
+  .cw-g i em, .camp-g i em { display: block; height: 100%; background: linear-gradient(90deg,#8ff0b5,#1f9d55); border-radius: 9px; }
+  .cw-g.pieno, .camp-g.pieno { border-color: rgba(217,130,43,.6); } .cw-g.pieno i em, .camp-g.pieno i em { background: linear-gradient(90deg,#f0b56f,#d9822b); }
+  .cw-g.oggi { border-color: #D4AF6A; }
+  .camp-form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .camp-form label { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; font-weight: 750; color: #ab9f88; min-width: 0; }
+  .camp-form .c2 { grid-column: span 2; } .camp-form .c4 { grid-column: 1 / -1; }
+  .camp-riga { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .camp-riga .hn-input { width: auto; flex: 0 1 170px; }
+  .camp-x { background: none; border: 0; color: inherit; cursor: pointer; padding: 0 0 0 4px; font-size: 11px; }
+  .camp-az { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
+  .camp-az .hn-ghost { padding: 8px 12px; font-size: 13px; text-align: left; }
+  .camp-giorni { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+  .camp-g { text-align: left; border-radius: 16px; padding: 12px; background: #211c14; border: 1px solid rgba(233,209,159,.12); color: inherit; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+  .camp-g .n { font-size: 12px; font-weight: 800; text-transform: capitalize; color: #ab9f88; }
+  .camp-g b { font-size: 26px; font-weight: 850; letter-spacing: -.6px; } .camp-g b small { font-size: 14px; color: #ab9f88; }
+  .camp-g .s { font-size: 11.5px; color: #ab9f88; font-weight: 650; }
+  .camp-g.on { background: linear-gradient(135deg, rgba(243,221,164,.22), rgba(164,124,59,.12)); border-color: #D4AF6A; }
+  .camp-g.oggi .n { color: #F3DDA4; }
+  .camp-pres { width: 30px; height: 30px; border-radius: 10px; border: 2px solid rgba(233,209,159,.3); background: none; color: #fff; font-weight: 900; cursor: pointer; flex-shrink: 0; }
+  .camp-pres.si { background: #1f9d55; border-color: #1f9d55; }
+  .camp-isc { display: grid; grid-template-columns: minmax(150px, 1.2fr) minmax(0, 2fr) auto; gap: 8px 12px; align-items: center; padding: 10px 0; border-top: 1px solid rgba(233,209,159,.07); }
+  .camp-isc-n { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .camp-isc-g { display: flex; flex-wrap: wrap; gap: 5px; }
+  .camp-isc-p { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; }
+  .camp-gb { border-radius: 999px; padding: 4px 9px; font-size: 12px; font-weight: 750; cursor: pointer; background: none; color: #ab9f88; border: 1px dashed rgba(233,209,159,.25); text-transform: capitalize; font-family: inherit; }
+  .camp-gb.si { background: rgba(31,157,85,.14); border: 1px solid rgba(31,157,85,.55); color: #6fdc9c; }
+  .camp-gb.att { background: rgba(217,130,43,.12); border: 1px solid rgba(217,130,43,.55); color: #f0b56f; }
+  .camp-q { width: 70px !important; padding: 6px 8px !important; text-align: right; }
+  .camp-metodi { display: flex; flex-wrap: wrap; gap: 4px; }
+  .camp-att { display: inline-flex; gap: 6px; align-items: center; background: #211c14; border-radius: 12px; padding: 5px 6px 5px 10px; font-size: 12.5px; font-weight: 750; text-transform: capitalize; }
+  .camp-iscrivi { background: #211c14; border: 1px solid rgba(233,209,159,.14); border-radius: 16px; padding: 14px; margin-bottom: 10px; }
+  .camp-cerca { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  a.pkt-b { text-decoration: none; display: inline-flex; align-items: center; }
+  .camp-stampa { display: none; }
+  @media print { .camp-stampa { display: block; color: #000; } .mb-camp .no-print { display: none !important; } }
+  @media (max-width: 760px) {
+    #print-area.mb-camp { padding: 12px 14px 40px !important; }
+    .camp-form { grid-template-columns: repeat(2, minmax(0, 1fr)); } .camp-form .c2 { grid-column: 1 / -1; }
+    .camp-az { flex-direction: row; flex-wrap: wrap; width: 100%; } .camp-az .hn-ghost { flex: 1 1 40%; text-align: center; }
+    .mb-camp .pkt-hero { flex-wrap: wrap; }
+    .mb-camp .pkt-hero > .camp-az { order: 4; }
+    .camp-giorni { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .camp-isc { grid-template-columns: 1fr; }
+    .camp-isc-p { justify-content: flex-start; }
   }
 </style>
 </head>
@@ -1668,6 +1748,7 @@ const sectionLabelStyle = {
   margin: "0 0 10px"
 };
 const ICONE_MENU = {
+  "camp": "<path d=\"M3 20L12 5l9 15z\"/><path d=\"M10 20l2-4 2 4\"/>",
   "campo": "<path d=\"M3 20V8l9-4 9 4v12\"/><path d=\"M7 20v-7h10v7\"/>",
   "partite-live": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7l4 3-1.5 5h-5L8 10z\"/>",
   "dati-fattura": "<path d=\"M6 2h9l3 3v17H6z\"/><path d=\"M9 8h6M9 12h6M9 16h4\"/>",
@@ -7103,7 +7184,7 @@ function GestionalePortieri() {
       flexDirection: "column",
       overflowY: "auto"
     }
-  }, /*#__PURE__*/React.createElement("div", { className: "mb-brand", style: { display: "flex", alignItems: "center", gap: 12, padding: "2px 4px 18px", whiteSpace: "nowrap" } }, /*#__PURE__*/React.createElement("img", { src: "icon-1024.png?v=2", alt: "", width: 40, height: 40, style: { width: 40, height: 40, borderRadius: 11, flexShrink: 0, boxShadow: "0 6px 18px rgba(0,0,0,0.45), 0 0 0 1px rgba(233,209,159,0.18)" } }), /*#__PURE__*/React.createElement("span", { className: "mb-tx", style: { fontSize: 24, fontWeight: 800, letterSpacing: "-0.8px", color: textPrimary } }, "MB", /*#__PURE__*/React.createElement("span", { style: { background: "linear-gradient(135deg,#F3DDA4 0%,#D4AF6A 48%,#A47C3B 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } }, "gest"))), [["Gestione", [["lista", "🧤 Portieri", pitch, pitchDim], ["guanti", "🧰 Materiale", goldSoft, goldDim], ["pacchetti", "📦 Pacchetti", sky, skyDim], ["allenamento-mirato", "🎯 Allenamento mirato", coral, coralDim], ["calendario", "📅 Calendario", "#1f9d55", "rgba(31,157,85,0.12)"], ["appuntamenti-pacchetti", "📋 A che punto sono i pacchetti", sky, skyDim], ["storico-assenze", "🚫 Storico assenze", coral, coralDim]]], ["Amministrazione", [["contabilita", "📊 Contabilità", "#1f9d55", "rgba(31,157,85,0.12)"], ["analisi", "📈 Analisi", "#3987e5", "rgba(57,135,229,0.12)"], ["classifica-presenze", "🏆 Classifica presenze", "#3b82f6", "rgba(59,130,246,0.12)"], ["collega-entrate", "🔗 Ricollega entrate", "#f59e0b", "rgba(245,158,11,0.12)"], ["profili-incompleti", "📋 Profili da completare", "#f59e0b", "rgba(245,158,11,0.12)"], ["estratto-conto", "📑 Estratto conto", "#3b82f6", "rgba(59,130,246,0.12)"], ["spese", "💼 Spese Academy", coral, coralDim], ["insoluti", "⚠️ Insoluti", "#c9522f", coralDim], ["certificati", "🩺 Certificati", "#c9522f", coralDim], ["sponsor", "🤝 Sponsor", "#7a4fa0", "rgba(122,79,160,0.12)"], ["eventi", "🗓️ Eventi", "#7a4fa0", "rgba(122,79,160,0.12)"]]], ["Comunicazioni", [["iscrizioni", "📋 Iscrizioni", sky, skyDim], ["messaggio-inattivi", "👋 Scrivi agli inattivi", whatsapp, whatsappDim], ["dati-fattura", "🧾 Dati per le fatture", goldSoft, goldDim], ["campo", "🥅 In campo", goldSoft, goldDim], ["partite-live", "⚽ Partite live", goldSoft, goldDim], ["verifiche", "📈 Verifiche periodiche", whatsapp, whatsappDim], ["richieste", "💬 Richieste e informazioni", gold, goldDim], ["gare", "⚽ Valutazioni gara", pitch, pitchDim], ["note", "📝 Note veloci", lilla, lillaDim], ["documenti", "📄 Documenti", "#c9522f", "rgba(201,82,47,0.12)"]]], ["Sistema", [["database", "☁️ Database", "#3b82f6", "rgba(59,130,246,0.12)"], ["impostazioni", "⚙️ Impostazioni", "#8b5cf6", "rgba(139,92,246,0.12)"]]]].map(([gruppo, voci]) => /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", { className: "mb-brand", style: { display: "flex", alignItems: "center", gap: 12, padding: "2px 4px 18px", whiteSpace: "nowrap" } }, /*#__PURE__*/React.createElement("img", { src: "icon-1024.png?v=2", alt: "", width: 40, height: 40, style: { width: 40, height: 40, borderRadius: 11, flexShrink: 0, boxShadow: "0 6px 18px rgba(0,0,0,0.45), 0 0 0 1px rgba(233,209,159,0.18)" } }), /*#__PURE__*/React.createElement("span", { className: "mb-tx", style: { fontSize: 24, fontWeight: 800, letterSpacing: "-0.8px", color: textPrimary } }, "MB", /*#__PURE__*/React.createElement("span", { style: { background: "linear-gradient(135deg,#F3DDA4 0%,#D4AF6A 48%,#A47C3B 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } }, "gest"))), [["Gestione", [["lista", "🧤 Portieri", pitch, pitchDim], ["guanti", "🧰 Materiale", goldSoft, goldDim], ["pacchetti", "📦 Pacchetti", sky, skyDim], ["allenamento-mirato", "🎯 Allenamento mirato", coral, coralDim], ["calendario", "📅 Calendario", "#1f9d55", "rgba(31,157,85,0.12)"], ["appuntamenti-pacchetti", "📋 A che punto sono i pacchetti", sky, skyDim], ["storico-assenze", "🚫 Storico assenze", coral, coralDim]]], ["Amministrazione", [["contabilita", "📊 Contabilità", "#1f9d55", "rgba(31,157,85,0.12)"], ["analisi", "📈 Analisi", "#3987e5", "rgba(57,135,229,0.12)"], ["classifica-presenze", "🏆 Classifica presenze", "#3b82f6", "rgba(59,130,246,0.12)"], ["collega-entrate", "🔗 Ricollega entrate", "#f59e0b", "rgba(245,158,11,0.12)"], ["profili-incompleti", "📋 Profili da completare", "#f59e0b", "rgba(245,158,11,0.12)"], ["estratto-conto", "📑 Estratto conto", "#3b82f6", "rgba(59,130,246,0.12)"], ["spese", "💼 Spese Academy", coral, coralDim], ["insoluti", "⚠️ Insoluti", "#c9522f", coralDim], ["certificati", "🩺 Certificati", "#c9522f", coralDim], ["sponsor", "🤝 Sponsor", "#7a4fa0", "rgba(122,79,160,0.12)"], ["eventi", "🗓️ Eventi", "#7a4fa0", "rgba(122,79,160,0.12)"]]], ["Comunicazioni", [["iscrizioni", "📋 Iscrizioni", sky, skyDim], ["messaggio-inattivi", "👋 Scrivi agli inattivi", whatsapp, whatsappDim], ["dati-fattura", "🧾 Dati per le fatture", goldSoft, goldDim], ["campo", "🥅 In campo", goldSoft, goldDim], ["camp", "🏕️ Camp", goldSoft, goldDim], ["partite-live", "⚽ Partite live", goldSoft, goldDim], ["verifiche", "📈 Verifiche periodiche", whatsapp, whatsappDim], ["richieste", "💬 Richieste e informazioni", gold, goldDim], ["gare", "⚽ Valutazioni gara", pitch, pitchDim], ["note", "📝 Note veloci", lilla, lillaDim], ["documenti", "📄 Documenti", "#c9522f", "rgba(201,82,47,0.12)"]]], ["Sistema", [["database", "☁️ Database", "#3b82f6", "rgba(59,130,246,0.12)"], ["impostazioni", "⚙️ Impostazioni", "#8b5cf6", "rgba(139,92,246,0.12)"]]]].map(([gruppo, voci]) => /*#__PURE__*/React.createElement("div", {
     key: gruppo,
     style: {
       marginBottom: 14
@@ -9779,7 +9860,7 @@ function GestionalePortieri() {
   }
   if (view.page === "eventi") {
     return /*#__PURE__*/React.createElement(PaginaEventi, {
-      eventi: eventi,
+      eventi: eventi.filter(e => e.tipo !== "camp"),
       aggiungiEvento: aggiungiEvento,
       modificaEvento: modificaEvento,
       rimuoviEvento: rimuoviEvento,
@@ -10439,6 +10520,11 @@ function GestionalePortieri() {
     return /*#__PURE__*/React.createElement(ModalitaCampo, { portieri, pacchetti, entrate, eventi, settings, aggiungiSeduta, modificaPacchetto, rimuoviEntrata, modificaEntrata, updateSettings,
       aggiungiEntrataConId: entry => { const id = generaId(); persist(ENTRATE_KEY, [...entrate, { ...entry, id }], setEntrate); return id; },
       chiudi: () => setView({ page: "lista" }), apriPacchetto: id => setView({ page: "pacchetto-dettaglio", id }) });
+  }
+  if (view.page === "camp") {
+    return /*#__PURE__*/React.createElement(PaginaCamp, { eventi, view, setView, portieri, modificaEvento, rimuoviEvento, rimuoviEntrata, confirmAction, Menu, TopBar, printStyle, handlePrint,
+      creaCamp: entry => { const id = generaId(); persist(EVENTI_KEY, [...eventi, { ...entry, id }], setEventi); return id; },
+      aggiungiEntrataConId: entry => { const id = generaId(); persist(ENTRATE_KEY, [...entrate, { ...entry, id }], setEntrate); return id; } });
   }
   if (view.page === "partite-live") {
     return /*#__PURE__*/React.createElement(PaginaPartiteLive, { id: view.id, portieri, dbConfig, session, updatePortiere, setView, Menu, TopBar, printStyle, fetchConTimeout, authHeaders });
@@ -14600,7 +14686,7 @@ Matteo`;
     // "In scadenza" solo se il pacchetto è già iniziato: uno appena creato non è in scadenza
     return fatteDelPacchetto > 0 && rimanenti > 0 && rimanenti <= settings.notifPacchettiSoglia;
   }) : [];
-  const eventiImminenti = settings.notifEventiImminenti ? eventi.filter(ev => {
+  const eventiImminenti = settings.notifEventiImminenti ? eventi.filter(ev => ev.tipo !== "camp").filter(ev => {
     const g = giorniDa(ev.dataInizio);
     return g !== null && g >= 0 && g <= settings.notifEventiGiorni;
   }) : [];
@@ -19201,7 +19287,7 @@ function sgAgenda(giorno, {
       assenteUltimaVolta: !!ultimaAssenza
     });
   });
-  (entrate || []).filter(e => e.data === giorno && e.portiereId != null && e.portiereId !== "").forEach(e => {
+  (entrate || []).filter(e => e.data === giorno && e.portiereId != null && e.portiereId !== "" && !e.campId).forEach(e => {
     out.push({
       tipo: "singola",
       ora: e.orario || null,
@@ -19210,7 +19296,7 @@ function sgAgenda(giorno, {
       daSaldare: eNonPagato(e.pagato) ? Math.max(0, (Number(e.importo) || 0) - (Number(e.acconto) || 0)) : 0
     });
   });
-  (eventi || []).filter(ev => ev.dataInizio && ev.dataInizio <= giorno && (ev.dataFine || ev.dataInizio) >= giorno).forEach(ev => {
+  campEspandi(eventi).filter(ev => ev.dataInizio && ev.dataInizio <= giorno && (ev.dataFine || ev.dataInizio) >= giorno).forEach(ev => {
     out.push({
       tipo: "evento",
       ora: ev.dataInizio === giorno ? ev.oraInizio || null : null,
@@ -24074,7 +24160,7 @@ function settVoci({
     }));
   });
   (entrate || []).forEach(e => {
-    if (e.data) out.push({
+    if (e.data && e.fonte !== "Analisi video" && !e.campId) out.push({
       id: `ent-${e.id}`,
       tipo: "incasso",
       data: e.data,
@@ -24084,7 +24170,7 @@ function settVoci({
       ent: e
     });
   });
-  (eventi || []).forEach(ev => {
+  campEspandi(eventi).forEach(ev => {
     if (!ev.dataInizio) return;
     const ini = calMin(ev.oraInizio),
       fin = calMin(ev.oraFine);
@@ -24788,7 +24874,7 @@ function plConti(eventi) {
     per: {},
     motivi: {}
   };
-  (eventi || []).forEach(e => {
+  campEspandi(eventi).forEach(e => {
     if (e.motivo) c.motivi[e.motivo] = (c.motivi[e.motivo] || 0) + 1;
     if (e.tipo === "gol") {
       c.gol++;
@@ -26401,7 +26487,7 @@ function CalendarioCompleto({
       }
     });
     (entrate || []).forEach(e => {
-      if (!e.data) return;
+      if (!e.data || e.fonte === "Analisi video" || e.campId) return;
       out.push({
         id: `ent-${e.id}`,
         tipo: "incasso",
@@ -26413,7 +26499,7 @@ function CalendarioCompleto({
         ent: e
       });
     });
-    (eventi || []).forEach(ev => {
+    campEspandi(eventi).forEach(ev => {
       if (!ev.dataInizio) return;
       const fine = ev.dataFine && ev.dataFine > ev.dataInizio ? ev.dataFine : ev.dataInizio;
       for (let d = calData(ev.dataInizio), k = 0; calIso(d) <= fine && k < 60; d = calPiu(d, 1), k++) {
@@ -27771,7 +27857,7 @@ function CalendarioSedute({
   const entratePerGiorno = useMemo(() => {
     const map = {};
     (entrate || []).forEach(e => {
-      if (!e.data) return;
+      if (!e.data || e.fonte === "Analisi video" || e.campId) return;
       if (!map[e.data]) map[e.data] = [];
       map[e.data].push(e);
     });
@@ -29604,416 +29690,1934 @@ function HomeNuova({
   }, "\u26BD In campo"), apriSedutaVeloce && /*#__PURE__*/React.createElement("button", {
     className: "hn-ghost",
     onClick: apriSedutaVeloce
-  }, "\u26A1 Seduta veloce")))), /*#__PURE__*/React.createElement("div", {
-    className: "hn-card hn-c4"
+  }, "\u26A1 Seduta veloce")))), (() => {
+    const W = {
+      oggi: {
+        nome: "Oggi",
+        ico: "🕒",
+        misura: "c4",
+        corpo: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+          className: "hn-ch"
+        }, hnBub(HN_ORO, "🕒"), /*#__PURE__*/React.createElement("h3", null, "Oggi"), /*#__PURE__*/React.createElement("button", {
+          className: "hn-lnk",
+          onClick: () => setView({
+            page: "calendario"
+          })
+        }, "calendario \u203A")), diOggi.length ? diOggi.map(riga) : /*#__PURE__*/React.createElement("p", {
+          className: "hn-vuoto"
+        }, "Oggi niente sedute. Goditi la giornata! \uD83E\uDDE4"))
+      },
+      note: {
+        nome: "Note importanti",
+        ico: "📌",
+        misura: "c4",
+        corpo: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+          className: "hn-ch"
+        }, hnBub(HN_ROSSO, "📌"), /*#__PURE__*/React.createElement("h3", null, "Note importanti"), /*#__PURE__*/React.createElement("button", {
+          className: "hn-lnk",
+          onClick: () => setScrivi(x => !x)
+        }, scrivi ? "chiudi" : "+ nuova")), scrivi && /*#__PURE__*/React.createElement("div", {
+          style: {
+            marginBottom: 10
+          }
+        }, /*#__PURE__*/React.createElement("textarea", {
+          value: nuova,
+          onChange: e => setNuova(e.target.value),
+          placeholder: "Scrivi la nota\u2026",
+          rows: 2,
+          className: "hn-input",
+          autoFocus: true
+        }), /*#__PURE__*/React.createElement("div", {
+          style: {
+            display: "flex",
+            gap: 8,
+            alignItems: "center",
+            marginTop: 8
+          }
+        }, /*#__PURE__*/React.createElement("label", {
+          style: {
+            display: "flex",
+            gap: 6,
+            alignItems: "center",
+            fontSize: 13,
+            color: textSecondary,
+            cursor: "pointer"
+          }
+        }, /*#__PURE__*/React.createElement("input", {
+          type: "checkbox",
+          checked: imp,
+          onChange: e => setImp(e.target.checked)
+        }), " \uD83D\uDCCC importante"), /*#__PURE__*/React.createElement("button", {
+          className: "hn-gold",
+          style: {
+            marginLeft: "auto",
+            padding: "8px 16px",
+            fontSize: 13.5
+          },
+          disabled: !nuova.trim(),
+          onClick: salvaNuova
+        }, "Salva"))), note.length === 0 && !scrivi && /*#__PURE__*/React.createElement("p", {
+          className: "hn-vuoto"
+        }, "Nessuna nota. Tocca \"+ nuova\" per scriverne una."), note.slice(0, 5).map(n => /*#__PURE__*/React.createElement("div", {
+          key: n.id,
+          className: "hn-nota" + (n.importante ? " imp" : "")
+        }, /*#__PURE__*/React.createElement("button", {
+          title: n.importante ? "Togli da importanti" : "Segna importante",
+          onClick: () => fissa(n),
+          className: "hn-pin",
+          style: {
+            opacity: n.importante ? 1 : 0.35
+          }
+        }, "\uD83D\uDCCC"), /*#__PURE__*/React.createElement("span", {
+          style: {
+            flex: 1,
+            minWidth: 0,
+            whiteSpace: "pre-wrap"
+          }
+        }, n.testo), togliere === n.id ? /*#__PURE__*/React.createElement("span", {
+          style: {
+            display: "flex",
+            gap: 6
+          }
+        }, /*#__PURE__*/React.createElement("button", {
+          className: "hn-x ok",
+          onClick: () => {
+            rimuoviNota(n.id);
+            setTogliere(null);
+          }
+        }, "Fatta \u2713"), /*#__PURE__*/React.createElement("button", {
+          className: "hn-x",
+          onClick: () => setTogliere(null)
+        }, "No")) : /*#__PURE__*/React.createElement("button", {
+          className: "hn-x",
+          title: "Nota fatta: toglila",
+          onClick: () => setTogliere(n.id)
+        }, "\u2713"))), note.length > 5 && /*#__PURE__*/React.createElement("button", {
+          className: "hn-lnk",
+          style: {
+            marginTop: 4
+          },
+          onClick: () => setView({
+            page: "note"
+          })
+        }, "tutte le note (", note.length, ") \u203A"))
+      },
+      calendario: {
+        nome: "Calendario del mese",
+        ico: "📅",
+        misura: "c4",
+        corpo: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+          className: "hn-ch"
+        }, hnBub(HN_BLU, "📅"), /*#__PURE__*/React.createElement("h3", {
+          style: {
+            textTransform: "capitalize"
+          }
+        }, HN_MESI[mm - 1], " ", anno !== adesso.getFullYear() ? anno : ""), /*#__PURE__*/React.createElement("span", {
+          style: {
+            marginLeft: "auto",
+            display: "flex",
+            gap: 4
+          }
+        }, /*#__PURE__*/React.createElement("button", {
+          className: "hn-nav",
+          onClick: () => spostaMese(-1),
+          "aria-label": "Mese precedente"
+        }, "\u2039"), /*#__PURE__*/React.createElement("button", {
+          className: "hn-nav",
+          onClick: () => {
+            setMese(oggi.slice(0, 7));
+            setGiorno(oggi);
+          },
+          "aria-label": "Oggi"
+        }, "\u2022"), /*#__PURE__*/React.createElement("button", {
+          className: "hn-nav",
+          onClick: () => spostaMese(1),
+          "aria-label": "Mese successivo"
+        }, "\u203A"))), /*#__PURE__*/React.createElement("div", {
+          className: "hn-mc"
+        }, ["L", "M", "M", "G", "V", "S", "D"].map((g, i) => /*#__PURE__*/React.createElement("div", {
+          key: i,
+          className: "hn-mh"
+        }, g)), Array.from({
+          length: vuoti
+        }).map((_, i) => /*#__PURE__*/React.createElement("div", {
+          key: "v" + i
+        })), Array.from({
+          length: nGiorni
+        }).map((_, i) => {
+          const iso = `${mese}-${String(i + 1).padStart(2, "0")}`;
+          const lista = perGiorno[iso] || [];
+          const tipi = lista.slice(0, 5).map(hnTipo);
+          return /*#__PURE__*/React.createElement("button", {
+            key: iso,
+            className: "hn-md" + (iso < oggi ? " pas" : "") + (iso === oggi ? " today" : "") + (iso === giorno ? " on" : ""),
+            onClick: () => {
+              setGiorno(iso);
+              setAggiungi(false);
+              setMsgAgg("");
+            },
+            "aria-label": `${i + 1} ${HN_MESI[mm - 1]}: ${lista.length} appuntamenti`
+          }, i + 1, /*#__PURE__*/React.createElement("i", null, tipi.map((t, k) => /*#__PURE__*/React.createElement("b", {
+            key: k,
+            style: {
+              background: HN_COL[t]
+            }
+          }))));
+        })), /*#__PURE__*/React.createElement("div", {
+          className: "hn-leg"
+        }, /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("i", {
+          style: {
+            background: HN_COL.pacchetto
+          }
+        }), "pacchetti"), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("i", {
+          style: {
+            background: HN_COL.singola
+          }
+        }), "singole"), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("i", {
+          style: {
+            background: HN_COL.evento
+          }
+        }), "eventi")), statoMac && /*#__PURE__*/React.createElement("div", {
+          style: {
+            display: "flex",
+            gap: 6,
+            flexWrap: "wrap",
+            justifyContent: "center",
+            margin: "0 0 10px"
+          }
+        }, daMettereMac > 0 && /*#__PURE__*/React.createElement("button", {
+          className: "hn-chip hn-wa",
+          style: {
+            cursor: "pointer"
+          },
+          onClick: () => setMac(true)
+        }, "\u26A0\uFE0F ", daMettereMac, " da mettere nel Calendario"), /*#__PURE__*/React.createElement("button", {
+          className: "hn-chip",
+          style: {
+            cursor: "pointer",
+            background: "none",
+            color: "#ab9f88",
+            borderColor: "rgba(233,209,159,.18)"
+          },
+          onClick: () => setMac(x => !x)
+        }, mac ? "Chiudi" : "📲 Calendario Mac")), /*#__PURE__*/React.createElement("div", {
+          className: "hn-giorno"
+        }, /*#__PURE__*/React.createElement("div", {
+          style: {
+            display: "flex",
+            alignItems: "center",
+            gap: 8,
+            marginBottom: 4
+          }
+        }, /*#__PURE__*/React.createElement("b", {
+          style: {
+            fontSize: 14,
+            textTransform: "capitalize"
+          }
+        }, giorno === oggi ? "Oggi" : `${HN_GG[dG.getDay()]} ${dG.getDate()}`), /*#__PURE__*/React.createElement("span", {
+          className: "hn-mini"
+        }, vociGiorno.length ? `${vociGiorno.length} ${vociGiorno.length === 1 ? "appuntamento" : "appuntamenti"}` : "libero"), aggiungiEntrata && giorno >= oggi && /*#__PURE__*/React.createElement("button", {
+          className: "hn-lnk",
+          style: {
+            color: "#2ec4b6"
+          },
+          onClick: () => {
+            setAggiungi(x => !x);
+            setMsgAgg("");
+          }
+        }, aggiungi ? "chiudi" : "+ singola")), msgAgg && /*#__PURE__*/React.createElement("p", {
+          style: {
+            margin: "4px 0",
+            fontSize: 13,
+            color: "#5fd08f",
+            fontWeight: 700
+          }
+        }, "\u2705 Aggiunta la singola di ", msgAgg, "."), aggiungi && /*#__PURE__*/React.createElement(SettAggiungi, {
+          data: giorno,
+          portieri: portieri,
+          aggiungiEntrata: aggiungiEntrata,
+          settings: settings,
+          occupate: vociGiorno.filter(v => v.tipo !== "evento" && v.ora).reduce((m, v) => ({
+            ...m,
+            [v.ora]: (m[v.ora] || 0) + 1
+          }), {}),
+          chiudi: msg => {
+            setAggiungi(false);
+            setMsgAgg(msg || "");
+          }
+        }), !aggiungi && giorno === oggi && vociGiorno.length > 0 && /*#__PURE__*/React.createElement("p", {
+          className: "hn-mini",
+          style: {
+            margin: "2px 0",
+            whiteSpace: "normal"
+          }
+        }, "Le sedute di oggi sono nel riquadro \"Oggi\". Tocca un altro giorno per vederlo qui."), !aggiungi && giorno !== oggi && vociGiorno.slice(0, 6).map(riga), !aggiungi && giorno !== oggi && vociGiorno.length > 6 && /*#__PURE__*/React.createElement("button", {
+          className: "hn-lnk",
+          onClick: () => setView({
+            page: "calendario"
+          })
+        }, "altri ", vociGiorno.length - 6, " nel calendario \u203A")))
+      },
+      camp: {
+        nome: "Camp",
+        ico: "🏕️",
+        misura: "c6",
+        corpo: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+          className: "hn-ch"
+        }, hnBub(HN_VERDE, "🏕️"), /*#__PURE__*/React.createElement("h3", null, "Camp"), /*#__PURE__*/React.createElement("button", {
+          className: "hn-lnk",
+          onClick: () => setView({
+            page: "camp"
+          })
+        }, "tutti \u203A")), /*#__PURE__*/React.createElement(CampWidget, {
+          eventi: eventi,
+          setView: setView,
+          nascondi: nascondi
+        }))
+      },
+      incassiOggi: {
+        nome: "Incassi di oggi",
+        ico: "€",
+        misura: "c6",
+        corpo: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+          className: "hn-ch"
+        }, hnBub(HN_VERDE, "€"), /*#__PURE__*/React.createElement("h3", null, "Incassi di oggi"), /*#__PURE__*/React.createElement("button", {
+          className: "hn-lnk",
+          onClick: () => setView({
+            page: "recap-giorno"
+          })
+        }, "recap \u203A")), /*#__PURE__*/React.createElement("div", {
+          className: "hn-tot"
+        }, /*#__PURE__*/React.createElement("b", {
+          style: {
+            color: "#5fd08f"
+          }
+        }, hnEuro(N.oggi && N.oggi.incassato || 0, nascondi)), N.oggi && N.oggi.speso > 0 && /*#__PURE__*/React.createElement("span", {
+          className: "hn-mini"
+        }, "spese ", hnEuro(N.oggi.speso, nascondi))), (N.oggiLista || []).slice(0, 6).map((t, k) => /*#__PURE__*/React.createElement("div", {
+          key: k,
+          className: "hn-r",
+          style: {
+            cursor: "pointer"
+          },
+          onClick: () => setView({
+            page: "recap-giorno"
+          })
+        }, /*#__PURE__*/React.createElement("span", {
+          className: "hn-pt",
+          style: {
+            background: t.movimento === "spesa" ? "#c9522f" : "#1f9d55"
+          }
+        }), /*#__PURE__*/React.createElement("span", {
+          className: "hn-nome",
+          style: {
+            fontWeight: 650
+          }
+        }, t.causale, t.doppione ? " ⚠️" : ""), /*#__PURE__*/React.createElement("b", {
+          style: {
+            marginLeft: "auto",
+            color: t.movimento === "spesa" ? "#f19a7b" : undefined
+          }
+        }, t.movimento === "spesa" ? "−" : "+", hnEuro(t.importo, nascondi)))), (N.oggiLista || []).length > 6 && /*#__PURE__*/React.createElement("button", {
+          className: "hn-lnk",
+          style: {
+            marginTop: 6
+          },
+          onClick: () => setView({
+            page: "recap-giorno"
+          })
+        }, "altri ", (N.oggiLista || []).length - 6, " \u203A"), !(N.oggiLista || []).length && /*#__PURE__*/React.createElement("p", {
+          className: "hn-vuoto"
+        }, "Nessun incasso registrato oggi."))
+      },
+      incassiArrivo: {
+        nome: "Incassi in arrivo",
+        ico: "💰",
+        misura: "c6",
+        corpo: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+          className: "hn-ch"
+        }, hnBub(HN_BLU, "💰"), /*#__PURE__*/React.createElement("h3", null, "Incassi in arrivo"), /*#__PURE__*/React.createElement("button", {
+          className: "hn-lnk",
+          onClick: () => setView({
+            page: "prossimi-incassi"
+          })
+        }, "tutti \u203A")), /*#__PURE__*/React.createElement("div", {
+          className: "hn-tot"
+        }, /*#__PURE__*/React.createElement("b", {
+          style: {
+            color: "#8cc4ef"
+          }
+        }, hnEuro(N.daIncassare || 0, nascondi)), /*#__PURE__*/React.createElement("span", {
+          className: "hn-mini"
+        }, (N.prossimiLista || []).length, " da incassare")), (N.prossimiLista || []).slice(0, 6).map(v => /*#__PURE__*/React.createElement("div", {
+          key: v.tipo + v.id,
+          className: "hn-r",
+          style: {
+            cursor: "pointer"
+          },
+          onClick: () => setView(v.tipo === "pacchetto" ? {
+            page: "pacchetto-dettaglio",
+            id: v.id
+          } : {
+            page: "prossimi-incassi"
+          })
+        }, /*#__PURE__*/React.createElement("span", {
+          className: "hn-mini",
+          style: {
+            width: 44
+          }
+        }, v.data ? `${v.data.slice(8, 10)}/${v.data.slice(5, 7)}` : "--/--"), /*#__PURE__*/React.createElement("span", {
+          style: {
+            minWidth: 0,
+            flex: 1,
+            overflow: "hidden"
+          }
+        }, /*#__PURE__*/React.createElement("span", {
+          className: "hn-nome",
+          style: {
+            display: "block"
+          }
+        }, v.nome), /*#__PURE__*/React.createElement("span", {
+          className: "hn-mini",
+          style: {
+            display: "block",
+            overflow: "hidden",
+            textOverflow: "ellipsis"
+          }
+        }, v.dettaglio)), /*#__PURE__*/React.createElement("b", {
+          style: {
+            marginLeft: "auto"
+          }
+        }, hnEuro(v.importo, nascondi)))), (N.prossimiLista || []).length > 6 && /*#__PURE__*/React.createElement("button", {
+          className: "hn-lnk",
+          style: {
+            marginTop: 6
+          },
+          onClick: () => setView({
+            page: "prossimi-incassi"
+          })
+        }, "altri ", (N.prossimiLista || []).length - 6, " \u203A"), !(N.prossimiLista || []).length && /*#__PURE__*/React.createElement("p", {
+          className: "hn-vuoto"
+        }, "Niente in arrivo."))
+      },
+      sistemare: {
+        nome: "Da sistemare",
+        ico: "🔔",
+        misura: "c12",
+        vuoto: sistemare.length === 0,
+        corpo: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+          className: "hn-ch"
+        }, hnBub(HN_VIOLA, "🔔"), /*#__PURE__*/React.createElement("h3", null, "Da sistemare")), /*#__PURE__*/React.createElement("div", {
+          className: "hn-sist-grid"
+        }, sistemare.map(s => /*#__PURE__*/React.createElement("div", {
+          key: s.k,
+          className: "hn-r",
+          onClick: s.vai || undefined,
+          style: {
+            cursor: s.vai ? "pointer" : "default"
+          }
+        }, s.bub, /*#__PURE__*/React.createElement("span", {
+          style: {
+            minWidth: 0
+          }
+        }, s.t), s.vai && /*#__PURE__*/React.createElement("span", {
+          className: "hn-mini",
+          style: {
+            marginLeft: "auto"
+          }
+        }, s.lnk || "apri ›")))))
+      },
+      portieri: {
+        nome: "I tuoi portieri",
+        ico: "👥",
+        fuori: true
+      },
+      annate: {
+        nome: "Annate",
+        ico: "🧤",
+        fuori: true
+      }
+    };
+    return /*#__PURE__*/React.createElement(HomeWidget, {
+      W: W,
+      settings: settings,
+      updateSettings: updateSettings,
+      mac: mac ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+        className: "hn-card hn-c12 mb-cal-mac-home"
+      }, /*#__PURE__*/React.createElement("div", {
+        className: "hn-ch"
+      }, hnBub(HN_BLU, "📲"), /*#__PURE__*/React.createElement("h3", null, "Calendario del Mac e stampa"), /*#__PURE__*/React.createElement("button", {
+        className: "hn-lnk",
+        onClick: () => setMac(false)
+      }, "chiudi \u2715")), /*#__PURE__*/React.createElement(SettimanaPannello, {
+        compatto: true,
+        settIniziale: settMac,
+        voci: tutteVoci,
+        oggi: oggi,
+        portieri: portieri,
+        aggiungiEntrata: aggiungiEntrata,
+        settings: settings,
+        updateSettings: updateSettings
+      }))) : null
+    });
+  })()));
+}
+
+// ---------- riquadri della home: aggiungi, togli, sposta, cambia misura ----------
+const HW_ORDINE = ["oggi", "note", "calendario", "camp", "incassiOggi", "incassiArrivo", "sistemare", "portieri", "annate"];
+const HW_MISURE = [["c4", "piccolo"], ["c6", "medio"], ["c12", "grande"]];
+function HomeWidget({
+  W,
+  settings,
+  updateSettings,
+  mac
+}) {
+  const conf = settings && settings.homeWidget || {};
+  const [edit, setEdit] = useState(false);
+  const [trascina, setTrascina] = useState(null);
+  const [sopra, setSopra] = useState(null);
+  const salvato = (conf.ordine || []).filter(k => W[k]);
+  const ordine = [...salvato, ...HW_ORDINE.filter(k => W[k] && !salvato.includes(k)), ...Object.keys(W).filter(k => !salvato.includes(k) && !HW_ORDINE.includes(k))];
+  const nascosti = new Set((conf.nascosti || []).filter(k => W[k]));
+  const misure = conf.misure || {};
+  const salva = patch => updateSettings && updateSettings({
+    homeWidget: {
+      ordine,
+      nascosti: [...nascosti],
+      misure,
+      ...patch
+    }
+  });
+  useEffect(() => {
+    const h = document.documentElement;
+    h.classList.toggle("mb-hw-no-portieri", nascosti.has("portieri"));
+    h.classList.toggle("mb-hw-no-annate", nascosti.has("annate"));
+    h.classList.toggle("mb-hw-edit", edit);
+    return () => {
+      h.classList.remove("mb-hw-no-portieri", "mb-hw-no-annate", "mb-hw-edit");
+    };
+  }, [conf.nascosti && conf.nascosti.join(","), edit]);
+  const dentro = ordine.filter(k => !W[k].fuori && !nascosti.has(k));
+  const sposta = (k, dir) => {
+    const i = dentro.indexOf(k),
+      j = i + dir;
+    if (j < 0 || j >= dentro.length) return;
+    const a = ordine.indexOf(dentro[i]),
+      b = ordine.indexOf(dentro[j]);
+    const nuovo = ordine.slice();
+    [nuovo[a], nuovo[b]] = [nuovo[b], nuovo[a]];
+    salva({
+      ordine: nuovo
+    });
+  };
+  const metti = (k, prima) => {
+    if (!k || k === prima) return;
+    const nuovo = ordine.filter(x => x !== k);
+    nuovo.splice(nuovo.indexOf(prima), 0, k);
+    salva({
+      ordine: nuovo
+    });
+  };
+  const togli = k => salva({
+    nascosti: [...nascosti, k]
+  });
+  const rimetti = k => salva({
+    nascosti: [...nascosti].filter(x => x !== k)
+  });
+  const misura = k => misure[k] || W[k].misura;
+  const cambiaMisura = k => {
+    const i = HW_MISURE.findIndex(m => m[0] === misura(k));
+    salva({
+      misure: {
+        ...misure,
+        [k]: HW_MISURE[(i + 1) % HW_MISURE.length][0]
+      }
+    });
+  };
+  const fuori = ordine.filter(k => W[k].fuori);
+  const nascostiDentro = ordine.filter(k => !W[k].fuori && nascosti.has(k));
+  return /*#__PURE__*/React.createElement(React.Fragment, null, edit && /*#__PURE__*/React.createElement("div", {
+    className: "hn-card hn-c12 hw-banner"
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1,
+      minWidth: 220
+    }
+  }, /*#__PURE__*/React.createElement("b", {
+    style: {
+      fontSize: 16
+    }
+  }, "\u270E Personalizza la home"), /*#__PURE__*/React.createElement("p", {
+    className: "hn-sub",
+    style: {
+      margin: "4px 0 0",
+      whiteSpace: "normal"
+    }
+  }, "Sposta i riquadri con \u2191 \u2193", " ", /*#__PURE__*/React.createElement("span", {
+    className: "hw-solo-pc"
+  }, "(o trascinali), cambia la misura"), ", togli quelli che non usi. Si salva da solo, anche sul telefono.")), /*#__PURE__*/React.createElement("button", {
+    className: "hn-ghost",
+    onClick: () => updateSettings && updateSettings({
+      homeWidget: null
+    })
+  }, "\u21BA Come all'inizio"), /*#__PURE__*/React.createElement("button", {
+    className: "hn-gold",
+    onClick: () => setEdit(false)
+  }, "Fatto")), dentro.map((k, idx) => {
+    const w = W[k];
+    if (!edit && w.vuoto) return null;
+    return /*#__PURE__*/React.createElement(React.Fragment, {
+      key: k
+    }, /*#__PURE__*/React.createElement("div", {
+      className: `hn-card hn-${misura(k)} hw hw-${k}` + (k === "sistemare" ? " hn-sist" : "") + (edit ? " hw-edit" : "") + (trascina === k ? " hw-drag" : "") + (sopra === k && trascina && trascina !== k ? " hw-sopra" : ""),
+      draggable: edit,
+      onDragStart: e => {
+        setTrascina(k);
+        try {
+          e.dataTransfer.effectAllowed = "move";
+          e.dataTransfer.setData("text/plain", k);
+        } catch (x) {}
+      },
+      onDragOver: e => {
+        if (trascina) {
+          e.preventDefault();
+          setSopra(k);
+        }
+      },
+      onDragLeave: () => setSopra(s => s === k ? null : s),
+      onDrop: e => {
+        e.preventDefault();
+        metti(trascina, k);
+        setTrascina(null);
+        setSopra(null);
+      },
+      onDragEnd: () => {
+        setTrascina(null);
+        setSopra(null);
+      }
+    }, edit && /*#__PURE__*/React.createElement("div", {
+      className: "hw-tool"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "hw-nome"
+    }, w.ico, " ", w.nome), /*#__PURE__*/React.createElement("button", {
+      onClick: () => sposta(k, -1),
+      disabled: idx === 0,
+      "aria-label": `Sposta prima ${w.nome}`
+    }, "\u2191"), /*#__PURE__*/React.createElement("button", {
+      onClick: () => sposta(k, 1),
+      disabled: idx === dentro.length - 1,
+      "aria-label": `Sposta dopo ${w.nome}`
+    }, "\u2193"), /*#__PURE__*/React.createElement("button", {
+      className: "hw-solo-pc",
+      onClick: () => cambiaMisura(k),
+      title: "Cambia misura"
+    }, "\u21D4 ", HW_MISURE.find(m => m[0] === misura(k))[1]), /*#__PURE__*/React.createElement("button", {
+      className: "hw-togli",
+      onClick: () => togli(k)
+    }, "\u2715 Togli")), /*#__PURE__*/React.createElement("div", {
+      className: edit ? "hw-corpo-off" : "hw-corpo"
+    }, w.corpo), edit && w.vuoto && /*#__PURE__*/React.createElement("p", {
+      className: "hn-vuoto",
+      style: {
+        marginTop: 8
+      }
+    }, "Adesso \xE8 vuoto: compare solo quando c'\xE8 qualcosa da sistemare.")), k === "calendario" && mac);
+  }), edit && /*#__PURE__*/React.createElement("div", {
+    className: "hn-card hn-c12 hw-tray"
   }, /*#__PURE__*/React.createElement("div", {
     className: "hn-ch"
-  }, hnBub(HN_ORO, "🕒"), /*#__PURE__*/React.createElement("h3", null, "Oggi"), /*#__PURE__*/React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("h3", null, "Riquadri da aggiungere")), nascostiDentro.length ? /*#__PURE__*/React.createElement("div", {
+    className: "hw-agg"
+  }, nascostiDentro.map(k => /*#__PURE__*/React.createElement("button", {
+    key: k,
+    className: "hw-add",
+    onClick: () => rimetti(k)
+  }, /*#__PURE__*/React.createElement("span", null, W[k].ico), W[k].nome, /*#__PURE__*/React.createElement("b", null, "+ Aggiungi")))) : /*#__PURE__*/React.createElement("p", {
+    className: "hn-vuoto"
+  }, "Sono gi\xE0 tutti in home."), /*#__PURE__*/React.createElement("div", {
+    className: "hn-lbl",
+    style: {
+      margin: "14px 0 6px"
+    }
+  }, "In fondo alla home"), /*#__PURE__*/React.createElement("div", {
+    className: "hw-agg"
+  }, fuori.map(k => {
+    const vis = !nascosti.has(k);
+    return /*#__PURE__*/React.createElement("button", {
+      key: k,
+      className: "hw-add" + (vis ? " on" : ""),
+      onClick: () => vis ? togli(k) : rimetti(k)
+    }, /*#__PURE__*/React.createElement("span", null, W[k].ico), W[k].nome, /*#__PURE__*/React.createElement("b", null, vis ? "✓ visibile · togli" : "+ Aggiungi"));
+  }))), !edit && /*#__PURE__*/React.createElement("div", {
+    className: "hn-c12 hw-piede"
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "hw-pers",
+    onClick: () => setEdit(true)
+  }, "\u270E Personalizza la home")));
+}
+// =====================================================================
+// CAMP: giornate speciali a numero chiuso (Natale, estate…). Salvati dentro gli eventi
+// (tipo "camp"), quindi cifrati, sincronizzati e nei backup come tutto il resto.
+// Gli incassi diventano entrate normali (fonte "Camp"), le spese finiscono nelle spese eventi.
+// =====================================================================
+const CAMP_GG = ["dom", "lun", "mar", "mer", "gio", "ven", "sab"];
+const CAMP_MM = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
+const CAMP_METODI = ["Contanti", "Bonifico", "Satispay", "PayPal"];
+function campD(iso) {
+  return new Date(String(iso).slice(0, 10) + "T12:00:00");
+}
+function campGiorno(iso, lungo) {
+  const d = campD(iso);
+  return `${CAMP_GG[d.getDay()]} ${d.getDate()}${lungo ? " " + CAMP_MM[d.getMonth()] : ""}`;
+}
+function campPeriodo(c) {
+  const g = (c.giorni || []).slice().sort();
+  if (!g.length) return "date da fissare";
+  if (g.length === 1) return campGiorno(g[0], true);
+  const a = campD(g[0]),
+    b = campD(g[g.length - 1]);
+  const consecutivi = g.length === Math.round((b - a) / 86400000) + 1;
+  if (consecutivi) return a.getMonth() === b.getMonth() ? `${a.getDate()}–${b.getDate()} ${CAMP_MM[b.getMonth()]}` : `${a.getDate()} ${CAMP_MM[a.getMonth()]} – ${b.getDate()} ${CAMP_MM[b.getMonth()]}`;
+  return g.map(x => campD(x).getDate()).join(", ") + " " + CAMP_MM[b.getMonth()];
+}
+function campEuro(n) {
+  const x = Math.round((Number(n) || 0) * 100) / 100;
+  return "€" + x.toLocaleString("it-IT", {
+    minimumFractionDigits: x % 1 ? 2 : 0,
+    maximumFractionDigits: 2
+  });
+}
+function campQuota(c, i) {
+  if (i.quota != null && i.quota !== "") return Number(i.quota) || 0;
+  const n = (i.giorni || []).length,
+    tot = (c.giorni || []).length;
+  if (n && n === tot && Number(c.prezzoTutti) > 0) return Number(c.prezzoTutti);
+  return n * (Number(c.prezzoGiorno) || 0);
+}
+function campConti(c) {
+  const isc = c.iscritti || [];
+  const perGiorno = {};
+  (c.giorni || []).forEach(g => {
+    perGiorno[g] = {
+      iscritti: 0,
+      attesa: 0,
+      presenti: 0
+    };
+  });
+  isc.forEach(i => {
+    (i.giorni || []).forEach(g => {
+      if (perGiorno[g]) perGiorno[g].iscritti++;
+    });
+    (i.attesaGiorni || []).forEach(g => {
+      if (perGiorno[g]) perGiorno[g].attesa++;
+    });
+    (i.presenze || []).forEach(g => {
+      if (perGiorno[g]) perGiorno[g].presenti++;
+    });
+  });
+  const confermati = isc.filter(i => (i.giorni || []).length);
+  const incassato = confermati.filter(i => i.pagato).reduce((s, i) => s + campQuota(c, i), 0);
+  const daIncassare = confermati.filter(i => !i.pagato).reduce((s, i) => s + campQuota(c, i), 0);
+  const spese = (c.spese || []).reduce((s, x) => s + (Number(x.importo) || 0), 0);
+  return {
+    perGiorno,
+    confermati: confermati.length,
+    attesa: isc.filter(i => (i.attesaGiorni || []).length).length,
+    incassato,
+    daIncassare,
+    spese,
+    margine: incassato - spese
+  };
+}
+// per i calendari: un Camp diventa un appuntamento per ognuno dei suoi giorni
+function campEspandi(eventi) {
+  const out = [];
+  (eventi || []).forEach(ev => {
+    if (ev && ev.tipo === "camp") {
+      (ev.giorni || []).forEach((g, k) => out.push({
+        ...ev,
+        id: `${ev.id}-g${k}`,
+        campId: ev.id,
+        titolo: `🏕️ ${ev.titolo || "Camp"}`,
+        dataInizio: g,
+        dataFine: g
+      }));
+    } else out.push(ev);
+  });
+  return out;
+}
+function campWa(tel, testo) {
+  const t = String(tel || "").replace(/[^\d]/g, "");
+  return t ? `https://wa.me/${t.length <= 10 ? "39" + t : t}${testo ? "?text=" + encodeURIComponent(testo) : ""}` : null;
+}
+
+// ---------- riquadro della home ----------
+function CampWidget({
+  eventi,
+  setView,
+  nascondi
+}) {
+  const oggi = oggiISO();
+  const camps = (eventi || []).filter(e => e && e.tipo === "camp" && ((e.giorni || []).length === 0 || (e.dataFine || e.dataInizio || "") >= oggi)).sort((a, b) => String(a.dataInizio || "9").localeCompare(String(b.dataInizio || "9")));
+  if (!camps.length) return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("p", {
+    className: "hn-vuoto"
+  }, "Nessun Camp in programma."), /*#__PURE__*/React.createElement("button", {
+    className: "hn-ghost",
+    style: {
+      width: "100%"
+    },
+    onClick: () => setView({
+      page: "camp",
+      nuovo: true
+    })
+  }, "+ Crea un Camp"));
+  return camps.slice(0, 2).map(c => {
+    const k = campConti(c);
+    return /*#__PURE__*/React.createElement("div", {
+      key: c.id,
+      className: "cw-camp",
+      onClick: () => setView({
+        page: "camp",
+        id: c.id
+      })
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        display: "flex",
+        alignItems: "baseline",
+        gap: 8
+      }
+    }, /*#__PURE__*/React.createElement("b", {
+      className: "cw-tit"
+    }, c.titolo || "Camp"), /*#__PURE__*/React.createElement("span", {
+      className: "hn-mini",
+      style: {
+        marginLeft: "auto"
+      }
+    }, campPeriodo(c), c.oraInizio ? ` · ${c.oraInizio}` : "")), /*#__PURE__*/React.createElement("div", {
+      className: "cw-giorni"
+    }, (c.giorni || []).slice().sort().slice(0, 7).map(g => {
+      const pg = k.perGiorno[g] || {
+          iscritti: 0,
+          attesa: 0
+        },
+        tot = Number(c.posti) || 0,
+        pieno = tot && pg.iscritti >= tot;
+      return /*#__PURE__*/React.createElement("div", {
+        key: g,
+        className: "cw-g" + (pieno ? " pieno" : "") + (g === oggi ? " oggi" : "")
+      }, /*#__PURE__*/React.createElement("span", null, campGiorno(g)), /*#__PURE__*/React.createElement("b", null, pg.iscritti, tot ? `/${tot}` : ""), /*#__PURE__*/React.createElement("i", null, /*#__PURE__*/React.createElement("em", {
+        style: {
+          width: (tot ? Math.min(100, pg.iscritti / tot * 100) : 0) + "%"
+        }
+      })), /*#__PURE__*/React.createElement("small", null, pieno ? "pieno" : tot ? `${tot - pg.iscritti} ${tot - pg.iscritti === 1 ? "libero" : "liberi"}` : "posti?", pg.attesa ? ` · ${pg.attesa} attesa` : ""));
+    })), /*#__PURE__*/React.createElement("div", {
+      className: "hn-mini",
+      style: {
+        whiteSpace: "normal"
+      }
+    }, k.confermati, " iscritti \xB7 incassati ", hnEuro(k.incassato, nascondi), k.daIncassare > 0 ? ` · da incassare ${hnEuro(k.daIncassare, nascondi)}` : ""));
+  });
+}
+
+// ---------- pagina ----------
+function PaginaCamp({
+  eventi,
+  view,
+  setView,
+  portieri,
+  creaCamp,
+  modificaEvento,
+  rimuoviEvento,
+  aggiungiEntrataConId,
+  rimuoviEntrata,
+  confirmAction,
+  Menu,
+  TopBar,
+  printStyle,
+  handlePrint
+}) {
+  const oggi = oggiISO();
+  const camps = (eventi || []).filter(e => e && e.tipo === "camp");
+  const camp = view.id ? camps.find(c => String(c.id) === String(view.id)) : null;
+  const [modulo, setModulo] = useState(view.nuovo ? "nuovo" : null);
+  const apri = id => {
+    setModulo(null);
+    setView({
+      page: "camp",
+      id
+    });
+  };
+  const prossimi = camps.filter(c => !(c.giorni || []).length || (c.dataFine || "") >= oggi).sort((a, b) => String(a.dataInizio || "9").localeCompare(String(b.dataInizio || "9")));
+  const passati = camps.filter(c => (c.giorni || []).length && (c.dataFine || "") < oggi).sort((a, b) => String(b.dataInizio).localeCompare(String(a.dataInizio)));
+  const duplica = c => {
+    const id = creaCamp({
+      ...c,
+      id: undefined,
+      titolo: `${c.titolo || "Camp"} (copia)`,
+      giorni: [],
+      dataInizio: "",
+      dataFine: "",
+      iscritti: [],
+      spese: [],
+      speseReale: "",
+      creatoIl: new Date().toISOString()
+    });
+    setView({
+      page: "camp",
+      id
+    });
+    setModulo("modifica");
+  };
+  const salvaModulo = dati => {
+    const giorni = [...new Set(dati.giorni)].sort();
+    const base = {
+      ...dati,
+      giorni,
+      dataInizio: giorni[0] || "",
+      dataFine: giorni[giorni.length - 1] || "",
+      tipo: "camp"
+    };
+    if (modulo === "nuovo") {
+      const id = creaCamp({
+        ...base,
+        iscritti: [],
+        spese: [],
+        creatoIl: new Date().toISOString()
+      });
+      setModulo(null);
+      setView({
+        page: "camp",
+        id
+      });
+    } else {
+      modificaEvento(camp.id, base);
+      setModulo(null);
+    }
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: bg,
+      minHeight: "100%"
+    }
+  }, printStyle, /*#__PURE__*/React.createElement(Menu, null), /*#__PURE__*/React.createElement("div", {
+    id: "print-area",
+    className: "mb-camp",
+    style: {
+      maxWidth: 1400,
+      margin: "0 auto",
+      padding: "20px 40px 48px"
+    }
+  }, /*#__PURE__*/React.createElement(TopBar, {
+    title: camp ? "" : "Camp"
+  }), modulo && /*#__PURE__*/React.createElement(CampModulo, {
+    iniziale: modulo === "nuovo" ? null : camp,
+    onSalva: salvaModulo,
+    onAnnulla: () => setModulo(null)
+  }), !modulo && !camp && /*#__PURE__*/React.createElement("div", {
+    className: "no-print"
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      alignItems: "center",
+      gap: 10,
+      flexWrap: "wrap",
+      margin: "6px 0 16px"
+    }
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "hn-sub",
+    style: {
+      margin: 0,
+      flex: 1,
+      minWidth: 220,
+      whiteSpace: "normal"
+    }
+  }, "Giornate speciali a numero chiuso, fuori da pacchetti e singole: Natale, estate, stage."), /*#__PURE__*/React.createElement("button", {
+    className: "hn-gold",
+    onClick: () => setModulo("nuovo")
+  }, "+ Nuovo Camp")), !camps.length && /*#__PURE__*/React.createElement("div", {
+    className: "hn-card",
+    style: {
+      textAlign: "center",
+      padding: 34
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 40
+    }
+  }, "\uD83C\uDFD5\uFE0F"), /*#__PURE__*/React.createElement("h3", {
+    style: {
+      margin: "8px 0 4px"
+    }
+  }, "Ancora nessun Camp"), /*#__PURE__*/React.createElement("p", {
+    className: "hn-sub",
+    style: {
+      whiteSpace: "normal"
+    }
+  }, "Crea il primo: giorni, orario, posti e prezzo. Poi iscrivi i ragazzi."), /*#__PURE__*/React.createElement("button", {
+    className: "hn-gold",
+    style: {
+      marginTop: 10
+    },
+    onClick: () => setModulo("nuovo")
+  }, "+ Crea il Camp")), /*#__PURE__*/React.createElement("div", {
+    className: "hn-lay"
+  }, prossimi.map(c => /*#__PURE__*/React.createElement(CampScheda, {
+    key: c.id,
+    c: c,
+    apri: apri,
+    duplica: duplica
+  }))), passati.length > 0 && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("p", {
+    className: "pkt-sep"
+  }, "Camp passati"), /*#__PURE__*/React.createElement("div", {
+    className: "hn-lay",
+    style: {
+      marginTop: 12
+    }
+  }, passati.map(c => /*#__PURE__*/React.createElement(CampScheda, {
+    key: c.id,
+    c: c,
+    apri: apri,
+    duplica: duplica
+  }))))), !modulo && view.id && !camp && /*#__PURE__*/React.createElement("p", {
+    className: "hn-vuoto"
+  }, "Questo Camp non c'\xE8 pi\xF9. ", /*#__PURE__*/React.createElement("button", {
     className: "hn-lnk",
     onClick: () => setView({
-      page: "calendario"
+      page: "camp"
     })
-  }, "calendario \u203A")), diOggi.length ? diOggi.map(riga) : /*#__PURE__*/React.createElement("p", {
-    className: "hn-vuoto"
-  }, "Oggi niente sedute. Goditi la giornata! \uD83E\uDDE4")), /*#__PURE__*/React.createElement("div", {
-    className: "hn-card hn-c4"
+  }, "Torna ai Camp \u203A")), !modulo && camp && /*#__PURE__*/React.createElement(CampDettaglio, {
+    c: camp,
+    portieri: portieri,
+    modifica: patch => modificaEvento(camp.id, patch),
+    aggiungiEntrataConId: aggiungiEntrataConId,
+    rimuoviEntrata: rimuoviEntrata,
+    setView: setView,
+    confirmAction: confirmAction,
+    handlePrint: handlePrint,
+    onModifica: () => setModulo("modifica"),
+    onDuplica: () => duplica(camp),
+    onElimina: () => confirmAction(`Eliminare il Camp "${camp.titolo}" con iscritti e spese? Gli incassi già segnati restano in Contabilità.`, () => {
+      rimuoviEvento(camp.id);
+      setView({
+        page: "camp"
+      });
+    })
+  })));
+}
+function CampScheda({
+  c,
+  apri,
+  duplica
+}) {
+  const k = campConti(c),
+    tot = Number(c.posti) || 0;
+  return /*#__PURE__*/React.createElement("div", {
+    className: "hn-card hn-c4 cw-scheda"
   }, /*#__PURE__*/React.createElement("div", {
     className: "hn-ch"
-  }, hnBub(HN_ROSSO, "📌"), /*#__PURE__*/React.createElement("h3", null, "Note importanti"), /*#__PURE__*/React.createElement("button", {
-    className: "hn-lnk",
-    onClick: () => setScrivi(x => !x)
-  }, scrivi ? "chiudi" : "+ nuova")), scrivi && /*#__PURE__*/React.createElement("div", {
+  }, hnBub(HN_VERDE, "🏕️"), /*#__PURE__*/React.createElement("h3", {
+    style: {
+      minWidth: 0,
+      overflow: "hidden",
+      textOverflow: "ellipsis"
+    }
+  }, c.titolo || "Camp")), /*#__PURE__*/React.createElement("div", {
+    className: "hn-sub",
     style: {
       marginBottom: 10
     }
-  }, /*#__PURE__*/React.createElement("textarea", {
-    value: nuova,
-    onChange: e => setNuova(e.target.value),
-    placeholder: "Scrivi la nota\u2026",
-    rows: 2,
-    className: "hn-input",
-    autoFocus: true
-  }), /*#__PURE__*/React.createElement("div", {
+  }, campPeriodo(c), c.oraInizio ? ` · ${c.oraInizio}–${c.oraFine || ""}` : "", c.luogo ? ` · ${c.luogo}` : ""), /*#__PURE__*/React.createElement("div", {
+    className: "cw-giorni"
+  }, (c.giorni || []).slice().sort().slice(0, 7).map(g => {
+    const n = (k.perGiorno[g] || {}).iscritti || 0;
+    return /*#__PURE__*/React.createElement("div", {
+      key: g,
+      className: "cw-g" + (tot && n >= tot ? " pieno" : "")
+    }, /*#__PURE__*/React.createElement("span", null, campGiorno(g)), /*#__PURE__*/React.createElement("b", null, n, tot ? `/${tot}` : ""), /*#__PURE__*/React.createElement("i", null, /*#__PURE__*/React.createElement("em", {
+      style: {
+        width: (tot ? Math.min(100, n / tot * 100) : 0) + "%"
+      }
+    })));
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "hn-mini",
+    style: {
+      whiteSpace: "normal",
+      margin: "4px 0 12px"
+    }
+  }, k.confermati, " iscritti", k.attesa ? ` · ${k.attesa} in attesa` : "", " \xB7 incassati ", campEuro(k.incassato)), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
-      gap: 8,
-      alignItems: "center",
+      gap: 8
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "hn-gold",
+    style: {
+      flex: 1
+    },
+    onClick: () => apri(c.id)
+  }, "Apri"), /*#__PURE__*/React.createElement("button", {
+    className: "hn-ghost",
+    onClick: () => duplica(c)
+  }, "\uD83D\uDCCB Duplica")));
+}
+function CampModulo({
+  iniziale,
+  onSalva,
+  onAnnulla
+}) {
+  const [f, setF] = useState(() => ({
+    titolo: "",
+    luogo: "",
+    oraInizio: "14:30",
+    oraFine: "16:30",
+    posti: "8",
+    prezzoGiorno: "",
+    prezzoTutti: "",
+    staff: "",
+    note: "",
+    giorni: [],
+    ...(iniziale || {})
+  }));
+  const [nuovoG, setNuovoG] = useState("");
+  const [dal, setDal] = useState("");
+  const [al, setAl] = useState("");
+  const [noDom, setNoDom] = useState(true);
+  const set = k => e => setF(x => ({
+    ...x,
+    [k]: e.target.value
+  }));
+  const aggiungiG = g => g && setF(x => ({
+    ...x,
+    giorni: [...new Set([...(x.giorni || []), g])].sort()
+  }));
+  const aggiungiPeriodo = () => {
+    if (!dal || !al || al < dal) return;
+    const out = [];
+    let d = campD(dal);
+    const fine = campD(al);
+    while (d <= fine && out.length < 120) {
+      if (!(noDom && d.getDay() === 0)) out.push(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`);
+      d = new Date(d.getTime() + 86400000);
+    }
+    setF(x => ({
+      ...x,
+      giorni: [...new Set([...(x.giorni || []), ...out])].sort()
+    }));
+    setDal("");
+    setAl("");
+  };
+  const ok = f.titolo.trim() && (f.giorni || []).length;
+  return /*#__PURE__*/React.createElement("div", {
+    className: "hn-card no-print",
+    style: {
+      margin: "8px 0 18px"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "hn-ch"
+  }, hnBub(HN_VERDE, "🏕️"), /*#__PURE__*/React.createElement("h3", null, iniziale ? "Modifica il Camp" : "Nuovo Camp")), /*#__PURE__*/React.createElement("div", {
+    className: "camp-form"
+  }, /*#__PURE__*/React.createElement("label", {
+    className: "c2"
+  }, "Nome", /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    value: f.titolo,
+    onChange: set("titolo"),
+    placeholder: "Es. Natale in porta 2026"
+  })), /*#__PURE__*/React.createElement("label", {
+    className: "c2"
+  }, "Luogo", /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    value: f.luogo,
+    onChange: set("luogo"),
+    placeholder: "Es. campo di casa"
+  })), /*#__PURE__*/React.createElement("label", null, "Dalle", /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    type: "time",
+    value: f.oraInizio,
+    onChange: set("oraInizio")
+  })), /*#__PURE__*/React.createElement("label", null, "Alle", /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    type: "time",
+    value: f.oraFine,
+    onChange: set("oraFine")
+  })), /*#__PURE__*/React.createElement("label", null, "Posti per giorno", /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    type: "number",
+    min: "1",
+    inputMode: "numeric",
+    value: f.posti,
+    onChange: set("posti")
+  })), /*#__PURE__*/React.createElement("label", null, "Prezzo 1 giorno (\u20AC)", /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    type: "number",
+    min: "0",
+    inputMode: "decimal",
+    value: f.prezzoGiorno,
+    onChange: set("prezzoGiorno")
+  })), /*#__PURE__*/React.createElement("label", {
+    className: "c2"
+  }, "Prezzo tutti i giorni (\u20AC) ", /*#__PURE__*/React.createElement("span", {
+    className: "hn-mini"
+  }, "facoltativo, se fai lo sconto"), /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    type: "number",
+    min: "0",
+    inputMode: "decimal",
+    value: f.prezzoTutti,
+    onChange: set("prezzoTutti")
+  })), /*#__PURE__*/React.createElement("label", {
+    className: "c2"
+  }, "Chi allena", /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    value: f.staff,
+    onChange: set("staff"),
+    placeholder: "Es. Matteo + collega ospite"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "c4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "hn-lbl",
+    style: {
+      marginBottom: 6
+    }
+  }, "Giorni del Camp"), /*#__PURE__*/React.createElement("div", {
+    className: "pkt-chips",
+    style: {
+      marginBottom: 8
+    }
+  }, (f.giorni || []).map(g => /*#__PURE__*/React.createElement("span", {
+    key: g,
+    className: "pkt-chip go"
+  }, campGiorno(g, true), " ", /*#__PURE__*/React.createElement("button", {
+    className: "camp-x",
+    onClick: () => setF(x => ({
+      ...x,
+      giorni: x.giorni.filter(y => y !== g)
+    })),
+    "aria-label": "Togli giorno"
+  }, "\u2715"))), !(f.giorni || []).length && /*#__PURE__*/React.createElement("span", {
+    className: "hn-mini"
+  }, "Nessun giorno ancora.")), /*#__PURE__*/React.createElement("div", {
+    className: "camp-riga"
+  }, /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    type: "date",
+    value: nuovoG,
+    onChange: e => setNuovoG(e.target.value)
+  }), /*#__PURE__*/React.createElement("button", {
+    className: "hn-ghost",
+    onClick: () => {
+      aggiungiG(nuovoG);
+      setNuovoG("");
+    },
+    disabled: !nuovoG
+  }, "+ Aggiungi giorno")), /*#__PURE__*/React.createElement("div", {
+    className: "camp-riga",
+    style: {
       marginTop: 8
     }
-  }, /*#__PURE__*/React.createElement("label", {
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "hn-mini"
+  }, "oppure un periodo: dal"), /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    type: "date",
+    value: dal,
+    onChange: e => setDal(e.target.value)
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "hn-mini"
+  }, "al"), /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    type: "date",
+    value: al,
+    onChange: e => setAl(e.target.value)
+  }), /*#__PURE__*/React.createElement("label", {
+    className: "hn-mini",
     style: {
       display: "flex",
-      gap: 6,
-      alignItems: "center",
-      fontSize: 13,
-      color: textSecondary,
-      cursor: "pointer"
+      gap: 4,
+      alignItems: "center"
     }
   }, /*#__PURE__*/React.createElement("input", {
     type: "checkbox",
-    checked: imp,
-    onChange: e => setImp(e.target.checked)
-  }), " \uD83D\uDCCC importante"), /*#__PURE__*/React.createElement("button", {
-    className: "hn-gold",
-    style: {
-      marginLeft: "auto",
-      padding: "8px 16px",
-      fontSize: 13.5
-    },
-    disabled: !nuova.trim(),
-    onClick: salvaNuova
-  }, "Salva"))), note.length === 0 && !scrivi && /*#__PURE__*/React.createElement("p", {
-    className: "hn-vuoto"
-  }, "Nessuna nota. Tocca \"+ nuova\" per scriverne una."), note.slice(0, 5).map(n => /*#__PURE__*/React.createElement("div", {
-    key: n.id,
-    className: "hn-nota" + (n.importante ? " imp" : "")
-  }, /*#__PURE__*/React.createElement("button", {
-    title: n.importante ? "Togli da importanti" : "Segna importante",
-    onClick: () => fissa(n),
-    className: "hn-pin",
-    style: {
-      opacity: n.importante ? 1 : 0.35
-    }
-  }, "\uD83D\uDCCC"), /*#__PURE__*/React.createElement("span", {
-    style: {
-      flex: 1,
-      minWidth: 0,
-      whiteSpace: "pre-wrap"
-    }
-  }, n.testo), togliere === n.id ? /*#__PURE__*/React.createElement("span", {
+    checked: noDom,
+    onChange: e => setNoDom(e.target.checked)
+  }), "senza domeniche"), /*#__PURE__*/React.createElement("button", {
+    className: "hn-ghost",
+    onClick: aggiungiPeriodo,
+    disabled: !dal || !al
+  }, "+ Aggiungi periodo"))), /*#__PURE__*/React.createElement("label", {
+    className: "c4"
+  }, "Note / programma", /*#__PURE__*/React.createElement("textarea", {
+    className: "hn-input",
+    rows: 2,
+    value: f.note,
+    onChange: set("note"),
+    placeholder: "Cosa portare, programma, merenda\u2026"
+  }))), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
-      gap: 6
-    }
-  }, /*#__PURE__*/React.createElement("button", {
-    className: "hn-x ok",
-    onClick: () => {
-      rimuoviNota(n.id);
-      setTogliere(null);
-    }
-  }, "Fatta \u2713"), /*#__PURE__*/React.createElement("button", {
-    className: "hn-x",
-    onClick: () => setTogliere(null)
-  }, "No")) : /*#__PURE__*/React.createElement("button", {
-    className: "hn-x",
-    title: "Nota fatta: toglila",
-    onClick: () => setTogliere(n.id)
-  }, "\u2713"))), note.length > 5 && /*#__PURE__*/React.createElement("button", {
-    className: "hn-lnk",
-    style: {
-      marginTop: 4
-    },
-    onClick: () => setView({
-      page: "note"
-    })
-  }, "tutte le note (", note.length, ") \u203A")), /*#__PURE__*/React.createElement("div", {
-    className: "hn-card hn-c4"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "hn-ch"
-  }, hnBub(HN_BLU, "📅"), /*#__PURE__*/React.createElement("h3", {
-    style: {
-      textTransform: "capitalize"
-    }
-  }, HN_MESI[mm - 1], " ", anno !== adesso.getFullYear() ? anno : ""), /*#__PURE__*/React.createElement("span", {
-    style: {
-      marginLeft: "auto",
-      display: "flex",
-      gap: 4
-    }
-  }, /*#__PURE__*/React.createElement("button", {
-    className: "hn-nav",
-    onClick: () => spostaMese(-1),
-    "aria-label": "Mese precedente"
-  }, "\u2039"), /*#__PURE__*/React.createElement("button", {
-    className: "hn-nav",
-    onClick: () => {
-      setMese(oggi.slice(0, 7));
-      setGiorno(oggi);
-    },
-    "aria-label": "Oggi"
-  }, "\u2022"), /*#__PURE__*/React.createElement("button", {
-    className: "hn-nav",
-    onClick: () => spostaMese(1),
-    "aria-label": "Mese successivo"
-  }, "\u203A"))), /*#__PURE__*/React.createElement("div", {
-    className: "hn-mc"
-  }, ["L", "M", "M", "G", "V", "S", "D"].map((g, i) => /*#__PURE__*/React.createElement("div", {
-    key: i,
-    className: "hn-mh"
-  }, g)), Array.from({
-    length: vuoti
-  }).map((_, i) => /*#__PURE__*/React.createElement("div", {
-    key: "v" + i
-  })), Array.from({
-    length: nGiorni
-  }).map((_, i) => {
-    const iso = `${mese}-${String(i + 1).padStart(2, "0")}`;
-    const lista = perGiorno[iso] || [];
-    const tipi = lista.slice(0, 5).map(hnTipo);
-    return /*#__PURE__*/React.createElement("button", {
-      key: iso,
-      className: "hn-md" + (iso < oggi ? " pas" : "") + (iso === oggi ? " today" : "") + (iso === giorno ? " on" : ""),
-      onClick: () => {
-        setGiorno(iso);
-        setAggiungi(false);
-        setMsgAgg("");
-      },
-      "aria-label": `${i + 1} ${HN_MESI[mm - 1]}: ${lista.length} appuntamenti`
-    }, i + 1, /*#__PURE__*/React.createElement("i", null, tipi.map((t, k) => /*#__PURE__*/React.createElement("b", {
-      key: k,
-      style: {
-        background: HN_COL[t]
-      }
-    }))));
-  })), /*#__PURE__*/React.createElement("div", {
-    className: "hn-leg"
-  }, /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("i", {
-    style: {
-      background: HN_COL.pacchetto
-    }
-  }), "pacchetti"), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("i", {
-    style: {
-      background: HN_COL.singola
-    }
-  }), "singole"), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("i", {
-    style: {
-      background: HN_COL.evento
-    }
-  }), "eventi")), statoMac && /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      gap: 6,
-      flexWrap: "wrap",
-      justifyContent: "center",
-      margin: "0 0 10px"
-    }
-  }, daMettereMac > 0 && /*#__PURE__*/React.createElement("button", {
-    className: "hn-chip hn-wa",
-    style: {
-      cursor: "pointer"
-    },
-    onClick: () => setMac(true)
-  }, "\u26A0\uFE0F ", daMettereMac, " da mettere nel Calendario"), /*#__PURE__*/React.createElement("button", {
-    className: "hn-chip",
-    style: {
-      cursor: "pointer",
-      background: "none",
-      color: "#ab9f88",
-      borderColor: "rgba(233,209,159,.18)"
-    },
-    onClick: () => setMac(x => !x)
-  }, mac ? "Chiudi" : "📲 Calendario Mac")), /*#__PURE__*/React.createElement("div", {
-    className: "hn-giorno"
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      alignItems: "center",
       gap: 8,
-      marginBottom: 4
+      justifyContent: "flex-end",
+      marginTop: 14
     }
-  }, /*#__PURE__*/React.createElement("b", {
-    style: {
-      fontSize: 14,
-      textTransform: "capitalize"
-    }
-  }, giorno === oggi ? "Oggi" : `${HN_GG[dG.getDay()]} ${dG.getDate()}`), /*#__PURE__*/React.createElement("span", {
-    className: "hn-mini"
-  }, vociGiorno.length ? `${vociGiorno.length} ${vociGiorno.length === 1 ? "appuntamento" : "appuntamenti"}` : "libero"), aggiungiEntrata && giorno >= oggi && /*#__PURE__*/React.createElement("button", {
-    className: "hn-lnk",
-    style: {
-      color: "#2ec4b6"
-    },
-    onClick: () => {
-      setAggiungi(x => !x);
-      setMsgAgg("");
-    }
-  }, aggiungi ? "chiudi" : "+ singola")), msgAgg && /*#__PURE__*/React.createElement("p", {
-    style: {
-      margin: "4px 0",
-      fontSize: 13,
-      color: "#5fd08f",
-      fontWeight: 700
-    }
-  }, "\u2705 Aggiunta la singola di ", msgAgg, "."), aggiungi && /*#__PURE__*/React.createElement(SettAggiungi, {
-    data: giorno,
-    portieri: portieri,
-    aggiungiEntrata: aggiungiEntrata,
-    settings: settings,
-    occupate: vociGiorno.filter(v => v.tipo !== "evento" && v.ora).reduce((m, v) => ({
-      ...m,
-      [v.ora]: (m[v.ora] || 0) + 1
-    }), {}),
-    chiudi: msg => {
-      setAggiungi(false);
-      setMsgAgg(msg || "");
-    }
-  }), !aggiungi && giorno === oggi && vociGiorno.length > 0 && /*#__PURE__*/React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "hn-ghost",
+    onClick: onAnnulla
+  }, "Annulla"), /*#__PURE__*/React.createElement("button", {
+    className: "hn-gold",
+    disabled: !ok,
+    onClick: () => onSalva(f)
+  }, iniziale ? "Salva" : "Crea il Camp")), !ok && /*#__PURE__*/React.createElement("p", {
     className: "hn-mini",
     style: {
-      margin: "2px 0",
+      textAlign: "right",
+      marginTop: 6
+    }
+  }, "Servono il nome e almeno un giorno."));
+}
+function CampDettaglio({
+  c,
+  portieri,
+  modifica,
+  aggiungiEntrataConId,
+  rimuoviEntrata,
+  setView,
+  confirmAction,
+  handlePrint,
+  onModifica,
+  onDuplica,
+  onElimina
+}) {
+  const oggi = oggiISO();
+  const giorni = (c.giorni || []).slice().sort();
+  const tot = Number(c.posti) || 0;
+  const k = campConti(c);
+  const isc = c.iscritti || [];
+  const [giornoSel, setGiornoSel] = useState(() => giorni.find(g => g >= oggi) || giorni[0] || null);
+  const [aggiungi, setAggiungi] = useState(false);
+  const [nuoviPosti, setNuoviPosti] = useState("");
+  const [spesa, setSpesa] = useState({
+    descrizione: "",
+    importo: ""
+  });
+  const [pagaId, setPagaId] = useState(null);
+  const pieno = (g, escludi) => tot > 0 && isc.filter(i => i.id !== escludi && (i.giorni || []).includes(g)).length >= tot;
+  const salvaIscritti = lista => modifica({
+    iscritti: lista
+  });
+  const cambiaI = (id, patch) => salvaIscritti(isc.map(i => i.id === id ? {
+    ...i,
+    ...patch
+  } : i));
+  const togliI = i => confirmAction(`Togliere ${i.nome} dal Camp?${i.pagato ? " L'incasso già segnato viene tolto dalla Contabilità." : ""}`, () => {
+    if (i.entrataId) rimuoviEntrata(i.entrataId);
+    salvaIscritti(isc.filter(x => x.id !== i.id));
+  });
+  const segnaPagato = (i, metodo) => {
+    const p = i.portiereId != null ? (portieri || []).find(x => String(x.id) === String(i.portiereId)) : null;
+    const entrataId = aggiungiEntrataConId({
+      portiereId: p ? p.id : null,
+      senzaPortiere: !p,
+      importo: campQuota(c, i),
+      data: oggi,
+      pagato: true,
+      metodoPagamento: metodo,
+      fonte: "Camp",
+      campId: c.id,
+      note: `${c.titolo} · ${i.nome}`
+    });
+    cambiaI(i.id, {
+      pagato: true,
+      metodo,
+      dataPagamento: oggi,
+      entrataId
+    });
+    setPagaId(null);
+  };
+  const annullaPagato = i => {
+    if (i.entrataId) rimuoviEntrata(i.entrataId);
+    cambiaI(i.id, {
+      pagato: false,
+      metodo: null,
+      dataPagamento: null,
+      entrataId: null
+    });
+  };
+  const togglaGiorno = (i, g) => {
+    const dentro = (i.giorni || []).includes(g),
+      attesa = (i.attesaGiorni || []).includes(g);
+    if (dentro || attesa) cambiaI(i.id, {
+      giorni: (i.giorni || []).filter(x => x !== g),
+      attesaGiorni: (i.attesaGiorni || []).filter(x => x !== g),
+      presenze: (i.presenze || []).filter(x => x !== g)
+    });else if (pieno(g, i.id)) cambiaI(i.id, {
+      attesaGiorni: [...(i.attesaGiorni || []), g].sort()
+    });else cambiaI(i.id, {
+      giorni: [...(i.giorni || []), g].sort()
+    });
+  };
+  const conferma = (i, g) => !pieno(g, i.id) && cambiaI(i.id, {
+    giorni: [...new Set([...(i.giorni || []), g])].sort(),
+    attesaGiorni: (i.attesaGiorni || []).filter(x => x !== g)
+  });
+  const presenza = (i, g) => cambiaI(i.id, {
+    presenze: (i.presenze || []).includes(g) ? i.presenze.filter(x => x !== g) : [...(i.presenze || []), g]
+  });
+  const aggiungiSpesa = () => {
+    const imp = Number(String(spesa.importo).replace(",", "."));
+    if (!spesa.descrizione.trim() || !(imp > 0)) return;
+    const lista = [...(c.spese || []), {
+      id: generaId(),
+      descrizione: spesa.descrizione.trim(),
+      importo: imp
+    }];
+    modifica({
+      spese: lista,
+      speseReale: String(lista.reduce((s, x) => s + x.importo, 0))
+    });
+    setSpesa({
+      descrizione: "",
+      importo: ""
+    });
+  };
+  const togliSpesa = id => {
+    const lista = (c.spese || []).filter(x => x.id !== id);
+    modifica({
+      spese: lista,
+      speseReale: lista.length ? String(lista.reduce((s, x) => s + x.importo, 0)) : ""
+    });
+  };
+  const inAttesa = isc.filter(i => (i.attesaGiorni || []).length);
+  const msgPosto = (i, g) => `Ciao! Si è liberato un posto per il ${c.titolo} di ${campGiorno(g, true)}${c.oraInizio ? ` (${c.oraInizio}–${c.oraFine})` : ""}. Lo confermiamo per ${String(i.nome).split(/\s+/).slice(-1)[0]}? 🧤`;
+  const ordinati = isc.slice().sort((a, b) => String(a.nome).localeCompare(String(b.nome)));
+  const delGiorno = giornoSel ? ordinati.filter(i => (i.giorni || []).includes(giornoSel)) : [];
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "hn-card pkt-hero no-print",
+    style: {
+      marginBottom: 16
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "pkt-av",
+    style: {
+      fontSize: 34
+    }
+  }, "\uD83C\uDFD5\uFE0F"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1,
+      minWidth: 0
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "hn-lbl"
+  }, "Camp \xB7 numero chiuso"), /*#__PURE__*/React.createElement("div", {
+    className: "pkt-nome",
+    style: {
+      cursor: "default",
       whiteSpace: "normal"
     }
-  }, "Le sedute di oggi sono nel riquadro \"Oggi\". Tocca un altro giorno per vederlo qui."), !aggiungi && giorno !== oggi && vociGiorno.slice(0, 6).map(riga), !aggiungi && giorno !== oggi && vociGiorno.length > 6 && /*#__PURE__*/React.createElement("button", {
-    className: "hn-lnk",
+  }, c.titolo), /*#__PURE__*/React.createElement("div", {
+    className: "hn-sub",
+    style: {
+      marginBottom: 10
+    }
+  }, campPeriodo(c), c.oraInizio ? ` · ${c.oraInizio}–${c.oraFine || ""}` : "", c.luogo ? ` · ${c.luogo}` : ""), /*#__PURE__*/React.createElement("div", {
+    className: "pkt-chips"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "pkt-chip go"
+  }, "\uD83D\uDC65 ", tot || "?", " posti al giorno"), Number(c.prezzoGiorno) > 0 && /*#__PURE__*/React.createElement("span", {
+    className: "pkt-chip go"
+  }, campEuro(c.prezzoGiorno), " al giorno"), Number(c.prezzoTutti) > 0 && /*#__PURE__*/React.createElement("span", {
+    className: "pkt-chip ok"
+  }, campEuro(c.prezzoTutti), " tutti i giorni"), c.staff && /*#__PURE__*/React.createElement("span", {
+    className: "pkt-chip"
+  }, "\uD83E\uDDE4 ", c.staff))), /*#__PURE__*/React.createElement("div", {
+    className: "camp-az"
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "hn-ghost",
     onClick: () => setView({
-      page: "calendario"
+      page: "camp"
     })
-  }, "altri ", vociGiorno.length - 6, " nel calendario \u203A"))), /*#__PURE__*/React.createElement("div", {
+  }, "\u2190 Tutti i Camp"), /*#__PURE__*/React.createElement("button", {
+    className: "hn-ghost",
+    onClick: onModifica
+  }, "\u270E Modifica"), /*#__PURE__*/React.createElement("button", {
+    className: "hn-ghost",
+    onClick: handlePrint
+  }, "\uD83D\uDDA8\uFE0F Stampa elenco"), /*#__PURE__*/React.createElement("button", {
+    className: "hn-ghost",
+    onClick: onDuplica
+  }, "\uD83D\uDCCB Duplica"), /*#__PURE__*/React.createElement("button", {
+    className: "hn-ghost",
+    style: {
+      color: "#f19a7b"
+    },
+    onClick: onElimina
+  }, "\uD83D\uDDD1\uFE0F Elimina"))), /*#__PURE__*/React.createElement("div", {
+    className: "hn-lay no-print"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "hn-card hn-c12"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "hn-ch"
+  }, hnBub(HN_BLU, "📅"), /*#__PURE__*/React.createElement("h3", null, "I giorni"), /*#__PURE__*/React.createElement("span", {
+    className: "hn-mini",
+    style: {
+      marginLeft: "auto"
+    }
+  }, "tocca un giorno per le presenze")), /*#__PURE__*/React.createElement("div", {
+    className: "camp-giorni"
+  }, giorni.map(g => {
+    const pg = k.perGiorno[g] || {},
+      n = pg.iscritti || 0,
+      pien = tot && n >= tot;
+    return /*#__PURE__*/React.createElement("button", {
+      key: g,
+      className: "camp-g" + (g === giornoSel ? " on" : "") + (pien ? " pieno" : "") + (g === oggi ? " oggi" : ""),
+      onClick: () => setGiornoSel(g)
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "n"
+    }, campGiorno(g, true)), /*#__PURE__*/React.createElement("b", null, n, /*#__PURE__*/React.createElement("small", null, "/", tot || "?")), /*#__PURE__*/React.createElement("i", null, /*#__PURE__*/React.createElement("em", {
+      style: {
+        width: (tot ? Math.min(100, n / tot * 100) : 0) + "%"
+      }
+    })), /*#__PURE__*/React.createElement("span", {
+      className: "s"
+    }, pien ? "pieno" : `${Math.max(0, tot - n)} ${tot - n === 1 ? "libero" : "liberi"}`, pg.attesa ? ` · ${pg.attesa} in attesa` : "", g <= oggi && n ? ` · ${pg.presenti} presenti` : ""));
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "camp-riga",
+    style: {
+      marginTop: 12
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "hn-mini"
+  }, "Arriva un aiuto? Apri nuovi posti:"), /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    style: {
+      width: 90
+    },
+    type: "number",
+    min: tot || 1,
+    inputMode: "numeric",
+    value: nuoviPosti,
+    placeholder: String(tot || ""),
+    onChange: e => setNuoviPosti(e.target.value)
+  }), /*#__PURE__*/React.createElement("button", {
+    className: "hn-ghost",
+    disabled: !(Number(nuoviPosti) > 0) || Number(nuoviPosti) === tot,
+    onClick: () => {
+      modifica({
+        posti: String(Number(nuoviPosti))
+      });
+      setNuoviPosti("");
+    }
+  }, "Salva posti"), inAttesa.length > 0 && /*#__PURE__*/React.createElement("span", {
+    className: "pkt-chip wa"
+  }, inAttesa.length, " in lista d'attesa: guarda sotto"))), giornoSel && /*#__PURE__*/React.createElement("div", {
     className: "hn-card hn-c6"
   }, /*#__PURE__*/React.createElement("div", {
     className: "hn-ch"
-  }, hnBub("linear-gradient(135deg,#5fd08f,#1f9d55)", "€"), /*#__PURE__*/React.createElement("h3", null, "Incassi di oggi"), /*#__PURE__*/React.createElement("button", {
-    className: "hn-lnk",
-    onClick: () => setView({
-      page: "recap-giorno"
-    })
-  }, "recap \u203A")), /*#__PURE__*/React.createElement("div", {
-    className: "hn-tot"
-  }, /*#__PURE__*/React.createElement("b", {
+  }, hnBub(HN_VERDE, "✓"), /*#__PURE__*/React.createElement("h3", null, "Presenze \xB7 ", campGiorno(giornoSel, true)), /*#__PURE__*/React.createElement("span", {
+    className: "hn-mini",
+    style: {
+      marginLeft: "auto"
+    }
+  }, (k.perGiorno[giornoSel] || {}).presenti || 0, "/", delGiorno.length)), delGiorno.map(i => {
+    const si = (i.presenze || []).includes(giornoSel);
+    return /*#__PURE__*/React.createElement("div", {
+      key: i.id,
+      className: "hn-r"
+    }, /*#__PURE__*/React.createElement("button", {
+      className: "camp-pres" + (si ? " si" : ""),
+      onClick: () => presenza(i, giornoSel),
+      "aria-pressed": si
+    }, si ? "✓" : ""), /*#__PURE__*/React.createElement("span", {
+      className: "hn-nome",
+      style: {
+        fontWeight: 700
+      }
+    }, i.nome), !i.pagato && /*#__PURE__*/React.createElement("span", {
+      className: "pkt-chip wa",
+      style: {
+        marginLeft: "auto"
+      }
+    }, "da pagare"));
+  }), !delGiorno.length && /*#__PURE__*/React.createElement("p", {
+    className: "hn-vuoto"
+  }, "Nessun iscritto in questo giorno.")), /*#__PURE__*/React.createElement("div", {
+    className: "hn-card " + (giornoSel ? "hn-c6" : "hn-c12")
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "hn-ch"
+  }, hnBub(HN_ORO, "€"), /*#__PURE__*/React.createElement("h3", null, "Conti del Camp")), /*#__PURE__*/React.createElement("div", {
+    className: "pkt-cnt"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("b", {
     style: {
       color: "#5fd08f"
     }
-  }, hnEuro(N.oggi && N.oggi.incassato || 0, nascondi)), N.oggi && N.oggi.speso > 0 && /*#__PURE__*/React.createElement("span", {
-    className: "hn-mini"
-  }, "spese ", hnEuro(N.oggi.speso, nascondi))), (N.oggiLista || []).slice(0, 6).map((t, k) => /*#__PURE__*/React.createElement("div", {
-    key: k,
-    className: "hn-r",
+  }, campEuro(k.incassato)), /*#__PURE__*/React.createElement("span", null, "incassati")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("b", {
     style: {
-      cursor: "pointer"
-    },
-    onClick: () => setView({
-      page: "recap-giorno"
-    })
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "hn-pt",
-    style: {
-      background: t.movimento === "spesa" ? "#c9522f" : "#1f9d55"
+      color: "#f0b56f"
     }
-  }), /*#__PURE__*/React.createElement("span", {
+  }, campEuro(k.daIncassare)), /*#__PURE__*/React.createElement("span", null, "da incassare")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("b", {
+    style: {
+      color: k.margine >= 0 ? undefined : "#f19a7b"
+    }
+  }, campEuro(k.margine)), /*#__PURE__*/React.createElement("span", null, "resta (\u2212 spese)"))), /*#__PURE__*/React.createElement("div", {
+    className: "hn-lbl",
+    style: {
+      margin: "6px 0 4px"
+    }
+  }, "Spese ", k.spese > 0 ? `· ${campEuro(k.spese)}` : ""), (c.spese || []).map(s => /*#__PURE__*/React.createElement("div", {
+    key: s.id,
+    className: "hn-r"
+  }, /*#__PURE__*/React.createElement("span", {
     className: "hn-nome",
     style: {
       fontWeight: 650
     }
-  }, t.causale, t.doppione ? " ⚠️" : ""), /*#__PURE__*/React.createElement("b", {
+  }, s.descrizione), /*#__PURE__*/React.createElement("b", {
+    style: {
+      marginLeft: "auto"
+    }
+  }, campEuro(s.importo)), /*#__PURE__*/React.createElement("button", {
+    className: "hn-x",
+    onClick: () => togliSpesa(s.id),
+    "aria-label": "Togli spesa"
+  }, "\u2715"))), /*#__PURE__*/React.createElement("div", {
+    className: "camp-riga",
+    style: {
+      marginTop: 8
+    }
+  }, /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    style: {
+      flex: 2,
+      minWidth: 120
+    },
+    placeholder: "Es. compenso collega",
+    value: spesa.descrizione,
+    onChange: e => setSpesa(x => ({
+      ...x,
+      descrizione: e.target.value
+    }))
+  }), /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    style: {
+      width: 90
+    },
+    placeholder: "\u20AC",
+    inputMode: "decimal",
+    value: spesa.importo,
+    onChange: e => setSpesa(x => ({
+      ...x,
+      importo: e.target.value
+    }))
+  }), /*#__PURE__*/React.createElement("button", {
+    className: "hn-ghost",
+    onClick: aggiungiSpesa
+  }, "+ Spesa")), /*#__PURE__*/React.createElement("p", {
+    className: "hn-mini",
+    style: {
+      whiteSpace: "normal",
+      marginTop: 8
+    }
+  }, "Gli incassi vanno in Contabilit\xE0 come \"Camp\", le spese tra le spese degli eventi.")), /*#__PURE__*/React.createElement("div", {
+    className: "hn-card hn-c12"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "hn-ch"
+  }, hnBub(HN_ORO, "👥"), /*#__PURE__*/React.createElement("h3", null, "Iscritti \xB7 ", k.confermati), /*#__PURE__*/React.createElement("button", {
+    className: "hn-gold",
     style: {
       marginLeft: "auto",
-      color: t.movimento === "spesa" ? "#f19a7b" : undefined
-    }
-  }, t.movimento === "spesa" ? "−" : "+", hnEuro(t.importo, nascondi)))), (N.oggiLista || []).length > 6 && /*#__PURE__*/React.createElement("button", {
-    className: "hn-lnk",
-    style: {
-      marginTop: 6
+      padding: "8px 14px",
+      fontSize: 13.5
     },
-    onClick: () => setView({
-      page: "recap-giorno"
-    })
-  }, "altri ", (N.oggiLista || []).length - 6, " \u203A"), !(N.oggiLista || []).length && /*#__PURE__*/React.createElement("p", {
-    className: "hn-vuoto"
-  }, "Nessun incasso registrato oggi.")), /*#__PURE__*/React.createElement("div", {
-    className: "hn-card hn-c6"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "hn-ch"
-  }, hnBub("linear-gradient(135deg,#8cc4ef,#4a9eea)", "💰"), /*#__PURE__*/React.createElement("h3", null, "Incassi in arrivo"), /*#__PURE__*/React.createElement("button", {
-    className: "hn-lnk",
-    onClick: () => setView({
-      page: "prossimi-incassi"
-    })
-  }, "tutti \u203A")), /*#__PURE__*/React.createElement("div", {
-    className: "hn-tot"
-  }, /*#__PURE__*/React.createElement("b", {
-    style: {
-      color: "#8cc4ef"
-    }
-  }, hnEuro(N.daIncassare || 0, nascondi)), /*#__PURE__*/React.createElement("span", {
-    className: "hn-mini"
-  }, (N.prossimiLista || []).length, " da incassare")), (N.prossimiLista || []).slice(0, 6).map(v => /*#__PURE__*/React.createElement("div", {
-    key: v.tipo + v.id,
-    className: "hn-r",
-    style: {
-      cursor: "pointer"
-    },
-    onClick: () => setView(v.tipo === "pacchetto" ? {
-      page: "pacchetto-dettaglio",
-      id: v.id
-    } : {
-      page: "prossimi-incassi"
-    })
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "hn-mini",
-    style: {
-      width: 44
-    }
-  }, v.data ? `${v.data.slice(8, 10)}/${v.data.slice(5, 7)}` : "--/--"), /*#__PURE__*/React.createElement("span", {
-    style: {
-      minWidth: 0,
-      flex: 1,
-      overflow: "hidden"
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "hn-nome",
-    style: {
-      display: "block"
-    }
-  }, v.nome), /*#__PURE__*/React.createElement("span", {
-    className: "hn-mini",
-    style: {
-      display: "block",
-      overflow: "hidden",
-      textOverflow: "ellipsis"
-    }
-  }, v.dettaglio)), /*#__PURE__*/React.createElement("b", {
-    style: {
-      marginLeft: "auto"
-    }
-  }, hnEuro(v.importo, nascondi)))), (N.prossimiLista || []).length > 6 && /*#__PURE__*/React.createElement("button", {
-    className: "hn-lnk",
-    style: {
-      marginTop: 6
-    },
-    onClick: () => setView({
-      page: "prossimi-incassi"
-    })
-  }, "altri ", (N.prossimiLista || []).length - 6, " \u203A"), !(N.prossimiLista || []).length && /*#__PURE__*/React.createElement("p", {
-    className: "hn-vuoto"
-  }, "Niente in arrivo.")), mac && /*#__PURE__*/React.createElement("div", {
-    className: "hn-card hn-c12 mb-cal-mac-home"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "hn-ch"
-  }, hnBub(HN_BLU, "📲"), /*#__PURE__*/React.createElement("h3", null, "Calendario del Mac e stampa"), /*#__PURE__*/React.createElement("button", {
-    className: "hn-lnk",
-    onClick: () => setMac(false)
-  }, "chiudi \u2715")), /*#__PURE__*/React.createElement(SettimanaPannello, {
-    compatto: true,
-    settIniziale: settMac,
-    voci: tutteVoci,
-    oggi: oggi,
+    onClick: () => setAggiungi(x => !x)
+  }, aggiungi ? "Chiudi" : "+ Iscrivi")), aggiungi && /*#__PURE__*/React.createElement(CampIscrivi, {
+    c: c,
     portieri: portieri,
-    aggiungiEntrata: aggiungiEntrata,
-    settings: settings,
-    updateSettings: updateSettings
-  })), sistemare.length > 0 && /*#__PURE__*/React.createElement("div", {
-    className: "hn-card hn-c12 hn-sist"
+    pieno: pieno,
+    onIscrivi: nuovo => {
+      salvaIscritti([...isc, nuovo]);
+      setAggiungi(false);
+    }
+  }), ordinati.filter(i => (i.giorni || []).length).map(i => {
+    const q = campQuota(c, i),
+      wa = campWa(i.telefono);
+    return /*#__PURE__*/React.createElement("div", {
+      key: i.id,
+      className: "camp-isc"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "camp-isc-n"
+    }, /*#__PURE__*/React.createElement("b", null, i.nome), i.portiereId == null && /*#__PURE__*/React.createElement("span", {
+      className: "hn-mini"
+    }, " \xB7 nuovo"), i.telefono && /*#__PURE__*/React.createElement("span", {
+      className: "hn-mini"
+    }, " \xB7 ", i.telefono)), /*#__PURE__*/React.createElement("div", {
+      className: "camp-isc-g"
+    }, giorni.map(g => {
+      const st = (i.giorni || []).includes(g) ? "si" : (i.attesaGiorni || []).includes(g) ? "att" : "";
+      return /*#__PURE__*/React.createElement("button", {
+        key: g,
+        className: "camp-gb " + st,
+        title: st === "att" ? "in lista d'attesa" : "",
+        onClick: () => togglaGiorno(i, g)
+      }, campGiorno(g), st === "att" ? " ⏳" : "");
+    })), /*#__PURE__*/React.createElement("div", {
+      className: "camp-isc-p"
+    }, /*#__PURE__*/React.createElement("input", {
+      className: "hn-input camp-q",
+      inputMode: "decimal",
+      value: i.quota != null && i.quota !== "" ? i.quota : "",
+      placeholder: String(q),
+      disabled: i.pagato,
+      onChange: e => cambiaI(i.id, {
+        quota: e.target.value === "" ? null : e.target.value
+      }),
+      "aria-label": "Quota"
+    }), i.pagato ? /*#__PURE__*/React.createElement("button", {
+      className: "pkt-chip ok",
+      style: {
+        cursor: "pointer"
+      },
+      onClick: () => annullaPagato(i),
+      title: "Tocca per annullare"
+    }, "\u2713 pagato ", i.metodo ? `· ${String(i.metodo).toLowerCase()}` : "") : pagaId === i.id ? /*#__PURE__*/React.createElement("span", {
+      className: "camp-metodi"
+    }, CAMP_METODI.map(m => /*#__PURE__*/React.createElement("button", {
+      key: m,
+      className: "pkt-b ok",
+      onClick: () => segnaPagato(i, m)
+    }, m)), /*#__PURE__*/React.createElement("button", {
+      className: "pkt-b",
+      onClick: () => setPagaId(null)
+    }, "\u2715")) : /*#__PURE__*/React.createElement("button", {
+      className: "pkt-b",
+      onClick: () => setPagaId(i.id)
+    }, "\uD83D\uDCB6 Pagato ", campEuro(q)), wa && /*#__PURE__*/React.createElement("a", {
+      className: "pkt-b",
+      href: wa,
+      target: "_blank",
+      rel: "noopener noreferrer"
+    }, "\uD83D\uDCAC"), /*#__PURE__*/React.createElement("button", {
+      className: "hn-x",
+      onClick: () => togliI(i),
+      "aria-label": "Togli iscritto"
+    }, "\u2715")));
+  }), !k.confermati && !aggiungi && /*#__PURE__*/React.createElement("p", {
+    className: "hn-vuoto"
+  }, "Nessun iscritto. Tocca \"+ Iscrivi\".")), inAttesa.length > 0 && /*#__PURE__*/React.createElement("div", {
+    className: "hn-card hn-c12"
   }, /*#__PURE__*/React.createElement("div", {
     className: "hn-ch"
-  }, hnBub(HN_VIOLA, "🔔"), /*#__PURE__*/React.createElement("h3", null, "Da sistemare")), /*#__PURE__*/React.createElement("div", {
-    className: "hn-sist-grid"
-  }, sistemare.map(s => /*#__PURE__*/React.createElement("div", {
-    key: s.k,
+  }, hnBub(HN_ROSSO, "⏳"), /*#__PURE__*/React.createElement("h3", null, "Lista d'attesa \xB7 ", inAttesa.length)), inAttesa.map(i => /*#__PURE__*/React.createElement("div", {
+    key: i.id,
+    className: "camp-isc"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "camp-isc-n"
+  }, /*#__PURE__*/React.createElement("b", null, i.nome), i.telefono && /*#__PURE__*/React.createElement("span", {
+    className: "hn-mini"
+  }, " \xB7 ", i.telefono)), /*#__PURE__*/React.createElement("div", {
+    className: "camp-isc-g"
+  }, (i.attesaGiorni || []).map(g => {
+    const libero = !pieno(g, i.id);
+    return /*#__PURE__*/React.createElement("span", {
+      key: g,
+      className: "camp-att"
+    }, /*#__PURE__*/React.createElement("span", null, campGiorno(g, true)), libero ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("button", {
+      className: "pkt-b ok",
+      onClick: () => conferma(i, g)
+    }, "\u2713 Conferma"), campWa(i.telefono) && /*#__PURE__*/React.createElement("a", {
+      className: "pkt-b",
+      href: campWa(i.telefono, msgPosto(i, g)),
+      target: "_blank",
+      rel: "noopener noreferrer"
+    }, "\uD83D\uDCAC Avvisa")) : /*#__PURE__*/React.createElement("span", {
+      className: "hn-mini"
+    }, "ancora pieno"));
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "camp-isc-p"
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "hn-x",
+    onClick: () => cambiaI(i.id, {
+      attesaGiorni: []
+    }),
+    "aria-label": "Togli dalla lista d'attesa"
+  }, "\u2715"))))), c.note && /*#__PURE__*/React.createElement("div", {
+    className: "hn-card hn-c12"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "hn-ch"
+  }, /*#__PURE__*/React.createElement("h3", null, "Note")), /*#__PURE__*/React.createElement("p", {
+    className: "sp-nota"
+  }, c.note))), /*#__PURE__*/React.createElement("div", {
+    className: "camp-stampa"
+  }, /*#__PURE__*/React.createElement("h2", {
+    style: {
+      margin: "0 0 4px"
+    }
+  }, c.titolo), /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: "0 0 14px"
+    }
+  }, campPeriodo(c), c.oraInizio ? ` · ${c.oraInizio}–${c.oraFine || ""}` : "", c.luogo ? ` · ${c.luogo}` : "", c.staff ? ` · ${c.staff}` : ""), giorni.map(g => {
+    const l = ordinati.filter(i => (i.giorni || []).includes(g));
+    return /*#__PURE__*/React.createElement("div", {
+      key: g,
+      style: {
+        breakInside: "avoid",
+        marginBottom: 16
+      }
+    }, /*#__PURE__*/React.createElement("h3", {
+      style: {
+        margin: "0 0 6px",
+        textTransform: "capitalize"
+      }
+    }, campGiorno(g, true), " \xB7 ", l.length, "/", tot || "?"), /*#__PURE__*/React.createElement("table", {
+      style: {
+        width: "100%",
+        borderCollapse: "collapse",
+        fontSize: 13
+      }
+    }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
+      style: {
+        textAlign: "left"
+      }
+    }, "#"), /*#__PURE__*/React.createElement("th", {
+      style: {
+        textAlign: "left"
+      }
+    }, "Nome"), /*#__PURE__*/React.createElement("th", {
+      style: {
+        textAlign: "left"
+      }
+    }, "Telefono"), /*#__PURE__*/React.createElement("th", null, "Pagato"), /*#__PURE__*/React.createElement("th", null, "Presente"))), /*#__PURE__*/React.createElement("tbody", null, l.map((i, n) => /*#__PURE__*/React.createElement("tr", {
+      key: i.id,
+      style: {
+        borderTop: "1px solid #ccc"
+      }
+    }, /*#__PURE__*/React.createElement("td", null, n + 1), /*#__PURE__*/React.createElement("td", null, i.nome), /*#__PURE__*/React.createElement("td", null, i.telefono || ""), /*#__PURE__*/React.createElement("td", {
+      style: {
+        textAlign: "center"
+      }
+    }, i.pagato ? "✓" : ""), /*#__PURE__*/React.createElement("td", {
+      style: {
+        textAlign: "center"
+      }
+    }, (i.presenze || []).includes(g) ? "✓" : "☐"))))));
+  })));
+}
+function CampIscrivi({
+  c,
+  portieri,
+  pieno,
+  onIscrivi
+}) {
+  const giorni = (c.giorni || []).slice().sort();
+  const [cerca, setCerca] = useState("");
+  const [scelto, setScelto] = useState(null);
+  const [nuovo, setNuovo] = useState(false);
+  const [nome, setNome] = useState("");
+  const [tel, setTel] = useState("");
+  const [sel, setSel] = useState(() => giorni.filter(g => g >= oggiISO()).length ? giorni.filter(g => g >= oggiISO()) : giorni);
+  const gia = new Set((c.iscritti || []).map(i => String(i.portiereId)));
+  const lista = (portieri || []).filter(p => !gia.has(String(p.id)) && (!cerca.trim() || String(p.nome).toLowerCase().includes(cerca.trim().toLowerCase()))).sort((a, b) => String(a.nome).localeCompare(String(b.nome))).slice(0, 8);
+  const pronto = (scelto || nuovo && nome.trim()) && sel.length;
+  const conferma = () => {
+    const p = scelto;
+    const conferm = sel.filter(g => !pieno(g)),
+      attesa = sel.filter(g => pieno(g));
+    onIscrivi({
+      id: generaId(),
+      portiereId: p ? p.id : null,
+      nome: p ? p.nome : nome.trim(),
+      telefono: p ? p.telefono || "" : tel.trim(),
+      giorni: conferm,
+      attesaGiorni: attesa,
+      presenze: [],
+      quota: null,
+      pagato: false,
+      iscrittoIl: oggiISO()
+    });
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    className: "camp-iscrivi"
+  }, !scelto && !nuovo && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    value: cerca,
+    onChange: e => setCerca(e.target.value),
+    placeholder: "Cerca un tuo portiere\u2026",
+    autoFocus: true
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "camp-cerca"
+  }, lista.map(p => /*#__PURE__*/React.createElement("button", {
+    key: p.id,
+    className: "pkt-b",
+    onClick: () => setScelto(p)
+  }, p.nome, p.anno ? ` · ${p.anno}` : "")), /*#__PURE__*/React.createElement("button", {
+    className: "pkt-b ok",
+    onClick: () => setNuovo(true)
+  }, "+ Ragazzo nuovo"))), scelto && /*#__PURE__*/React.createElement("div", {
     className: "hn-r",
-    onClick: s.vai || undefined,
     style: {
-      cursor: s.vai ? "pointer" : "default"
+      borderTop: 0
     }
-  }, s.bub, /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("b", null, scelto.nome), /*#__PURE__*/React.createElement("button", {
+    className: "hn-lnk",
+    onClick: () => setScelto(null)
+  }, "cambia")), nuovo && /*#__PURE__*/React.createElement("div", {
+    className: "camp-riga"
+  }, /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
     style: {
-      minWidth: 0
+      flex: 2,
+      minWidth: 140
+    },
+    value: nome,
+    onChange: e => setNome(e.target.value),
+    placeholder: "Nome e cognome",
+    autoFocus: true
+  }), /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    style: {
+      flex: 1,
+      minWidth: 120
+    },
+    value: tel,
+    onChange: e => setTel(e.target.value),
+    placeholder: "Telefono genitore",
+    inputMode: "tel"
+  }), /*#__PURE__*/React.createElement("button", {
+    className: "hn-lnk",
+    onClick: () => setNuovo(false)
+  }, "annulla")), (scelto || nuovo) && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "hn-lbl",
+    style: {
+      margin: "10px 0 6px"
     }
-  }, s.t), s.vai && /*#__PURE__*/React.createElement("span", {
+  }, "Quali giorni"), /*#__PURE__*/React.createElement("div", {
+    className: "camp-isc-g"
+  }, giorni.map(g => {
+    const on = sel.includes(g);
+    return /*#__PURE__*/React.createElement("button", {
+      key: g,
+      className: "camp-gb " + (on ? pieno(g) ? "att" : "si" : ""),
+      onClick: () => setSel(x => on ? x.filter(y => y !== g) : [...x, g].sort())
+    }, campGiorno(g), pieno(g) ? " · pieno" : "");
+  })), sel.some(g => pieno(g)) && /*#__PURE__*/React.createElement("p", {
     className: "hn-mini",
     style: {
-      marginLeft: "auto"
+      whiteSpace: "normal",
+      color: "#f0b56f"
     }
-  }, s.lnk || "apri ›")))))));
+  }, "I giorni pieni vanno in lista d'attesa."), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "flex-end",
+      marginTop: 10
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "hn-gold",
+    disabled: !pronto,
+    onClick: conferma
+  }, "Iscrivi \xB7 ", campEuro(campQuota(c, {
+    giorni: sel.filter(g => !pieno(g))
+  }))))));
 }
 function PaginaContabilita({
   spese,
@@ -30475,7 +32079,7 @@ function PaginaContabilita({
     }
   }, /*#__PURE__*/React.createElement(TopBar, {
     title: "Contabilità"
-  }), entrate.filter(e => e.portiereId === null || e.portiereId === undefined || e.portiereId === "").length > 0 && /*#__PURE__*/React.createElement("button", {
+  }), entrate.filter(e => (e.portiereId === null || e.portiereId === undefined || e.portiereId === "") && !e.senzaPortiere).length > 0 && /*#__PURE__*/React.createElement("button", {
     className: "no-print",
     onClick: () => setView({
       page: "collega-entrate"
@@ -30499,7 +32103,7 @@ function PaginaContabilita({
       color: "#f59e0b",
       fontWeight: 600
     }
-  }, "🔗 ", entrate.filter(e => e.portiereId === null || e.portiereId === undefined || e.portiereId === "").length, " entrate senza portiere collegato — sistemale per statistiche corrette"), /*#__PURE__*/React.createElement("span", {
+  }, "🔗 ", entrate.filter(e => (e.portiereId === null || e.portiereId === undefined || e.portiereId === "") && !e.senzaPortiere).length, " entrate senza portiere collegato — sistemale per statistiche corrette"), /*#__PURE__*/React.createElement("span", {
     style: {
       fontSize: 13,
       color: "#f59e0b",
