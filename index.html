@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-433a1Kl306Q+bmcRQMOPw/mmc/7U+KpSB9iztzyCZmA=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-rSu3Sy38bGEDbv/SmavKH5sFwNhJhwpstH3gyD9RyhA=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Goalkeeper Academy Gest</title>
@@ -370,6 +370,7 @@
   .pkt-az { display: flex; align-items: center; width: 100%; gap: 8px; background: none; border: 0; border-top: 1px solid rgba(233,209,159,.07); color: inherit; padding: 11px 2px; font-size: 14.5px; font-weight: 700; cursor: pointer; text-align: left; font-family: inherit; }
   .hn-ch + .pkt-az { border-top: 0; }
   .pkt-az i { margin-left: auto; font-style: normal; color: #ab9f88; font-size: 18px; }
+  .pkt-ricevute { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .pkt-sep { margin: 26px 0 0; font-size: 12px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: #ab9f88; border-top: 1px solid rgba(233,209,159,.12); padding-top: 14px; }
   @media (max-width: 760px) {
     #print-area.mb-pk-area { padding: 12px 14px 40px !important; }
@@ -394,7 +395,7 @@
   .mb-sp-testa { margin-bottom: 18px; }
   .sp-hero { display: flex; align-items: center; gap: 22px; background: linear-gradient(135deg, rgba(212,175,106,.22) 0%, rgba(142,106,46,.08) 55%, var(--surface, rgba(26,22,16,.9)) 100%); border-color: rgba(212,175,106,.34); }
   .pkt-chip.sk { color: #8cc4ef; border-color: rgba(80,150,210,.5); background: rgba(80,150,210,.1); }
-  .sp-azioni { display: grid; grid-template-columns: repeat(5, 74px); gap: 8px; flex-shrink: 0; }
+  .sp-azioni { display: grid; grid-template-columns: repeat(6, 74px); gap: 8px; flex-shrink: 0; }
   .sp-az { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 74px; border-radius: 18px; background: #211c14; border: 1px solid rgba(233,209,159,.15); color: var(--text-primary, #f7f1e4); font-size: 11.5px; font-weight: 750; cursor: pointer; text-decoration: none; font-family: inherit; padding: 0; }
   .sp-az b { font-size: 22px; line-height: 1; }
   .sp-az.wa { border-color: rgba(37,211,102,.45); color: #6fe3a0; background: rgba(37,211,102,.08); }
@@ -414,7 +415,7 @@
   .sp-barre i:last-child { opacity: 1; box-shadow: 0 0 0 1px #F3DDA4; }
   .sp-nota { margin: 0 0 8px; padding: 10px 12px; border-radius: 14px; background: #211c14; border: 1px solid rgba(233,209,159,.1); font-size: 14px; line-height: 1.45; white-space: pre-wrap; }
   #print-area.mb-sp-area > .mb-sp-head { border-radius: 22px !important; }
-  @media (max-width: 1250px) { .sp-tessere { grid-template-columns: repeat(4, minmax(0, 1fr)); } .sp-hero { flex-wrap: wrap; } .sp-azioni { width: 100%; grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (max-width: 1250px) { .sp-tessere { grid-template-columns: repeat(4, minmax(0, 1fr)); } .sp-hero { flex-wrap: wrap; } .sp-azioni { width: 100%; grid-template-columns: repeat(6, minmax(0, 1fr)); } }
   @media (max-width: 1150px) { .mb-sp-testa .hn-c4 { grid-column: span 6; } }
   @media (max-width: 760px) {
     #print-area.mb-sp-area { padding: 12px 14px 40px !important; }
@@ -422,7 +423,8 @@
     .sp-hero { gap: 14px; padding: 18px; }
     .sp-hero .pkt-av { width: 58px; height: 58px; border-radius: 18px; font-size: 22px; }
     .sp-hero .pkt-nome { font-size: 24px; white-space: normal; }
-    .sp-az { height: 62px; border-radius: 16px; font-size: 10.5px; } .sp-az b { font-size: 19px; }
+    .sp-azioni { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sp-az { height: 58px; border-radius: 16px; font-size: 11px; } .sp-az b { font-size: 19px; }
     .sp-tessere { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
     .sp-t { min-height: 88px; padding: 12px; border-radius: 16px; }
     .sp-t:first-child { grid-column: span 2; min-height: 0; flex-direction: row; align-items: center; gap: 10px; }
@@ -483,6 +485,117 @@
     .camp-giorni { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .camp-isc { grid-template-columns: 1fr; }
     .camp-isc-p { justify-content: flex-start; }
+  }
+
+  /* --- documenti (ricevuta, report) --- */
+  .doc-barra { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 24px; background: var(--bg, #0d0c0a); border-bottom: 1px solid rgba(233,209,159,.12); }
+  .doc-tit { font-size: 16px; font-weight: 850; color: var(--text-primary, #f7f1e4); }
+  .doc-scelte .camp-gb { text-transform: none; }
+  .doc-stato { text-align: center; color: #F3DDA4; font-weight: 700; margin: 10px 0 0; }
+  .doc-corpo { display: flex; gap: 20px; align-items: flex-start; justify-content: center; padding: 20px 24px 60px; }
+  .doc-pannello { width: 300px; flex-shrink: 0; position: sticky; top: 76px; background: var(--surface, #1a1610); border: 1px solid rgba(233,209,159,.14); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .doc-campo { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; font-weight: 750; color: #ab9f88; }
+  .doc-scelte { display: flex; flex-wrap: wrap; gap: 6px; }
+  .doc-vetrina { min-width: 0; }
+  .doc-scala { box-shadow: 0 24px 60px rgba(0,0,0,.5); border-radius: 6px; overflow: hidden; }
+  .doc-foglio { width: 794px; min-height: 1123px; box-sizing: border-box; padding: 56px 64px 48px; background: #fff; color: #1d1a14; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 14px; line-height: 1.5; position: relative; }
+  .doc-foglio * { color: inherit; }
+  .doc-testa { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+  .doc-testa img { width: 170px; height: auto; }
+  .doc-acad { font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  .doc-titolo { font-size: 26px; font-weight: 850; letter-spacing: -.5px; margin-top: 14px; color: #1d1a14; }
+  .doc-piccolo { font-size: 11.5px; color: #8a7d62 !important; letter-spacing: .02em; }
+  .doc-grigio { color: #7a6f5a !important; }
+  .doc-riga-oro { height: 3px; background: linear-gradient(90deg, #F3DDA4, #C9A15A 40%, #8a6a2b); border-radius: 3px; margin: 22px 0 26px; }
+  .doc-testo { font-size: 15.5px; line-height: 1.7; margin: 0 0 22px; }
+  .doc-tab { width: 100%; border-collapse: collapse; margin-bottom: 22px; }
+  .doc-tab th { text-align: left; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #8a7d62 !important; border-bottom: 1.5px solid #1d1a14; padding: 8px 4px; }
+  .doc-tab td { padding: 12px 4px; border-bottom: 1px solid #eee4cf; vertical-align: top; }
+  .doc-tab tfoot td { font-weight: 850; font-size: 16px; border-bottom: 0; border-top: 1.5px solid #1d1a14; }
+  .doc-tab tfoot .doc-residuo td { font-size: 14px; color: #b26a12 !important; border-top: 0; padding-top: 2px; }
+  .doc-info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
+  .doc-info > div { background: #faf6ec; border: 1px solid #eee4cf; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; }
+  .doc-info span { font-size: 11px; color: #8a7d62 !important; text-transform: uppercase; letter-spacing: .08em; }
+  .doc-info b { font-size: 15px; }
+  .doc-nota { background: #faf6ec; border-left: 3px solid #C9A15A; padding: 12px 16px; border-radius: 6px; margin: 0 0 22px; font-size: 14.5px; }
+  .doc-firma { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 46px; }
+  .doc-linea { border-bottom: 1px solid #1d1a14; min-height: 30px; padding: 6px 2px 4px; font-size: 15px; }
+  .doc-firma-nome { font-family: "Snell Roundhand", "Brush Script MT", "Segoe Script", cursive; font-size: 24px; }
+  .doc-piede { position: absolute; left: 64px; right: 64px; bottom: 28px; text-align: center; font-size: 10.5px; color: #9a8f78 !important; border-top: 1px solid #eee4cf; padding-top: 10px; margin: 0; }
+  .doc-atleta { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+  .doc-iniz { width: 62px; height: 62px; border-radius: 18px; display: grid; place-items: center; font-weight: 850; font-size: 22px; background: linear-gradient(135deg,#F3DDA4,#C9A15A 50%,#8a6a2b); color: #17140e !important; }
+  .doc-nome { font-size: 24px; font-weight: 850; letter-spacing: -.4px; }
+  .doc-kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px; }
+  .doc-kpi > div { border: 1px solid #eee4cf; background: #faf6ec; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; }
+  .doc-kpi b { font-size: 26px; font-weight: 850; letter-spacing: -.6px; } .doc-kpi b small { font-size: 13px; color: #8a7d62 !important; }
+  .doc-kpi span { font-size: 11.5px; color: #8a7d62 !important; }
+  .doc-h { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin: 8px 0 10px; color: #8a6a2b !important; }
+  .doc-graf { display: block; margin-bottom: 18px; }
+  .doc-aree { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; margin-bottom: 18px; }
+  .doc-area { display: grid; grid-template-columns: 110px 1fr 34px; align-items: center; gap: 10px; font-size: 13px; }
+  .doc-area i { display: block; height: 9px; border-radius: 9px; background: #f1eadb; overflow: hidden; } .doc-area em { display: block; height: 100%; border-radius: 9px; }
+  .doc-area b { text-align: right; }
+  .doc-due { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .doc-box { border: 1px solid #eee4cf; border-radius: 14px; padding: 12px 14px; font-weight: 700; }
+  .doc-box.ok { background: #f1f8f2; border-color: #cfe6d5; }
+  @media print { .doc-scala { zoom: 1 !important; box-shadow: none; } .doc-foglio { min-height: 0; } .doc-piede { position: static; margin-top: 30px; } }
+  @media (max-width: 900px) {
+    .doc-corpo { flex-direction: column; align-items: stretch; padding: 14px; }
+    .doc-pannello { position: static; width: auto; }
+    .doc-barra { padding: 10px 14px; } .doc-tit { display: none; }
+    .doc-barra .hn-gold, .doc-barra .hn-ghost { padding: 9px 12px; font-size: 13.5px; }
+  }
+  /* --- cerca tutto --- */
+  .ct-btn { display: flex; align-items: center; gap: 8px; width: 100%; margin: -6px 0 14px; padding: 9px 12px; border-radius: 12px; background: rgba(233,209,159,.06); border: 1px solid rgba(233,209,159,.16); color: #ab9f88; font-family: inherit; font-size: 13.5px; font-weight: 650; cursor: pointer; }
+  .ct-btn em { font-style: normal; flex: 1; text-align: left; }
+  .ct-btn kbd { font-family: inherit; font-size: 11px; border: 1px solid rgba(233,209,159,.25); border-radius: 6px; padding: 1px 6px; }
+  .ct-btn:hover { color: #F3DDA4; border-color: rgba(212,175,106,.45); }
+  .ct-btn.compatto { width: auto; margin: 0; padding: 0 14px; }
+  .ct-velo { position: fixed; inset: 0; z-index: 9999; background: rgba(5,4,2,.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: flex; justify-content: center; align-items: flex-start; padding: 9vh 16px 16px; }
+  .ct-box { width: 100%; max-width: 640px; background: #17130d; border: 1px solid rgba(212,175,106,.35); border-radius: 22px; box-shadow: 0 30px 80px rgba(0,0,0,.6); overflow: hidden; color: #f7f1e4; font-family: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif; }
+  .ct-campo { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid rgba(233,209,159,.12); }
+  .ct-lente { font-size: 18px; }
+  .ct-campo input { flex: 1; min-width: 0; background: none !important; border: 0 !important; box-shadow: none !important; padding: 4px 0 !important; outline: none; color: #f7f1e4; font-size: 18px !important; font-family: inherit; }
+  .ct-esc { background: none; border: 1px solid rgba(233,209,159,.2); color: #ab9f88; border-radius: 8px; font-size: 11px; padding: 3px 7px; cursor: pointer; }
+  .ct-lista { max-height: min(60vh, 520px); overflow-y: auto; padding: 6px 8px 8px; -webkit-overflow-scrolling: touch; }
+  .ct-gruppo { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #8a7d62; padding: 10px 10px 4px; }
+  .ct-r { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: none; border: 0; border-radius: 12px; padding: 9px 10px; color: inherit; font-family: inherit; cursor: pointer; }
+  .ct-r.on { background: linear-gradient(135deg, rgba(243,221,164,.18), rgba(164,124,59,.1)); }
+  .ct-ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: #221c13; font-size: 17px; flex-shrink: 0; }
+  .ct-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .ct-t b { font-size: 15px; font-weight: 750; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ct-t small { font-size: 12.5px; color: #ab9f88; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ct-freccia { color: #8a7d62; opacity: 0; } .ct-r.on .ct-freccia { opacity: 1; }
+  .ct-vuoto { color: #ab9f88; text-align: center; padding: 22px; margin: 0; }
+  .ct-piede { display: flex; justify-content: space-between; gap: 10px; padding: 9px 16px; border-top: 1px solid rgba(233,209,159,.1); font-size: 11.5px; color: #8a7d62; }
+  @media (max-width: 760px) { .ct-velo { padding-top: 12px; } .ct-piede { display: none; } .ct-lista { max-height: 70vh; } }
+
+  /* --- pagine di servizio nello stile a riquadri --- */
+  .mb-exportbar { justify-content: flex-end; flex-wrap: wrap; gap: 8px !important; margin-bottom: 14px !important; }
+  .mb-exportbar > button { flex: 0 0 auto !important; padding: 8px 14px !important; border-radius: 999px !important; font-size: 13px !important; font-weight: 750 !important; white-space: nowrap; }
+  @media screen {
+    html[data-pagina="contabilita"] #root [style*="backdrop-filter"], html[data-pagina="eventi"] #root [style*="backdrop-filter"], html[data-pagina="insoluti"] #root [style*="backdrop-filter"], html[data-pagina="certificati"] #root [style*="backdrop-filter"], html[data-pagina="pacchetti"] #root [style*="backdrop-filter"], html[data-pagina="prossimi-incassi"] #root [style*="backdrop-filter"], html[data-pagina="recap-giorno"] #root [style*="backdrop-filter"], html[data-pagina="spese"] #root [style*="backdrop-filter"], html[data-pagina="guanti"] #root [style*="backdrop-filter"], html[data-pagina="note"] #root [style*="backdrop-filter"], html[data-pagina="appuntamenti-pacchetti"] #root [style*="backdrop-filter"], html[data-pagina="calendario"] #root [style*="backdrop-filter"], html[data-pagina="sponsor"] #root [style*="backdrop-filter"], html[data-pagina="documenti"] #root [style*="backdrop-filter"] { border-radius: 20px !important; box-shadow: 0 14px 34px rgba(0,0,0,.28), 0 1px 0 rgba(233,209,159,.05) inset !important; }
+    html[data-pagina="contabilita"] #root button[style*="border-radius: 10px"], html[data-pagina="contabilita"] #root button[style*="border-radius: 8px"], html[data-pagina="eventi"] #root button[style*="border-radius: 10px"], html[data-pagina="eventi"] #root button[style*="border-radius: 8px"], html[data-pagina="insoluti"] #root button[style*="border-radius: 10px"], html[data-pagina="insoluti"] #root button[style*="border-radius: 8px"], html[data-pagina="certificati"] #root button[style*="border-radius: 10px"], html[data-pagina="certificati"] #root button[style*="border-radius: 8px"], html[data-pagina="pacchetti"] #root button[style*="border-radius: 10px"], html[data-pagina="pacchetti"] #root button[style*="border-radius: 8px"], html[data-pagina="prossimi-incassi"] #root button[style*="border-radius: 10px"], html[data-pagina="prossimi-incassi"] #root button[style*="border-radius: 8px"], html[data-pagina="recap-giorno"] #root button[style*="border-radius: 10px"], html[data-pagina="recap-giorno"] #root button[style*="border-radius: 8px"], html[data-pagina="spese"] #root button[style*="border-radius: 10px"], html[data-pagina="spese"] #root button[style*="border-radius: 8px"], html[data-pagina="guanti"] #root button[style*="border-radius: 10px"], html[data-pagina="guanti"] #root button[style*="border-radius: 8px"], html[data-pagina="note"] #root button[style*="border-radius: 10px"], html[data-pagina="note"] #root button[style*="border-radius: 8px"], html[data-pagina="appuntamenti-pacchetti"] #root button[style*="border-radius: 10px"], html[data-pagina="appuntamenti-pacchetti"] #root button[style*="border-radius: 8px"], html[data-pagina="calendario"] #root button[style*="border-radius: 10px"], html[data-pagina="calendario"] #root button[style*="border-radius: 8px"], html[data-pagina="sponsor"] #root button[style*="border-radius: 10px"], html[data-pagina="sponsor"] #root button[style*="border-radius: 8px"], html[data-pagina="documenti"] #root button[style*="border-radius: 10px"], html[data-pagina="documenti"] #root button[style*="border-radius: 8px"] { border-radius: 12px !important; }
+    html[data-pagina="contabilita"] #root input[type="date"], html[data-pagina="contabilita"] #root input[type="text"], html[data-pagina="contabilita"] #root input:not([type]), html[data-pagina="eventi"] #root input[type="date"], html[data-pagina="eventi"] #root input[type="text"], html[data-pagina="eventi"] #root input:not([type]), html[data-pagina="insoluti"] #root input[type="date"], html[data-pagina="insoluti"] #root input[type="text"], html[data-pagina="insoluti"] #root input:not([type]), html[data-pagina="certificati"] #root input[type="date"], html[data-pagina="certificati"] #root input[type="text"], html[data-pagina="certificati"] #root input:not([type]), html[data-pagina="pacchetti"] #root input[type="date"], html[data-pagina="pacchetti"] #root input[type="text"], html[data-pagina="pacchetti"] #root input:not([type]), html[data-pagina="prossimi-incassi"] #root input[type="date"], html[data-pagina="prossimi-incassi"] #root input[type="text"], html[data-pagina="prossimi-incassi"] #root input:not([type]), html[data-pagina="recap-giorno"] #root input[type="date"], html[data-pagina="recap-giorno"] #root input[type="text"], html[data-pagina="recap-giorno"] #root input:not([type]), html[data-pagina="spese"] #root input[type="date"], html[data-pagina="spese"] #root input[type="text"], html[data-pagina="spese"] #root input:not([type]), html[data-pagina="guanti"] #root input[type="date"], html[data-pagina="guanti"] #root input[type="text"], html[data-pagina="guanti"] #root input:not([type]), html[data-pagina="note"] #root input[type="date"], html[data-pagina="note"] #root input[type="text"], html[data-pagina="note"] #root input:not([type]), html[data-pagina="appuntamenti-pacchetti"] #root input[type="date"], html[data-pagina="appuntamenti-pacchetti"] #root input[type="text"], html[data-pagina="appuntamenti-pacchetti"] #root input:not([type]), html[data-pagina="calendario"] #root input[type="date"], html[data-pagina="calendario"] #root input[type="text"], html[data-pagina="calendario"] #root input:not([type]), html[data-pagina="sponsor"] #root input[type="date"], html[data-pagina="sponsor"] #root input[type="text"], html[data-pagina="sponsor"] #root input:not([type]), html[data-pagina="documenti"] #root input[type="date"], html[data-pagina="documenti"] #root input[type="text"], html[data-pagina="documenti"] #root input:not([type]) { border-radius: 12px !important; }
+    /* liste a riquadri: Eventi, Certificati, Insoluti */
+    html[data-pagina="insoluti"] #root > div:first-child { max-width: 1400px !important; padding: 18px 40px 48px !important; }
+    html[data-pagina="eventi"] #print-area, html[data-pagina="certificati"] #print-area, html[data-pagina="insoluti"] #root > div:first-child { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 14px; align-items: start; }
+    html[data-pagina="eventi"] #print-area > *, html[data-pagina="certificati"] #print-area > *, html[data-pagina="insoluti"] #root > div:first-child > * { grid-column: 1 / -1; }
+    html[data-pagina="eventi"] #print-area > div[style*="backdrop-filter"], html[data-pagina="certificati"] #print-area > div[style*="backdrop-filter"], html[data-pagina="insoluti"] #root > div:first-child > div[style*="backdrop-filter"] { grid-column: auto; margin: 0 !important; padding: 18px !important; background: linear-gradient(160deg, rgba(42,35,24,.94), rgba(22,19,13,.94)) !important; border: 1px solid rgba(233,209,159,.14) !important; }
+    html[data-pagina="eventi"] #print-area > div[style*="backdrop-filter"]:has(input, textarea, select), html[data-pagina="certificati"] #print-area > div[style*="backdrop-filter"]:has(input, textarea, select), html[data-pagina="insoluti"] #root > div:first-child > div[style*="backdrop-filter"]:has(input, textarea, select) { grid-column: 1 / -1; }
+    html[data-pagina="eventi"] #print-area > div[style*="backdrop-filter"] p:first-child, html[data-pagina="certificati"] #print-area > div[style*="backdrop-filter"] p:first-child, html[data-pagina="insoluti"] #root > div:first-child > div[style*="backdrop-filter"] p:first-child { font-size: 16px !important; }
+    html[data-pagina="eventi"] #print-area > style, html[data-pagina="certificati"] #print-area > style, html[data-pagina="insoluti"] #root > div:first-child > style { display: none; }
+    /* Contabilità: numeri in riquadri */
+    html[data-pagina="contabilita"] #print-area > div.no-print > button[style*="min-width"] { flex: 1 1 0 !important; min-width: 150px !important; border-radius: 18px !important; padding: 14px 16px !important; background: linear-gradient(160deg, rgba(42,35,24,.94), rgba(22,19,13,.94)) !important; border: 1px solid rgba(233,209,159,.14) !important; }
+    html[data-pagina="contabilita"] #print-area > div.no-print > button[style*="min-width"] > p:first-child { font-size: 26px !important; letter-spacing: -.6px; }
+    html[data-pagina="contabilita"] #print-area > div.no-print[style*="grid-template-columns"] > button { border-radius: 16px !important; padding: 12px 14px !important; min-height: 84px; }
+    html[data-pagina="contabilita"] #print-area > div.no-print[style*="grid-template-columns"] > button > p:nth-child(2) { font-size: 20px !important; }
+    html[data-pagina="contabilita"] #print-area > div.no-print:has(> span + div > label) { background: rgba(233,209,159,.04); border: 1px solid rgba(233,209,159,.1); border-radius: 16px; padding: 10px 14px; }
+    html[data-pagina="contabilita"] #print-area > div.no-print:not([style*="grid-template-columns"]) > button:not([style*="min-width"]) { border-radius: 999px !important; padding: 8px 14px !important; font-size: 13px !important; }
+  }
+  @media screen and (max-width: 760px) {
+    html[data-pagina="insoluti"] #root > div:first-child { padding: 12px 14px 40px !important; }
+    html[data-pagina="contabilita"] #print-area > div.no-print > button[style*="min-width"] { min-width: calc(50% - 6px) !important; }
   }
 </style>
 </head>
@@ -2104,7 +2217,7 @@ function ExportBar({
   onShare
 }) {
   return /*#__PURE__*/React.createElement("div", {
-    className: "no-print",
+    className: "no-print mb-exportbar",
     style: {
       display: "flex",
       gap: 10,
@@ -6436,6 +6549,12 @@ function GestionalePortieri() {
       saltaFusione: true
     });
   };
+  useEffect(() => {
+    const pronto = session && Array.isArray(portieri) && !loading && !serveMfa && !(cifraStato === "crea" || cifraStato === "sblocca");
+    window.__mbCercaDati = pronto ? { portieri, pacchetti: pacchetti || [], entrate: entrate || [], eventi: eventi || [], noteVeloci: noteVeloci || [], setView } : null;
+    try { window.dispatchEvent(new Event("mb-cerca-dati")); document.documentElement.setAttribute("data-pagina", (view && view.page) || "lista"); } catch (e) {}
+  });
+  useEffect(() => () => { window.__mbCercaDati = null; try { window.dispatchEvent(new Event("mb-cerca-dati")); } catch (e) {} }, []);
   const handlePrint = () => {
     window.print();
   };
@@ -7187,7 +7306,7 @@ function GestionalePortieri() {
       flexDirection: "column",
       overflowY: "auto"
     }
-  }, /*#__PURE__*/React.createElement("div", { className: "mb-brand", style: { display: "flex", alignItems: "center", gap: 12, padding: "2px 4px 18px", whiteSpace: "nowrap" } }, /*#__PURE__*/React.createElement("img", { src: "icon-1024.png?v=3", alt: "", width: 40, height: 40, style: { width: 40, height: 40, borderRadius: 11, flexShrink: 0, boxShadow: "0 6px 18px rgba(0,0,0,0.45), 0 0 0 1px rgba(233,209,159,0.18)" } }), /*#__PURE__*/React.createElement("span", { className: "mb-tx", style: { fontSize: 24, fontWeight: 800, letterSpacing: "-0.8px", color: textPrimary } }, "MB", /*#__PURE__*/React.createElement("span", { style: { background: "linear-gradient(135deg,#F3DDA4 0%,#D4AF6A 48%,#A47C3B 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } }, "gest"))), [["Gestione", [["lista", "🧤 Portieri", pitch, pitchDim], ["guanti", "🧰 Materiale", goldSoft, goldDim], ["pacchetti", "📦 Pacchetti", sky, skyDim], ["allenamento-mirato", "🎯 Allenamento mirato", coral, coralDim], ["calendario", "📅 Calendario", "#1f9d55", "rgba(31,157,85,0.12)"], ["appuntamenti-pacchetti", "📋 A che punto sono i pacchetti", sky, skyDim], ["storico-assenze", "🚫 Storico assenze", coral, coralDim]]], ["Amministrazione", [["contabilita", "📊 Contabilità", "#1f9d55", "rgba(31,157,85,0.12)"], ["analisi", "📈 Analisi", "#3987e5", "rgba(57,135,229,0.12)"], ["classifica-presenze", "🏆 Classifica presenze", "#3b82f6", "rgba(59,130,246,0.12)"], ["collega-entrate", "🔗 Ricollega entrate", "#f59e0b", "rgba(245,158,11,0.12)"], ["profili-incompleti", "📋 Profili da completare", "#f59e0b", "rgba(245,158,11,0.12)"], ["estratto-conto", "📑 Estratto conto", "#3b82f6", "rgba(59,130,246,0.12)"], ["spese", "💼 Spese Academy", coral, coralDim], ["insoluti", "⚠️ Insoluti", "#c9522f", coralDim], ["certificati", "🩺 Certificati", "#c9522f", coralDim], ["sponsor", "🤝 Sponsor", "#7a4fa0", "rgba(122,79,160,0.12)"], ["eventi", "🗓️ Eventi", "#7a4fa0", "rgba(122,79,160,0.12)"]]], ["Comunicazioni", [["iscrizioni", "📋 Iscrizioni", sky, skyDim], ["messaggio-inattivi", "👋 Scrivi agli inattivi", whatsapp, whatsappDim], ["dati-fattura", "🧾 Dati per le fatture", goldSoft, goldDim], ["campo", "🥅 In campo", goldSoft, goldDim], ["camp", "🏕️ Camp", goldSoft, goldDim], ["partite-live", "⚽ Partite live", goldSoft, goldDim], ["verifiche", "📈 Verifiche periodiche", whatsapp, whatsappDim], ["richieste", "💬 Richieste e informazioni", gold, goldDim], ["gare", "⚽ Valutazioni gara", pitch, pitchDim], ["note", "📝 Note veloci", lilla, lillaDim], ["documenti", "📄 Documenti", "#c9522f", "rgba(201,82,47,0.12)"]]], ["Sistema", [["database", "☁️ Database", "#3b82f6", "rgba(59,130,246,0.12)"], ["impostazioni", "⚙️ Impostazioni", "#8b5cf6", "rgba(139,92,246,0.12)"]]]].map(([gruppo, voci]) => /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", { className: "mb-brand", style: { display: "flex", alignItems: "center", gap: 12, padding: "2px 4px 18px", whiteSpace: "nowrap" } }, /*#__PURE__*/React.createElement("img", { src: "icon-1024.png?v=3", alt: "", width: 40, height: 40, style: { width: 40, height: 40, borderRadius: 11, flexShrink: 0, boxShadow: "0 6px 18px rgba(0,0,0,0.45), 0 0 0 1px rgba(233,209,159,0.18)" } }), /*#__PURE__*/React.createElement("span", { className: "mb-tx", style: { fontSize: 24, fontWeight: 800, letterSpacing: "-0.8px", color: textPrimary } }, "MB", /*#__PURE__*/React.createElement("span", { style: { background: "linear-gradient(135deg,#F3DDA4 0%,#D4AF6A 48%,#A47C3B 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } }, "gest"))), /*#__PURE__*/React.createElement(BottoneCerca, null), [["Gestione", [["lista", "🧤 Portieri", pitch, pitchDim], ["guanti", "🧰 Materiale", goldSoft, goldDim], ["pacchetti", "📦 Pacchetti", sky, skyDim], ["allenamento-mirato", "🎯 Allenamento mirato", coral, coralDim], ["calendario", "📅 Calendario", "#1f9d55", "rgba(31,157,85,0.12)"], ["appuntamenti-pacchetti", "📋 A che punto sono i pacchetti", sky, skyDim], ["storico-assenze", "🚫 Storico assenze", coral, coralDim]]], ["Amministrazione", [["contabilita", "📊 Contabilità", "#1f9d55", "rgba(31,157,85,0.12)"], ["analisi", "📈 Analisi", "#3987e5", "rgba(57,135,229,0.12)"], ["classifica-presenze", "🏆 Classifica presenze", "#3b82f6", "rgba(59,130,246,0.12)"], ["collega-entrate", "🔗 Ricollega entrate", "#f59e0b", "rgba(245,158,11,0.12)"], ["profili-incompleti", "📋 Profili da completare", "#f59e0b", "rgba(245,158,11,0.12)"], ["estratto-conto", "📑 Estratto conto", "#3b82f6", "rgba(59,130,246,0.12)"], ["spese", "💼 Spese Academy", coral, coralDim], ["insoluti", "⚠️ Insoluti", "#c9522f", coralDim], ["certificati", "🩺 Certificati", "#c9522f", coralDim], ["sponsor", "🤝 Sponsor", "#7a4fa0", "rgba(122,79,160,0.12)"], ["eventi", "🗓️ Eventi", "#7a4fa0", "rgba(122,79,160,0.12)"]]], ["Comunicazioni", [["iscrizioni", "📋 Iscrizioni", sky, skyDim], ["messaggio-inattivi", "👋 Scrivi agli inattivi", whatsapp, whatsappDim], ["dati-fattura", "🧾 Dati per le fatture", goldSoft, goldDim], ["campo", "🥅 In campo", goldSoft, goldDim], ["camp", "🏕️ Camp", goldSoft, goldDim], ["partite-live", "⚽ Partite live", goldSoft, goldDim], ["verifiche", "📈 Verifiche periodiche", whatsapp, whatsappDim], ["richieste", "💬 Richieste e informazioni", gold, goldDim], ["gare", "⚽ Valutazioni gara", pitch, pitchDim], ["note", "📝 Note veloci", lilla, lillaDim], ["documenti", "📄 Documenti", "#c9522f", "rgba(201,82,47,0.12)"]]], ["Sistema", [["database", "☁️ Database", "#3b82f6", "rgba(59,130,246,0.12)"], ["impostazioni", "⚙️ Impostazioni", "#8b5cf6", "rgba(139,92,246,0.12)"]]]].map(([gruppo, voci]) => /*#__PURE__*/React.createElement("div", {
     key: gruppo,
     style: {
       marginBottom: 14
@@ -7466,8 +7585,8 @@ function GestionalePortieri() {
       cursor: "pointer"
     }
   }, "☰"), /*#__PURE__*/React.createElement("button", {
-    onClick: () => setShowRicerca(true),
-    title: "Cerca portiere",
+    onClick: () => window.dispatchEvent(new Event("mb-cerca")),
+    title: "Cerca (⌘K)",
     style: {
       background: surface2,
       color: textPrimary,
@@ -10524,6 +10643,10 @@ function GestionalePortieri() {
       aggiungiEntrataConId: entry => { const id = generaId(); persist(ENTRATE_KEY, [...entrate, { ...entry, id }], setEntrate); return id; },
       chiudi: () => setView({ page: "lista" }), apriPacchetto: id => setView({ page: "pacchetto-dettaglio", id }) });
   }
+  if (view.page === "report-portiere") {
+    const pRep = (portieri || []).find(x => String(x.id) === String(view.id));
+    if (pRep) return /*#__PURE__*/React.createElement(PaginaReportPortiere, { p: pRep, pacchetti: pacchetti || [], entrate: entrate || [], settings, goBack, Menu, printStyle });
+  }
   if (view.page === "camp") {
     return /*#__PURE__*/React.createElement(PaginaCamp, { eventi, view, setView, portieri, modificaEvento, rimuoviEvento, rimuoviEntrata, confirmAction, Menu, TopBar, printStyle, handlePrint,
       creaCamp: entry => { const id = generaId(); persist(EVENTI_KEY, [...eventi, { ...entry, id }], setEventi); return id; },
@@ -10539,157 +10662,7 @@ function GestionalePortieri() {
     return /*#__PURE__*/React.createElement(PaginaFattura, { dati: view.datiFattura, portieri, pacchetti, guanti, settings, updateSettings, updatePortiere, goBack, Menu, printStyle, handlePrint, handleShare, bg });
   }
   if (view.page === "ricevuta") {
-    const r = view.datiRicevuta || {};
-    return /*#__PURE__*/React.createElement("div", {
-      style: {
-        background: bg,
-        minHeight: "100%",
-        fontFamily: "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro Text\", system-ui, sans-serif"
-      }
-    }, printStyle, /*#__PURE__*/React.createElement(Menu, null), /*#__PURE__*/React.createElement("div", {
-      className: "no-print",
-      style: {
-        maxWidth: 700,
-        margin: "0 auto",
-        padding: "14px 40px",
-        display: "flex",
-        justifyContent: "space-between"
-      }
-    }, /*#__PURE__*/React.createElement("div", {
-      style: {
-        display: "flex",
-        gap: 8,
-        alignItems: "center"
-      }
-    }, /*#__PURE__*/React.createElement("button", {
-      onClick: () => setView({
-        page: "lista"
-      }),
-      title: "Torna alla home",
-      style: {
-        background: surface2,
-        color: textPrimary,
-        border: `1px solid ${border}`,
-        borderRadius: 10,
-        width: 36,
-        height: 36,
-        fontSize: 16,
-        cursor: "pointer"
-      }
-    }, "🏠"), /*#__PURE__*/React.createElement("button", {
-      onClick: goBack,
-      style: {
-        display: "flex",
-        alignItems: "center",
-        gap: 6,
-        background: "none",
-        border: "none",
-        color: textPrimary,
-        fontSize: 15,
-        fontWeight: 600,
-        cursor: "pointer",
-        padding: 0
-      }
-    }, /*#__PURE__*/React.createElement("span", {
-      style: {
-        fontSize: 18,
-        lineHeight: 1
-      }
-    }, "←"), " Indietro")), /*#__PURE__*/React.createElement("button", {
-      onClick: handlePrint,
-      style: primaryBtn
-    }, "🖨️ Stampa / Esporta PDF")), /*#__PURE__*/React.createElement("div", {
-      id: "print-area",
-      style: {
-        maxWidth: 700,
-        margin: "0 auto",
-        padding: "30px 40px 60px",
-        background: "#fff",
-        color: "#1a1a1a"
-      }
-    }, /*#__PURE__*/React.createElement("div", {
-      style: {
-        textAlign: "center",
-        marginBottom: 28
-      }
-    }, /*#__PURE__*/React.createElement(LogoDocumento, {
-      custom: settings.logoCustom,
-      w: 90
-    }), /*#__PURE__*/React.createElement("p", {
-      style: {
-        margin: 0,
-        fontSize: 13,
-        letterSpacing: "0.08em",
-        textTransform: "uppercase",
-        fontWeight: 700,
-        color: "#333"
-      }
-    }, "MB Goalkeeper Academy Gest")), /*#__PURE__*/React.createElement("h1", {
-      style: {
-        fontSize: 22,
-        textAlign: "center",
-        margin: "0 0 24px"
-      }
-    }, "Ricevuta di pagamento"), /*#__PURE__*/React.createElement("div", {
-      style: {
-        border: "1px solid #ddd",
-        borderRadius: 10,
-        padding: 20
-      }
-    }, /*#__PURE__*/React.createElement("p", {
-      style: {
-        fontSize: 14,
-        margin: "0 0 10px",
-        color: "#555"
-      }
-    }, "Data: ", /*#__PURE__*/React.createElement("strong", {
-      style: {
-        color: "#111"
-      }
-    }, formatData(r.data))), /*#__PURE__*/React.createElement("p", {
-      style: {
-        fontSize: 14,
-        margin: "0 0 10px",
-        color: "#555"
-      }
-    }, "Ricevuto da: ", /*#__PURE__*/React.createElement("strong", {
-      style: {
-        color: "#111"
-      }
-    }, r.nome || "—")), /*#__PURE__*/React.createElement("p", {
-      style: {
-        fontSize: 14,
-        margin: "0 0 10px",
-        color: "#555"
-      }
-    }, "Causale: ", /*#__PURE__*/React.createElement("strong", {
-      style: {
-        color: "#111"
-      }
-    }, r.causale || "—")), r.metodoPagamento && /*#__PURE__*/React.createElement("p", {
-      style: {
-        fontSize: 14,
-        margin: "0 0 10px",
-        color: "#555"
-      }
-    }, "Metodo di pagamento: ", /*#__PURE__*/React.createElement("strong", {
-      style: {
-        color: "#111"
-      }
-    }, r.metodoPagamento)), /*#__PURE__*/React.createElement("p", {
-      style: {
-        fontSize: 26,
-        fontWeight: 800,
-        margin: "16px 0 0",
-        color: "#1f9d55"
-      }
-    }, "€", Number(r.importo || 0).toFixed(2))), /*#__PURE__*/React.createElement("p", {
-      style: {
-        fontSize: 11,
-        color: "#999",
-        marginTop: 24
-      }
-    }, "Documento riepilogativo non fiscale, generato da MB Goalkeeper Academy Gest.")));
+    return /*#__PURE__*/React.createElement(PaginaRicevuta, { r: view.datiRicevuta || {}, settings, goBack, Menu, printStyle });
   }
   if (view.page === "iscrizioni") {
     return /*#__PURE__*/React.createElement("div", {
@@ -31431,7 +31404,22 @@ function CampDettaglio({
     }, "\u2715")) : /*#__PURE__*/React.createElement("button", {
       className: "pkt-b",
       onClick: () => setPagaId(i.id)
-    }, "\uD83D\uDCB6 Pagato ", campEuro(q)), wa && /*#__PURE__*/React.createElement("a", {
+    }, "\uD83D\uDCB6 Pagato ", campEuro(q)), i.pagato && /*#__PURE__*/React.createElement("button", {
+      className: "pkt-b",
+      title: "Ricevuta",
+      onClick: () => setView({
+        page: "ricevuta",
+        datiRicevuta: {
+          nome: i.nome,
+          chiave: `camp-${c.id}-${i.id}`,
+          importo: campQuota(c, i),
+          data: i.dataPagamento || oggi,
+          causale: `Camp "${c.titolo || "Camp"}"`,
+          dettaglio: `${(i.giorni || []).length} ${(i.giorni || []).length === 1 ? "giornata" : "giornate"}: ${(i.giorni || []).slice().sort().map(g => campGiorno(g, true)).join(", ")}${c.oraInizio ? ` · ${c.oraInizio}–${c.oraFine || ""}` : ""}`,
+          metodoPagamento: i.metodo
+        }
+      })
+    }, "\uD83E\uDDFE"), wa && /*#__PURE__*/React.createElement("a", {
       className: "pkt-b",
       href: wa,
       target: "_blank",
@@ -31659,6 +31647,863 @@ function CampIscrivi({
   }, "Iscrivi \xB7 ", campEuro(campQuota(c, {
     giorni: sel.filter(g => !pieno(g))
   }))))));
+}
+// =====================================================================
+// DOCUMENTI PROFESSIONALI: ricevuta di pagamento e report del portiere.
+// Foglio A4 bianco con logo; PDF fatto qui sul telefono (nessun servizio esterno),
+// da condividere su WhatsApp o salvare. I dati non escono dal dispositivo.
+// =====================================================================
+const DOC_MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+function docD(iso) {
+  return new Date(String(iso || "").slice(0, 10) + "T12:00:00");
+}
+function docData(iso) {
+  if (!iso) return "";
+  const d = docD(iso);
+  return `${d.getDate()} ${DOC_MESI[d.getMonth()]} ${d.getFullYear()}`;
+}
+function docDataBreve(iso) {
+  if (!iso) return "";
+  const d = docD(iso);
+  return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
+}
+function docEuro(n) {
+  return "€ " + (Math.round((Number(n) || 0) * 100) / 100).toLocaleString("it-IT", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+}
+function docCodice(base) {
+  let h = 2166136261;
+  const s = String(base || Math.random());
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(36).toUpperCase().padStart(6, "0").slice(-6);
+}
+// numeri in lettere (italiano), per l'importo della ricevuta
+function docLettere(n) {
+  const U = ["zero", "uno", "due", "tre", "quattro", "cinque", "sei", "sette", "otto", "nove", "dieci", "undici", "dodici", "tredici", "quattordici", "quindici", "sedici", "diciassette", "diciotto", "diciannove"];
+  const D = ["", "", "venti", "trenta", "quaranta", "cinquanta", "sessanta", "settanta", "ottanta", "novanta"];
+  const sotto100 = x => {
+    if (x < 20) return U[x];
+    const d = Math.floor(x / 10),
+      u = x % 10;
+    let t = D[d];
+    if (u === 1 || u === 8) t = t.slice(0, -1);
+    return t + (u ? U[u] : "");
+  };
+  const sotto1000 = x => {
+    const c = Math.floor(x / 100),
+      r = x % 100;
+    let t = c ? c === 1 ? "cento" : U[c] + "cento" : "";
+    if (c && (r === 8 || r >= 80 && r < 90)) t = t.slice(0, -1);
+    return t + (r ? sotto100(r) : "");
+  };
+  const tutto = x => {
+    if (x === 0) return "zero";
+    const mil = Math.floor(x / 1000000),
+      mig = Math.floor(x % 1000000 / 1000),
+      res = x % 1000;
+    let t = "";
+    if (mil) t += mil === 1 ? "unmilione" : tutto(mil) + "milioni";
+    if (mig) t += mig === 1 ? "mille" : sotto1000(mig) + "mila";
+    if (res) t += sotto1000(res);
+    return t;
+  };
+  const v = Math.round((Number(n) || 0) * 100);
+  let parole = tutto(Math.floor(v / 100));
+  if (parole !== "tre" && /tre$/.test(parole)) parole = parole.slice(0, -3) + "tré";
+  return `${parole}/${String(v % 100).padStart(2, "0")}`;
+}
+
+// ---------- PDF: immagine del foglio, una o più pagine A4 ----------
+function docPdf(canvas) {
+  const W = 595.28,
+    H = 841.89;
+  const pxPagina = Math.floor(canvas.width * H / W);
+  const pagine = [];
+  for (let y = 0; y < canvas.height; y += pxPagina) {
+    const h = Math.min(pxPagina, canvas.height - y);
+    if (h < 8 && pagine.length) break;
+    const c = document.createElement("canvas");
+    c.width = canvas.width;
+    c.height = h;
+    const g = c.getContext("2d");
+    g.fillStyle = "#ffffff";
+    g.fillRect(0, 0, c.width, h);
+    g.drawImage(canvas, 0, y, c.width, h, 0, 0, c.width, h);
+    const b64 = c.toDataURL("image/jpeg", 0.9).split(",")[1];
+    const bin = atob(b64);
+    const u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    pagine.push({
+      jpg: u,
+      w: c.width,
+      h
+    });
+  }
+  const parti = [];
+  let len = 0;
+  const off = [];
+  const enc = s => {
+    const u = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i) & 255;
+    return u;
+  };
+  const metti = x => {
+    const b = typeof x === "string" ? enc(x) : x;
+    parti.push(b);
+    len += b.length;
+  };
+  const N = pagine.length,
+    idPag = k => 3 + k * 3;
+  metti("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+  off[1] = len;
+  metti("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+  off[2] = len;
+  metti(`2 0 obj\n<< /Type /Pages /Count ${N} /Kids [${pagine.map((_, k) => `${idPag(k)} 0 R`).join(" ")}] >>\nendobj\n`);
+  pagine.forEach((p, k) => {
+    const a = idPag(k),
+      cont = a + 1,
+      img = a + 2;
+    const hPt = (W * p.h / p.w).toFixed(2);
+    const flusso = `q ${W} 0 0 ${hPt} 0 ${(H - hPt).toFixed(2)} cm /Im${k} Do Q`;
+    off[a] = len;
+    metti(`${a} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im${k} ${img} 0 R >> >> /Contents ${cont} 0 R >>\nendobj\n`);
+    off[cont] = len;
+    metti(`${cont} 0 obj\n<< /Length ${flusso.length} >>\nstream\n${flusso}\nendstream\nendobj\n`);
+    off[img] = len;
+    metti(`${img} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${p.w} /Height ${p.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.jpg.length} >>\nstream\n`);
+    metti(p.jpg);
+    metti("\nendstream\nendobj\n");
+  });
+  const tot = 3 + N * 3,
+    xref = len;
+  let x = `xref\n0 ${tot}\n0000000000 65535 f \n`;
+  for (let i = 1; i < tot; i++) x += String(off[i]).padStart(10, "0") + " 00000 n \n";
+  metti(x + `trailer\n<< /Size ${tot} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(parti, {
+    type: "application/pdf"
+  });
+}
+async function docFaiPdf(nodo) {
+  if (!window.html2canvas || !nodo) throw new Error("niente");
+  const canvas = await window.html2canvas(nodo, {
+    backgroundColor: "#ffffff",
+    scale: 2,
+    useCORS: true,
+    onclone: doc => {
+      const s = doc.querySelector(".doc-scala");
+      if (s) s.style.zoom = "1";
+    }
+  });
+  return docPdf(canvas);
+}
+
+// ---------- pagina che mostra un documento (toolbar scura + foglio bianco) ----------
+function DocPagina({
+  titolo,
+  nomeFile,
+  testo,
+  goBack,
+  Menu,
+  printStyle,
+  pannello,
+  children
+}) {
+  const foglio = useRef(null);
+  const [stato, setStato] = useState("");
+  const [scala, setScala] = useState(1);
+  useEffect(() => {
+    const calc = () => {
+      const w = Math.min(window.innerWidth, document.documentElement.clientWidth) - (window.innerWidth > 900 ? 380 : 28);
+      setScala(Math.min(1, Math.max(0.3, w / 794)));
+    };
+    calc();
+    window.addEventListener("resize", calc);
+    return () => window.removeEventListener("resize", calc);
+  }, []);
+  const pdf = async scarica => {
+    setStato("Preparo il PDF…");
+    try {
+      const blob = await docFaiPdf(foglio.current);
+      const file = new File([blob], `${nomeFile}.pdf`, {
+        type: "application/pdf"
+      });
+      if (!scarica && navigator.canShare && navigator.canShare({
+        files: [file]
+      })) {
+        await navigator.share({
+          files: [file],
+          title: titolo,
+          text: testo || titolo
+        }).catch(() => {});
+      } else {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = file.name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }
+      setStato("");
+    } catch (e) {
+      setStato("Non sono riuscito a fare il PDF: usa Stampa → Salva come PDF.");
+    }
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    className: "mb-doc-pagina",
+    style: {
+      background: bg,
+      minHeight: "100%"
+    }
+  }, printStyle, /*#__PURE__*/React.createElement(Menu, null), /*#__PURE__*/React.createElement("div", {
+    className: "doc-barra no-print"
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "hn-ghost",
+    onClick: goBack
+  }, "\u2190 Indietro"), /*#__PURE__*/React.createElement("b", {
+    className: "doc-tit"
+  }, titolo), /*#__PURE__*/React.createElement("span", {
+    style: {
+      flex: 1
+    }
+  }), /*#__PURE__*/React.createElement("button", {
+    className: "hn-gold",
+    onClick: () => pdf(false)
+  }, "\uD83D\uDCE4 Invia PDF"), /*#__PURE__*/React.createElement("button", {
+    className: "hn-ghost",
+    onClick: () => pdf(true)
+  }, "\u2B07\uFE0F Scarica"), /*#__PURE__*/React.createElement("button", {
+    className: "hn-ghost",
+    onClick: () => window.print()
+  }, "\uD83D\uDDA8\uFE0F Stampa")), stato && /*#__PURE__*/React.createElement("p", {
+    className: "doc-stato no-print"
+  }, stato), /*#__PURE__*/React.createElement("div", {
+    className: "doc-corpo"
+  }, pannello && /*#__PURE__*/React.createElement("div", {
+    className: "doc-pannello no-print"
+  }, pannello), /*#__PURE__*/React.createElement("div", {
+    className: "doc-vetrina"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "doc-scala",
+    style: {
+      zoom: scala
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    id: "print-area",
+    ref: foglio,
+    className: "doc-foglio"
+  }, children)))));
+}
+function DocTesta({
+  settings,
+  titolo,
+  sotto
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    className: "doc-testa"
+  }, /*#__PURE__*/React.createElement("img", {
+    src: LOGO_STAMPA,
+    alt: ""
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      textAlign: "right"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "doc-acad"
+  }, settings && settings.academyName || "MB Goalkeeper Academy"), settings && settings.coachName && /*#__PURE__*/React.createElement("div", {
+    className: "doc-piccolo"
+  }, settings.coachName), settings && (settings.mittenteTelefono || settings.mittenteEmail) && /*#__PURE__*/React.createElement("div", {
+    className: "doc-piccolo"
+  }, [settings.mittenteTelefono, settings.mittenteEmail].filter(Boolean).join(" · ")), /*#__PURE__*/React.createElement("div", {
+    className: "doc-titolo"
+  }, titolo), sotto && /*#__PURE__*/React.createElement("div", {
+    className: "doc-piccolo"
+  }, sotto)));
+}
+
+// ---------- RICEVUTA ----------
+function PaginaRicevuta({
+  r,
+  settings,
+  goBack,
+  Menu,
+  printStyle
+}) {
+  const anno = String(r.data || oggiISO()).slice(0, 4);
+  const numero = r.numero || `${anno}-${docCodice((r.chiave || "") + (r.nome || "") + r.data + r.importo + (r.causale || ""))}`;
+  const [da, setDa] = useState(r.ricevutoDa || "");
+  const [note, setNote] = useState("");
+  const nome = r.nome || "";
+  const nomeFile = `Ricevuta_${numero}_${String(nome).replace(/[^a-z0-9]+/gi, "_")}`.replace(/_+$/, "");
+  const pannello = /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "hn-lbl"
+  }, "Da completare (facoltativo)"), /*#__PURE__*/React.createElement("label", {
+    className: "doc-campo"
+  }, "Ricevuto da", /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    value: da,
+    onChange: e => setDa(e.target.value),
+    placeholder: "Es. il genitore: nome e cognome"
+  })), /*#__PURE__*/React.createElement("label", {
+    className: "doc-campo"
+  }, "Nota sulla ricevuta", /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    value: note,
+    onChange: e => setNote(e.target.value),
+    placeholder: "Es. grazie e buon allenamento!"
+  })), /*#__PURE__*/React.createElement("p", {
+    className: "hn-mini",
+    style: {
+      whiteSpace: "normal",
+      marginTop: 8
+    }
+  }, "Con \"Invia PDF\" scegli WhatsApp e la mandi direttamente al genitore. Il PDF si crea qui sul telefono."));
+  return /*#__PURE__*/React.createElement(DocPagina, {
+    titolo: "Ricevuta di pagamento",
+    nomeFile: nomeFile,
+    testo: `Ricevuta di pagamento${nome ? " · " + nome : ""}`,
+    goBack: goBack,
+    Menu: Menu,
+    printStyle: printStyle,
+    pannello: pannello
+  }, /*#__PURE__*/React.createElement(DocTesta, {
+    settings: settings,
+    titolo: "Ricevuta di pagamento",
+    sotto: `N. ${numero} · ${docData(r.data || oggiISO())}`
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "doc-riga-oro"
+  }), /*#__PURE__*/React.createElement("p", {
+    className: "doc-testo"
+  }, "Si dichiara di aver ricevuto", da.trim() ? /*#__PURE__*/React.createElement(React.Fragment, null, " da ", /*#__PURE__*/React.createElement("b", null, da.trim())) : "", " la somma di ", /*#__PURE__*/React.createElement("b", null, docEuro(r.importo)), " ", /*#__PURE__*/React.createElement("span", {
+    className: "doc-grigio"
+  }, "(euro ", docLettere(r.importo), ")"), nome ? /*#__PURE__*/React.createElement(React.Fragment, null, " per l'attivit\xE0 di allenamento di ", /*#__PURE__*/React.createElement("b", null, nome)) : "", "."), /*#__PURE__*/React.createElement("table", {
+    className: "doc-tab"
+  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", null, "Descrizione"), /*#__PURE__*/React.createElement("th", {
+    style: {
+      width: 150,
+      textAlign: "right"
+    }
+  }, "Importo"))), /*#__PURE__*/React.createElement("tbody", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("b", null, r.causale || "Allenamento"), r.dettaglio && /*#__PURE__*/React.createElement("div", {
+    className: "doc-grigio"
+  }, r.dettaglio)), /*#__PURE__*/React.createElement("td", {
+    style: {
+      textAlign: "right"
+    }
+  }, docEuro(r.totale != null ? r.totale : r.importo))), r.giaVersato > 0 && /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", {
+    className: "doc-grigio"
+  }, "Gi\xE0 versato in precedenza"), /*#__PURE__*/React.createElement("td", {
+    style: {
+      textAlign: "right"
+    },
+    className: "doc-grigio"
+  }, "\u2212 ", docEuro(r.giaVersato)))), /*#__PURE__*/React.createElement("tfoot", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, "Ricevuto con questo pagamento"), /*#__PURE__*/React.createElement("td", {
+    style: {
+      textAlign: "right"
+    }
+  }, docEuro(r.importo))), r.residuo > 0.009 && /*#__PURE__*/React.createElement("tr", {
+    className: "doc-residuo"
+  }, /*#__PURE__*/React.createElement("td", null, "Ancora da saldare"), /*#__PURE__*/React.createElement("td", {
+    style: {
+      textAlign: "right"
+    }
+  }, docEuro(r.residuo))))), /*#__PURE__*/React.createElement("div", {
+    className: "doc-info"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", null, "Data del pagamento"), /*#__PURE__*/React.createElement("b", null, docData(r.data || oggiISO()))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", null, "Metodo"), /*#__PURE__*/React.createElement("b", null, r.metodoPagamento || "—")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", null, "Stato"), /*#__PURE__*/React.createElement("b", {
+    style: {
+      color: r.residuo > 0.009 ? "#b26a12" : "#1f7a45"
+    }
+  }, r.residuo > 0.009 ? "Acconto" : "Saldato"))), note.trim() && /*#__PURE__*/React.createElement("p", {
+    className: "doc-nota"
+  }, note.trim()), /*#__PURE__*/React.createElement("div", {
+    className: "doc-firma"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "doc-piccolo"
+  }, "Luogo e data"), /*#__PURE__*/React.createElement("div", {
+    className: "doc-linea"
+  }, docDataBreve(oggiISO()))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "doc-piccolo"
+  }, "Firma"), /*#__PURE__*/React.createElement("div", {
+    className: "doc-linea doc-firma-nome"
+  }, settings && settings.coachName || ""))), /*#__PURE__*/React.createElement("p", {
+    className: "doc-piede"
+  }, "Ricevuta di cortesia: non costituisce documento fiscale. \xB7 ", settings && settings.academyName || "MB Goalkeeper Academy"));
+}
+
+// ---------- REPORT DEL PORTIERE (per i genitori) ----------
+function PaginaReportPortiere({
+  p,
+  pacchetti,
+  entrate,
+  settings,
+  goBack,
+  Menu,
+  printStyle
+}) {
+  const oggi = oggiISO();
+  const inizioStagione = (() => {
+    const d = docD(oggi);
+    const a = d.getMonth() >= 7 ? d.getFullYear() : d.getFullYear() - 1;
+    return `${a}-09-01`;
+  })();
+  const [periodo, setPeriodo] = useState("stagione");
+  const [msg, setMsg] = useState("");
+  const [mostraVal, setMostraVal] = useState(true);
+  const dal = periodo === "3mesi" ? (() => {
+    const d = docD(oggi);
+    d.setMonth(d.getMonth() - 3);
+    return d.toISOString().slice(0, 10);
+  })() : periodo === "stagione" ? inizioStagione : "0000-00-00";
+  const dentro = d => d && d >= dal && d <= oggi;
+  const pks = (pacchetti || []).filter(pk => String(pk.portiereId) === String(p.id));
+  const sedutePk = pks.reduce((s, pk) => s + (pk.sedute || []).filter(d => dentro(d) && !(pk.assenze || []).some(a => a.data === d && a.tipo === "persa")).length, 0);
+  const assenze = pks.reduce((s, pk) => s + (pk.assenze || []).filter(a => dentro(a.data)).length, 0);
+  const singole = (entrate || []).filter(e => String(e.portiereId) === String(p.id) && dentro(e.data) && (!e.fonte || e.fonte === "Seduta singola") && !e.campId).length;
+  const camp = (entrate || []).filter(e => String(e.portiereId) === String(p.id) && dentro(e.data) && e.campId).length;
+  const svolte = sedutePk + singole;
+  const presenza = sedutePk + assenze > 0 ? Math.round(sedutePk / (sedutePk + assenze) * 100) : null;
+  const gare = (p.gare || []).filter(g => dentro(g.data)).sort((a, b) => String(a.data).localeCompare(String(b.data)));
+  const mDi = g => (g.media != null ? Number(g.media) : mediaVotiGara(g.voti)) || 0;
+  const media = gare.length ? gare.reduce((s, g) => s + mDi(g), 0) / gare.length : null;
+  const aree = AREE_GARA.map(([k,,, corto]) => {
+    const v = gare.map(g => Number((g.voti || {})[k])).filter(x => x > 0);
+    return {
+      k,
+      nome: corto,
+      media: v.length ? v.reduce((a, b) => a + b, 0) / v.length : null
+    };
+  }).filter(a => a.media != null);
+  const ordinate = aree.slice().sort((a, b) => b.media - a.media);
+  const forza = ordinate.slice(0, 2),
+    lavorare = ordinate.length > 2 ? ordinate.slice(-2).reverse() : [];
+  const eta = (() => {
+    if (!p.dataNascita) return null;
+    const n = docD(p.dataNascita),
+      o = docD(oggi);
+    let e = o.getFullYear() - n.getFullYear();
+    if (o < new Date(o.getFullYear(), n.getMonth(), n.getDate())) e--;
+    return e > 0 && e < 80 ? e : null;
+  })();
+  const etichettaPeriodo = periodo === "tutto" ? "Dall'inizio" : `${docData(dal)} – ${docData(oggi)}`;
+  const ultime = gare.slice(-10);
+  const W = 640,
+    H = 170,
+    pad = 28;
+  const punti = ultime.map((g, i) => [pad + (ultime.length === 1 ? (W - 2 * pad) / 2 : i * (W - 2 * pad) / (ultime.length - 1)), H - pad - mDi(g) / VOTO_MAX * (H - 2 * pad), g]);
+  const pannello = /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "hn-lbl"
+  }, "Periodo"), /*#__PURE__*/React.createElement("div", {
+    className: "doc-scelte"
+  }, [["3mesi", "Ultimi 3 mesi"], ["stagione", "Questa stagione"], ["tutto", "Tutto"]].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
+    key: k,
+    className: "camp-gb" + (periodo === k ? " si" : ""),
+    onClick: () => setPeriodo(k)
+  }, l))), /*#__PURE__*/React.createElement("label", {
+    className: "doc-campo",
+    style: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 8
+    }
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "checkbox",
+    checked: mostraVal,
+    onChange: e => setMostraVal(e.target.checked)
+  }), "Mostra le valutazioni delle gare"), /*#__PURE__*/React.createElement("label", {
+    className: "doc-campo"
+  }, "Messaggio dell'allenatore", /*#__PURE__*/React.createElement("textarea", {
+    className: "hn-input",
+    rows: 5,
+    value: msg,
+    onChange: e => setMsg(e.target.value),
+    placeholder: "Es. Ottimi progressi nelle uscite alte. Nei prossimi mesi lavoriamo sul gioco con i piedi\u2026"
+  })), /*#__PURE__*/React.createElement("p", {
+    className: "hn-mini",
+    style: {
+      whiteSpace: "normal"
+    }
+  }, "Nel report non ci sono le tue note private n\xE9 i pagamenti."));
+  return /*#__PURE__*/React.createElement(DocPagina, {
+    titolo: "Report del portiere",
+    nomeFile: `Report_${String(p.nome).replace(/[^a-z0-9]+/gi, "_")}`,
+    testo: `Report di ${p.nome}`,
+    goBack: goBack,
+    Menu: Menu,
+    printStyle: printStyle,
+    pannello: pannello
+  }, /*#__PURE__*/React.createElement(DocTesta, {
+    settings: settings,
+    titolo: "Report del portiere",
+    sotto: etichettaPeriodo
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "doc-riga-oro"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "doc-atleta"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "doc-iniz"
+  }, String(p.nome || "?").split(/\s+/).map(x => x[0]).slice(0, 2).join("").toUpperCase()), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "doc-nome"
+  }, p.nome), /*#__PURE__*/React.createElement("div", {
+    className: "doc-grigio"
+  }, [p.squadra, p.anno && `classe ${p.anno}`, eta && `${eta} anni`].filter(Boolean).join(" · ")))), /*#__PURE__*/React.createElement("div", {
+    className: "doc-kpi"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("b", null, svolte), /*#__PURE__*/React.createElement("span", null, "allenamenti svolti")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("b", null, presenza != null ? presenza + "%" : "—"), /*#__PURE__*/React.createElement("span", null, "presenza alle sedute")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("b", null, gare.length), /*#__PURE__*/React.createElement("span", null, "gare valutate")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("b", null, media != null ? fmtMedia(media) : "—", /*#__PURE__*/React.createElement("small", null, media != null ? ` / ${VOTO_MAX}` : "")), /*#__PURE__*/React.createElement("span", null, "voto medio in gara"))), camp > 0 && /*#__PURE__*/React.createElement("p", {
+    className: "doc-grigio",
+    style: {
+      margin: "-6px 0 14px"
+    }
+  }, "Pi\xF9 ", camp, " ", camp === 1 ? "giornata" : "giornate", " di Camp."), mostraVal && gare.length > 0 && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("h3", {
+    className: "doc-h"
+  }, "Andamento in gara"), /*#__PURE__*/React.createElement("svg", {
+    width: "100%",
+    viewBox: `0 0 ${W} ${H}`,
+    className: "doc-graf"
+  }, [1, 2, 3, 4].filter(v => v <= VOTO_MAX).map(v => {
+    const y = H - pad - v / VOTO_MAX * (H - 2 * pad);
+    return /*#__PURE__*/React.createElement("g", {
+      key: v
+    }, /*#__PURE__*/React.createElement("line", {
+      x1: pad,
+      x2: W - pad,
+      y1: y,
+      y2: y,
+      stroke: "#eee4cf"
+    }), /*#__PURE__*/React.createElement("text", {
+      x: 6,
+      y: y + 4,
+      fontSize: "11",
+      fill: "#9a8a68"
+    }, v));
+  }), punti.length > 1 && /*#__PURE__*/React.createElement("polyline", {
+    points: punti.map(q => q[0] + "," + q[1]).join(" "),
+    fill: "none",
+    stroke: "#b8913f",
+    strokeWidth: "3",
+    strokeLinejoin: "round",
+    strokeLinecap: "round"
+  }), punti.map((q, i) => /*#__PURE__*/React.createElement("g", {
+    key: i
+  }, /*#__PURE__*/React.createElement("circle", {
+    cx: q[0],
+    cy: q[1],
+    r: "5",
+    fill: "#fff",
+    stroke: "#8a6a2b",
+    strokeWidth: "2.5"
+  }), /*#__PURE__*/React.createElement("text", {
+    x: q[0],
+    y: H - 8,
+    fontSize: "10",
+    fill: "#9a8a68",
+    textAnchor: "middle"
+  }, docDataBreve(q[2].data).slice(0, 5))))), /*#__PURE__*/React.createElement("h3", {
+    className: "doc-h"
+  }, "Le aree del ruolo"), /*#__PURE__*/React.createElement("div", {
+    className: "doc-aree"
+  }, aree.map(a => /*#__PURE__*/React.createElement("div", {
+    key: a.k,
+    className: "doc-area"
+  }, /*#__PURE__*/React.createElement("span", null, a.nome), /*#__PURE__*/React.createElement("i", null, /*#__PURE__*/React.createElement("em", {
+    style: {
+      width: a.media / VOTO_MAX * 100 + "%",
+      background: COLORI_VOTO[Math.max(1, Math.min(VOTO_MAX, Math.round(a.media)))]
+    }
+  })), /*#__PURE__*/React.createElement("b", null, fmtMedia(a.media))))), (forza.length > 0 || lavorare.length > 0) && /*#__PURE__*/React.createElement("div", {
+    className: "doc-due"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "doc-box ok"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "doc-piccolo"
+  }, "Punti di forza"), forza.map(a => /*#__PURE__*/React.createElement("div", {
+    key: a.k
+  }, "\u2713 ", a.nome))), lavorare.length > 0 && /*#__PURE__*/React.createElement("div", {
+    className: "doc-box"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "doc-piccolo"
+  }, "Su cosa lavoriamo"), lavorare.map(a => /*#__PURE__*/React.createElement("div", {
+    key: a.k
+  }, "\u2192 ", a.nome))))), mostraVal && gare.length === 0 && /*#__PURE__*/React.createElement("p", {
+    className: "doc-grigio"
+  }, "Nessuna gara valutata in questo periodo."), msg.trim() && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("h3", {
+    className: "doc-h"
+  }, "Il messaggio dell'allenatore"), /*#__PURE__*/React.createElement("p", {
+    className: "doc-nota",
+    style: {
+      whiteSpace: "pre-wrap"
+    }
+  }, msg.trim())), /*#__PURE__*/React.createElement("div", {
+    className: "doc-firma"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "doc-piccolo"
+  }, "Data"), /*#__PURE__*/React.createElement("div", {
+    className: "doc-linea"
+  }, docDataBreve(oggi))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "doc-piccolo"
+  }, "L'allenatore"), /*#__PURE__*/React.createElement("div", {
+    className: "doc-linea doc-firma-nome"
+  }, settings && settings.coachName || ""))), /*#__PURE__*/React.createElement("p", {
+    className: "doc-piede"
+  }, settings && settings.academyName || "MB Goalkeeper Academy", " \xB7 documento riservato alla famiglia"));
+}
+// =====================================================================
+// CERCA TUTTO (⌘K / Ctrl+K o "/"): portieri, pacchetti, pagamenti, Camp, eventi, note e pagine.
+// Gira in una piccola "finestra" a parte; legge i dati che il gestionale ha già aperto
+// (solo in memoria, solo quando sei dentro) e li dimentica quando esci.
+// =====================================================================
+const CERCA_PAGINE = [["lista", "🏠 Home"], ["campo", "🥅 In campo"], ["pacchetti", "📦 Pacchetti"], ["appuntamenti-pacchetti", "🗓️ Appuntamenti pacchetti"], ["calendario", "📅 Calendario"], ["contabilita", "💶 Contabilità"], ["prossimi-incassi", "💰 Prossimi incassi"], ["insoluti", "⚠️ Insoluti"], ["recap-giorno", "📅 Recap di oggi"], ["certificati", "🩺 Certificati medici"], ["eventi", "🎉 Eventi"], ["camp", "🏕️ Camp"], ["note", "📝 Note"], ["partite-live", "⚽ Partite live"], ["guanti", "🧰 Materiale"], ["spese", "🧾 Spese"], ["impostazioni", "⚙️ Impostazioni"]];
+function cercaNorm(s) {
+  return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+}
+function cercaPunti(testo, q) {
+  const t = cercaNorm(testo);
+  if (!q) return 0;
+  if (t.startsWith(q)) return 3;
+  if (t.split(/[\s·,.\-/]+/).some(w => w.startsWith(q))) return 2;
+  return t.includes(q) ? 1 : 0;
+}
+function cercaDataIt(iso) {
+  if (!iso) return "";
+  const d = String(iso).slice(0, 10).split("-");
+  return `${d[2]}/${d[1]}/${d[0]}`;
+}
+function CercaTutto() {
+  const [aperto, setAperto] = useState(false);
+  const [q, setQ] = useState("");
+  const [sel, setSel] = useState(0);
+  const [dati, setDati] = useState(() => window.__mbCercaDati || null);
+  const input = useRef(null);
+  useEffect(() => {
+    const agg = () => setDati(window.__mbCercaDati || null);
+    const apri = () => {
+      if (window.__mbCercaDati) {
+        setDati(window.__mbCercaDati);
+        setAperto(true);
+      }
+    };
+    const tasti = e => {
+      const k = (e.key || "").toLowerCase();
+      if ((e.metaKey || e.ctrlKey) && k === "k") {
+        e.preventDefault();
+        if (window.__mbCercaDati) {
+          setDati(window.__mbCercaDati);
+          setAperto(x => !x);
+        }
+        return;
+      }
+      if (k === "/" && !e.metaKey && !e.ctrlKey) {
+        const t = e.target;
+        const scrive = t && (t.isContentEditable || /^(input|textarea|select)$/i.test(t.tagName));
+        if (!scrive && window.__mbCercaDati) {
+          e.preventDefault();
+          apri();
+        }
+      }
+    };
+    window.addEventListener("mb-cerca-dati", agg);
+    window.addEventListener("mb-cerca", apri);
+    window.addEventListener("keydown", tasti);
+    return () => {
+      window.removeEventListener("mb-cerca-dati", agg);
+      window.removeEventListener("mb-cerca", apri);
+      window.removeEventListener("keydown", tasti);
+    };
+  }, []);
+  useEffect(() => {
+    if (aperto) {
+      setQ("");
+      setSel(0);
+      setTimeout(() => input.current && input.current.focus(), 30);
+    }
+  }, [aperto]);
+  useEffect(() => {
+    if (!dati && aperto) setAperto(false);
+  }, [dati, aperto]);
+  const risultati = useMemo(() => {
+    if (!dati || !aperto) return [];
+    const nq = cercaNorm(q.trim());
+    const out = [];
+    const nomeDi = {};
+    (dati.portieri || []).forEach(p => {
+      nomeDi[String(p.id)] = p.nome;
+    });
+    const add = (gruppo, ico, titolo, sotto, vai, punti) => out.push({
+      gruppo,
+      ico,
+      titolo,
+      sotto,
+      vai,
+      punti
+    });
+    CERCA_PAGINE.forEach(([k, l]) => {
+      const pt = nq ? cercaPunti(l.replace(/^\S+\s/, ""), nq) : 0;
+      if (!nq || pt) add("Pagine", l.split(" ")[0], l.replace(/^\S+\s/, ""), "vai alla pagina", {
+        page: k
+      }, pt + (nq ? 0.5 : 0));
+    });
+    if (!nq) return out.slice(0, 8);
+    (dati.portieri || []).forEach(p => {
+      const pt = Math.max(cercaPunti(p.nome, nq) * 2, cercaPunti(p.squadra, nq), cercaPunti(p.anno, nq), cercaPunti(p.telefono, nq));
+      if (pt) add("Portieri", "🧤", p.nome, [p.squadra, p.anno && `classe ${p.anno}`].filter(Boolean).join(" · ") || "scheda portiere", {
+        page: "dettaglio",
+        id: p.id
+      }, pt + 2);
+    });
+    (dati.pacchetti || []).forEach(pk => {
+      const nome = nomeDi[String(pk.portiereId)] || pk.nome || "";
+      const pt = Math.max(cercaPunti(nome, nq), cercaPunti("pacchetto", nq), cercaPunti(pk.orario, nq));
+      if (!pt) return;
+      const fatte = new Set(pk.sedute || []).size,
+        tot = Number(pk.numeroSedute) || 0;
+      add("Pacchetti", "📦", `Pacchetto di ${nome || "?"}`, `${fatte}/${tot} sedute${pk.dataInizio ? " · dal " + cercaDataIt(pk.dataInizio) : ""}${eNonPagato(pk.pagato) && pk.importoTotale ? " · da saldare" : ""}`, {
+        page: "pacchetto-dettaglio",
+        id: pk.id
+      }, pt + (fatte < tot ? 1 : 0));
+    });
+    (dati.entrate || []).forEach(e => {
+      const nome = nomeDi[String(e.portiereId)] || "";
+      const imp = Number(e.importo) || 0;
+      const pt = Math.max(cercaPunti(nome, nq), cercaPunti(e.fonte, nq), cercaPunti(e.note, nq), cercaPunti(String(imp), nq), cercaPunti(cercaDataIt(e.data), nq));
+      if (!pt) return;
+      add("Pagamenti", "💶", `${e.fonte || "Seduta singola"}${nome ? " · " + nome : ""}`, `${cercaDataIt(e.data)} · €${imp.toLocaleString("it-IT")}${eDavveroPagato(e.pagato) ? "" : " · da incassare"}`, e.portiereId != null && e.portiereId !== "" ? {
+        page: "dettaglio",
+        id: e.portiereId,
+        tab: "pagamenti"
+      } : {
+        page: "contabilita"
+      }, pt - 0.5);
+    });
+    (dati.eventi || []).forEach(ev => {
+      const pt = Math.max(cercaPunti(ev.titolo, nq), cercaPunti(ev.luogo, nq), ev.tipo === "camp" ? cercaPunti("camp", nq) : 0);
+      if (!pt) return;
+      if (ev.tipo === "camp") add("Camp ed eventi", "🏕️", ev.titolo || "Camp", `${cercaDataIt(ev.dataInizio)}${ev.dataFine && ev.dataFine !== ev.dataInizio ? " – " + cercaDataIt(ev.dataFine) : ""} · ${(ev.iscritti || []).filter(i => (i.giorni || []).length).length} iscritti`, {
+        page: "camp",
+        id: ev.id
+      }, pt + 1);else add("Camp ed eventi", "🎉", ev.titolo || "Evento", `${cercaDataIt(ev.dataInizio)}${ev.luogo ? " · " + ev.luogo : ""}`, {
+        page: "eventi"
+      }, pt);
+    });
+    (dati.eventi || []).filter(ev => ev.tipo === "camp").forEach(ev => (ev.iscritti || []).forEach(i => {
+      if (i.portiereId != null) return;
+      const pt = cercaPunti(i.nome, nq);
+      if (pt) add("Camp ed eventi", "🏕️", i.nome, `iscritto al ${ev.titolo || "Camp"}`, {
+        page: "camp",
+        id: ev.id
+      }, pt);
+    }));
+    (dati.noteVeloci || []).forEach(n => {
+      const pt = cercaPunti(n.testo, nq);
+      if (pt) add("Note", n.importante ? "📌" : "📝", String(n.testo).slice(0, 70), "nota veloce", {
+        page: "note"
+      }, pt - 1);
+    });
+    const ordine = ["Portieri", "Pacchetti", "Camp ed eventi", "Pagamenti", "Note", "Pagine"];
+    return out.sort((a, b) => b.punti - a.punti || ordine.indexOf(a.gruppo) - ordine.indexOf(b.gruppo)).slice(0, 30).sort((a, b) => ordine.indexOf(a.gruppo) - ordine.indexOf(b.gruppo));
+  }, [dati, aperto, q]);
+  useEffect(() => {
+    setSel(0);
+  }, [q]);
+  if (!aperto || !dati) return null;
+  const vai = r => {
+    setAperto(false);
+    try {
+      dati.setView(r.vai);
+      window.scrollTo({
+        top: 0
+      });
+    } catch (e) {}
+  };
+  const tasto = e => {
+    if (e.key === "Escape") {
+      setAperto(false);
+      return;
+    }
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setSel(x => Math.min(risultati.length - 1, x + 1));
+    }
+    if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setSel(x => Math.max(0, x - 1));
+    }
+    if (e.key === "Enter" && risultati[sel]) {
+      e.preventDefault();
+      vai(risultati[sel]);
+    }
+  };
+  let gruppo = null;
+  return /*#__PURE__*/React.createElement("div", {
+    className: "ct-velo",
+    onMouseDown: e => {
+      if (e.target === e.currentTarget) setAperto(false);
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "ct-box",
+    role: "dialog",
+    "aria-label": "Cerca nel gestionale"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "ct-campo"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "ct-lente"
+  }, "\uD83D\uDD0D"), /*#__PURE__*/React.createElement("input", {
+    ref: input,
+    value: q,
+    onChange: e => setQ(e.target.value),
+    onKeyDown: tasto,
+    placeholder: "Cerca portiere, pacchetto, pagamento, Camp, pagina\u2026",
+    autoComplete: "off",
+    autoCorrect: "off",
+    spellCheck: false
+  }), /*#__PURE__*/React.createElement("button", {
+    className: "ct-esc",
+    onClick: () => setAperto(false)
+  }, "esc")), /*#__PURE__*/React.createElement("div", {
+    className: "ct-lista"
+  }, risultati.length === 0 && /*#__PURE__*/React.createElement("p", {
+    className: "ct-vuoto"
+  }, "Nessun risultato per \"", q, "\"."), risultati.map((r, i) => {
+    const testa = r.gruppo !== gruppo ? (gruppo = r.gruppo, /*#__PURE__*/React.createElement("div", {
+      key: "g" + i,
+      className: "ct-gruppo"
+    }, q.trim() ? r.gruppo : "Vai a")) : null;
+    return /*#__PURE__*/React.createElement(React.Fragment, {
+      key: i
+    }, testa, /*#__PURE__*/React.createElement("button", {
+      className: "ct-r" + (i === sel ? " on" : ""),
+      onMouseEnter: () => setSel(i),
+      onClick: () => vai(r)
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "ct-ico"
+    }, r.ico), /*#__PURE__*/React.createElement("span", {
+      className: "ct-t"
+    }, /*#__PURE__*/React.createElement("b", null, r.titolo), /*#__PURE__*/React.createElement("small", null, r.sotto)), /*#__PURE__*/React.createElement("span", {
+      className: "ct-freccia"
+    }, "\u21B5")));
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "ct-piede"
+  }, /*#__PURE__*/React.createElement("span", null, "\u2191 \u2193 per scegliere \xB7 \u21B5 per aprire"), /*#__PURE__*/React.createElement("span", null, "\u2318K o / per cercare"))));
+}
+(function () {
+  try {
+    const el = document.createElement("div");
+    el.id = "mb-cerca-root";
+    document.body.appendChild(el);
+    ReactDOM.createRoot(el).render(React.createElement(CercaTutto));
+  } catch (e) {}
+})();
+function BottoneCerca({
+  compatto
+}) {
+  const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || "");
+  return /*#__PURE__*/React.createElement("button", {
+    className: "ct-btn" + (compatto ? " compatto" : ""),
+    onClick: () => window.dispatchEvent(new Event("mb-cerca")),
+    title: "Cerca (\u2318K)"
+  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDD0D"), !compatto && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("em", null, "Cerca\u2026"), /*#__PURE__*/React.createElement("kbd", null, mac ? "⌘K" : "Ctrl K")));
 }
 function PaginaContabilita({
   spese,
@@ -36039,6 +36884,12 @@ function PacchettoTesta({
     st: "fissare",
     vuota: true
   });
+  const dateOrd = slot.map(x => x.data).sort();
+  const ricevutaBase = {
+    nome,
+    causale: pk.tipo === "speciale" ? "Pacchetto di allenamento speciale" : `Pacchetto di ${tot} sedute di allenamento`,
+    dettaglio: dateOrd.length ? `Dal ${pktData(dateOrd[0])} al ${pktData(dateOrd[dateOrd.length - 1])}${pk.orario ? ` · ore ${pk.orario}` : ""}` : ""
+  };
   const selT = tessere.find(x => x.data === sel);
   const azioneSel = selT && /*#__PURE__*/React.createElement("div", {
     className: "pkt-azione"
@@ -36273,7 +37124,38 @@ function PacchettoTesta({
       marginTop: 10
     },
     onClick: togglePagato
-  }, "\u21A9 non \xE8 ancora saldato"), /*#__PURE__*/React.createElement("button", {
+  }, "\u21A9 non \xE8 ancora saldato"), (Number(pk.acconto) > 0 || daSaldare <= 0) && /*#__PURE__*/React.createElement("div", {
+    className: "pkt-ricevute"
+  }, Number(pk.acconto) > 0 && /*#__PURE__*/React.createElement("button", {
+    className: "pkt-b",
+    onClick: () => setView({
+      page: "ricevuta",
+      datiRicevuta: {
+        ...ricevutaBase,
+        chiave: `pk-${pk.id}-acconto`,
+        importo: Number(pk.acconto),
+        totale: Number(pk.importoTotale),
+        residuo: Number(pk.importoTotale) - Number(pk.acconto),
+        data: pk.dataAcconto || pk.dataInizio,
+        metodoPagamento: pk.metodoPagamentoAcconto || pk.metodoPagamento
+      }
+    })
+  }, "\uD83E\uDDFE Ricevuta acconto"), daSaldare <= 0 && /*#__PURE__*/React.createElement("button", {
+    className: "pkt-b",
+    onClick: () => setView({
+      page: "ricevuta",
+      datiRicevuta: {
+        ...ricevutaBase,
+        chiave: `pk-${pk.id}-saldo`,
+        importo: Number(pk.importoTotale) - (Number(pk.acconto) || 0),
+        totale: Number(pk.importoTotale),
+        giaVersato: Number(pk.acconto) || 0,
+        residuo: 0,
+        data: pk.dataPagamento || oggi,
+        metodoPagamento: pk.metodoPagamento
+      }
+    })
+  }, "\uD83E\uDDFE ", Number(pk.acconto) > 0 ? "Ricevuta saldo" : "Ricevuta")), /*#__PURE__*/React.createElement("button", {
     className: "hn-lnk",
     style: {
       marginTop: 8,
@@ -36491,6 +37373,12 @@ function SchedaTesta({
     })
   }, /*#__PURE__*/React.createElement("b", null, "\uD83D\uDCE6"), "Pacchetto"), /*#__PURE__*/React.createElement("button", {
     className: "sp-az",
+    onClick: () => setView({
+      page: "report-portiere",
+      id: p.id
+    })
+  }, /*#__PURE__*/React.createElement("b", null, "\uD83D\uDCC4"), "Report"), /*#__PURE__*/React.createElement("button", {
+    className: "sp-az",
     onClick: stampa
   }, /*#__PURE__*/React.createElement("b", null, "\uD83D\uDDA8\uFE0F"), "Stampa"), /*#__PURE__*/React.createElement("button", {
     className: "sp-az",
@@ -36598,7 +37486,24 @@ function SchedaTesta({
       marginLeft: "auto",
       color: v.pagato ? undefined : "#f0b56f"
     }
-  }, spEuro(v.importo)))), !(storicoPagamenti || []).length && /*#__PURE__*/React.createElement("p", {
+  }, spEuro(v.importo)), v.pagato && /*#__PURE__*/React.createElement("button", {
+    className: "hn-x",
+    title: "Ricevuta",
+    style: {
+      fontSize: 15
+    },
+    onClick: () => setView({
+      page: "ricevuta",
+      datiRicevuta: {
+        nome: p.nome,
+        chiave: v.id,
+        importo: v.importo,
+        data: v.data,
+        causale: v.fonte === "Pacchetto" ? "Pacchetto di allenamento" : v.fonte === "Materiale" ? "Materiale tecnico" : `${v.fonte}${v.note ? " · " + v.note : ""}`,
+        metodoPagamento: v.metodoPagamento
+      }
+    })
+  }, "\uD83E\uDDFE"))), !(storicoPagamenti || []).length && /*#__PURE__*/React.createElement("p", {
     className: "hn-vuoto"
   }, "Nessun pagamento ancora.")), /*#__PURE__*/React.createElement("div", {
     className: "hn-card hn-c4"
