@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-rSu3Sy38bGEDbv/SmavKH5sFwNhJhwpstH3gyD9RyhA=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-sENoYh6bHp93zwguPwH6hvbO7vUVFsZN/rmdFoXBAw8=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Goalkeeper Academy Gest</title>
@@ -596,6 +596,56 @@
   @media screen and (max-width: 760px) {
     html[data-pagina="insoluti"] #root > div:first-child { padding: 12px 14px 40px !important; }
     html[data-pagina="contabilita"] #print-area > div.no-print > button[style*="min-width"] { min-width: calc(50% - 6px) !important; }
+  }
+
+  /* --- lavagna tecnica --- */
+  .lav-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+  .lav-pill { border: 1px solid rgba(233,209,159,.2); border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 750; color: #ab9f88; background: none; cursor: pointer; font-family: inherit; }
+  .lav-pill.on { background: linear-gradient(135deg, rgba(243,221,164,.22), rgba(164,124,59,.12)); border-color: #D4AF6A; color: #F3DDA4; }
+  .lav-lbl { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #ab9f88; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  .lav-lbl span { margin-left: auto; text-transform: none; letter-spacing: 0; font-weight: 650; font-size: 12px; }
+  .lav-sint { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .lav-s { border-radius: 18px; padding: 14px 16px; border: 1px solid; }
+  .lav-s b { font-size: 19px; display: block; } .lav-s .v { font-size: 30px; font-weight: 850; letter-spacing: -.8px; } .lav-s small { color: #ab9f88; font-size: 12.5px; }
+  .lav-scorri { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .lav-mappa { width: 100%; border-collapse: separate; border-spacing: 4px; }
+  .lav-mappa th { font-size: 11px; color: #ab9f88; font-weight: 750; text-align: center; padding: 0 1px 6px; white-space: normal; text-transform: none !important; letter-spacing: 0 !important; line-height: 1.15; width: 50px; vertical-align: bottom; }
+  .lav-mappa td { text-align: center; }
+  .lav-mappa td:first-child { text-align: left; white-space: nowrap; padding-right: 8px; position: sticky; left: 0; background: #1c1710; z-index: 1; }
+  .lav-mappa td:first-child b { display: block; font-size: 13.5px; max-width: 170px; overflow: hidden; text-overflow: ellipsis; } .lav-mappa td:first-child small { color: #8a7d62; font-size: 11px; }
+  .lav-gruppo td:first-child b { color: #F3DDA4; }
+  .lav-c { display: inline-flex; align-items: center; justify-content: center; gap: 2px; min-width: 46px; padding: 5px 2px; border-radius: 10px; border: 1px solid rgba(233,209,159,.15); font-weight: 800; font-size: 13.5px; color: #8a7d62; background: none; font-family: inherit; cursor: pointer; position: relative; }
+  .lav-c.on { outline: 2px solid #F3DDA4; outline-offset: 1px; }
+  .lav-c.chiede::after { content: "•"; position: absolute; top: -3px; right: 3px; color: #F3DDA4; font-size: 15px; }
+  .lav-c i { font-style: normal; font-size: 11px; } .lav-su { color: #5fd08f; } .lav-giu { color: #f19a7b; } .lav-pari { color: #8a7d62; }
+  .lav-err { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding: 9px 0; border-top: 1px solid rgba(233,209,159,.07); }
+  .lav-err:first-of-type { border-top: 0; }
+  .lav-err b { font-size: 14px; display: block; } .lav-err small { color: #8a7d62; font-size: 11.5px; }
+  .lav-err span { font-weight: 850; color: #f0b56f; align-self: center; }
+  .lav-err i { grid-column: 1 / -1; height: 7px; border-radius: 9px; background: #2a2318; overflow: hidden; } .lav-err i em { display: block; height: 100%; border-radius: 9px; background: linear-gradient(90deg, #f0b56f, #d98a3a); }
+  .lav-dett-g { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 18px; }
+  .lav-turni { align-items: start; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 12px; }
+  .lav-turno { background: #1d1811; border: 1px solid rgba(233,209,159,.12); border-radius: 18px; padding: 14px; }
+  .lav-th { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; } .lav-th b { font-size: 16px; } .lav-th .pkt-chip { margin-left: auto; font-size: 11px; padding: 2px 8px; }
+  .lav-chi { color: #ab9f88; font-size: 12.5px; margin-bottom: 10px; }
+  .lav-foc { display: flex; gap: 10px; align-items: flex-start; background: #241e15; border: 1px solid rgba(233,209,159,.1); border-radius: 14px; padding: 9px 10px; margin-bottom: 6px; }
+  .lav-foc .n { width: 22px; height: 22px; border-radius: 50%; background: #D4AF6A; color: #17140e; font-weight: 900; font-size: 12px; display: grid; place-items: center; flex-shrink: 0; }
+  .lav-foc b { display: block; font-size: 14px; } .lav-foc small { color: #ab9f88; font-size: 12px; }
+  .lav-piu { font-size: 12.5px; color: #ab9f88; margin-top: 8px; } .lav-piu b { color: var(--text-primary, #f7f1e4); }
+  .lav-w { cursor: pointer; } .lav-w .lav-c { min-width: 44px; padding: 4px; font-size: 13px; cursor: pointer; }
+  @media (max-width: 1150px) { .mb-lavagna .hn-c8, .mb-lavagna .hn-c4 { grid-column: span 12; } }
+  @media (max-width: 760px) {
+    #print-area.mb-lavagna { padding: 12px 14px 40px !important; }
+    .lav-sint { grid-template-columns: 1fr; }
+    .lav-dett-g { grid-template-columns: 1fr; }
+    .lav-mappa th { writing-mode: vertical-rl; transform: rotate(180deg); height: 84px; }
+    .lav-c { min-width: 40px; font-size: 13px; }
+    .lav-mappa td:first-child b { max-width: 112px; font-size: 12.5px; }
+  }
+  @media print {
+    .mb-lavagna .hn-card, .mb-lavagna .lav-turno, .mb-lavagna .lav-foc { background: #fff !important; color: #111 !important; border-color: #ccc !important; box-shadow: none !important; }
+    .mb-lavagna * { color: #111 !important; }
+    .lav-mappa td:first-child { background: #fff !important; }
   }
 </style>
 </head>
@@ -1864,6 +1914,7 @@ const sectionLabelStyle = {
   margin: "0 0 10px"
 };
 const ICONE_MENU = {
+  "lavagna": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/>",
   "camp": "<path d=\"M3 20L12 5l9 15z\"/><path d=\"M10 20l2-4 2 4\"/>",
   "campo": "<path d=\"M3 20V8l9-4 9 4v12\"/><path d=\"M7 20v-7h10v7\"/>",
   "partite-live": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7l4 3-1.5 5h-5L8 10z\"/>",
@@ -7306,7 +7357,7 @@ function GestionalePortieri() {
       flexDirection: "column",
       overflowY: "auto"
     }
-  }, /*#__PURE__*/React.createElement("div", { className: "mb-brand", style: { display: "flex", alignItems: "center", gap: 12, padding: "2px 4px 18px", whiteSpace: "nowrap" } }, /*#__PURE__*/React.createElement("img", { src: "icon-1024.png?v=3", alt: "", width: 40, height: 40, style: { width: 40, height: 40, borderRadius: 11, flexShrink: 0, boxShadow: "0 6px 18px rgba(0,0,0,0.45), 0 0 0 1px rgba(233,209,159,0.18)" } }), /*#__PURE__*/React.createElement("span", { className: "mb-tx", style: { fontSize: 24, fontWeight: 800, letterSpacing: "-0.8px", color: textPrimary } }, "MB", /*#__PURE__*/React.createElement("span", { style: { background: "linear-gradient(135deg,#F3DDA4 0%,#D4AF6A 48%,#A47C3B 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } }, "gest"))), /*#__PURE__*/React.createElement(BottoneCerca, null), [["Gestione", [["lista", "🧤 Portieri", pitch, pitchDim], ["guanti", "🧰 Materiale", goldSoft, goldDim], ["pacchetti", "📦 Pacchetti", sky, skyDim], ["allenamento-mirato", "🎯 Allenamento mirato", coral, coralDim], ["calendario", "📅 Calendario", "#1f9d55", "rgba(31,157,85,0.12)"], ["appuntamenti-pacchetti", "📋 A che punto sono i pacchetti", sky, skyDim], ["storico-assenze", "🚫 Storico assenze", coral, coralDim]]], ["Amministrazione", [["contabilita", "📊 Contabilità", "#1f9d55", "rgba(31,157,85,0.12)"], ["analisi", "📈 Analisi", "#3987e5", "rgba(57,135,229,0.12)"], ["classifica-presenze", "🏆 Classifica presenze", "#3b82f6", "rgba(59,130,246,0.12)"], ["collega-entrate", "🔗 Ricollega entrate", "#f59e0b", "rgba(245,158,11,0.12)"], ["profili-incompleti", "📋 Profili da completare", "#f59e0b", "rgba(245,158,11,0.12)"], ["estratto-conto", "📑 Estratto conto", "#3b82f6", "rgba(59,130,246,0.12)"], ["spese", "💼 Spese Academy", coral, coralDim], ["insoluti", "⚠️ Insoluti", "#c9522f", coralDim], ["certificati", "🩺 Certificati", "#c9522f", coralDim], ["sponsor", "🤝 Sponsor", "#7a4fa0", "rgba(122,79,160,0.12)"], ["eventi", "🗓️ Eventi", "#7a4fa0", "rgba(122,79,160,0.12)"]]], ["Comunicazioni", [["iscrizioni", "📋 Iscrizioni", sky, skyDim], ["messaggio-inattivi", "👋 Scrivi agli inattivi", whatsapp, whatsappDim], ["dati-fattura", "🧾 Dati per le fatture", goldSoft, goldDim], ["campo", "🥅 In campo", goldSoft, goldDim], ["camp", "🏕️ Camp", goldSoft, goldDim], ["partite-live", "⚽ Partite live", goldSoft, goldDim], ["verifiche", "📈 Verifiche periodiche", whatsapp, whatsappDim], ["richieste", "💬 Richieste e informazioni", gold, goldDim], ["gare", "⚽ Valutazioni gara", pitch, pitchDim], ["note", "📝 Note veloci", lilla, lillaDim], ["documenti", "📄 Documenti", "#c9522f", "rgba(201,82,47,0.12)"]]], ["Sistema", [["database", "☁️ Database", "#3b82f6", "rgba(59,130,246,0.12)"], ["impostazioni", "⚙️ Impostazioni", "#8b5cf6", "rgba(139,92,246,0.12)"]]]].map(([gruppo, voci]) => /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", { className: "mb-brand", style: { display: "flex", alignItems: "center", gap: 12, padding: "2px 4px 18px", whiteSpace: "nowrap" } }, /*#__PURE__*/React.createElement("img", { src: "icon-1024.png?v=3", alt: "", width: 40, height: 40, style: { width: 40, height: 40, borderRadius: 11, flexShrink: 0, boxShadow: "0 6px 18px rgba(0,0,0,0.45), 0 0 0 1px rgba(233,209,159,0.18)" } }), /*#__PURE__*/React.createElement("span", { className: "mb-tx", style: { fontSize: 24, fontWeight: 800, letterSpacing: "-0.8px", color: textPrimary } }, "MB", /*#__PURE__*/React.createElement("span", { style: { background: "linear-gradient(135deg,#F3DDA4 0%,#D4AF6A 48%,#A47C3B 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } }, "gest"))), /*#__PURE__*/React.createElement(BottoneCerca, null), [["Gestione", [["lista", "🧤 Portieri", pitch, pitchDim], ["guanti", "🧰 Materiale", goldSoft, goldDim], ["pacchetti", "📦 Pacchetti", sky, skyDim], ["allenamento-mirato", "🎯 Allenamento mirato", coral, coralDim], ["calendario", "📅 Calendario", "#1f9d55", "rgba(31,157,85,0.12)"], ["appuntamenti-pacchetti", "📋 A che punto sono i pacchetti", sky, skyDim], ["storico-assenze", "🚫 Storico assenze", coral, coralDim]]], ["Amministrazione", [["contabilita", "📊 Contabilità", "#1f9d55", "rgba(31,157,85,0.12)"], ["analisi", "📈 Analisi", "#3987e5", "rgba(57,135,229,0.12)"], ["classifica-presenze", "🏆 Classifica presenze", "#3b82f6", "rgba(59,130,246,0.12)"], ["collega-entrate", "🔗 Ricollega entrate", "#f59e0b", "rgba(245,158,11,0.12)"], ["profili-incompleti", "📋 Profili da completare", "#f59e0b", "rgba(245,158,11,0.12)"], ["estratto-conto", "📑 Estratto conto", "#3b82f6", "rgba(59,130,246,0.12)"], ["spese", "💼 Spese Academy", coral, coralDim], ["insoluti", "⚠️ Insoluti", "#c9522f", coralDim], ["certificati", "🩺 Certificati", "#c9522f", coralDim], ["sponsor", "🤝 Sponsor", "#7a4fa0", "rgba(122,79,160,0.12)"], ["eventi", "🗓️ Eventi", "#7a4fa0", "rgba(122,79,160,0.12)"]]], ["Comunicazioni", [["iscrizioni", "📋 Iscrizioni", sky, skyDim], ["messaggio-inattivi", "👋 Scrivi agli inattivi", whatsapp, whatsappDim], ["dati-fattura", "🧾 Dati per le fatture", goldSoft, goldDim], ["campo", "🥅 In campo", goldSoft, goldDim], ["lavagna", "🎯 Lavagna tecnica", goldSoft, goldDim], ["camp", "🏕️ Camp", goldSoft, goldDim], ["partite-live", "⚽ Partite live", goldSoft, goldDim], ["verifiche", "📈 Verifiche periodiche", whatsapp, whatsappDim], ["richieste", "💬 Richieste e informazioni", gold, goldDim], ["gare", "⚽ Valutazioni gara", pitch, pitchDim], ["note", "📝 Note veloci", lilla, lillaDim], ["documenti", "📄 Documenti", "#c9522f", "rgba(201,82,47,0.12)"]]], ["Sistema", [["database", "☁️ Database", "#3b82f6", "rgba(59,130,246,0.12)"], ["impostazioni", "⚙️ Impostazioni", "#8b5cf6", "rgba(139,92,246,0.12)"]]]].map(([gruppo, voci]) => /*#__PURE__*/React.createElement("div", {
     key: gruppo,
     style: {
       marginBottom: 14
@@ -10646,6 +10697,9 @@ function GestionalePortieri() {
   if (view.page === "report-portiere") {
     const pRep = (portieri || []).find(x => String(x.id) === String(view.id));
     if (pRep) return /*#__PURE__*/React.createElement(PaginaReportPortiere, { p: pRep, pacchetti: pacchetti || [], entrate: entrate || [], settings, goBack, Menu, printStyle });
+  }
+  if (view.page === "lavagna") {
+    return /*#__PURE__*/React.createElement(PaginaLavagna, { portieri: portieri || [], pacchetti: pacchetti || [], entrate: entrate || [], setView, Menu, TopBar, printStyle });
   }
   if (view.page === "camp") {
     return /*#__PURE__*/React.createElement(PaginaCamp, { eventi, view, setView, portieri, modificaEvento, rimuoviEvento, rimuoviEntrata, confirmAction, Menu, TopBar, printStyle, handlePrint,
@@ -24850,7 +24904,7 @@ function plConti(eventi) {
     per: {},
     motivi: {}
   };
-  campEspandi(eventi).forEach(e => {
+  (eventi || []).forEach(e => {
     if (e.motivo) c.motivi[e.motivo] = (c.motivi[e.motivo] || 0) + 1;
     if (e.tipo === "gol") {
       c.gol++;
@@ -29934,6 +29988,22 @@ function HomeNuova({
           })
         }, "altri ", vociGiorno.length - 6, " nel calendario \u203A")))
       },
+      lavagna: {
+        nome: "Lavagna tecnica",
+        ico: "🎯",
+        misura: "c4",
+        corpo: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+          className: "hn-ch"
+        }, hnBub(HN_ROSSO, "🎯"), /*#__PURE__*/React.createElement("h3", null, "Lavagna tecnica"), /*#__PURE__*/React.createElement("button", {
+          className: "hn-lnk",
+          onClick: () => setView({
+            page: "lavagna"
+          })
+        }, "apri \u203A")), /*#__PURE__*/React.createElement(LavagnaWidget, {
+          portieri: portieri,
+          setView: setView
+        }))
+      },
       camp: {
         nome: "Camp",
         ico: "🏕️",
@@ -30140,7 +30210,7 @@ function HomeNuova({
 }
 
 // ---------- riquadri della home: aggiungi, togli, sposta, cambia misura ----------
-const HW_ORDINE = ["oggi", "note", "calendario", "camp", "incassiOggi", "incassiArrivo", "sistemare", "portieri", "annate"];
+const HW_ORDINE = ["oggi", "note", "calendario", "lavagna", "camp", "incassiOggi", "incassiArrivo", "sistemare", "portieri", "annate"];
 const HW_MISURE = [["c4", "piccolo"], ["c6", "medio"], ["c12", "grande"]];
 function HomeWidget({
   W,
@@ -32255,7 +32325,7 @@ function PaginaReportPortiere({
 // Gira in una piccola "finestra" a parte; legge i dati che il gestionale ha già aperto
 // (solo in memoria, solo quando sei dentro) e li dimentica quando esci.
 // =====================================================================
-const CERCA_PAGINE = [["lista", "🏠 Home"], ["campo", "🥅 In campo"], ["pacchetti", "📦 Pacchetti"], ["appuntamenti-pacchetti", "🗓️ Appuntamenti pacchetti"], ["calendario", "📅 Calendario"], ["contabilita", "💶 Contabilità"], ["prossimi-incassi", "💰 Prossimi incassi"], ["insoluti", "⚠️ Insoluti"], ["recap-giorno", "📅 Recap di oggi"], ["certificati", "🩺 Certificati medici"], ["eventi", "🎉 Eventi"], ["camp", "🏕️ Camp"], ["note", "📝 Note"], ["partite-live", "⚽ Partite live"], ["guanti", "🧰 Materiale"], ["spese", "🧾 Spese"], ["impostazioni", "⚙️ Impostazioni"]];
+const CERCA_PAGINE = [["lista", "🏠 Home"], ["campo", "🥅 In campo"], ["pacchetti", "📦 Pacchetti"], ["appuntamenti-pacchetti", "🗓️ Appuntamenti pacchetti"], ["calendario", "📅 Calendario"], ["contabilita", "💶 Contabilità"], ["prossimi-incassi", "💰 Prossimi incassi"], ["insoluti", "⚠️ Insoluti"], ["recap-giorno", "📅 Recap di oggi"], ["certificati", "🩺 Certificati medici"], ["eventi", "🎉 Eventi"], ["camp", "🏕️ Camp"], ["lavagna", "🎯 Lavagna tecnica"], ["note", "📝 Note"], ["partite-live", "⚽ Partite live"], ["guanti", "🧰 Materiale"], ["spese", "🧾 Spese"], ["impostazioni", "⚙️ Impostazioni"]];
 function cercaNorm(s) {
   return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 }
@@ -32504,6 +32574,531 @@ function BottoneCerca({
     onClick: () => window.dispatchEvent(new Event("mb-cerca")),
     title: "Cerca (\u2318K)"
   }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDD0D"), !compatto && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("em", null, "Cerca\u2026"), /*#__PURE__*/React.createElement("kbd", null, mac ? "⌘K" : "Ctrl K")));
+}
+// =====================================================================
+// LAVAGNA TECNICA: dove pecca il gruppo, gli errori più frequenti e su cosa lavorare
+// in ogni turno della settimana. Usa le valutazioni gara approvate (p.gare) e le
+// partite live salvate (p.partiteLive). Solo lettura: non cambia nessun dato.
+// =====================================================================
+const LAV_AREA_DI_TIPO = {
+  parata: "parata",
+  alta: "alte",
+  bassa: "basse",
+  uno: "basse",
+  piedi_off: "piedi",
+  piedi_dif: "piedi",
+  lettura: "pos_dif",
+  rinvio: "piedi"
+};
+const LAV_GG = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
+function lavNum(v) {
+  return v == null ? "–" : (Math.round(v * 10) / 10).toFixed(1).replace(".", ",");
+}
+function lavCol(v) {
+  return v == null ? null : COLORI_VOTO[Math.max(1, Math.min(VOTO_MAX, Math.round(v)))];
+}
+function lavMedia(a) {
+  const x = a.filter(n => n != null);
+  return x.length ? x.reduce((s, n) => s + n, 0) / x.length : null;
+}
+function lavScegli(lista, periodo, oggi) {
+  const ord = (lista || []).slice().sort((a, b) => String(b.data || "").localeCompare(String(a.data || "")));
+  if (periodo === "30") {
+    const d = new Date(oggi + "T12:00:00");
+    d.setDate(d.getDate() - 30);
+    const dal = d.toISOString().slice(0, 10);
+    return {
+      sel: ord.filter(g => (g.data || "") >= dal),
+      prima: ord.filter(g => (g.data || "") < dal).slice(0, 5)
+    };
+  }
+  const n = periodo === "3" ? 3 : 5;
+  return {
+    sel: ord.slice(0, n),
+    prima: ord.slice(n, n * 2)
+  };
+}
+function lavDati(portieri, periodo, oggi) {
+  const aree = AREE_GARA.map(([k, nome,, corto]) => ({
+    k,
+    nome,
+    corto
+  }));
+  const righe = [];
+  const errori = {};
+  (portieri || []).forEach(p => {
+    const g = lavScegli(p.gare, periodo, oggi),
+      l = lavScegli(p.partiteLive, periodo, oggi);
+    const err = [];
+    l.sel.forEach(partita => (partita.eventi || []).forEach(e => {
+      const male = e.tipo === "gol" ? PL_GOL_KO.includes(e.esito) : plEsitoKo(e.esito);
+      if (!male || !e.motivo) return;
+      const area = LAV_AREA_DI_TIPO[e.tipo] || null;
+      err.push({
+        tipo: e.tipo,
+        motivo: e.motivo,
+        area
+      });
+      const ch = e.tipo + "|" + e.motivo;
+      errori[ch] = errori[ch] || {
+        tipo: e.tipo,
+        motivo: e.motivo,
+        area,
+        n: 0,
+        chi: {}
+      };
+      errori[ch].n++;
+      errori[ch].chi[p.id] = (errori[ch].chi[p.id] || 0) + 1;
+    }));
+    if (!g.sel.length && !err.length) return;
+    const val = {},
+      trend = {},
+      storico = {};
+    aree.forEach(({
+      k
+    }) => {
+      const v = g.sel.map(x => Number((x.voti || {})[k])).filter(n => n >= 1 && n <= VOTO_MAX);
+      const pr = g.prima.map(x => Number((x.voti || {})[k])).filter(n => n >= 1 && n <= VOTO_MAX);
+      val[k] = lavMedia(v);
+      const mp = lavMedia(pr);
+      trend[k] = val[k] != null && mp != null ? val[k] - mp >= 0.3 ? 1 : mp - val[k] >= 0.3 ? -1 : 0 : null;
+      storico[k] = g.sel.slice(0, 5).map(x => Number((x.voti || {})[k]) || null).reverse();
+    });
+    const chiede = new Set(g.sel.slice(0, 2).flatMap(x => x.lavorare || []));
+    const punti = {};
+    aree.forEach(({
+      k
+    }) => {
+      const e = err.filter(x => x.area === k).length;
+      punti[k] = (val[k] != null ? Math.max(0, VOTO_MAX - val[k]) * 2 : 0) + (chiede.has(k) ? 1.5 : 0) + e * 1.2;
+    });
+    righe.push({
+      p,
+      nGare: g.sel.length,
+      nLive: l.sel.length,
+      val,
+      trend,
+      storico,
+      chiede,
+      err,
+      punti
+    });
+  });
+  righe.sort((a, b) => String(a.p.nome).localeCompare(String(b.p.nome)));
+  const gruppo = aree.map(a => {
+    const vs = righe.map(r => r.val[a.k]).filter(v => v != null);
+    const media = lavMedia(vs);
+    const su = righe.filter(r => r.trend[a.k] === 1).length,
+      giu = righe.filter(r => r.trend[a.k] === -1).length;
+    return {
+      ...a,
+      media,
+      sotto: vs.filter(v => v < 2).length,
+      trend: su - giu >= 2 ? 1 : giu - su >= 2 ? -1 : 0
+    };
+  });
+  return {
+    aree,
+    righe,
+    gruppo,
+    errori: Object.values(errori).sort((a, b) => b.n - a.n)
+  };
+}
+function lavTurni(dati, portieri, pacchetti, entrate, oggi) {
+  const fine = (() => {
+    const d = new Date(oggi + "T12:00:00");
+    d.setDate(d.getDate() + 6);
+    return d.toISOString().slice(0, 10);
+  })();
+  const voci = settVoci({
+    portieri,
+    pacchetti,
+    entrate,
+    eventi: []
+  }).filter(v => v.data >= oggi && v.data <= fine && (v.tipo === "programmata" || v.tipo === "incasso"));
+  const perRiga = {};
+  dati.righe.forEach(r => {
+    perRiga[String(r.p.id)] = r;
+  });
+  const nomeDi = {};
+  (portieri || []).forEach(p => {
+    nomeDi[String(p.id)] = p.nome;
+  });
+  const gruppi = {};
+  voci.forEach(v => {
+    const pid = v.pk ? v.pk.portiereId : v.ent ? v.ent.portiereId : null;
+    if (pid == null || pid === "" || !nomeDi[String(pid)]) return;
+    const ch = v.data + "|" + (v.ora || "");
+    gruppi[ch] = gruppi[ch] || {
+      data: v.data,
+      ora: v.ora,
+      chi: []
+    };
+    if (!gruppi[ch].chi.includes(String(pid))) gruppi[ch].chi.push(String(pid));
+  });
+  return Object.values(gruppi).sort((a, b) => (a.data + (a.ora || "")).localeCompare(b.data + (b.ora || ""))).map(t => {
+    const r = t.chi.map(id => perRiga[id]).filter(Boolean);
+    const tot = {};
+    dati.aree.forEach(({
+      k
+    }) => {
+      tot[k] = r.reduce((s, x) => s + (x.punti[k] || 0), 0);
+    });
+    const focus = dati.aree.filter(({
+      k
+    }) => tot[k] > 0.5).sort((a, b) => tot[b.k] - tot[a.k]).slice(0, 2).map(a => {
+      const conta = {};
+      r.forEach(x => x.err.filter(e => e.area === a.k).forEach(e => {
+        conta[e.motivo] = (conta[e.motivo] || 0) + 1;
+      }));
+      const top = Object.entries(conta).sort((x, y) => y[1] - x[1])[0];
+      const vs = r.map(x => x.val[a.k]).filter(v => v != null);
+      const chiede = r.filter(x => x.chiede.has(a.k)).length;
+      const dett = top ? `${top[0]} ×${top[1]}` : vs.length ? `media ${lavNum(lavMedia(vs))} su ${VOTO_MAX}${chiede ? ` · lo chiedono in ${chiede}` : ""}` : chiede ? `lo chiedono in ${chiede}` : "";
+      const piu = r.slice().sort((x, y) => (y.punti[a.k] || 0) - (x.punti[a.k] || 0))[0];
+      return {
+        ...a,
+        dett,
+        piu: piu ? piu.p.nome : null
+      };
+    });
+    return {
+      ...t,
+      nomi: t.chi.map(id => nomeDi[id]),
+      senzaDati: r.length === 0,
+      focus
+    };
+  });
+}
+function PaginaLavagna({
+  portieri,
+  pacchetti,
+  entrate,
+  setView,
+  Menu,
+  TopBar,
+  printStyle
+}) {
+  const oggi = oggiISO();
+  const [periodo, setPeriodo] = useState("5");
+  const [sel, setSel] = useState(null);
+  const dati = useMemo(() => lavDati(portieri, periodo, oggi), [portieri, periodo, oggi]);
+  const turni = useMemo(() => lavTurni(dati, portieri, pacchetti, entrate, oggi), [dati, portieri, pacchetti, entrate, oggi]);
+  const deboli = dati.gruppo.filter(a => a.media != null).sort((a, b) => a.media - b.media).slice(0, 3);
+  const mx = dati.errori.length ? dati.errori[0].n : 1;
+  const nomeDi = {};
+  (portieri || []).forEach(p => {
+    nomeDi[String(p.id)] = p.nome;
+  });
+  const selR = sel && dati.righe.find(r => String(r.p.id) === String(sel.pid));
+  const selA = sel && dati.aree.find(a => a.k === sel.k);
+  const freccia = t => t === 1 ? /*#__PURE__*/React.createElement("i", {
+    className: "lav-su"
+  }, "\u2191") : t === -1 ? /*#__PURE__*/React.createElement("i", {
+    className: "lav-giu"
+  }, "\u2193") : t === 0 ? /*#__PURE__*/React.createElement("i", {
+    className: "lav-pari"
+  }, "\u2192") : null;
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: bg,
+      minHeight: "100%"
+    }
+  }, printStyle, /*#__PURE__*/React.createElement(Menu, null), /*#__PURE__*/React.createElement("div", {
+    id: "print-area",
+    className: "mb-lavagna",
+    style: {
+      maxWidth: 1400,
+      margin: "0 auto",
+      padding: "18px 40px 48px"
+    }
+  }, /*#__PURE__*/React.createElement(TopBar, {
+    title: "Lavagna tecnica"
+  }), /*#__PURE__*/React.createElement("p", {
+    className: "hn-sub",
+    style: {
+      margin: "-4px 0 14px",
+      whiteSpace: "normal"
+    }
+  }, "Dalle valutazioni delle gare e dalle partite live \xB7 ", dati.righe.length, " ", dati.righe.length === 1 ? "portiere" : "portieri", " con dati"), /*#__PURE__*/React.createElement("div", {
+    className: "lav-bar no-print"
+  }, [["3", "Ultime 3 gare"], ["5", "Ultime 5 gare"], ["30", "Ultimi 30 giorni"]].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
+    key: k,
+    className: "lav-pill" + (periodo === k ? " on" : ""),
+    onClick: () => {
+      setPeriodo(k);
+      setSel(null);
+    }
+  }, l)), /*#__PURE__*/React.createElement("span", {
+    style: {
+      flex: 1
+    }
+  }), /*#__PURE__*/React.createElement("button", {
+    className: "hn-gold",
+    onClick: () => window.print()
+  }, "\uD83D\uDDA8\uFE0F Stampa il piano")), dati.righe.length === 0 ? /*#__PURE__*/React.createElement("div", {
+    className: "hn-card",
+    style: {
+      textAlign: "center",
+      padding: 34
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 40
+    }
+  }, "\uD83C\uDFAF"), /*#__PURE__*/React.createElement("h3", {
+    style: {
+      margin: "8px 0 4px"
+    }
+  }, "Ancora nessuna valutazione"), /*#__PURE__*/React.createElement("p", {
+    className: "hn-sub",
+    style: {
+      whiteSpace: "normal"
+    }
+  }, "Quando approvi le valutazioni delle gare o salvi una partita live, qui vedi dove pecca il gruppo e su cosa lavorare.")) : /*#__PURE__*/React.createElement("div", {
+    className: "hn-lay"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "hn-card hn-c12"
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "lav-lbl"
+  }, "Il gruppo fatica in"), /*#__PURE__*/React.createElement("div", {
+    className: "lav-sint"
+  }, deboli.map(a => /*#__PURE__*/React.createElement("div", {
+    key: a.k,
+    className: "lav-s",
+    style: {
+      borderColor: lavCol(a.media) + "88",
+      background: lavCol(a.media) + "14"
+    }
+  }, /*#__PURE__*/React.createElement("b", null, a.corto === "Fase dif." ? "Fase difensiva" : a.corto === "Fase off." ? "Fase offensiva" : a.corto === "Comunicaz." ? "Comunicazione" : a.corto), /*#__PURE__*/React.createElement("span", {
+    className: "v",
+    style: {
+      color: lavCol(a.media)
+    }
+  }, lavNum(a.media)), /*#__PURE__*/React.createElement("small", null, " \xB7 ", a.sotto, " ", a.sotto === 1 ? "portiere" : "portieri", " sotto il 2", a.trend === 1 ? " · ↑ meglio" : a.trend === -1 ? " · ↓ in calo" : ""))))), /*#__PURE__*/React.createElement("div", {
+    className: "hn-card hn-c8"
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "lav-lbl"
+  }, "Mappa del gruppo ", /*#__PURE__*/React.createElement("span", {
+    className: "no-print"
+  }, "tocca una casella per i dettagli")), /*#__PURE__*/React.createElement("div", {
+    className: "lav-scorri"
+  }, /*#__PURE__*/React.createElement("table", {
+    className: "lav-mappa"
+  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", null), dati.aree.map(a => /*#__PURE__*/React.createElement("th", {
+    key: a.k
+  }, a.corto)))), /*#__PURE__*/React.createElement("tbody", null, /*#__PURE__*/React.createElement("tr", {
+    className: "lav-gruppo"
+  }, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("b", null, "Gruppo"), /*#__PURE__*/React.createElement("small", null, "media")), dati.gruppo.map(a => /*#__PURE__*/React.createElement("td", {
+    key: a.k
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "lav-c",
+    style: a.media != null ? {
+      background: lavCol(a.media) + "33",
+      borderColor: lavCol(a.media),
+      color: lavCol(a.media)
+    } : undefined
+  }, lavNum(a.media), freccia(a.trend))))), dati.righe.map(r => /*#__PURE__*/React.createElement("tr", {
+    key: r.p.id
+  }, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("b", null, r.p.nome), /*#__PURE__*/React.createElement("small", null, r.nGare, " ", r.nGare === 1 ? "gara" : "gare", r.nLive ? ` · ${r.nLive} live` : "")), dati.aree.map(a => {
+    const v = r.val[a.k],
+      c = lavCol(v),
+      on = sel && String(sel.pid) === String(r.p.id) && sel.k === a.k;
+    return /*#__PURE__*/React.createElement("td", {
+      key: a.k
+    }, /*#__PURE__*/React.createElement("button", {
+      className: "lav-c" + (on ? " on" : "") + (r.chiede.has(a.k) ? " chiede" : ""),
+      style: c ? {
+        background: c + "22",
+        borderColor: c + "88",
+        color: c
+      } : undefined,
+      onClick: () => setSel(on ? null : {
+        pid: r.p.id,
+        k: a.k
+      }),
+      title: r.chiede.has(a.k) ? "Lo chiede lui" : ""
+    }, lavNum(v), freccia(r.trend[a.k])));
+  })))))), /*#__PURE__*/React.createElement("p", {
+    className: "hn-mini",
+    style: {
+      whiteSpace: "normal",
+      marginTop: 8
+    }
+  }, "Colori dei voti: arancio \"potevo fare meglio\", oro \"nei miei standard\", verde \"bene\". Il puntino \u2022 vuol dire che lo chiede lui. \u2191 \u2193 confronto con le gare di prima.")), /*#__PURE__*/React.createElement("div", {
+    className: "hn-card hn-c4"
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "lav-lbl"
+  }, "Errori pi\xF9 frequenti"), dati.errori.slice(0, 8).map(e => /*#__PURE__*/React.createElement("div", {
+    key: e.tipo + e.motivo,
+    className: "lav-err"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("b", null, e.motivo), /*#__PURE__*/React.createElement("small", null, plNomeTipo(e.tipo), " \xB7 ", Object.keys(e.chi).length, " ", Object.keys(e.chi).length === 1 ? "portiere" : "portieri")), /*#__PURE__*/React.createElement("span", null, "\xD7", e.n), /*#__PURE__*/React.createElement("i", null, /*#__PURE__*/React.createElement("em", {
+    style: {
+      width: e.n / mx * 100 + "%"
+    }
+  })))), !dati.errori.length && /*#__PURE__*/React.createElement("p", {
+    className: "hn-vuoto",
+    style: {
+      whiteSpace: "normal"
+    }
+  }, "Gli errori arrivano dalle partite live: quando un genitore segna un'azione andata male con il motivo, compare qui.")), selR && selA && /*#__PURE__*/React.createElement("div", {
+    className: "hn-card hn-c12 lav-dett no-print"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "hn-ch"
+  }, /*#__PURE__*/React.createElement("h3", null, selR.p.nome, " \xB7 ", selA.nome), /*#__PURE__*/React.createElement("button", {
+    className: "hn-lnk",
+    onClick: () => setSel(null)
+  }, "chiudi \u2715")), /*#__PURE__*/React.createElement("div", {
+    className: "lav-dett-g"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "hn-lbl"
+  }, "Ultime gare"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      margin: "8px 0"
+    }
+  }, /*#__PURE__*/React.createElement(PalliniVoto, {
+    storico: selR.storico[selA.k]
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "hn-sub"
+  }, "media ", lavNum(selR.val[selA.k]), " su ", VOTO_MAX, selR.chiede.has(selA.k) ? " · lo chiede lui" : "")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "hn-lbl"
+  }, "Errori nelle partite live"), selR.err.filter(e => e.area === selA.k).length ? Object.entries(selR.err.filter(e => e.area === selA.k).reduce((o, e) => {
+    o[e.motivo] = (o[e.motivo] || 0) + 1;
+    return o;
+  }, {})).sort((a, b) => b[1] - a[1]).map(([m, n]) => /*#__PURE__*/React.createElement("div", {
+    key: m,
+    className: "hn-r"
+  }, /*#__PURE__*/React.createElement("span", null, m), /*#__PURE__*/React.createElement("b", {
+    style: {
+      marginLeft: "auto"
+    }
+  }, "\xD7", n))) : /*#__PURE__*/React.createElement("p", {
+    className: "hn-vuoto"
+  }, "Nessun errore segnato in quest'area.")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      alignSelf: "end"
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "hn-ghost",
+    onClick: () => setView({
+      page: "dettaglio",
+      id: selR.p.id,
+      tab: "tecnici"
+    })
+  }, "Apri la sua valutazione \u203A")))), /*#__PURE__*/React.createElement("div", {
+    className: "hn-card hn-c12"
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "lav-lbl"
+  }, "Piano della settimana \xB7 su cosa lavorare in ogni turno"), turni.length === 0 && /*#__PURE__*/React.createElement("p", {
+    className: "hn-vuoto"
+  }, "Nessuna seduta in programma nei prossimi 7 giorni."), /*#__PURE__*/React.createElement("div", {
+    className: "lav-turni"
+  }, turni.map(t => /*#__PURE__*/React.createElement("div", {
+    key: t.data + t.ora,
+    className: "lav-turno"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "lav-th"
+  }, /*#__PURE__*/React.createElement("b", null, LAV_GG[new Date(t.data + "T12:00:00").getDay()], " ", Number(t.data.slice(8, 10)), t.ora ? ` · ${t.ora}` : ""), /*#__PURE__*/React.createElement("span", {
+    className: "pkt-chip go"
+  }, t.nomi.length, " ", t.nomi.length === 1 ? "portiere" : "portieri")), /*#__PURE__*/React.createElement("div", {
+    className: "lav-chi"
+  }, t.nomi.join(" · ")), t.focus.map((f, i) => /*#__PURE__*/React.createElement("div", {
+    key: f.k,
+    className: "lav-foc"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "n"
+  }, i + 1), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("b", null, f.corto === "Fase dif." ? "Fase difensiva" : f.corto === "Fase off." ? "Fase offensiva" : f.corto), f.dett && /*#__PURE__*/React.createElement("small", null, f.dett)))), t.focus.length > 0 && t.focus[0].piu && t.nomi.length > 1 && /*#__PURE__*/React.createElement("div", {
+    className: "lav-piu"
+  }, "\uD83D\uDC40 Pi\xF9 attenzione a: ", /*#__PURE__*/React.createElement("b", null, t.focus[0].piu)), t.senzaDati && /*#__PURE__*/React.createElement("p", {
+    className: "hn-mini",
+    style: {
+      whiteSpace: "normal"
+    }
+  }, "Nessuna valutazione per questi portieri: lavoro libero."), !t.senzaDati && !t.focus.length && /*#__PURE__*/React.createElement("p", {
+    className: "hn-mini",
+    style: {
+      whiteSpace: "normal"
+    }
+  }, "Tutto bene: nessuna area in difficolt\xE0."))))))));
+}
+function LavagnaWidget({
+  portieri,
+  setView
+}) {
+  const oggi = oggiISO();
+  const dati = useMemo(() => lavDati(portieri, "5", oggi), [portieri, oggi]);
+  if (!dati.righe.length) return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("p", {
+    className: "hn-vuoto",
+    style: {
+      whiteSpace: "normal"
+    }
+  }, "Le valutazioni delle gare compariranno qui: dove pecca il gruppo e su cosa lavorare."), /*#__PURE__*/React.createElement("button", {
+    className: "hn-ghost",
+    style: {
+      width: "100%"
+    },
+    onClick: () => setView({
+      page: "lavagna"
+    })
+  }, "Apri la lavagna \u203A"));
+  const deboli = dati.gruppo.filter(a => a.media != null).sort((a, b) => a.media - b.media).slice(0, 3);
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "hn-lbl",
+    style: {
+      marginBottom: 6
+    }
+  }, "Il gruppo fatica in"), deboli.map(a => /*#__PURE__*/React.createElement("div", {
+    key: a.k,
+    className: "hn-r lav-w",
+    onClick: () => setView({
+      page: "lavagna"
+    })
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "lav-c",
+    style: {
+      background: lavCol(a.media) + "22",
+      borderColor: lavCol(a.media) + "88",
+      color: lavCol(a.media)
+    }
+  }, lavNum(a.media)), /*#__PURE__*/React.createElement("span", {
+    className: "hn-nome",
+    style: {
+      fontWeight: 750
+    }
+  }, a.corto === "Fase dif." ? "Fase difensiva" : a.corto === "Fase off." ? "Fase offensiva" : a.corto), /*#__PURE__*/React.createElement("span", {
+    className: "hn-mini",
+    style: {
+      marginLeft: "auto"
+    }
+  }, a.sotto, " sotto il 2", a.trend === -1 ? " ↓" : a.trend === 1 ? " ↑" : ""))), dati.errori.length > 0 && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "hn-lbl",
+    style: {
+      margin: "12px 0 4px"
+    }
+  }, "Errore pi\xF9 frequente"), /*#__PURE__*/React.createElement("div", {
+    className: "hn-r",
+    style: {
+      borderTop: 0
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      whiteSpace: "normal"
+    }
+  }, dati.errori[0].motivo), /*#__PURE__*/React.createElement("b", {
+    style: {
+      marginLeft: "auto",
+      color: "#f0b56f"
+    }
+  }, "\xD7", dati.errori[0].n))), /*#__PURE__*/React.createElement("button", {
+    className: "hn-ghost",
+    style: {
+      width: "100%",
+      marginTop: 10
+    },
+    onClick: () => setView({
+      page: "lavagna"
+    })
+  }, "Piano della settimana \u203A"));
 }
 function PaginaContabilita({
   spese,
