@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-ajuxzpQZJp6z5DTwEXHx18vHExuqt8fdP+bKxEYE+FE=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-gFoAMnsqHSR6sz1hc9vau44r6X2WQVDfPq2nEWxiRSg=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Goalkeeper Academy Gest</title>
@@ -739,6 +739,52 @@
   .age-imp-r input { margin-top: 3px; width: 18px; height: 18px; accent-color: #C9A24E; flex-shrink: 0; }
   .age-imp-r b { display: block; font-size: 14px; } .age-imp-r small { display: block; font-size: 12px; color: #ab9f88; }
   .age-imp-r.spento { opacity: .5; }
+  .age-avviso { position: fixed; left: 50%; transform: translateX(-50%); bottom: 96px; z-index: 60; display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 32px); padding: 11px 14px 11px 16px; border-radius: 14px; background: #2a2318; border: 1px solid rgba(95,208,143,.45); box-shadow: 0 12px 30px rgba(0,0,0,.5); color: #d9f5e4; font-weight: 750; font-size: 14px; }
+  .age-avviso button { background: none; border: 0; color: #F3DDA4; font-weight: 850; font-size: 14px; cursor: pointer; font-family: inherit; white-space: nowrap; }
+  .age-blk.muovi { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  @media (hover: hover) { .age-blk.muovi { cursor: grab; } }
+  .age-blk.preso { z-index: 6; box-shadow: 0 10px 26px rgba(0,0,0,.55); transform: scale(1.02); cursor: grabbing; }
+  .age-ore.trascino { -webkit-user-select: none; user-select: none; }
+  .age-campo { font-weight: 800; }
+  .cmp-banda { position: absolute; left: 50px; right: 0; border-left: 4px solid; pointer-events: none; border-radius: 0 6px 6px 0; }
+  .cmp-banda span { position: absolute; right: 6px; top: 3px; font-size: 10.5px; font-weight: 850; letter-spacing: .03em; text-transform: uppercase; opacity: .9; }
+  .cmp-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 2px 0 8px; }
+  .cmp-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 750; padding: 4px 9px; border-radius: 999px; border: 1px solid rgba(233,209,159,.2); color: #eadfc6; }
+  .cmp-chip i { width: 8px; height: 8px; border-radius: 50%; }
+  .cmp-chip.chiuso { border-color: rgba(201,82,47,.6); background: rgba(201,82,47,.14); color: #ffb39d; }
+  .cmp-chip.diverso { border-color: rgba(217,130,43,.5); background: rgba(217,130,43,.1); color: #f0c48b; }
+  .cmp-chip.vuoto { color: #8a7d62; }
+  .mb-campi { max-width: 1100px; margin: 0 auto; padding: 18px 20px 90px; color: var(--text-primary, #f7f1e4); }
+  .cmp-testa { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 6px; }
+  .cmp-testa h1 { margin: 0; font-size: 28px; letter-spacing: -.6px; } .cmp-testa p { margin: 2px 0 0; color: #ab9f88; font-size: 14px; }
+  .cmp-ok { margin-left: auto; color: #8ff0b5; font-weight: 800; font-size: 13px; white-space: nowrap; }
+  .cmp-nota { color: #cbbf9f; font-size: 14px; margin: 0 0 12px; line-height: 1.45; }
+  .cmp-griglia { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+  .cmp-card { background: #17130d; border: 1px solid rgba(233,209,159,.1); border-radius: 18px; padding: 12px 14px; }
+  .cmp-ct { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; } .cmp-ct b { font-size: 16px; }
+  .cmp-fascia { padding: 10px; border-radius: 14px; background: #1f1a12; margin-bottom: 8px; }
+  .cmp-sel { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .cmp-sel button { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 6px 10px; background: transparent; border: 1px solid rgba(233,209,159,.16); color: #cbbf9f; font-weight: 750; font-size: 12.5px; cursor: pointer; font-family: inherit; }
+  .cmp-sel i { width: 9px; height: 9px; border-radius: 50%; }
+  .cmp-ore { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .cmp-ore span { color: #ab9f88; font-size: 13px; }
+  .cmp-ore input { width: 120px !important; flex: 0 0 120px !important; }
+  .cmp-ore input[type="date"] { width: 150px !important; flex: 0 0 150px !important; }
+  .cmp-x { margin-left: auto; background: none; border: 1px solid rgba(201,82,47,.4); color: #ff9a80; border-radius: 10px; width: 34px; height: 34px; cursor: pointer; }
+  .cmp-err { color: #ff9a80; display: block; margin-top: 6px; }
+  .cmp-add { width: 100%; border-radius: 12px; padding: 9px; background: none; border: 1.5px dashed rgba(233,209,159,.25); color: #F3DDA4; font-weight: 800; font-size: 13.5px; cursor: pointer; font-family: inherit; }
+  .cmp-nuova { margin: 10px 0 14px; border-color: rgba(233,209,159,.35); }
+  .cmp-az { display: flex; align-items: center; gap: 14px; margin-top: 10px; } .cmp-az .age-btn { flex: 1; margin: 0; }
+  .age-lnk.ko { color: #ff9a80; }
+  .cmp-ecc { background: #17130d; border: 1px solid rgba(217,130,43,.3); border-radius: 16px; padding: 12px 14px; margin-bottom: 8px; }
+  .cmp-ecc.spenta { opacity: .6; display: flex; justify-content: space-between; align-items: center; border-color: rgba(233,209,159,.1); }
+  .cmp-et b { display: block; font-size: 15px; } .cmp-et small { color: #ab9f88; font-size: 13px; }
+  .cmp-ecc .cmp-chips { margin-top: 8px; }
+  .cmp-passate summary { cursor: pointer; color: #ab9f88; font-weight: 750; margin: 14px 0 8px; }
+  .cmp-campo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px; } .cmp-campo .hn-input { flex: 1 1 160px; }
+  .cmp-colori { display: flex; gap: 6px; } .cmp-colori button { width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; } .cmp-colori button.on { border-color: #fff; }
+  .cmp-vedi { display: grid; gap: 6px; } .cmp-vg { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 12px; background: #17130d; flex-wrap: wrap; }
+  .cmp-vg > b { width: 96px; flex-shrink: 0; font-size: 14px; } .cmp-vg.oggi > b { color: #F3DDA4; } .cmp-vg .cmp-chips { margin: 0; }
+  @media (max-width: 760px) { .mb-campi { padding: 14px 14px 90px; } .cmp-griglia { grid-template-columns: 1fr; } .cmp-testa { flex-wrap: wrap; } .cmp-ore input { width: 108px !important; flex-basis: 108px !important; } }
   .age-oralibera { width: 110px; padding: 7px 8px !important; border-radius: 12px !important; }
   .age-nota { color: #ab9f88; font-size: 13px; margin: 8px 0 0; white-space: normal; }
   .age-btn { display: block; width: 100%; margin-top: 14px; border-radius: 14px; padding: 13px; text-align: center; font-weight: 850; font-size: 15px; border: 0; background: linear-gradient(135deg,#F3DDA4,#D4AF6A 50%,#A47C3B); color: #17140e; cursor: pointer; font-family: inherit; text-decoration: none; }
@@ -2110,7 +2156,7 @@ const ICONE_MENU = {
   "allenamento-mirato": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/>",
   "richieste": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/>",
   "gare": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 7.5l4 3-1.5 4.8h-5L8 10.5z\"/><path d=\"M12 7.5V2.5M16 10.5l4.8-1.6M14.5 15.3l3 4.1M9.5 15.3l-3 4.1M8 10.5L3.2 8.9\"/>",
-  "lista": "<path d=\"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>",
+  "lista": "<path d=\"M3 11l9-7 9 7\"/><path d=\"M5 10v10h5v-6h4v6h5V10\"/>",
   "guanti": "<rect x=\"2\" y=\"7\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/>",
   "pacchetti": "<path d=\"M21 8l-9-5-9 5v8l9 5 9-5z\"/><path d=\"M3 8l9 5 9-5\"/><path d=\"M12 13v8\"/>",
   "calendario": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>",
@@ -7543,7 +7589,7 @@ function GestionalePortieri() {
       flexDirection: "column",
       overflowY: "auto"
     }
-  }, /*#__PURE__*/React.createElement("div", { className: "mb-brand", style: { display: "flex", alignItems: "center", gap: 12, padding: "2px 4px 18px", whiteSpace: "nowrap" } }, /*#__PURE__*/React.createElement("img", { src: "icon-1024.png?v=3", alt: "", width: 40, height: 40, style: { width: 40, height: 40, borderRadius: 11, flexShrink: 0, boxShadow: "0 6px 18px rgba(0,0,0,0.45), 0 0 0 1px rgba(233,209,159,0.18)" } }), /*#__PURE__*/React.createElement("span", { className: "mb-tx", style: { fontSize: 24, fontWeight: 800, letterSpacing: "-0.8px", color: textPrimary } }, "MB", /*#__PURE__*/React.createElement("span", { style: { background: "linear-gradient(135deg,#F3DDA4 0%,#D4AF6A 48%,#A47C3B 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } }, "gest"))), /*#__PURE__*/React.createElement(BottoneCerca, null), [["Gestione", [["situazione", "🧭 Situazione", goldSoft, goldDim], ["lista", "🧤 Portieri", pitch, pitchDim], ["guanti", "🧰 Materiale", goldSoft, goldDim], ["pacchetti", "📦 Pacchetti", sky, skyDim], ["allenamento-mirato", "🎯 Allenamento mirato", coral, coralDim], ["agenda", "📅 Agenda", "#1f9d55", "rgba(31,157,85,0.12)"], ["calendario", "🗓️ Calendario del mese", "#1f9d55", "rgba(31,157,85,0.12)"], ["appuntamenti-pacchetti", "📋 A che punto sono i pacchetti", sky, skyDim], ["storico-assenze", "🚫 Storico assenze", coral, coralDim]]], ["Amministrazione", [["contabilita", "📊 Contabilità", "#1f9d55", "rgba(31,157,85,0.12)"], ["analisi", "📈 Analisi", "#3987e5", "rgba(57,135,229,0.12)"], ["classifica-presenze", "🏆 Classifica presenze", "#3b82f6", "rgba(59,130,246,0.12)"], ["collega-entrate", "🔗 Ricollega entrate", "#f59e0b", "rgba(245,158,11,0.12)"], ["profili-incompleti", "📋 Profili da completare", "#f59e0b", "rgba(245,158,11,0.12)"], ["estratto-conto", "📑 Estratto conto", "#3b82f6", "rgba(59,130,246,0.12)"], ["spese", "💼 Spese Academy", coral, coralDim], ["insoluti", "⚠️ Insoluti", "#c9522f", coralDim], ["certificati", "🩺 Certificati", "#c9522f", coralDim], ["sponsor", "🤝 Sponsor", "#7a4fa0", "rgba(122,79,160,0.12)"], ["eventi", "🗓️ Eventi", "#7a4fa0", "rgba(122,79,160,0.12)"]]], ["Comunicazioni", [["iscrizioni", "📋 Iscrizioni", sky, skyDim], ["messaggio-inattivi", "👋 Scrivi agli inattivi", whatsapp, whatsappDim], ["dati-fattura", "🧾 Dati per le fatture", goldSoft, goldDim], ["campo", "🥅 In campo", goldSoft, goldDim], ["lavagna", "🎯 Lavagna tecnica", goldSoft, goldDim], ["camp", "🏕️ Camp", goldSoft, goldDim], ["partite-live", "⚽ Partite live", goldSoft, goldDim], ["verifiche", "📈 Verifiche periodiche", whatsapp, whatsappDim], ["richieste", "💬 Richieste e informazioni", gold, goldDim], ["gare", "⚽ Valutazioni gara", pitch, pitchDim], ["note", "📝 Note veloci", lilla, lillaDim], ["documenti", "📄 Documenti", "#c9522f", "rgba(201,82,47,0.12)"]]], ["Sistema", [["database", "☁️ Database", "#3b82f6", "rgba(59,130,246,0.12)"], ["impostazioni", "⚙️ Impostazioni", "#8b5cf6", "rgba(139,92,246,0.12)"]]]].map(([gruppo, voci]) => /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", { className: "mb-brand", role: "button", title: "Home", onClick: () => setView({ page: "lista" }), style: { display: "flex", alignItems: "center", gap: 12, padding: "2px 4px 18px", whiteSpace: "nowrap", cursor: "pointer" } }, /*#__PURE__*/React.createElement("img", { src: "icon-1024.png?v=3", alt: "", width: 40, height: 40, style: { width: 40, height: 40, borderRadius: 11, flexShrink: 0, boxShadow: "0 6px 18px rgba(0,0,0,0.45), 0 0 0 1px rgba(233,209,159,0.18)" } }), /*#__PURE__*/React.createElement("span", { className: "mb-tx", style: { fontSize: 24, fontWeight: 800, letterSpacing: "-0.8px", color: textPrimary } }, "MB", /*#__PURE__*/React.createElement("span", { style: { background: "linear-gradient(135deg,#F3DDA4 0%,#D4AF6A 48%,#A47C3B 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } }, "gest"))), /*#__PURE__*/React.createElement(BottoneCerca, null), [["Gestione", [["lista", "🏠 Home", pitch, pitchDim], ["situazione", "🧭 Situazione", goldSoft, goldDim], ["guanti", "🧰 Materiale", goldSoft, goldDim], ["pacchetti", "📦 Pacchetti", sky, skyDim], ["allenamento-mirato", "🎯 Allenamento mirato", coral, coralDim], ["agenda", "📅 Agenda", "#1f9d55", "rgba(31,157,85,0.12)"], ["calendario", "🗓️ Calendario del mese", "#1f9d55", "rgba(31,157,85,0.12)"], ["appuntamenti-pacchetti", "📋 A che punto sono i pacchetti", sky, skyDim], ["storico-assenze", "🚫 Storico assenze", coral, coralDim]]], ["Amministrazione", [["contabilita", "📊 Contabilità", "#1f9d55", "rgba(31,157,85,0.12)"], ["analisi", "📈 Analisi", "#3987e5", "rgba(57,135,229,0.12)"], ["classifica-presenze", "🏆 Classifica presenze", "#3b82f6", "rgba(59,130,246,0.12)"], ["collega-entrate", "🔗 Ricollega entrate", "#f59e0b", "rgba(245,158,11,0.12)"], ["profili-incompleti", "📋 Profili da completare", "#f59e0b", "rgba(245,158,11,0.12)"], ["estratto-conto", "📑 Estratto conto", "#3b82f6", "rgba(59,130,246,0.12)"], ["spese", "💼 Spese Academy", coral, coralDim], ["insoluti", "⚠️ Insoluti", "#c9522f", coralDim], ["certificati", "🩺 Certificati", "#c9522f", coralDim], ["sponsor", "🤝 Sponsor", "#7a4fa0", "rgba(122,79,160,0.12)"], ["eventi", "🗓️ Eventi", "#7a4fa0", "rgba(122,79,160,0.12)"]]], ["Comunicazioni", [["iscrizioni", "📋 Iscrizioni", sky, skyDim], ["messaggio-inattivi", "👋 Scrivi agli inattivi", whatsapp, whatsappDim], ["dati-fattura", "🧾 Dati per le fatture", goldSoft, goldDim], ["campo", "🥅 In campo", goldSoft, goldDim], ["lavagna", "🎯 Lavagna tecnica", goldSoft, goldDim], ["camp", "🏕️ Camp", goldSoft, goldDim], ["partite-live", "⚽ Partite live", goldSoft, goldDim], ["verifiche", "📈 Verifiche periodiche", whatsapp, whatsappDim], ["richieste", "💬 Richieste e informazioni", gold, goldDim], ["gare", "⚽ Valutazioni gara", pitch, pitchDim], ["note", "📝 Note veloci", lilla, lillaDim], ["documenti", "📄 Documenti", "#c9522f", "rgba(201,82,47,0.12)"]]], ["Sistema", [["database", "☁️ Database", "#3b82f6", "rgba(59,130,246,0.12)"], ["impostazioni", "⚙️ Impostazioni", "#8b5cf6", "rgba(139,92,246,0.12)"]]]].map(([gruppo, voci]) => /*#__PURE__*/React.createElement("div", {
     key: gruppo,
     style: {
       marginBottom: 14
@@ -10887,11 +10933,14 @@ function GestionalePortieri() {
   if (view.page === "lavagna") {
     return /*#__PURE__*/React.createElement(PaginaLavagna, { portieri: portieri || [], pacchetti: pacchetti || [], entrate: entrate || [], setView, Menu, TopBar, printStyle });
   }
+  if (view.page === "campi") {
+    return /*#__PURE__*/React.createElement(PaginaCampi, { settings, updateSettings, setView, Menu, printStyle });
+  }
   if (view.page === "situazione") {
     return /*#__PURE__*/React.createElement(PaginaSituazione, { portieri: portieri || [], pacchetti: pacchetti || [], entrate: entrate || [], eventi: eventi || [], certificati: certificati || [], settings, noteVeloci: noteVeloci || [], setView, modificaEntrata, Menu, printStyle });
   }
   if (view.page === "agenda") {
-    return /*#__PURE__*/React.createElement(PaginaAgenda, { portieri: portieri || [], pacchetti: pacchetti || [], entrate: entrate || [], eventi: eventi || [], settings, updateSettings, setView, Menu, printStyle, aggiungiSeduta, modificaPacchetto, aggiungiEntrata, modificaEntrata, rimuoviEntrata, aggiungiEvento, aggiungiEntrateSerie: lista => { const base = generaId(); persist(ENTRATE_KEY, [...entrate, ...lista.map((e, i) => { const { id: _x, ...r } = e; return { ...r, id: base - 64 * i }; })], setEntrate); }, aggiungiEventiMolti: lista => { const base = generaId(); persist(EVENTI_KEY, [...eventi, ...lista.map((e, i) => ({ ...e, id: base - 64 * i }))], setEventi); }, rimuoviEntrateIds: ids => persist(ENTRATE_KEY, entrate.filter(e => !ids.includes(e.id)), setEntrate, { saltaFusione: true }), modificaEvento, rimuoviEvento, confirmAction });
+    return /*#__PURE__*/React.createElement(PaginaAgenda, { portieri: portieri || [], pacchetti: pacchetti || [], entrate: entrate || [], eventi: eventi || [], settings, updateSettings, setView, Menu, printStyle, aggiungiSeduta, modificaPacchetto, aggiungiEntrata, modificaEntrata, rimuoviEntrata, aggiungiEvento, aggiungiEntrateSerie: lista => { const base = generaId(); persist(ENTRATE_KEY, [...entrate, ...lista.map((e, i) => { const { id: _x, ...r } = e; return { ...r, id: base - 64 * i }; })], setEntrate); }, aggiornaEventi: fn => { let n = 0; const base = generaId(); persist(EVENTI_KEY, fn(eventi, () => base - 64 * (n++)), setEventi); }, aggiungiEventiMolti: lista => { const base = generaId(); persist(EVENTI_KEY, [...eventi, ...lista.map((e, i) => ({ ...e, id: base - 64 * i }))], setEventi); }, rimuoviEntrateIds: ids => persist(ENTRATE_KEY, entrate.filter(e => !ids.includes(e.id)), setEntrate, { saltaFusione: true }), modificaEvento, rimuoviEvento, confirmAction });
   }
   if (view.page === "camp") {
     return /*#__PURE__*/React.createElement(PaginaCamp, { eventi, view, setView, portieri, modificaEvento, rimuoviEvento, rimuoviEntrata, confirmAction, Menu, TopBar, printStyle, handlePrint,
@@ -32607,7 +32656,7 @@ function PaginaReportPortiere({
 // Gira in una piccola "finestra" a parte; legge i dati che il gestionale ha già aperto
 // (solo in memoria, solo quando sei dentro) e li dimentica quando esci.
 // =====================================================================
-const CERCA_PAGINE = [["lista", "🏠 Home"], ["campo", "🥅 In campo"], ["pacchetti", "📦 Pacchetti"], ["appuntamenti-pacchetti", "🗓️ Appuntamenti pacchetti"], ["agenda", "📅 Agenda (calendario)"], ["calendario", "🗓️ Calendario del mese"], ["contabilita", "💶 Contabilità"], ["prossimi-incassi", "💰 Prossimi incassi"], ["insoluti", "⚠️ Insoluti"], ["recap-giorno", "📅 Recap di oggi"], ["certificati", "🩺 Certificati medici"], ["eventi", "🎉 Eventi"], ["camp", "🏕️ Camp"], ["situazione", "🧭 Situazione"], ["lavagna", "🎯 Lavagna tecnica"], ["note", "📝 Note"], ["partite-live", "⚽ Partite live"], ["guanti", "🧰 Materiale"], ["spese", "🧾 Spese"], ["impostazioni", "⚙️ Impostazioni"]];
+const CERCA_PAGINE = [["lista", "🏠 Home"], ["campo", "🥅 In campo"], ["pacchetti", "📦 Pacchetti"], ["appuntamenti-pacchetti", "🗓️ Appuntamenti pacchetti"], ["agenda", "📅 Agenda (calendario)"], ["calendario", "🗓️ Calendario del mese"], ["contabilita", "💶 Contabilità"], ["prossimi-incassi", "💰 Prossimi incassi"], ["insoluti", "⚠️ Insoluti"], ["recap-giorno", "📅 Recap di oggi"], ["certificati", "🩺 Certificati medici"], ["eventi", "🎉 Eventi"], ["camp", "🏕️ Camp"], ["situazione", "🧭 Situazione"], ["campi", "🏟️ Campi e orari"], ["lavagna", "🎯 Lavagna tecnica"], ["note", "📝 Note"], ["partite-live", "⚽ Partite live"], ["guanti", "🧰 Materiale"], ["spese", "🧾 Spese"], ["impostazioni", "⚙️ Impostazioni"]];
 function cercaNorm(s) {
   return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 }
@@ -33388,6 +33437,492 @@ function LavagnaWidget({
     })
   }, "Piano della settimana \u203A"));
 }
+// ---------- CAMPI E ORARI: quale campo hai a disposizione e quando ----------
+// Si salva nelle impostazioni (settings.campiDisp), cifrate come tutto il resto.
+// Settimana tipo (per ogni giorno: campo + dalle/alle) e "giorni diversi dal solito".
+const CAMPI_COLORI = ["#5fd08f", "#4a9eea", "#D4AF6A", "#e07a5f", "#b08be0", "#2ec4b6"];
+const CAMPI_BASE = [{
+  id: "grande",
+  nome: "Campo grande",
+  sotto: "a 8",
+  colore: "#5fd08f"
+}, {
+  id: "piccolo",
+  nome: "Campo piccolo",
+  sotto: "a 5",
+  colore: "#4a9eea"
+}, {
+  id: "stadio",
+  nome: "Stadio",
+  sotto: "eventi estivi",
+  colore: "#D4AF6A"
+}];
+const CAMPI_GG = [1, 2, 3, 4, 5, 6, 0];
+function campiConf(settings) {
+  const c = settings && settings.campiDisp || {};
+  return {
+    campi: c.campi && c.campi.length ? c.campi : CAMPI_BASE,
+    settimana: c.settimana || {},
+    eccezioni: c.eccezioni || []
+  };
+}
+function campiAttivi(settings) {
+  const c = campiConf(settings);
+  return Object.values(c.settimana).some(l => (l || []).length) || c.eccezioni.length > 0;
+}
+// per una data: le fasce disponibili (ordinate), l'eventuale eccezione
+function campiDelGiorno(settings, data) {
+  const c = campiConf(settings);
+  const ecc = c.eccezioni.find(e => e && e.dal && data >= e.dal && data <= (e.al || e.dal)) || null;
+  const base = ecc ? ecc.chiuso ? [] : ecc.fasce || [] : c.settimana[String(ageD(data).getDay())] || [];
+  const perId = {};
+  c.campi.forEach(x => {
+    perId[x.id] = x;
+  });
+  const fasce = base.filter(f => f && ageMin(f.da) != null && ageMin(f.a) != null && ageMin(f.a) > ageMin(f.da)).map(f => ({
+    ...f,
+    s: ageMin(f.da),
+    e: ageMin(f.a),
+    campo: perId[f.campo] || {
+      id: f.campo,
+      nome: "Campo",
+      sotto: "",
+      colore: "#9a8c72"
+    }
+  })).sort((a, b) => a.s - b.s);
+  return {
+    fasce,
+    ecc,
+    chiuso: !!(ecc && ecc.chiuso),
+    attivo: campiAttivi(settings)
+  };
+}
+// finestre libere per gli spazi: le fasce dei campi se le hai impostate, altrimenti l'orario di lavoro
+function campiFinestre(settings, data, orario) {
+  const g = campiDelGiorno(settings, data);
+  if (!g.attivo) return [[ageMin(orario.da) || 840, ageMin(orario.a) || 1260]];
+  const out = [];
+  g.fasce.forEach(f => {
+    const u = out[out.length - 1];
+    if (u && f.s <= u[1]) u[1] = Math.max(u[1], f.e);else out.push([f.s, f.e]);
+  });
+  return out;
+}
+function campoDiOra(settings, data, ora) {
+  const m = ageMin(ora);
+  if (m == null) return null;
+  const f = campiDelGiorno(settings, data).fasce.find(x => m >= x.s && m < x.e);
+  return f ? f.campo : null;
+}
+function CampiChips({
+  settings,
+  data,
+  corto
+}) {
+  const g = campiDelGiorno(settings, data);
+  if (!g.attivo) return null;
+  return /*#__PURE__*/React.createElement("div", {
+    className: "cmp-chips"
+  }, g.chiuso && /*#__PURE__*/React.createElement("span", {
+    className: "cmp-chip chiuso"
+  }, "\u26D4 Campi chiusi", g.ecc && g.ecc.nota ? " · " + g.ecc.nota : ""), !g.chiuso && !g.fasce.length && /*#__PURE__*/React.createElement("span", {
+    className: "cmp-chip vuoto"
+  }, "Nessun campo"), g.fasce.map((f, i) => /*#__PURE__*/React.createElement("span", {
+    key: i,
+    className: "cmp-chip",
+    style: {
+      borderColor: f.campo.colore + "88",
+      background: f.campo.colore + "1c"
+    }
+  }, /*#__PURE__*/React.createElement("i", {
+    style: {
+      background: f.campo.colore
+    }
+  }), corto ? f.campo.nome.replace(/^Campo\s+/i, "") : f.campo.nome, " ", f.da.replace(/:00$/, ""), "\u2013", f.a.replace(/:00$/, ""))), g.ecc && !g.chiuso && /*#__PURE__*/React.createElement("span", {
+    className: "cmp-chip diverso"
+  }, "\u26A0\uFE0F diverso dal solito", g.ecc.nota ? ": " + g.ecc.nota : ""));
+}
+function CampiFasce({
+  fasce,
+  campi,
+  cambia
+}) {
+  const imposta = (i, patch) => cambia(fasce.map((f, j) => j === i ? {
+    ...f,
+    ...patch
+  } : f));
+  return /*#__PURE__*/React.createElement("div", {
+    className: "cmp-fasce"
+  }, fasce.map((f, i) => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    className: "cmp-fascia"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "cmp-sel"
+  }, campi.map(c => /*#__PURE__*/React.createElement("button", {
+    key: c.id,
+    className: f.campo === c.id ? "on" : "",
+    style: f.campo === c.id ? {
+      background: c.colore + "33",
+      borderColor: c.colore,
+      color: "#fff"
+    } : {},
+    onClick: () => imposta(i, {
+      campo: c.id
+    })
+  }, /*#__PURE__*/React.createElement("i", {
+    style: {
+      background: c.colore
+    }
+  }), c.nome))), /*#__PURE__*/React.createElement("div", {
+    className: "cmp-ore"
+  }, /*#__PURE__*/React.createElement("span", null, "dalle"), /*#__PURE__*/React.createElement("input", {
+    type: "time",
+    className: "hn-input",
+    value: f.da || "",
+    onChange: e => imposta(i, {
+      da: e.target.value
+    })
+  }), /*#__PURE__*/React.createElement("span", null, "alle"), /*#__PURE__*/React.createElement("input", {
+    type: "time",
+    className: "hn-input",
+    value: f.a || "",
+    onChange: e => imposta(i, {
+      a: e.target.value
+    })
+  }), /*#__PURE__*/React.createElement("button", {
+    className: "cmp-x",
+    onClick: () => cambia(fasce.filter((_, j) => j !== i)),
+    "aria-label": "Togli"
+  }, "\u2715")), ageMin(f.a) != null && ageMin(f.da) != null && ageMin(f.a) <= ageMin(f.da) && /*#__PURE__*/React.createElement("small", {
+    className: "cmp-err"
+  }, "L'orario di fine deve essere dopo l'inizio."))), /*#__PURE__*/React.createElement("button", {
+    className: "cmp-add",
+    onClick: () => {
+      const u = fasce[fasce.length - 1];
+      cambia([...fasce, {
+        campo: (u && campi.find(c => c.id !== u.campo) || campi[0]).id,
+        da: u && u.a || "15:00",
+        a: u && u.a ? ageHHMM(Math.min(1439, ageMin(u.a) + 120)) : "17:00"
+      }]);
+    }
+  }, "+ aggiungi un campo/orario"));
+}
+function PaginaCampi({
+  settings,
+  updateSettings,
+  setView,
+  goBack,
+  Menu,
+  printStyle
+}) {
+  const oggi = oggiISO();
+  const [conf, setConf] = useState(() => campiConf(settings));
+  const [sez, setSez] = useState("settimana");
+  const [nuova, setNuova] = useState(null);
+  const [salvato, setSalvato] = useState(false);
+  const tSalva = useRef(null);
+  const salva = c => {
+    setConf(c);
+    updateSettings({
+      campiDisp: c
+    });
+    setSalvato(true);
+    clearTimeout(tSalva.current);
+    tSalva.current = setTimeout(() => setSalvato(false), 1500);
+  };
+  const setGiorno = (g, fasce) => salva({
+    ...conf,
+    settimana: {
+      ...conf.settimana,
+      [String(g)]: fasce
+    }
+  });
+  const copiaSu = (g, quali) => {
+    const s = {
+      ...conf.settimana
+    };
+    quali.forEach(x => {
+      s[String(x)] = (conf.settimana[String(g)] || []).map(f => ({
+        ...f
+      }));
+    });
+    salva({
+      ...conf,
+      settimana: s
+    });
+  };
+  const nomeG = g => AGE_GGL[g];
+  const eccez = conf.eccezioni.slice().sort((a, b) => (a.dal || "").localeCompare(b.dal || ""));
+  const future = eccez.filter(e => (e.al || e.dal) >= oggi),
+    passate = eccez.filter(e => (e.al || e.dal) < oggi);
+  const salvaNuova = () => {
+    const e = {
+      ...nuova,
+      al: nuova.al && nuova.al >= nuova.dal ? nuova.al : nuova.dal
+    };
+    const lista = e.id ? conf.eccezioni.map(x => x.id === e.id ? e : x) : [...conf.eccezioni, {
+      ...e,
+      id: "x" + Date.now()
+    }];
+    salva({
+      ...conf,
+      eccezioni: lista
+    });
+    setNuova(null);
+  };
+  const quando = e => {
+    const a = ageD(e.dal),
+      b = ageD(e.al || e.dal);
+    return e.al && e.al !== e.dal ? `dal ${AGE_GG[a.getDay()]} ${a.getDate()} ${AGE_MM[a.getMonth()].slice(0, 3)} al ${AGE_GG[b.getDay()]} ${b.getDate()} ${AGE_MM[b.getMonth()].slice(0, 3)}` : `${AGE_GGL[a.getDay()]} ${a.getDate()} ${AGE_MM[a.getMonth()]}`;
+  };
+  const prossimi = Array.from({
+    length: 14
+  }, (_, i) => agePiu(oggi, i));
+  const settProva = {
+    ...settings,
+    campiDisp: conf
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: bg,
+      minHeight: "100%"
+    }
+  }, printStyle, /*#__PURE__*/React.createElement(Menu, null), /*#__PURE__*/React.createElement("div", {
+    className: "mb-campi"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "cmp-testa"
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "age-ic",
+    onClick: () => setView({
+      page: "agenda"
+    })
+  }, "\u2039 Agenda"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h1", null, "Campi e orari"), /*#__PURE__*/React.createElement("p", null, "Quale campo hai e quando. L'agenda e gli spazi liberi seguono quello che metti qui.")), salvato && /*#__PURE__*/React.createElement("span", {
+    className: "cmp-ok"
+  }, "\u2713 Salvato")), /*#__PURE__*/React.createElement("div", {
+    className: "sit-tabs"
+  }, [["settimana", "📅 Settimana tipo"], ["diversi", `⚠️ Giorni diversi${future.length ? ` (${future.length})` : ""}`], ["campi", "🏟️ I campi"], ["vedi", "👀 Prossimi 14 giorni"]].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
+    key: k,
+    className: sez === k ? "on" : "",
+    onClick: () => setSez(k)
+  }, l))), sez === "settimana" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("p", {
+    className: "cmp-nota"
+  }, "Per ogni giorno metti i campi che hai di solito e gli orari. Esempio: luned\xEC ", /*#__PURE__*/React.createElement("b", null, "Campo grande 15:00\u201317:00"), " e ", /*#__PURE__*/React.createElement("b", null, "Campo piccolo 17:00\u201320:00"), ". Se un giorno non hai campi lascialo vuoto."), /*#__PURE__*/React.createElement("div", {
+    className: "cmp-griglia"
+  }, CAMPI_GG.map(g => /*#__PURE__*/React.createElement("div", {
+    key: g,
+    className: "cmp-card"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "cmp-ct"
+  }, /*#__PURE__*/React.createElement("b", null, nomeG(g)), (conf.settimana[String(g)] || []).length > 0 && /*#__PURE__*/React.createElement("button", {
+    className: "age-lnk",
+    onClick: () => copiaSu(g, CAMPI_GG.filter(x => x !== g && x !== 0 && x !== 6))
+  }, "copia su lun\u2013ven")), /*#__PURE__*/React.createElement(CampiFasce, {
+    fasce: conf.settimana[String(g)] || [],
+    campi: conf.campi,
+    cambia: f => setGiorno(g, f)
+  }))))), sez === "diversi" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("p", {
+    className: "cmp-nota"
+  }, "Qui metti i giorni in cui i campi o gli orari ", /*#__PURE__*/React.createElement("b", null, "non sono quelli di sempre"), ": feste, chiusure, settimane speciali (es. 28\u201330 dicembre solo 14:30\u201316:30), estate allo Stadio. Vale solo per quei giorni, poi si torna alla settimana tipo."), !nuova && /*#__PURE__*/React.createElement("button", {
+    className: "age-btn",
+    onClick: () => setNuova({
+      dal: oggi,
+      al: oggi,
+      chiuso: false,
+      fasce: (conf.settimana[String(ageD(oggi).getDay())] || []).map(f => ({
+        ...f
+      })),
+      nota: ""
+    })
+  }, "+ Aggiungi giorni diversi dal solito"), nuova && /*#__PURE__*/React.createElement("div", {
+    className: "cmp-card cmp-nuova"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "cmp-ct"
+  }, /*#__PURE__*/React.createElement("b", null, nuova.id ? "Modifica" : "Giorni diversi dal solito")), /*#__PURE__*/React.createElement("div", {
+    className: "cmp-ore"
+  }, /*#__PURE__*/React.createElement("span", null, "dal"), /*#__PURE__*/React.createElement("input", {
+    type: "date",
+    className: "hn-input",
+    value: nuova.dal,
+    onChange: e => setNuova({
+      ...nuova,
+      dal: e.target.value,
+      al: nuova.al < e.target.value ? e.target.value : nuova.al
+    })
+  }), /*#__PURE__*/React.createElement("span", null, "al"), /*#__PURE__*/React.createElement("input", {
+    type: "date",
+    className: "hn-input",
+    value: nuova.al,
+    min: nuova.dal,
+    onChange: e => setNuova({
+      ...nuova,
+      al: e.target.value
+    })
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "age-chips",
+    style: {
+      margin: "10px 0"
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    className: !nuova.chiuso ? "on" : "",
+    onClick: () => setNuova({
+      ...nuova,
+      chiuso: false
+    })
+  }, "Orari diversi"), /*#__PURE__*/React.createElement("button", {
+    className: nuova.chiuso ? "on" : "",
+    onClick: () => setNuova({
+      ...nuova,
+      chiuso: true
+    })
+  }, "\u26D4 Campi chiusi")), !nuova.chiuso && /*#__PURE__*/React.createElement(CampiFasce, {
+    fasce: nuova.fasce || [],
+    campi: conf.campi,
+    cambia: f => setNuova({
+      ...nuova,
+      fasce: f
+    })
+  }), /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    style: {
+      marginTop: 10
+    },
+    placeholder: "Nota (es. Natale, torneo, manutenzione)",
+    value: nuova.nota || "",
+    onChange: e => setNuova({
+      ...nuova,
+      nota: e.target.value
+    })
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "cmp-az"
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "age-btn",
+    disabled: !nuova.dal,
+    onClick: salvaNuova
+  }, "Salva"), /*#__PURE__*/React.createElement("button", {
+    className: "age-lnk",
+    onClick: () => setNuova(null)
+  }, "annulla"))), future.map(e => /*#__PURE__*/React.createElement("div", {
+    key: e.id,
+    className: "cmp-ecc"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "cmp-et"
+  }, /*#__PURE__*/React.createElement("b", null, quando(e)), e.nota && /*#__PURE__*/React.createElement("small", null, e.nota)), /*#__PURE__*/React.createElement("div", {
+    className: "cmp-chips"
+  }, e.chiuso ? /*#__PURE__*/React.createElement("span", {
+    className: "cmp-chip chiuso"
+  }, "\u26D4 Campi chiusi") : (e.fasce || []).map((f, i) => {
+    const c = conf.campi.find(x => x.id === f.campo) || {};
+    return /*#__PURE__*/React.createElement("span", {
+      key: i,
+      className: "cmp-chip",
+      style: {
+        borderColor: (c.colore || "#999") + "88",
+        background: (c.colore || "#999") + "1c"
+      }
+    }, /*#__PURE__*/React.createElement("i", {
+      style: {
+        background: c.colore
+      }
+    }), c.nome || "Campo", " ", f.da, "\u2013", f.a);
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "cmp-az"
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "age-lnk",
+    onClick: () => setNuova({
+      ...e
+    })
+  }, "modifica"), /*#__PURE__*/React.createElement("button", {
+    className: "age-lnk ko",
+    onClick: () => salva({
+      ...conf,
+      eccezioni: conf.eccezioni.filter(x => x.id !== e.id)
+    })
+  }, "elimina")))), !future.length && !nuova && /*#__PURE__*/React.createElement("p", {
+    className: "sit-vuoto"
+  }, "Nessun giorno diverso in programma."), passate.length > 0 && /*#__PURE__*/React.createElement("details", {
+    className: "cmp-passate"
+  }, /*#__PURE__*/React.createElement("summary", null, "Gi\xE0 passati (", passate.length, ")"), passate.map(e => /*#__PURE__*/React.createElement("div", {
+    key: e.id,
+    className: "cmp-ecc spenta"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "cmp-et"
+  }, /*#__PURE__*/React.createElement("b", null, quando(e)), e.nota && /*#__PURE__*/React.createElement("small", null, e.nota)), /*#__PURE__*/React.createElement("button", {
+    className: "age-lnk ko",
+    onClick: () => salva({
+      ...conf,
+      eccezioni: conf.eccezioni.filter(x => x.id !== e.id)
+    })
+  }, "elimina"))))), sez === "campi" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("p", {
+    className: "cmp-nota"
+  }, "I nomi e i colori con cui vedi i campi in agenda."), conf.campi.map((c, i) => /*#__PURE__*/React.createElement("div", {
+    key: c.id,
+    className: "cmp-card cmp-campo"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "cmp-colori"
+  }, CAMPI_COLORI.map(col => /*#__PURE__*/React.createElement("button", {
+    key: col,
+    className: c.colore === col ? "on" : "",
+    style: {
+      background: col
+    },
+    onClick: () => salva({
+      ...conf,
+      campi: conf.campi.map(x => x.id === c.id ? {
+        ...x,
+        colore: col
+      } : x)
+    }),
+    "aria-label": "colore"
+  }))), /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    defaultValue: c.nome,
+    onBlur: e => e.target.value.trim() && e.target.value !== c.nome && salva({
+      ...conf,
+      campi: conf.campi.map(x => x.id === c.id ? {
+        ...x,
+        nome: e.target.value.trim()
+      } : x)
+    })
+  }), /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    defaultValue: c.sotto,
+    placeholder: "es. a 8",
+    onBlur: e => e.target.value !== c.sotto && salva({
+      ...conf,
+      campi: conf.campi.map(x => x.id === c.id ? {
+        ...x,
+        sotto: e.target.value
+      } : x)
+    })
+  }), conf.campi.length > 1 && /*#__PURE__*/React.createElement("button", {
+    className: "age-lnk ko",
+    onClick: () => salva({
+      ...conf,
+      campi: conf.campi.filter(x => x.id !== c.id)
+    })
+  }, "togli"))), /*#__PURE__*/React.createElement("button", {
+    className: "cmp-add",
+    onClick: () => salva({
+      ...conf,
+      campi: [...conf.campi, {
+        id: "c" + Date.now(),
+        nome: "Nuovo campo",
+        sotto: "",
+        colore: CAMPI_COLORI[conf.campi.length % CAMPI_COLORI.length]
+      }]
+    })
+  }, "+ aggiungi un campo")), sez === "vedi" && /*#__PURE__*/React.createElement("div", {
+    className: "cmp-vedi"
+  }, prossimi.map(d => /*#__PURE__*/React.createElement("div", {
+    key: d,
+    className: "cmp-vg" + (d === oggi ? " oggi" : "")
+  }, /*#__PURE__*/React.createElement("b", null, d === oggi ? "Oggi" : AGE_GGC[ageD(d).getDay()], " ", ageD(d).getDate(), " ", AGE_MM[ageD(d).getMonth()].slice(0, 3)), /*#__PURE__*/React.createElement(CampiChips, {
+    settings: settProva,
+    data: d
+  }), !campiAttivi(settProva) && /*#__PURE__*/React.createElement("span", {
+    className: "sit-nota"
+  }, "Imposta prima la settimana tipo."))))));
+}
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 // =====================================================================
 // CALENDARIO PRATICO (soprattutto dal telefono): agenda con barra della settimana,
@@ -33565,7 +34100,8 @@ function ageVoci({
     return null;
   }).filter(Boolean).sort((a, b) => (a.data + (a.ora || "99")).localeCompare(b.data + (b.ora || "99")));
 }
-function ageLiberi(voci, data, da, a, durata, adesso) {
+function ageLiberi(voci, data, da, a, durata, adesso, finestre) {
+  if (finestre) return [...new Set([].concat(...finestre.map(([x, y]) => ageLiberi(voci, data, Math.max(da, x), Math.min(a, y), durata, adesso))))].sort((p, q) => p - q);
   const occ = voci.filter(v => v.data === data && v.ora && v.stato !== "assenza").map(v => [ageMin(v.ora), ageMin(v.ora) + (v.dur || 60)]);
   // un tuo impegno "tutto il giorno" (es. ferie) occupa tutta la giornata
   if (voci.some(v => v.data === data && !v.ora && v.kind === "personale")) occ.push([0, 1440]);
@@ -33650,6 +34186,72 @@ function PaginaAgenda(props) {
     a: "21:00"
   };
   const tocco = useRef(null);
+  const propsRef = useRef(props);
+  propsRef.current = props;
+  const [avviso, setAvviso] = useState(null);
+  const tAvviso = useRef(null);
+  const avvisa = (testo, annulla) => {
+    clearTimeout(tAvviso.current);
+    setAvviso({
+      testo,
+      annulla
+    });
+    tAvviso.current = setTimeout(() => setAvviso(null), 6000);
+  };
+  const durataEv = ev => {
+    const d = (ageMin(ev.oraFine) || 0) - (ageMin(ev.oraInizio) || 0);
+    return d > 0 ? d : 60;
+  };
+  const trascina = (v, nuova) => {
+    const P = propsRef.current,
+      nome = v.p ? ageBreve(v.titolo) : v.titolo;
+    if (v.kind === "singola") {
+      const vecchia = v.ent.orario;
+      P.modificaEntrata(v.ent.id, {
+        orario: nuova
+      });
+      avvisa(`${nome}: spostata alle ${nuova}`, () => propsRef.current.modificaEntrata(v.ent.id, {
+        orario: vecchia
+      }));
+    } else if (v.kind === "personale") {
+      const ev = v.ev;
+      if ((ev.giorni || []).length > 1) {
+        setSheet({
+          tipo: "orario",
+          v,
+          nuova
+        });
+        return;
+      }
+      const prima = {
+        oraInizio: ev.oraInizio,
+        oraFine: ev.oraFine
+      };
+      P.modificaEvento(ev.id, {
+        oraInizio: nuova,
+        oraFine: ageHHMM(Math.min(1439, ageMin(nuova) + durataEv(ev)))
+      });
+      avvisa(`${nome}: spostato alle ${nuova}`, () => propsRef.current.modificaEvento(ev.id, prima));
+    } else if (v.kind === "pacchetto") {
+      const pk = v.pk;
+      if (pk.tipo === "speciale") {
+        const prima = pk.pianificazione;
+        P.modificaPacchetto(pk.id, {
+          pianificazione: (pk.pianificazione || []).map(x => x && x.data === v.data ? {
+            ...x,
+            orario: nuova
+          } : x)
+        });
+        avvisa(`${nome}: spostata alle ${nuova}`, () => propsRef.current.modificaPacchetto(pk.id, {
+          pianificazione: prima
+        }));
+      } else setSheet({
+        tipo: "orario",
+        v,
+        nuova
+      });
+    }
+  };
   const [largo, setLargo] = useState(() => !!(window.matchMedia && window.matchMedia("(min-width: 1100px)").matches));
   useEffect(() => {
     if (!window.matchMedia) return;
@@ -33703,7 +34305,15 @@ function PaginaAgenda(props) {
       className: "age-o"
     }, v.ora || "--:--", /*#__PURE__*/React.createElement("small", null, v.dur ? `${v.dur}'` : "")), /*#__PURE__*/React.createElement("span", {
       className: "age-t"
-    }, /*#__PURE__*/React.createElement("b", null, v.kind === "personale" ? "🔒 " : v.kind === "camp" ? "" : "", v.titolo), /*#__PURE__*/React.createElement("small", null, v.sotto)), chip && /*#__PURE__*/React.createElement("span", {
+    }, /*#__PURE__*/React.createElement("b", null, v.kind === "personale" ? "🔒 " : v.kind === "camp" ? "" : "", v.titolo), /*#__PURE__*/React.createElement("small", null, v.sotto, (() => {
+      const c = (v.kind === "pacchetto" || v.kind === "singola") && v.ora ? campoDiOra(settings, v.data, v.ora) : null;
+      return c ? /*#__PURE__*/React.createElement("span", {
+        className: "age-campo",
+        style: {
+          color: c.colore
+        }
+      }, " \xB7 ", c.nome) : null;
+    })())), chip && /*#__PURE__*/React.createElement("span", {
       className: "age-st " + chip[1]
     }, chip[0]));
   };
@@ -33717,6 +34327,12 @@ function PaginaAgenda(props) {
   }, /*#__PURE__*/React.createElement("div", {
     className: "age-testa"
   }, /*#__PURE__*/React.createElement("h1", null, "Calendario"), /*#__PURE__*/React.createElement("button", {
+    className: "age-ic",
+    onClick: () => setView({
+      page: "campi"
+    }),
+    title: "Campi e orari"
+  }, "Campi"), /*#__PURE__*/React.createElement("button", {
     className: "age-ic",
     onClick: () => setSheet({
       tipo: "liberi"
@@ -33802,7 +34418,11 @@ function PaginaAgenda(props) {
     }, /*#__PURE__*/React.createElement("h3", {
       className: largo && g === giorno ? "scelto" : "",
       onClick: () => setGiorno(g)
-    }, g === oggi ? "Oggi · " : g === agePiu(oggi, 1) ? "Domani · " : "", AGE_GGL[ageD(g).getDay()].toLowerCase(), " ", ageD(g).getDate(), /*#__PURE__*/React.createElement("span", null, vv.filter(v => v.stato !== "assenza").length ? `${vv.filter(v => v.stato !== "assenza").length} ${vv.filter(v => v.stato !== "assenza").length === 1 ? "appuntamento" : "appuntamenti"}` : "")), vv.map(v => /*#__PURE__*/React.createElement(Riga, {
+    }, g === oggi ? "Oggi · " : g === agePiu(oggi, 1) ? "Domani · " : "", AGE_GGL[ageD(g).getDay()].toLowerCase(), " ", ageD(g).getDate(), /*#__PURE__*/React.createElement("span", null, vv.filter(v => v.stato !== "assenza").length ? `${vv.filter(v => v.stato !== "assenza").length} ${vv.filter(v => v.stato !== "assenza").length === 1 ? "appuntamento" : "appuntamenti"}` : "")), !passato && /*#__PURE__*/React.createElement(CampiChips, {
+      settings: settings,
+      data: g,
+      corto: true
+    }), vv.map(v => /*#__PURE__*/React.createElement(Riga, {
       key: v.key,
       v: v
     })), !vv.length && /*#__PURE__*/React.createElement("button", {
@@ -33823,6 +34443,8 @@ function PaginaAgenda(props) {
     oggi: oggi,
     adessoMin: adessoMin,
     orario: orario,
+    settings: settings,
+    trascina: trascina,
     cambia: spostaGiorno,
     apri: v => setSheet({
       tipo: "voce",
@@ -33833,7 +34455,14 @@ function PaginaAgenda(props) {
       data,
       ora
     })
-  }))), /*#__PURE__*/React.createElement(AgendaApertura, null), /*#__PURE__*/React.createElement("button", {
+  }))), /*#__PURE__*/React.createElement(AgendaApertura, null), avviso && /*#__PURE__*/React.createElement("div", {
+    className: "age-avviso"
+  }, /*#__PURE__*/React.createElement("span", null, "\u2713 ", avviso.testo), avviso.annulla && /*#__PURE__*/React.createElement("button", {
+    onClick: () => {
+      avviso.annulla();
+      setAvviso(null);
+    }
+  }, "Annulla")), /*#__PURE__*/React.createElement("button", {
     className: "age-fab",
     onClick: () => setSheet({
       tipo: "nuovo",
@@ -33859,14 +34488,20 @@ function AgendaGiorno({
   oggi,
   adessoMin,
   orario,
+  settings,
   apri,
   nuovo,
-  cambia
+  cambia,
+  trascina
 }) {
   const vv = voci.filter(v => v.data === giorno && v.ora);
   const senzaOra = voci.filter(v => v.data === giorno && !v.ora);
-  const da = Math.min(ageMin(orario.da) || 840, ...vv.map(v => ageMin(v.ora))),
-    fine = Math.max(ageMin(orario.a) || 1260, ...vv.map(v => ageMin(v.ora) + (v.dur || 60)));
+  const cg = campiDelGiorno(settings, giorno);
+  const fin = campiFinestre(settings, giorno, orario);
+  const fDa = fin.length ? fin[0][0] : ageMin(orario.da) || 840,
+    fA = fin.length ? fin[fin.length - 1][1] : ageMin(orario.a) || 1260;
+  const da = Math.min(fDa, ...vv.map(v => ageMin(v.ora))),
+    fine = Math.max(fA, ...vv.map(v => ageMin(v.ora) + (v.dur || 60)));
   const ini = Math.floor(da / 60) * 60,
     end = Math.ceil(fine / 60) * 60,
     PX = 64 / 60;
@@ -33885,12 +34520,159 @@ function AgendaGiorno({
     };
   });
   const nCol = Math.max(1, colonne.length);
-  const liberi = giorno >= oggi ? ageLiberi(tutte, giorno, ageMin(orario.da) || 840, ageMin(orario.a) || 1260, 30, giorno === oggi ? adessoMin : null) : [];
+  const liberi = giorno >= oggi ? ageLiberi(tutte, giorno, 0, 1440, 30, giorno === oggi ? adessoMin : null, fin) : [];
   const blocchiLiberi = [];
   liberi.forEach(t => {
     const ult = blocchiLiberi[blocchiLiberi.length - 1];
     if (ult && ult[1] >= t) ult[1] = t + 30;else blocchiLiberi.push([t, t + 30]);
   });
+  const fuori = [];
+  let cur = ini;
+  fin.forEach(([x, y]) => {
+    if (x > cur) fuori.push([cur, Math.min(x, end)]);
+    cur = Math.max(cur, y);
+  });
+  if (cur < end) fuori.push([cur, end]);
+  // trascinare per cambiare orario (dito: tieni premuto e trascina; mouse: trascina)
+  const ore = useRef(null),
+    dragRef = useRef(null),
+    blocca = useRef(false),
+    cb = useRef(null);
+  const [drag, setDrag] = useState(null);
+  cb.current = {
+    ini,
+    end,
+    PX,
+    fine: (k, s) => {
+      const v = vv.find(x => x.key === k);
+      if (v && trascina) trascina(v, ageHHMM(s));
+    }
+  };
+  useEffect(() => {
+    const el = ore.current;
+    if (!el) return;
+    let st = null,
+      timer = null;
+    const blk = t => t && t.closest ? t.closest("[data-k]") : null;
+    const muovi = (y, e) => {
+      if (!st || !st.attivo) return;
+      if (e && e.cancelable) e.preventDefault();
+      const c = cb.current;
+      const dm = Math.round((y - st.y0) / c.PX / 15) * 15;
+      const n = Math.max(c.ini, Math.min(c.end - 15, st.s + dm));
+      dragRef.current = {
+        k: st.k,
+        s: n,
+        s0: st.s
+      };
+      setDrag({
+        k: st.k,
+        s: n
+      });
+    };
+    const chiudi = () => {
+      const d = dragRef.current;
+      dragRef.current = null;
+      setDrag(null);
+      if (st && st.attivo) {
+        blocca.current = true;
+        setTimeout(() => {
+          blocca.current = false;
+        }, 80);
+      }
+      st = null;
+      if (d && d.s !== d.s0) cb.current.fine(d.k, d.s);
+    };
+    const ts = e => {
+      const b = blk(e.target);
+      if (!b || e.touches.length > 1) return;
+      st = {
+        k: b.dataset.k,
+        s: Number(b.dataset.s),
+        y0: e.touches[0].clientY,
+        attivo: false
+      };
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (st) {
+          st.attivo = true;
+          dragRef.current = {
+            k: st.k,
+            s: st.s,
+            s0: st.s
+          };
+          setDrag({
+            k: st.k,
+            s: st.s
+          });
+          try {
+            navigator.vibrate && navigator.vibrate(12);
+          } catch (x) {}
+        }
+      }, 380);
+    };
+    const tm = e => {
+      if (!st) return;
+      if (!st.attivo) {
+        if (Math.abs(e.touches[0].clientY - st.y0) > 8) {
+          clearTimeout(timer);
+          st = null;
+        }
+        return;
+      }
+      muovi(e.touches[0].clientY, e);
+    };
+    const te = e => {
+      clearTimeout(timer);
+      if (st && st.attivo && e.cancelable) e.preventDefault();
+      chiudi();
+    };
+    const md = e => {
+      if (e.button !== 0) return;
+      const b = blk(e.target);
+      if (!b) return;
+      st = {
+        k: b.dataset.k,
+        s: Number(b.dataset.s),
+        y0: e.clientY,
+        attivo: false
+      };
+    };
+    const mm = e => {
+      if (!st) return;
+      if (!st.attivo && Math.abs(e.clientY - st.y0) > 6) {
+        st.attivo = true;
+      }
+      muovi(e.clientY, e);
+    };
+    const mu = () => {
+      if (st) chiudi();
+    };
+    el.addEventListener("touchstart", ts, {
+      passive: true
+    });
+    el.addEventListener("touchmove", tm, {
+      passive: false
+    });
+    el.addEventListener("touchend", te, {
+      passive: false
+    });
+    el.addEventListener("touchcancel", te);
+    el.addEventListener("mousedown", md);
+    window.addEventListener("mousemove", mm);
+    window.addEventListener("mouseup", mu);
+    return () => {
+      clearTimeout(timer);
+      el.removeEventListener("touchstart", ts);
+      el.removeEventListener("touchmove", tm);
+      el.removeEventListener("touchend", te);
+      el.removeEventListener("touchcancel", te);
+      el.removeEventListener("mousedown", md);
+      window.removeEventListener("mousemove", mm);
+      window.removeEventListener("mouseup", mu);
+    };
+  }, []);
+  const muovibile = v => trascina && giorno >= oggi && v.stato !== "assenza" && v.stato !== "svolta" && (v.kind === "singola" || v.kind === "personale" || v.kind === "pacchetto");
   return /*#__PURE__*/React.createElement("div", {
     className: "age-giornoview"
   }, /*#__PURE__*/React.createElement("div", {
@@ -33901,7 +34683,10 @@ function AgendaGiorno({
   }, "\u2039"), /*#__PURE__*/React.createElement("h3", null, giorno === oggi ? "Oggi · " : "", AGE_GGL[ageD(giorno).getDay()], " ", ageD(giorno).getDate(), " ", AGE_MM[ageD(giorno).getMonth()]), cambia && /*#__PURE__*/React.createElement("button", {
     onClick: () => cambia(1),
     "aria-label": "Giorno dopo"
-  }, "\u203A")), /*#__PURE__*/React.createElement("div", {
+  }, "\u203A")), /*#__PURE__*/React.createElement(CampiChips, {
+    settings: settings,
+    data: giorno
+  }), /*#__PURE__*/React.createElement("div", {
     className: "age-legenda"
   }, /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("i", {
     className: "l"
@@ -33917,7 +34702,7 @@ function AgendaGiorno({
     style: {
       background: AGE_COL.personale
     }
-  }), "tuo impegno")), senzaOra.map(v => /*#__PURE__*/React.createElement("button", {
+  }), "tuo impegno"), /*#__PURE__*/React.createElement("span", null, "\u270B tieni premuto e trascina per cambiare orario")), senzaOra.map(v => /*#__PURE__*/React.createElement("button", {
     key: v.key,
     className: "age-r",
     onClick: () => apri(v)
@@ -33930,11 +34715,25 @@ function AgendaGiorno({
   }, "--:--"), /*#__PURE__*/React.createElement("span", {
     className: "age-t"
   }, /*#__PURE__*/React.createElement("b", null, v.titolo), /*#__PURE__*/React.createElement("small", null, v.sotto)))), /*#__PURE__*/React.createElement("div", {
-    className: "age-ore",
+    className: "age-ore" + (drag ? " trascino" : ""),
+    ref: ore,
     style: {
       height: (end - ini) * PX + 10
     }
-  }, Array.from({
+  }, cg.fasce.map((f, i) => /*#__PURE__*/React.createElement("div", {
+    key: "c" + i,
+    className: "cmp-banda",
+    style: {
+      top: (Math.max(f.s, ini) - ini) * PX,
+      height: (Math.min(f.e, end) - Math.max(f.s, ini)) * PX,
+      borderColor: f.campo.colore,
+      background: f.campo.colore + "10"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: f.campo.colore
+    }
+  }, f.campo.nome, f.campo.sotto ? " · " + f.campo.sotto : ""))), Array.from({
     length: (end - ini) / 60 + 1
   }, (_, i) => /*#__PURE__*/React.createElement("div", {
     key: i,
@@ -33950,48 +34749,52 @@ function AgendaGiorno({
     style: {
       top: (i * 60 + 30) * PX
     }
-  })), (() => {
-    const a = ageMin(orario.da) || 840,
-      b = ageMin(orario.a) || 1260;
-    return /*#__PURE__*/React.createElement(React.Fragment, null, a > ini && /*#__PURE__*/React.createElement("div", {
-      className: "age-fuori",
-      style: {
-        top: 0,
-        height: (a - ini) * PX
-      }
-    }), b < end && /*#__PURE__*/React.createElement("div", {
-      className: "age-fuori",
-      style: {
-        top: (b - ini) * PX,
-        height: (end - b) * PX
-      }
-    }));
-  })(), blocchiLiberi.map(([s, e]) => /*#__PURE__*/React.createElement("button", {
-    key: "l" + s,
-    className: "age-libero",
+  })), fuori.filter(([x, y]) => y > x).map(([x, y]) => /*#__PURE__*/React.createElement("div", {
+    key: "f" + x,
+    className: "age-fuori",
     style: {
-      top: (s - ini) * PX + 2,
-      height: (e - s) * PX - 4
-    },
-    onClick: () => nuovo(giorno, ageHHMM(s))
-  }, e - s < 60 ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("b", null, "LIBERO"), " ", e - s, "'") : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("b", null, "LIBERO"), " ", ageHHMM(s), "\u2013", ageHHMM(e), /*#__PURE__*/React.createElement("small", null, e - s >= 120 ? `${Math.floor((e - s) / 60)} ore${(e - s) % 60 ? " e mezza" : ""} · ` : "", "tocca per aggiungere")))), pos.map(({
+      top: (x - ini) * PX,
+      height: (y - x) * PX
+    }
+  })), blocchiLiberi.map(([s, e]) => {
+    const c = cg.fasce.find(f => s >= f.s && e <= f.e);
+    return /*#__PURE__*/React.createElement("button", {
+      key: "l" + s,
+      className: "age-libero",
+      style: {
+        top: (s - ini) * PX + 2,
+        height: (e - s) * PX - 4
+      },
+      onClick: () => nuovo(giorno, ageHHMM(s))
+    }, e - s < 60 ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("b", null, "LIBERO"), " ", e - s, "'") : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("b", null, "LIBERO"), " ", ageHHMM(s), "\u2013", ageHHMM(e), /*#__PURE__*/React.createElement("small", null, c ? c.campo.nome + " · " : "", e - s >= 120 ? `${Math.floor((e - s) / 60)} ore${(e - s) % 60 ? " e mezza" : ""} · ` : "", "tocca per aggiungere")));
+  }), pos.map(({
     v,
     s,
     e,
     c
-  }) => /*#__PURE__*/React.createElement("button", {
-    key: v.key,
-    className: "age-blk" + (v.stato === "assenza" ? " spenta" : ""),
-    onClick: () => apri(v),
-    style: {
-      top: (s - ini) * PX + 1,
-      height: Math.max(26, (e - s) * PX - 3),
-      left: `calc(52px + (100% - 58px) * ${c / nCol})`,
-      width: `calc((100% - 58px) / ${nCol} - 4px)`,
-      background: AGE_COL[v.kind] + "2e",
-      borderColor: AGE_COL[v.kind] + "aa"
-    }
-  }, /*#__PURE__*/React.createElement("b", null, v.ora, " ", v.kind === "personale" ? "🔒 " : "", v.p ? ageBreve(v.titolo) : v.titolo), /*#__PURE__*/React.createElement("small", null, v.stato === "svolta" ? "✓ fatta · " : v.stato === "dapagare" ? "da pagare · " : "", v.sotto))), giorno === oggi && adessoMin >= ini && adessoMin <= end && /*#__PURE__*/React.createElement("div", {
+  }) => {
+    const d = drag && drag.k === v.key ? drag.s : null,
+      top = d != null ? d : s;
+    const cmp = v.kind === "pacchetto" || v.kind === "singola" ? campoDiOra(settings, giorno, ageHHMM(top)) : null;
+    return /*#__PURE__*/React.createElement("button", {
+      key: v.key,
+      "data-k": muovibile(v) ? v.key : undefined,
+      "data-s": s,
+      className: "age-blk" + (v.stato === "assenza" ? " spenta" : "") + (d != null ? " preso" : "") + (muovibile(v) ? " muovi" : ""),
+      onClick: () => {
+        if (blocca.current) return;
+        apri(v);
+      },
+      style: {
+        top: (top - ini) * PX + 1,
+        height: Math.max(26, (e - s) * PX - 3),
+        left: `calc(52px + (100% - 58px) * ${c / nCol})`,
+        width: `calc((100% - 58px) / ${nCol} - 4px)`,
+        background: AGE_COL[v.kind] + (d != null ? "55" : "2e"),
+        borderColor: AGE_COL[v.kind] + "aa"
+      }
+    }, /*#__PURE__*/React.createElement("b", null, d != null ? `→ ${ageHHMM(d)}` : v.ora, " ", v.kind === "personale" ? "🔒 " : "", v.p ? ageBreve(v.titolo) : v.titolo), /*#__PURE__*/React.createElement("small", null, v.stato === "svolta" ? "✓ fatta · " : v.stato === "dapagare" ? "da pagare · " : "", v.sotto, cmp ? " · " + cmp.nome : ""));
+  }), giorno === oggi && adessoMin >= ini && adessoMin <= end && /*#__PURE__*/React.createElement("div", {
     className: "age-now",
     style: {
       top: (adessoMin - ini) * PX
@@ -34023,6 +34826,7 @@ function AgendaSheet(props) {
     aggiungiEvento,
     modificaEvento,
     rimuoviEvento,
+    aggiornaEventi,
     confirmAction
   } = props;
   const [passo, setPasso] = useState(sheet.passo || null);
@@ -34286,6 +35090,7 @@ function AgendaSheet(props) {
       tutte: tutte,
       oggi: oggi,
       orario: orario,
+      settings: settings,
       adessoMin: adessoMin,
       indietro: () => setPasso(null),
       conferma: (nd, no) => {
@@ -34325,6 +35130,76 @@ function AgendaSheet(props) {
         fatto(`Spostata a ${AGE_GG[ageD(nd).getDay()]} ${ageD(nd).getDate()}${no ? " · " + no : ""}`);
       }
     }));
+  } else if (sheet.tipo === "orario") {
+    const v = sheet.v,
+      nuova = sheet.nuova,
+      data = `${AGE_GGL[ageD(v.data).getDay()].toLowerCase()} ${ageD(v.data).getDate()}`;
+    corpo = v.kind === "pacchetto" ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+      className: "age-sh-t"
+    }, "Cambiare orario al pacchetto?"), /*#__PURE__*/React.createElement("div", {
+      className: "age-sh-s"
+    }, v.titolo, " \xB7 da ", v.ora || "--", " alle ", /*#__PURE__*/React.createElement("b", null, nuova)), /*#__PURE__*/React.createElement("p", {
+      className: "age-nota"
+    }, "L'orario di un pacchetto \xE8 lo stesso per tutte le sue sedute. Se lo cambi, vale per tutte le prossime. Per spostare solo questa volta, usa \"Sposta\" e scegli un altro giorno."), /*#__PURE__*/React.createElement("button", {
+      className: "age-btn",
+      onClick: () => {
+        modificaPacchetto(v.pk.id, {
+          orario: nuova
+        });
+        fatto(`Pacchetto ora alle ${nuova}`);
+      }
+    }, "S\xEC, tutte alle ", nuova), /*#__PURE__*/React.createElement("button", {
+      className: "age-lnk",
+      onClick: chiudi
+    }, "No, lascia ", v.ora)) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+      className: "age-sh-t"
+    }, "\uD83D\uDD12 ", v.titolo), /*#__PURE__*/React.createElement("div", {
+      className: "age-sh-s"
+    }, "Alle ", /*#__PURE__*/React.createElement("b", null, nuova), " invece che alle ", v.ora, ": quando?"), /*#__PURE__*/React.createElement("div", {
+      className: "age-az",
+      style: {
+        gridTemplateColumns: "1fr 1fr"
+      }
+    }, /*#__PURE__*/React.createElement("button", {
+      className: "age-a",
+      onClick: () => {
+        const ev = v.ev,
+          d = (ageMin(ev.oraFine) || 0) - (ageMin(ev.oraInizio) || 0),
+          fine = ageHHMM(Math.min(1439, ageMin(nuova) + (d > 0 ? d : 60)));
+        aggiornaEventi((lista, nuovoId) => {
+          const resto = (ev.giorni || []).filter(g => g !== v.data);
+          return [...lista.map(x => x.id === ev.id ? {
+            ...x,
+            giorni: resto,
+            dataInizio: resto[0],
+            dataFine: resto[resto.length - 1]
+          } : x), {
+            ...ev,
+            id: nuovoId(),
+            giorni: [],
+            dataInizio: v.data,
+            dataFine: v.data,
+            oraInizio: nuova,
+            oraFine: fine
+          }];
+        });
+        fatto(`Solo ${data}: alle ${nuova}`);
+      }
+    }, /*#__PURE__*/React.createElement("b", null, "1"), "Solo ", data), /*#__PURE__*/React.createElement("button", {
+      className: "age-a",
+      onClick: () => {
+        const ev = v.ev,
+          d = (ageMin(ev.oraFine) || 0) - (ageMin(ev.oraInizio) || 0);
+        modificaEvento(ev.id, {
+          oraInizio: nuova,
+          oraFine: ageHHMM(Math.min(1439, ageMin(nuova) + (d > 0 ? d : 60)))
+        });
+        fatto(`Tutte le volte alle ${nuova}`);
+      }
+    }, /*#__PURE__*/React.createElement("b", null, "\uD83D\uDD01"), "Tutte le volte")), /*#__PURE__*/React.createElement("button", {
+      className: "age-lnk",
+      onClick: chiudi
+    }, "annulla"));
   } else if (sheet.tipo === "nuovo") {
     corpo = /*#__PURE__*/React.createElement(AgendaNuovo, _extends({}, props, {
       fatto: fatto
@@ -34359,6 +35234,7 @@ function AgendaSposta({
   tutte,
   oggi,
   orario,
+  settings,
   adessoMin,
   indietro,
   conferma
@@ -34370,7 +35246,7 @@ function AgendaSposta({
   const pacchettoFisso = v.kind === "pacchetto" && v.pk.tipo !== "speciale";
   const [o, setO] = useState(pacchettoFisso ? v.ora : null);
   const altre = tutte.filter(x => x.key !== v.key);
-  const liberi = ageLiberi(altre, g, ageMin(orario.da) || 840, ageMin(orario.a) || 1260, v.dur || 60, g === oggi ? adessoMin : null).map(ageHHMM);
+  const liberi = ageLiberi(altre, g, 0, 1440, v.dur || 60, g === oggi ? adessoMin : null, campiFinestre(settings, g, orario)).map(ageHHMM);
   const occupato = d => pacchettoFisso && v.ora && altre.some(x => x.data === d && x.ora && x.stato !== "assenza" && ageMin(x.ora) < ageMin(v.ora) + (v.dur || 60) && ageMin(x.ora) + (x.dur || 60) > ageMin(v.ora));
   const ok = g && g !== v.data || !pacchettoFisso && o && o !== v.ora;
   return /*#__PURE__*/React.createElement("div", {
@@ -34398,7 +35274,7 @@ function AgendaSposta({
     onClick: () => setO(t)
   }, t)) : /*#__PURE__*/React.createElement("span", {
     className: "age-nota"
-  }, "Nessun orario libero tra le ", orario.da, " e le ", orario.a, "."), /*#__PURE__*/React.createElement("input", {
+  }, "Nessun orario libero", campiAttivi(settings) ? " nei campi di quel giorno" : ` tra le ${orario.da} e le ${orario.a}`, "."), /*#__PURE__*/React.createElement("input", {
     type: "time",
     className: "age-oralibera",
     value: o && !liberi.includes(o) ? o : "",
@@ -34717,11 +35593,28 @@ function AgendaLiberi({
     if (fascia === "sera") return [Math.max(ageMin(da) || 840, 1140), ageMin(a) || 1260];
     return [ageMin(da) || 840, ageMin(a) || 1260];
   };
+  const conCampi = campiAttivi(settings);
   const lista = giorni.map(d => {
-    const r = range(d);
+    const r = conCampi ? (() => {
+      const dow = ageD(d).getDay();
+      if (fascia === "sabato") return dow === 6 ? [0, 840] : null;
+      if (fascia === "pomeriggio") return [780, 1140];
+      if (fascia === "sera") return [1140, 1440];
+      return [0, 1440];
+    })() : range(d);
+    if (!r) return {
+      d,
+      t: []
+    };
+    const fin = conCampi ? campiFinestre(settings, d, orario) : [[r[0], r[1]]];
+    const t = [].concat(...fin.map(([x, y]) => {
+      const a0 = Math.max(x, r[0]),
+        b0 = Math.min(y, r[1]);
+      return a0 < b0 ? ageLiberi(tutte, d, a0, b0, durata, d === oggi ? adessoMin : null).filter(m => (m - a0) % 60 === 0) : [];
+    }));
     return {
       d,
-      t: r ? ageLiberi(tutte, d, r[0], r[1], durata, d === oggi ? adessoMin : null).filter(m => (m - r[0]) % 60 === 0) : []
+      t: [...new Set(t)].sort((p, q) => p - q)
     };
   }).filter(x => x.t.length);
   const scelti = Object.keys(sel).filter(k => sel[k]).sort();
@@ -34749,7 +35642,9 @@ function AgendaLiberi({
     key: n,
     className: durata === n ? "on" : "",
     onClick: () => setDurata(n)
-  }, n, "'"))), /*#__PURE__*/React.createElement("div", {
+  }, n, "'"))), conCampi ? /*#__PURE__*/React.createElement("p", {
+    className: "age-nota"
+  }, "Orari presi da ", /*#__PURE__*/React.createElement("b", null, "Campi e orari"), " (tasto \"Campi\" in alto nell'agenda).") : /*#__PURE__*/React.createElement("div", {
     className: "age-riga",
     style: {
       marginTop: 8
@@ -35636,7 +36531,10 @@ function PaginaSituazione({
     className: "sit-griglia"
   }, mostra("oggi") && /*#__PURE__*/React.createElement("section", {
     className: "sit-sez sit-oggi"
-  }, /*#__PURE__*/React.createElement("h2", null, "\uD83D\uDCC5 Oggi"), giorno.voci.length ? giorno.voci.map(v => /*#__PURE__*/React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("h2", null, "\uD83D\uDCC5 Oggi"), /*#__PURE__*/React.createElement(CampiChips, {
+    settings: settings,
+    data: oggi
+  }), giorno.voci.length ? giorno.voci.map(v => /*#__PURE__*/React.createElement("button", {
     key: v.key,
     className: "sit-r",
     onClick: () => setView({
