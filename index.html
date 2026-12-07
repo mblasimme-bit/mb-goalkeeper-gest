@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-yIN0iTgFKzt0KU/DM1sFTVv4AiCKoSrjpQX95bVmnmw=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-rJYBPpPrBVnFxyuN7/RBCKruFmnSOJtg1vzbvH2Akg8=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Goalkeeper Academy Gest</title>
@@ -720,8 +720,7 @@
   .age-nome.altri { color: #F3DDA4; font-size: 12.5px; background: none; }
   .age-blk.fantasma { pointer-events: none; z-index: 8; }
   @media (hover: hover) { .age-nome.muovi { cursor: grab; } .age-nome:hover { background: rgba(255,255,255,.1); } }
-  .age-ic.casa { color: #fff; }
-  .age-libero { position: absolute; left: 52px; right: 6px; padding: 0 6px; line-height: 1.25; overflow: hidden; border: 1.5px dashed rgba(95,208,143,.55); border-radius: 12px; background: rgba(31,157,85,.06); color: #6fdc9c; font-size: 12px; font-weight: 750; cursor: pointer; font-family: inherit; }
+    .age-libero { position: absolute; left: 52px; right: 6px; padding: 0 6px; line-height: 1.25; overflow: hidden; border: 1.5px dashed rgba(95,208,143,.55); border-radius: 12px; background: rgba(31,157,85,.06); color: #6fdc9c; font-size: 12px; font-weight: 750; cursor: pointer; font-family: inherit; }
   .age-now { position: absolute; left: 46px; right: 0; height: 2px; background: #f19a7b; z-index: 3; } .age-now::before { content: ""; position: absolute; left: -5px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: #f19a7b; }
   .age-velo { position: fixed; inset: 0; z-index: 9000; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; justify-content: center; }
   .age-sheet { width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; background: #1a150f; border: 1px solid rgba(212,175,106,.35); border-bottom: 0; border-radius: 28px 28px 0 0; padding: 10px 18px calc(24px + env(safe-area-inset-bottom)); color: var(--text-primary, #f7f1e4); font-family: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif; }
@@ -849,6 +848,8 @@
   @media (max-width: 760px) { .mb-agenda { padding: 12px 12px 110px; } .age-testa { flex-wrap: wrap; } .age-testa h1 { font-size: 27px; flex: 1 0 100%; } .age-testa .age-ic { flex: 1; padding: 0 6px; } }
 
   /* --- SITUAZIONE --- */
+  .mb-topbar-pagina { padding: 12px 16px 0; max-width: 1240px; margin: 0 auto; }
+  @media (max-width: 760px) { .mb-topbar-pagina { padding: 10px 12px 0; } .mb-topbar-pagina + .mb-sit, .mb-topbar-pagina + .mb-agenda, .mb-topbar-pagina + .mb-campi { padding-top: 6px; } }
   .mb-sit { max-width: 1240px; margin: 0 auto; padding: 18px 20px 90px; color: var(--text-primary, #f7f1e4); }
   .sit-testa h1 { margin: 0; font-size: 30px; letter-spacing: -.7px; }
   .sit-testa p { margin: 2px 0 14px; color: #ab9f88; font-size: 14px; }
@@ -10980,13 +10981,13 @@ function GestionalePortieri() {
     return /*#__PURE__*/React.createElement(PaginaAgendaPdf, { view, portieri: portieri || [], pacchetti: pacchetti || [], entrate: entrate || [], eventi: eventi || [], settings, setView, goBack, Menu, printStyle });
   }
   if (view.page === "campi") {
-    return /*#__PURE__*/React.createElement(PaginaCampi, { settings, updateSettings, setView, Menu, printStyle });
+    return /*#__PURE__*/React.createElement(PaginaCampi, { settings, updateSettings, setView, Menu, TopBar, printStyle });
   }
   if (view.page === "situazione") {
-    return /*#__PURE__*/React.createElement(PaginaSituazione, { portieri: portieri || [], pacchetti: pacchetti || [], entrate: entrate || [], eventi: eventi || [], certificati: certificati || [], settings, noteVeloci: noteVeloci || [], setView, modificaEntrata, Menu, printStyle });
+    return /*#__PURE__*/React.createElement(PaginaSituazione, { portieri: portieri || [], pacchetti: pacchetti || [], entrate: entrate || [], eventi: eventi || [], certificati: certificati || [], settings, noteVeloci: noteVeloci || [], setView, modificaEntrata, Menu, TopBar, printStyle });
   }
   if (view.page === "agenda") {
-    return /*#__PURE__*/React.createElement(PaginaAgenda, { portieri: portieri || [], pacchetti: pacchetti || [], entrate: entrate || [], eventi: eventi || [], settings, updateSettings, setView, Menu, printStyle, aggiungiSeduta, modificaPacchetto, aggiungiEntrata, modificaEntrata, rimuoviEntrata, aggiungiEvento, aggiungiEntrateSerie: lista => { const base = generaId(); persist(ENTRATE_KEY, [...entrate, ...lista.map((e, i) => { const { id: _x, ...r } = e; return { ...r, id: base - 64 * i }; })], setEntrate); }, aggiornaEventi: fn => { let n = 0; const base = generaId(); persist(EVENTI_KEY, fn(eventi, () => base - 64 * (n++)), setEventi); }, aggiungiEventiMolti: lista => { const base = generaId(); persist(EVENTI_KEY, [...eventi, ...lista.map((e, i) => ({ ...e, id: base - 64 * i }))], setEventi); }, modificaEntrateIds: (ids, patch) => persist(ENTRATE_KEY, entrate.map(e => ids.includes(e.id) ? { ...e, ...patch } : e), setEntrate), rimuoviEntrateIds: ids => persist(ENTRATE_KEY, entrate.filter(e => !ids.includes(e.id)), setEntrate, { saltaFusione: true }), modificaEvento, rimuoviEvento, confirmAction });
+    return /*#__PURE__*/React.createElement(PaginaAgenda, { portieri: portieri || [], pacchetti: pacchetti || [], entrate: entrate || [], eventi: eventi || [], settings, updateSettings, setView, Menu, TopBar, printStyle, aggiungiSeduta, modificaPacchetto, aggiungiEntrata, modificaEntrata, rimuoviEntrata, aggiungiEvento, aggiungiEntrateSerie: lista => { const base = generaId(); persist(ENTRATE_KEY, [...entrate, ...lista.map((e, i) => { const { id: _x, ...r } = e; return { ...r, id: base - 64 * i }; })], setEntrate); }, aggiornaEventi: fn => { let n = 0; const base = generaId(); persist(EVENTI_KEY, fn(eventi, () => base - 64 * (n++)), setEventi); }, aggiungiEventiMolti: lista => { const base = generaId(); persist(EVENTI_KEY, [...eventi, ...lista.map((e, i) => ({ ...e, id: base - 64 * i }))], setEventi); }, modificaEntrateIds: (ids, patch) => persist(ENTRATE_KEY, entrate.map(e => ids.includes(e.id) ? { ...e, ...patch } : e), setEntrate), rimuoviEntrateIds: ids => persist(ENTRATE_KEY, entrate.filter(e => !ids.includes(e.id)), setEntrate, { saltaFusione: true }), modificaEvento, rimuoviEvento, confirmAction });
   }
   if (view.page === "camp") {
     return /*#__PURE__*/React.createElement(PaginaCamp, { eventi, view, setView, portieri, modificaEvento, rimuoviEvento, rimuoviEntrata, confirmAction, Menu, TopBar, printStyle, handlePrint,
@@ -30420,7 +30421,7 @@ function HomeNuova({
           style: {
             color: "#f19a7b"
           }
-        }, hnEuro(S.totOra, nascondi), " gi\xE0 scaduti") : "niente di scaduto")), S.voci.slice(0, 7).map(v => {
+        }, hnEuro(S.totOra, nascondi), " gi\xE0 scaduti") : "niente di scaduto", " \xB7 prossimi 30 giorni")), S.voci.slice(0, 7).map(v => {
           const scad = !v.data || v.data <= oggiISO();
           return /*#__PURE__*/React.createElement("div", {
             key: v.k,
@@ -33659,6 +33660,7 @@ function PaginaCampi({
   setView,
   goBack,
   Menu,
+  TopBar,
   printStyle
 }) {
   const oggi = oggiISO();
@@ -33733,7 +33735,11 @@ function PaginaCampi({
       background: bg,
       minHeight: "100%"
     }
-  }, printStyle, /*#__PURE__*/React.createElement(Menu, null), /*#__PURE__*/React.createElement("div", {
+  }, printStyle, /*#__PURE__*/React.createElement(Menu, null), TopBar && /*#__PURE__*/React.createElement("div", {
+    className: "mb-topbar-pagina"
+  }, /*#__PURE__*/React.createElement(TopBar, {
+    title: ""
+  })), /*#__PURE__*/React.createElement("div", {
     className: "mb-campi"
   }, /*#__PURE__*/React.createElement("div", {
     className: "cmp-testa"
@@ -34406,17 +34412,15 @@ function PaginaAgenda(props) {
       background: bg,
       minHeight: "100%"
     }
-  }, printStyle, /*#__PURE__*/React.createElement(Menu, null), /*#__PURE__*/React.createElement("div", {
+  }, printStyle, /*#__PURE__*/React.createElement(Menu, null), props.TopBar && /*#__PURE__*/React.createElement("div", {
+    className: "mb-topbar-pagina"
+  }, /*#__PURE__*/React.createElement(props.TopBar, {
+    title: ""
+  })), /*#__PURE__*/React.createElement("div", {
     className: "mb-agenda" + (largo ? " largo" : "")
   }, /*#__PURE__*/React.createElement("div", {
     className: "age-testa"
   }, /*#__PURE__*/React.createElement("h1", null, "Calendario"), /*#__PURE__*/React.createElement("button", {
-    className: "age-ic casa",
-    onClick: () => setView({
-      page: "lista"
-    }),
-    title: "Torna alla home del gestionale"
-  }, "\uD83C\uDFE0 Home"), /*#__PURE__*/React.createElement("button", {
     className: "age-ic",
     onClick: () => setView({
       page: "campi"
@@ -36548,8 +36552,6 @@ function sitSoldi({
   (entrate || []).forEach(e => {
     const imp = (Number(e.importo) || 0) - (Number(e.acconto) || 0);
     if (!eNonPagato(e.pagato) || imp <= 0.009) return;
-    // le sedute ricorrenti contano "in arrivo" solo per il prossimo mese (una serie di tutto l'anno non gonfia i numeri)
-    if (e.serie && e.data && sitGiorni(oggi, e.data) > 31) return;
     const p = perId[String(e.portiereId)];
     const sing = !e.fonte || e.fonte === "Seduta singola";
     voci.push({
@@ -36600,6 +36602,14 @@ function sitSoldi({
       });
     });
   });
+  // "in arrivo" = solo i prossimi 30 giorni: un'idea del mese che entrerà. Quello più avanti lo conto a parte.
+  const limite = (() => {
+    const d = sitD(oggi);
+    d.setDate(d.getDate() + 30);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  })();
+  const oltreLista = voci.filter(v => v.data && v.data > limite);
+  for (let i = voci.length - 1; i >= 0; i--) if (voci[i].data && voci[i].data > limite) voci.splice(i, 1);
   voci.sort((a, b) => (a.data || "0").localeCompare(b.data || "0"));
   const ora = voci.filter(v => !v.data || v.data <= oggi);
   const arrivo = voci.filter(v => v.data && v.data > oggi);
@@ -36637,7 +36647,10 @@ function sitSoldi({
     senzaPrezzo,
     totOra: somma(ora),
     totArrivo: somma(arrivo),
-    nPersoneOra: persone.filter(g => g.scaduto > 0).length
+    nPersoneOra: persone.filter(g => g.scaduto > 0).length,
+    totOltre: somma(oltreLista),
+    nOltre: oltreLista.length,
+    limite
   };
 }
 
@@ -36920,6 +36933,7 @@ function PaginaSituazione({
   setView,
   modificaEntrata,
   Menu,
+  TopBar,
   printStyle
 }) {
   const oggi = oggiISO();
@@ -37001,7 +37015,11 @@ function PaginaSituazione({
       background: bg,
       minHeight: "100%"
     }
-  }, printStyle, /*#__PURE__*/React.createElement(Menu, null), /*#__PURE__*/React.createElement("div", {
+  }, printStyle, /*#__PURE__*/React.createElement(Menu, null), TopBar && /*#__PURE__*/React.createElement("div", {
+    className: "mb-topbar-pagina"
+  }, /*#__PURE__*/React.createElement(TopBar, {
+    title: ""
+  })), /*#__PURE__*/React.createElement("div", {
     className: "mb-sit"
   }, /*#__PURE__*/React.createElement("div", {
     className: "sit-testa"
@@ -37015,7 +37033,7 @@ function PaginaSituazione({
   }, /*#__PURE__*/React.createElement("small", null, "Da incassare adesso"), /*#__PURE__*/React.createElement("b", null, E(soldi.totOra)), /*#__PURE__*/React.createElement("span", null, soldi.nPersoneOra ? `${soldi.nPersoneOra} ${soldi.nPersoneOra === 1 ? "persona" : "persone"} · ${soldi.ora.length} ${soldi.ora.length === 1 ? "voce" : "voci"}` : "tutto in regola ✓")), /*#__PURE__*/React.createElement("button", {
     className: "sit-k blu" + (sez === "soldi" ? " on" : ""),
     onClick: () => setSez(sez === "soldi" ? "tutto" : "soldi")
-  }, /*#__PURE__*/React.createElement("small", null, "In arrivo"), /*#__PURE__*/React.createElement("b", null, E(soldi.totArrivo)), /*#__PURE__*/React.createElement("span", null, soldi.arrivo.length ? `${soldi.arrivo.length} ${soldi.arrivo.length === 1 ? "pagamento" : "pagamenti"} futuri` : "niente in programma")), /*#__PURE__*/React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("small", null, "In arrivo \xB7 30 giorni"), /*#__PURE__*/React.createElement("b", null, E(soldi.totArrivo)), /*#__PURE__*/React.createElement("span", null, soldi.arrivo.length ? `${soldi.arrivo.length} ${soldi.arrivo.length === 1 ? "pagamento" : "pagamenti"} entro il ${sitData(soldi.limite)}` : "niente nei prossimi 30 giorni")), /*#__PURE__*/React.createElement("button", {
     className: "sit-k oro" + (sez === "ragazzi" ? " on" : ""),
     onClick: () => setSez(sez === "ragazzi" ? "tutto" : "ragazzi")
   }, /*#__PURE__*/React.createElement("small", null, "Ragazzi e pacchetti"), /*#__PURE__*/React.createElement("b", null, ragazzi.n), /*#__PURE__*/React.createElement("span", null, ragazzi.n ? ragazzi.n === 1 ? "cosa da guardare" : "cose da guardare" : "tutto a posto ✓")), /*#__PURE__*/React.createElement("button", {
@@ -37171,7 +37189,7 @@ function PaginaSituazione({
     })
   }, p ? ageBreve(p.nome) : pk.nome || "pacchetto")))), /*#__PURE__*/React.createElement("p", {
     className: "sit-nota"
-  }, "Qui ci sono pacchetti, sedute singole e ricorrenti, quote dei Camp e altre entrate non ancora pagate. \"Adesso\" vuol dire con scadenza oggi o gi\xE0 passata.")), mostra("ragazzi") && /*#__PURE__*/React.createElement("section", {
+  }, "Qui ci sono pacchetti, sedute singole e ricorrenti, quote dei Camp e altre entrate non ancora pagate. \"Adesso\" vuol dire con scadenza oggi o gi\xE0 passata; \"in arrivo\" sono i prossimi 30 giorni (fino al ", sitData(soldi.limite), "), senza contare rinnovi e nuovi ragazzi.", soldi.nOltre ? ` Più avanti ci sono altri ${E(soldi.totOltre)} (${soldi.nOltre} ${soldi.nOltre === 1 ? "voce" : "voci"}).` : "")), mostra("ragazzi") && /*#__PURE__*/React.createElement("section", {
     className: "sit-sez sit-ragazzi"
   }, /*#__PURE__*/React.createElement("h2", null, "\uD83E\uDDE4 Ragazzi e pacchetti ", /*#__PURE__*/React.createElement("span", null, ragazzi.attivi, " ragazzi attivi")), !ragazzi.gruppi.length && /*#__PURE__*/React.createElement("p", {
     className: "sit-vuoto"
@@ -37246,7 +37264,7 @@ function SituazioneWidget({
     onClick: () => vai("soldi")
   }, /*#__PURE__*/React.createElement("span", {
     className: "sit-wi rosso"
-  }, "\uD83D\uDCB6"), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("b", null, E(soldi.totOra)), " da incassare adesso", soldi.nPersoneOra ? ` (${soldi.nPersoneOra} ${soldi.nPersoneOra === 1 ? "persona" : "persone"})` : "", /*#__PURE__*/React.createElement("small", null, "+ ", E(soldi.totArrivo), " in arrivo"))), /*#__PURE__*/React.createElement("button", {
+  }, "\uD83D\uDCB6"), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("b", null, E(soldi.totOra)), " da incassare adesso", soldi.nPersoneOra ? ` (${soldi.nPersoneOra} ${soldi.nPersoneOra === 1 ? "persona" : "persone"})` : "", /*#__PURE__*/React.createElement("small", null, "+ ", E(soldi.totArrivo), " in arrivo nei prossimi 30 giorni"))), /*#__PURE__*/React.createElement("button", {
     className: "sit-wr",
     onClick: () => vai("ragazzi")
   }, /*#__PURE__*/React.createElement("span", {
