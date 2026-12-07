@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-jUAOleaPeBqOKr8i0acMlAlMWlKx6GysaKw7Fd+GNCM=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-ajuxzpQZJp6z5DTwEXHx18vHExuqt8fdP+bKxEYE+FE=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Goalkeeper Academy Gest</title>
@@ -733,6 +733,12 @@
   .age-serie { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 4px 0 12px; padding: 10px 12px; border-radius: 12px; background: rgba(140,196,239,.08); border: 1px solid rgba(140,196,239,.22); color: #cfe3f3; font-size: 13px; }
   .age-serie .age-lnk { margin: 0; padding: 0; color: #F3DDA4; font-weight: 800; }
   .age-fino { width: 160px !important; flex: 0 0 auto !important; padding: 6px 8px !important; }
+  .age-passi { margin: 6px 0 12px; padding-left: 20px; color: #cbbf9f; font-size: 14px; line-height: 1.5; } .age-passi li { margin-bottom: 4px; }
+  .age-imp { max-height: 46vh; overflow-y: auto; margin: 8px 0 12px; border-radius: 12px; border: 1px solid rgba(233,209,159,.1); }
+  .age-imp-r { display: flex; gap: 10px; align-items: flex-start; padding: 9px 10px; border-bottom: 1px solid rgba(233,209,159,.06); cursor: pointer; }
+  .age-imp-r input { margin-top: 3px; width: 18px; height: 18px; accent-color: #C9A24E; flex-shrink: 0; }
+  .age-imp-r b { display: block; font-size: 14px; } .age-imp-r small { display: block; font-size: 12px; color: #ab9f88; }
+  .age-imp-r.spento { opacity: .5; }
   .age-oralibera { width: 110px; padding: 7px 8px !important; border-radius: 12px !important; }
   .age-nota { color: #ab9f88; font-size: 13px; margin: 8px 0 0; white-space: normal; }
   .age-btn { display: block; width: 100%; margin-top: 14px; border-radius: 14px; padding: 13px; text-align: center; font-weight: 850; font-size: 15px; border: 0; background: linear-gradient(135deg,#F3DDA4,#D4AF6A 50%,#A47C3B); color: #17140e; cursor: pointer; font-family: inherit; text-decoration: none; }
@@ -10885,7 +10891,7 @@ function GestionalePortieri() {
     return /*#__PURE__*/React.createElement(PaginaSituazione, { portieri: portieri || [], pacchetti: pacchetti || [], entrate: entrate || [], eventi: eventi || [], certificati: certificati || [], settings, noteVeloci: noteVeloci || [], setView, modificaEntrata, Menu, printStyle });
   }
   if (view.page === "agenda") {
-    return /*#__PURE__*/React.createElement(PaginaAgenda, { portieri: portieri || [], pacchetti: pacchetti || [], entrate: entrate || [], eventi: eventi || [], settings, updateSettings, setView, Menu, printStyle, aggiungiSeduta, modificaPacchetto, aggiungiEntrata, modificaEntrata, rimuoviEntrata, aggiungiEvento, aggiungiEntrateSerie: lista => { const base = generaId(); persist(ENTRATE_KEY, [...entrate, ...lista.map((e, i) => { const { id: _x, ...r } = e; return { ...r, id: base - 64 * i }; })], setEntrate); }, rimuoviEntrateIds: ids => persist(ENTRATE_KEY, entrate.filter(e => !ids.includes(e.id)), setEntrate, { saltaFusione: true }), modificaEvento, rimuoviEvento, confirmAction });
+    return /*#__PURE__*/React.createElement(PaginaAgenda, { portieri: portieri || [], pacchetti: pacchetti || [], entrate: entrate || [], eventi: eventi || [], settings, updateSettings, setView, Menu, printStyle, aggiungiSeduta, modificaPacchetto, aggiungiEntrata, modificaEntrata, rimuoviEntrata, aggiungiEvento, aggiungiEntrateSerie: lista => { const base = generaId(); persist(ENTRATE_KEY, [...entrate, ...lista.map((e, i) => { const { id: _x, ...r } = e; return { ...r, id: base - 64 * i }; })], setEntrate); }, aggiungiEventiMolti: lista => { const base = generaId(); persist(EVENTI_KEY, [...eventi, ...lista.map((e, i) => ({ ...e, id: base - 64 * i }))], setEventi); }, rimuoviEntrateIds: ids => persist(ENTRATE_KEY, entrate.filter(e => !ids.includes(e.id)), setEntrate, { saltaFusione: true }), modificaEvento, rimuoviEvento, confirmAction });
   }
   if (view.page === "camp") {
     return /*#__PURE__*/React.createElement(PaginaCamp, { eventi, view, setView, portieri, modificaEvento, rimuoviEvento, rimuoviEntrata, confirmAction, Menu, TopBar, printStyle, handlePrint,
@@ -33561,6 +33567,8 @@ function ageVoci({
 }
 function ageLiberi(voci, data, da, a, durata, adesso) {
   const occ = voci.filter(v => v.data === data && v.ora && v.stato !== "assenza").map(v => [ageMin(v.ora), ageMin(v.ora) + (v.dur || 60)]);
+  // un tuo impegno "tutto il giorno" (es. ferie) occupa tutta la giornata
+  if (voci.some(v => v.data === data && !v.ora && v.kind === "personale")) occ.push([0, 1440]);
   const out = [];
   for (let t = da; t + durata <= a; t += 30) {
     if (adesso != null && t < adesso + 15) continue;
@@ -34409,6 +34417,8 @@ function AgendaNuovo({
   sheet,
   portieri,
   pacchetti,
+  eventi,
+  aggiungiEventiMolti,
   settings,
   aggiungiEntrata,
   aggiungiEntrateSerie,
@@ -34483,7 +34493,16 @@ function AgendaNuovo({
         nuovo: true
       });
     }
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83C\uDFD5\uFE0F"), /*#__PURE__*/React.createElement("div", null, "Camp", /*#__PURE__*/React.createElement("small", null, "giornate a numero chiuso")))));
+  }, /*#__PURE__*/React.createElement("span", null, "\uD83C\uDFD5\uFE0F"), /*#__PURE__*/React.createElement("div", null, "Camp", /*#__PURE__*/React.createElement("small", null, "giornate a numero chiuso"))), /*#__PURE__*/React.createElement("button", {
+    onClick: () => setCosa("importa")
+  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDCE5"), /*#__PURE__*/React.createElement("div", null, "Dal Calendario del Mac", /*#__PURE__*/React.createElement("small", null, "porta qui i tuoi impegni gi\xE0 segnati")))));
+  if (cosa === "importa") return /*#__PURE__*/React.createElement(AgendaImporta, {
+    eventi: eventi,
+    aggiungiEventiMolti: aggiungiEventiMolti,
+    fatto: fatto,
+    oggi: oggi,
+    indietro: () => setCosa(null)
+  });
   if (cosa === "singola") return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
     className: "age-sh-t"
   }, "\u26A1 Seduta singola"), quando, chi ? /*#__PURE__*/React.createElement("div", {
@@ -34782,6 +34801,280 @@ function AgendaLiberi({
     target: "_blank",
     rel: "noopener noreferrer"
   }, "\uD83D\uDCAC ", testo ? "Manda su WhatsApp" : "Scegli gli orari da proporre"));
+}
+
+// ---------- importa dal Calendario del Mac (.ics) ----------
+// Il file si legge qui, sul dispositivo: non viene mandato da nessuna parte.
+function icsData(val, params) {
+  const v = String(val || "").trim();
+  const m = v.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/);
+  if (!m) return null;
+  if (!m[4] || /VALUE=DATE(?!-)/.test(params || "")) return {
+    data: `${m[1]}-${m[2]}-${m[3]}`,
+    ora: "",
+    tutto: !m[4]
+  };
+  if (m[7]) {
+    const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]));
+    return {
+      data: ageIso(d),
+      ora: ageHHMM(d.getHours() * 60 + d.getMinutes()),
+      tutto: false
+    };
+  }
+  return {
+    data: `${m[1]}-${m[2]}-${m[3]}`,
+    ora: `${m[4]}:${m[5]}`,
+    tutto: false
+  };
+}
+function icsTesto(s) {
+  return String(s || "").replace(/\\n/gi, " ").replace(/\\([,;\\])/g, "$1").trim();
+}
+function icsLeggi(testo, oggi) {
+  const righe = String(testo || "").replace(/\r?\n[ \t]/g, "").split(/\r?\n/);
+  const eventi = [];
+  let cur = null;
+  righe.forEach(r => {
+    if (r === "BEGIN:VEVENT") {
+      cur = {
+        exdate: []
+      };
+      return;
+    }
+    if (r === "END:VEVENT") {
+      if (cur) eventi.push(cur);
+      cur = null;
+      return;
+    }
+    if (!cur) return;
+    const i = r.indexOf(":");
+    if (i < 0) return;
+    const testa = r.slice(0, i),
+      val = r.slice(i + 1),
+      nome = testa.split(";")[0].toUpperCase(),
+      params = testa.slice(nome.length);
+    if (nome === "SUMMARY") cur.titolo = icsTesto(val);else if (nome === "UID") cur.uid = val.trim();else if (nome === "DTSTART") cur.inizio = icsData(val, params);else if (nome === "DTEND") cur.fine = icsData(val, params);else if (nome === "RRULE") cur.rrule = val.trim();else if (nome === "EXDATE") val.split(",").forEach(x => {
+      const d = icsData(x, params);
+      if (d) cur.exdate.push(d.data);
+    });else if (nome === "RECURRENCE-ID") cur.ricorrenza = icsData(val, params);else if (nome === "STATUS") cur.stato = val.trim().toUpperCase();
+  });
+  const limite = agePiu(oggi, 366);
+  const modificate = {};
+  eventi.filter(e => e.ricorrenza && e.uid).forEach(e => {
+    (modificate[e.uid] = modificate[e.uid] || []).push(e.ricorrenza.data);
+  });
+  const GG = {
+    SU: 0,
+    MO: 1,
+    TU: 2,
+    WE: 3,
+    TH: 4,
+    FR: 5,
+    SA: 6
+  };
+  const out = [];
+  eventi.forEach((e, n) => {
+    if (!e.inizio || e.stato === "CANCELLED") return;
+    let date = [e.inizio.data];
+    if (e.rrule && !e.ricorrenza) {
+      const R = {};
+      e.rrule.split(";").forEach(x => {
+        const [k, v] = x.split("=");
+        R[k] = v;
+      });
+      const passo = Math.max(1, Number(R.INTERVAL) || 1),
+        count = Number(R.COUNT) || 0;
+      const until = R.UNTIL ? (icsData(R.UNTIL, "") || {}).data : null;
+      const fineSerie = until && until < limite ? until : limite;
+      const byday = R.BYDAY ? R.BYDAY.split(",").map(x => GG[x.slice(-2)]).filter(x => x != null) : null;
+      date = [];
+      let d = e.inizio.data,
+        giri = 0;
+      while (d <= fineSerie && giri < 2000 && (!count || date.length < count)) {
+        giri++;
+        if (R.FREQ === "WEEKLY" && byday && byday.length) {
+          const lun = agePiu(d, -((ageD(d).getDay() + 6) % 7));
+          for (let k = 0; k < 7; k++) {
+            const x = agePiu(lun, k);
+            if (x >= e.inizio.data && x <= fineSerie && byday.includes(ageD(x).getDay()) && (!count || date.length < count)) date.push(x);
+          }
+          d = agePiu(lun, 7 * passo);
+        } else {
+          date.push(d);
+          if (R.FREQ === "DAILY") d = agePiu(d, passo);else if (R.FREQ === "WEEKLY") d = agePiu(d, 7 * passo);else if (R.FREQ === "MONTHLY") {
+            const x = ageD(d);
+            const y = new Date(x.getFullYear(), x.getMonth() + passo, ageD(e.inizio.data).getDate(), 12);
+            d = ageIso(y);
+          } else if (R.FREQ === "YEARLY") {
+            const x = ageD(d);
+            d = ageIso(new Date(x.getFullYear() + passo, x.getMonth(), x.getDate(), 12));
+          } else break;
+        }
+      }
+      const via = new Set([...(e.exdate || []), ...(modificate[e.uid] || [])]);
+      date = date.filter(x => !via.has(x));
+    }
+    // più giorni di fila (es. ferie): ogni giorno
+    if (date.length === 1 && e.inizio.tutto && e.fine && e.fine.data > agePiu(e.inizio.data, 1)) {
+      date = [];
+      for (let x = e.inizio.data; x < e.fine.data && date.length < 31; x = agePiu(x, 1)) date.push(x);
+    }
+    date = [...new Set(date)].filter(x => x >= oggi && x <= limite).sort();
+    if (!date.length) return;
+    let oraFine = e.fine && !e.fine.tutto ? e.fine.ora : "";
+    out.push({
+      k: (e.uid || "x") + "|" + (e.ricorrenza ? e.ricorrenza.data : "") + "|" + n,
+      uid: e.uid || "",
+      ricorrenza: e.ricorrenza ? e.ricorrenza.data : "",
+      titolo: e.titolo || "Impegno",
+      date,
+      ora: e.inizio.ora,
+      oraFine,
+      tutto: e.inizio.tutto,
+      ripete: !!e.rrule,
+      gestionale: /@mbgkacademy\.it$/.test(e.uid || "")
+    });
+  });
+  return out.sort((a, b) => a.date[0].localeCompare(b.date[0]));
+}
+function AgendaImporta({
+  eventi,
+  aggiungiEventiMolti,
+  fatto,
+  indietro,
+  oggi
+}) {
+  const [lista, setLista] = useState(null);
+  const [scelti, setScelti] = useState({});
+  const [errore, setErrore] = useState("");
+  const gia = useMemo(() => new Set((eventi || []).filter(e => e && e.uidMac).map(e => e.uidMac + "|" + (e.uidMacData || ""))), [eventi]);
+  const leggi = f => {
+    setErrore("");
+    if (!f) return;
+    if (f.size > 15 * 1024 * 1024) {
+      setErrore("Il file è troppo grande.");
+      return;
+    }
+    const r = new FileReader();
+    r.onload = () => {
+      const l = icsLeggi(r.result, oggi);
+      if (!/BEGIN:VCALENDAR/.test(String(r.result || ""))) {
+        setErrore("Questo non sembra un file del calendario (.ics).");
+        return;
+      }
+      setLista(l);
+      const s = {};
+      l.forEach(x => {
+        s[x.k] = !x.gestionale && !gia.has(x.uid + "|" + x.ricorrenza);
+      });
+      setScelti(s);
+    };
+    r.onerror = () => setErrore("Non riesco a leggere il file.");
+    r.readAsText(f);
+  };
+  const quando = x => {
+    const d = ageD(x.date[0]),
+      q = `${AGE_GG[d.getDay()]} ${d.getDate()} ${AGE_MM[d.getMonth()].slice(0, 3)}`;
+    const ore = x.tutto ? "tutto il giorno" : x.ora ? x.ora + (x.oraFine ? "–" + x.oraFine : "") : "";
+    return x.date.length > 1 ? `${x.ripete ? "si ripete" : "più giorni"} · ${x.date.length} volte da ${q} · ${ore}` : `${q} · ${ore}`;
+  };
+  const n = lista ? lista.filter(x => scelti[x.k]).length : 0;
+  const importa = () => {
+    const nuovi = lista.filter(x => scelti[x.k]).map(x => ({
+      tipo: "personale",
+      titolo: x.titolo,
+      dataInizio: x.date[0],
+      dataFine: x.date[x.date.length - 1],
+      giorni: x.date.length > 1 ? x.date : [],
+      oraInizio: x.ora || "",
+      oraFine: x.oraFine || (x.ora ? ageHHMM((ageMin(x.ora) || 0) + 60) : ""),
+      luogo: "",
+      note: "dal Calendario del Mac",
+      preventivoSpesa: "",
+      preventivoIncasso: "",
+      incassoReale: "",
+      speseReale: "",
+      materialeDaPortare: "",
+      materialeDaRichiedere: "",
+      uidMac: x.uid,
+      uidMacData: x.ricorrenza
+    }));
+    if (!nuovi.length) return;
+    aggiungiEventiMolti(nuovi);
+    fatto(`Importati ${nuovi.length} impegni dal Calendario del Mac`);
+  };
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "age-sh-t"
+  }, "\uD83D\uDCE5 Dal Calendario del Mac"), !lista && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("ol", {
+    className: "age-passi"
+  }, /*#__PURE__*/React.createElement("li", null, "Sul Mac apri l'app ", /*#__PURE__*/React.createElement("b", null, "Calendario"), "."), /*#__PURE__*/React.createElement("li", null, "Nella colonna a sinistra clicca sul calendario che vuoi portare qui (es. \"Casa\" o \"Lavoro\")."), /*#__PURE__*/React.createElement("li", null, "Menu ", /*#__PURE__*/React.createElement("b", null, "Archivio \u2192 Esporta \u2192 Esporta\u2026"), " e salva il file (finisce in ", /*#__PURE__*/React.createElement("b", null, ".ics"), ")."), /*#__PURE__*/React.createElement("li", null, "Torna qui e tocca il pulsante sotto per scegliere quel file.")), /*#__PURE__*/React.createElement("label", {
+    className: "age-btn",
+    style: {
+      display: "block",
+      textAlign: "center",
+      cursor: "pointer"
+    }
+  }, "Scegli il file .ics", /*#__PURE__*/React.createElement("input", {
+    type: "file",
+    accept: ".ics,text/calendar",
+    style: {
+      display: "none"
+    },
+    onChange: e => leggi(e.target.files && e.target.files[0])
+  })), /*#__PURE__*/React.createElement("p", {
+    className: "age-nota"
+  }, "Il file viene letto solo su questo dispositivo e non viene mandato da nessuna parte. Prendo gli impegni da oggi fino a un anno. Diventano \"impegni personali\": li vedi solo tu e servono anche a trovare gli spazi liberi giusti.")), errore && /*#__PURE__*/React.createElement("p", {
+    className: "age-nota",
+    style: {
+      color: "#f19a7b"
+    }
+  }, errore), lista && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("p", {
+    className: "age-nota"
+  }, lista.length ? `Trovati ${lista.length} impegni da oggi in poi. Scegli quali portare.` : "Nel file non ci sono impegni da oggi in poi."), lista.length > 0 && /*#__PURE__*/React.createElement("div", {
+    className: "age-riga",
+    style: {
+      gap: 12
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "age-lnk",
+    onClick: () => {
+      const s = {};
+      lista.forEach(x => {
+        s[x.k] = !x.gestionale && !gia.has(x.uid + "|" + x.ricorrenza);
+      });
+      setScelti(s);
+    }
+  }, "seleziona tutti"), /*#__PURE__*/React.createElement("button", {
+    className: "age-lnk",
+    onClick: () => setScelti({})
+  }, "nessuno")), /*#__PURE__*/React.createElement("div", {
+    className: "age-imp"
+  }, lista.map(x => {
+    const giaQui = gia.has(x.uid + "|" + x.ricorrenza);
+    return /*#__PURE__*/React.createElement("label", {
+      key: x.k,
+      className: "age-imp-r" + (x.gestionale || giaQui ? " spento" : "")
+    }, /*#__PURE__*/React.createElement("input", {
+      type: "checkbox",
+      checked: !!scelti[x.k],
+      disabled: x.gestionale,
+      onChange: e => setScelti({
+        ...scelti,
+        [x.k]: e.target.checked
+      })
+    }), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("b", null, x.titolo), /*#__PURE__*/React.createElement("small", null, quando(x), x.gestionale ? " · è già del gestionale" : giaQui ? " · già importato" : "")));
+  })), /*#__PURE__*/React.createElement("button", {
+    className: "age-btn",
+    disabled: !n,
+    onClick: importa
+  }, "Importa ", n, " ", n === 1 ? "impegno" : "impegni"), /*#__PURE__*/React.createElement("button", {
+    className: "age-lnk",
+    onClick: () => setLista(null)
+  }, "\u2039 scegli un altro file")), /*#__PURE__*/React.createElement("button", {
+    className: "age-lnk",
+    onClick: indietro
+  }, "\u2039 indietro"));
 }
 // ---------- SITUAZIONE: il quadro completo (soldi, ragazzi, giornata) ----------
 // Solo lettura dei dati di sempre. Le uniche modifiche possibili sono quelle che c'erano già
