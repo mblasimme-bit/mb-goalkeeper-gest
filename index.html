@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-rJYBPpPrBVnFxyuN7/RBCKruFmnSOJtg1vzbvH2Akg8=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-cWOP+Wbp3F6QtFt7IyLalgiNH4iPapUcbo7sfdWK0wU=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Goalkeeper Academy Gest</title>
@@ -827,6 +827,7 @@
   .age-durata button.on { background: linear-gradient(135deg,#F3DDA4,#C9A24E); color: #1a140b; border-color: transparent; }
   .age-durfine { text-transform: none; letter-spacing: 0; color: #cbbf9f; font-weight: 650; } .age-durfine b { color: #F3DDA4; }
   .age-durx { display: inline-flex; align-items: center; gap: 6px; }
+  .age-come { margin: 12px 0 4px; } .age-come summary { cursor: pointer; color: #F3DDA4; font-weight: 800; font-size: 14px; }
   .age-oralibera { width: 110px; padding: 7px 8px !important; border-radius: 12px !important; }
   .age-nota { color: #ab9f88; font-size: 13px; margin: 8px 0 0; white-space: normal; }
   .age-btn { display: block; width: 100%; margin-top: 14px; border-radius: 14px; padding: 13px; text-align: center; font-weight: 850; font-size: 15px; border: 0; background: linear-gradient(135deg,#F3DDA4,#D4AF6A 50%,#A47C3B); color: #17140e; cursor: pointer; font-family: inherit; text-decoration: none; }
@@ -921,6 +922,49 @@
     .sit-soldi { grid-row: auto; order: -1; }
     .sit-ok { margin-left: 38px; }
   }
+
+  /* --- CONFRONTO ANNI --- */
+  .mb-cnf { max-width: 1240px; margin: 0 auto; padding: 18px 20px 90px; color: var(--text-primary, #f7f1e4); }
+  .cnf-testa h1 { margin: 0; font-size: 30px; letter-spacing: -.7px; } .cnf-testa p { margin: 2px 0 12px; color: #ab9f88; font-size: 14px; }
+  .cnf-anni { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 14px; } .cnf-anni > span { color: #ab9f88; font-size: 13px; font-weight: 750; margin-right: 4px; }
+  .cnf-anni button { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 6px 12px; background: #1c1710; border: 1px solid rgba(233,209,159,.14); color: #8a7d62; font-weight: 800; font-size: 13.5px; cursor: pointer; font-family: inherit; }
+  .cnf-anni button i { width: 9px; height: 9px; border-radius: 50%; opacity: .4; } .cnf-anni button.on i { opacity: 1; }
+  .cnf-griglia { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .cnf-card { background: #17130d; border: 1px solid rgba(233,209,159,.09); border-radius: 20px; padding: 14px 16px; margin-bottom: 12px; min-width: 0; }
+  .cnf-card h2 { margin: 0 0 10px; font-size: 16px; }
+  .cnf-riga { display: grid; grid-template-columns: 84px 1fr; align-items: baseline; gap: 2px 10px; padding: 8px 0; border-top: 1px solid rgba(233,209,159,.06); }
+  .cnf-riga:first-of-type { border-top: 0; }
+  .cnf-riga b { font-size: 22px; font-variant-numeric: tabular-nums; letter-spacing: -.4px; }
+  .cnf-riga.ora b { font-size: 26px; color: #F3DDA4; }
+  .cnf-riga small { grid-column: 2; font-size: 12.5px; color: #ab9f88; } .cnf-riga small.su { color: #8ff0b5; } .cnf-riga small.giu { color: #ff9a80; } .cnf-riga small.cnf-x { color: #8a7d62; }
+  .cnf-a { display: inline-flex; align-items: center; gap: 6px; font-weight: 850; color: #cbbf9f; } .cnf-a i { width: 9px; height: 9px; border-radius: 50%; }
+  .cnf-barre { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; height: 150px; margin: 4px 0 12px; }
+  .cnf-mb { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; min-width: 0; }
+  .cnf-mb span { font-size: 11px; color: #8a7d62; font-weight: 750; } .cnf-mb.ora span { color: #F3DDA4; } .cnf-mb.scelto span { text-decoration: underline; }
+  .cnf-col { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 2px; }
+  .cnf-col i { flex: 1; max-width: 14px; border-radius: 4px 4px 0 0; min-height: 1px; }
+  .cnf-tabwrap { overflow-x: auto; } .cnf-tabwrap.alto { max-height: 420px; overflow-y: auto; margin-top: 8px; }
+  .cnf-tab { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .cnf-tab th { position: sticky; top: 0; background: #17130d; text-align: right; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: #ab9f88; padding: 7px 8px; border-bottom: 1px solid rgba(233,209,159,.14); white-space: nowrap; }
+  .cnf-tab th:first-child, .cnf-tab td:first-child { text-align: left; }
+  .cnf-tab td { padding: 7px 8px; text-align: right; border-bottom: 1px solid rgba(233,209,159,.05); white-space: nowrap; }
+  .cnf-tab tr { cursor: pointer; } .cnf-tab tr.ora td { background: rgba(243,221,164,.07); font-weight: 800; } .cnf-tab tr.scelto td:first-child { color: #F3DDA4; }
+  .cnf-tab tr.tot td { font-weight: 850; border-top: 1.5px solid rgba(233,209,159,.25); cursor: default; }
+  .cnf-tab td.su { color: #8ff0b5; } .cnf-tab td.giu { color: #ff9a80; } .cnf-tab td small { color: #8a7d62; font-weight: 600; }
+  .cnf-zero { color: #5d5444; }
+  .cnf-nota { color: #8a7d62; font-size: 12.5px; margin: 10px 2px 0; }
+  .cnf-h2r { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; } .cnf-h2r h2 { margin: 0; }
+  .cnf-sw, .cnf-mesi { display: flex; gap: 4px; flex-wrap: wrap; }
+  .cnf-mesi { margin: 10px 0 6px; }
+  .cnf-sw button, .cnf-mesi button { border-radius: 999px; padding: 5px 10px; background: #1f1a12; border: 1px solid rgba(233,209,159,.12); color: #cbbf9f; font-weight: 750; font-size: 12.5px; cursor: pointer; font-family: inherit; }
+  .cnf-sw button.on, .cnf-mesi button.on { background: linear-gradient(135deg,#F3DDA4,#C9A24E); color: #1a140b; border-color: transparent; }
+  .cnf-graf { width: 100%; max-width: 860px; height: auto; display: block; margin: 6px auto; }
+  .cnf-w { display: grid; gap: 6px; cursor: pointer; } .cnf-wt { font-size: 12px; color: #ab9f88; font-weight: 750; text-transform: uppercase; letter-spacing: .06em; }
+  .cnf-wr { display: grid; grid-template-columns: 64px 1fr; align-items: baseline; gap: 0 10px; } .cnf-wr span { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: #cbbf9f; font-size: 13.5px; }
+  .cnf-wr span i { width: 8px; height: 8px; border-radius: 50%; } .cnf-wr b { font-size: 18px; font-variant-numeric: tabular-nums; } .cnf-wr.ora b { color: #F3DDA4; font-size: 21px; }
+  .cnf-wr small { grid-column: 2; font-size: 12px; } .cnf-wr small.su { color: #8ff0b5; } .cnf-wr small.giu { color: #ff9a80; }
+  @media (max-width: 1000px) { .cnf-griglia { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .mb-cnf { padding: 8px 12px 90px; } .cnf-testa h1 { font-size: 25px; } .cnf-barre { gap: 3px; height: 120px; } .cnf-tab { font-size: 13px; } .cnf-tab td, .cnf-tab th { padding: 6px 5px; } }
 </style>
 </head>
 <body>
@@ -2188,6 +2232,7 @@ const sectionLabelStyle = {
   margin: "0 0 10px"
 };
 const ICONE_MENU = {
+  "confronto": "<path d=\"M4 20V10\"/><path d=\"M10 20V4\"/><path d=\"M16 20v-7\"/><path d=\"M22 20H2\"/>",
   "situazione": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15.5 8.5l-2 5-5 2 2-5z\"/>",
   "agenda": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"17\" rx=\"3\"/><path d=\"M3 9h18M8 2v4M16 2v4M7 13h4M7 17h7\"/>",
   "lavagna": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/>",
@@ -7633,7 +7678,7 @@ function GestionalePortieri() {
       flexDirection: "column",
       overflowY: "auto"
     }
-  }, /*#__PURE__*/React.createElement("div", { className: "mb-brand", role: "button", title: "Home", onClick: () => setView({ page: "lista" }), style: { display: "flex", alignItems: "center", gap: 12, padding: "2px 4px 18px", whiteSpace: "nowrap", cursor: "pointer" } }, /*#__PURE__*/React.createElement("img", { src: "icon-1024.png?v=3", alt: "", width: 40, height: 40, style: { width: 40, height: 40, borderRadius: 11, flexShrink: 0, boxShadow: "0 6px 18px rgba(0,0,0,0.45), 0 0 0 1px rgba(233,209,159,0.18)" } }), /*#__PURE__*/React.createElement("span", { className: "mb-tx", style: { fontSize: 24, fontWeight: 800, letterSpacing: "-0.8px", color: textPrimary } }, "MB", /*#__PURE__*/React.createElement("span", { style: { background: "linear-gradient(135deg,#F3DDA4 0%,#D4AF6A 48%,#A47C3B 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } }, "gest"))), /*#__PURE__*/React.createElement(BottoneCerca, null), [["Gestione", [["lista", "🏠 Home", pitch, pitchDim], ["situazione", "🧭 Situazione", goldSoft, goldDim], ["guanti", "🧰 Materiale", goldSoft, goldDim], ["pacchetti", "📦 Pacchetti", sky, skyDim], ["allenamento-mirato", "🎯 Allenamento mirato", coral, coralDim], ["agenda", "📅 Agenda", "#1f9d55", "rgba(31,157,85,0.12)"], ["calendario", "🗓️ Calendario del mese", "#1f9d55", "rgba(31,157,85,0.12)"], ["appuntamenti-pacchetti", "📋 A che punto sono i pacchetti", sky, skyDim], ["storico-assenze", "🚫 Storico assenze", coral, coralDim]]], ["Amministrazione", [["contabilita", "📊 Contabilità", "#1f9d55", "rgba(31,157,85,0.12)"], ["analisi", "📈 Analisi", "#3987e5", "rgba(57,135,229,0.12)"], ["classifica-presenze", "🏆 Classifica presenze", "#3b82f6", "rgba(59,130,246,0.12)"], ["collega-entrate", "🔗 Ricollega entrate", "#f59e0b", "rgba(245,158,11,0.12)"], ["profili-incompleti", "📋 Profili da completare", "#f59e0b", "rgba(245,158,11,0.12)"], ["estratto-conto", "📑 Estratto conto", "#3b82f6", "rgba(59,130,246,0.12)"], ["spese", "💼 Spese Academy", coral, coralDim], ["insoluti", "⚠️ Insoluti", "#c9522f", coralDim], ["certificati", "🩺 Certificati", "#c9522f", coralDim], ["sponsor", "🤝 Sponsor", "#7a4fa0", "rgba(122,79,160,0.12)"], ["eventi", "🗓️ Eventi", "#7a4fa0", "rgba(122,79,160,0.12)"]]], ["Comunicazioni", [["iscrizioni", "📋 Iscrizioni", sky, skyDim], ["messaggio-inattivi", "👋 Scrivi agli inattivi", whatsapp, whatsappDim], ["dati-fattura", "🧾 Dati per le fatture", goldSoft, goldDim], ["campo", "🥅 In campo", goldSoft, goldDim], ["lavagna", "🎯 Lavagna tecnica", goldSoft, goldDim], ["camp", "🏕️ Camp", goldSoft, goldDim], ["partite-live", "⚽ Partite live", goldSoft, goldDim], ["verifiche", "📈 Verifiche periodiche", whatsapp, whatsappDim], ["richieste", "💬 Richieste e informazioni", gold, goldDim], ["gare", "⚽ Valutazioni gara", pitch, pitchDim], ["note", "📝 Note veloci", lilla, lillaDim], ["documenti", "📄 Documenti", "#c9522f", "rgba(201,82,47,0.12)"]]], ["Sistema", [["database", "☁️ Database", "#3b82f6", "rgba(59,130,246,0.12)"], ["impostazioni", "⚙️ Impostazioni", "#8b5cf6", "rgba(139,92,246,0.12)"]]]].map(([gruppo, voci]) => /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", { className: "mb-brand", role: "button", title: "Home", onClick: () => setView({ page: "lista" }), style: { display: "flex", alignItems: "center", gap: 12, padding: "2px 4px 18px", whiteSpace: "nowrap", cursor: "pointer" } }, /*#__PURE__*/React.createElement("img", { src: "icon-1024.png?v=3", alt: "", width: 40, height: 40, style: { width: 40, height: 40, borderRadius: 11, flexShrink: 0, boxShadow: "0 6px 18px rgba(0,0,0,0.45), 0 0 0 1px rgba(233,209,159,0.18)" } }), /*#__PURE__*/React.createElement("span", { className: "mb-tx", style: { fontSize: 24, fontWeight: 800, letterSpacing: "-0.8px", color: textPrimary } }, "MB", /*#__PURE__*/React.createElement("span", { style: { background: "linear-gradient(135deg,#F3DDA4 0%,#D4AF6A 48%,#A47C3B 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } }, "gest"))), /*#__PURE__*/React.createElement(BottoneCerca, null), [["Gestione", [["lista", "🏠 Home", pitch, pitchDim], ["situazione", "🧭 Situazione", goldSoft, goldDim], ["guanti", "🧰 Materiale", goldSoft, goldDim], ["pacchetti", "📦 Pacchetti", sky, skyDim], ["allenamento-mirato", "🎯 Allenamento mirato", coral, coralDim], ["agenda", "📅 Agenda", "#1f9d55", "rgba(31,157,85,0.12)"], ["calendario", "🗓️ Calendario del mese", "#1f9d55", "rgba(31,157,85,0.12)"], ["appuntamenti-pacchetti", "📋 A che punto sono i pacchetti", sky, skyDim], ["storico-assenze", "🚫 Storico assenze", coral, coralDim]]], ["Amministrazione", [["contabilita", "📊 Contabilità", "#1f9d55", "rgba(31,157,85,0.12)"], ["confronto", "📈 Confronto anni", gold, goldDim], ["analisi", "📈 Analisi", "#3987e5", "rgba(57,135,229,0.12)"], ["classifica-presenze", "🏆 Classifica presenze", "#3b82f6", "rgba(59,130,246,0.12)"], ["collega-entrate", "🔗 Ricollega entrate", "#f59e0b", "rgba(245,158,11,0.12)"], ["profili-incompleti", "📋 Profili da completare", "#f59e0b", "rgba(245,158,11,0.12)"], ["estratto-conto", "📑 Estratto conto", "#3b82f6", "rgba(59,130,246,0.12)"], ["spese", "💼 Spese Academy", coral, coralDim], ["insoluti", "⚠️ Insoluti", "#c9522f", coralDim], ["certificati", "🩺 Certificati", "#c9522f", coralDim], ["sponsor", "🤝 Sponsor", "#7a4fa0", "rgba(122,79,160,0.12)"], ["eventi", "🗓️ Eventi", "#7a4fa0", "rgba(122,79,160,0.12)"]]], ["Comunicazioni", [["iscrizioni", "📋 Iscrizioni", sky, skyDim], ["messaggio-inattivi", "👋 Scrivi agli inattivi", whatsapp, whatsappDim], ["dati-fattura", "🧾 Dati per le fatture", goldSoft, goldDim], ["campo", "🥅 In campo", goldSoft, goldDim], ["lavagna", "🎯 Lavagna tecnica", goldSoft, goldDim], ["camp", "🏕️ Camp", goldSoft, goldDim], ["partite-live", "⚽ Partite live", goldSoft, goldDim], ["verifiche", "📈 Verifiche periodiche", whatsapp, whatsappDim], ["richieste", "💬 Richieste e informazioni", gold, goldDim], ["gare", "⚽ Valutazioni gara", pitch, pitchDim], ["note", "📝 Note veloci", lilla, lillaDim], ["documenti", "📄 Documenti", "#c9522f", "rgba(201,82,47,0.12)"]]], ["Sistema", [["database", "☁️ Database", "#3b82f6", "rgba(59,130,246,0.12)"], ["impostazioni", "⚙️ Impostazioni", "#8b5cf6", "rgba(139,92,246,0.12)"]]]].map(([gruppo, voci]) => /*#__PURE__*/React.createElement("div", {
     key: gruppo,
     style: {
       marginBottom: 14
@@ -10982,6 +11027,9 @@ function GestionalePortieri() {
   }
   if (view.page === "campi") {
     return /*#__PURE__*/React.createElement(PaginaCampi, { settings, updateSettings, setView, Menu, TopBar, printStyle });
+  }
+  if (view.page === "confronto") {
+    return /*#__PURE__*/React.createElement(PaginaConfronto, { guanti: guanti || [], pacchetti: pacchetti || [], entrate: entrate || [], eventi: eventi || [], sponsorComm: sponsorComm || [], settings, setView, Menu, TopBar, printStyle });
   }
   if (view.page === "situazione") {
     return /*#__PURE__*/React.createElement(PaginaSituazione, { portieri: portieri || [], pacchetti: pacchetti || [], entrate: entrate || [], eventi: eventi || [], certificati: certificati || [], settings, noteVeloci: noteVeloci || [], setView, modificaEntrata, Menu, TopBar, printStyle });
@@ -15643,7 +15691,7 @@ Matteo`;
       color: "#1f9d55",
       fontWeight: 700
     }
-  }, "✅ Registrata!")))), /*#__PURE__*/React.createElement(HomeNuova, { portieri, pacchetti, entrate, eventi, settings, noteVeloci: noteVeloci || [], aggiungiNota, rimuoviNota, salvaNote: l => persist(NOTE_VELOCI_KEY, l, setNoteVeloci), setView, aggiungiEntrata, updateSettings, apriSedutaVeloce: () => { setShowQuickSeduta(true); setQuickForm(f => ({ ...f, importo: f.importo || settings.prezzoDefaultSeduta || "" })); try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) {} }, numeri: { oggi: { incassato: incassatoOggi, speso: spesoOggi, n: transazioniOggi.length }, oggiLista: transazioniOggi, prossimiLista: prossimiIncassiList, incassiMese: incassiMeseCorrente, daIncassare: prossimiIncassiList.reduce((s, i) => s + i.importo, 0), nProssimi: prossimiIncassiList.length, pacchettiAttivi, inChiusura: pacchettiInEsaurimento.length || pacchetti.filter(pk => { const f = new Set(pk.sedute || []).size; const t = Number(pk.numeroSedute) || 0; return t && f < t && t - f <= 1; }).length, insoluti: { n: insolutiList.length, tot: insolutiTotale }, certificatiLista: certificati || [], certificati: certificatiInScadenza.length, eventi: eventiImminenti.length, compleanni: compleanniImminenti } }), /*#__PURE__*/React.createElement("div", {
+  }, "✅ Registrata!")))), /*#__PURE__*/React.createElement(HomeNuova, { portieri, pacchetti, entrate, eventi, settings, noteVeloci: noteVeloci || [], aggiungiNota, rimuoviNota, salvaNote: l => persist(NOTE_VELOCI_KEY, l, setNoteVeloci), setView, aggiungiEntrata, updateSettings, apriSedutaVeloce: () => { setShowQuickSeduta(true); setQuickForm(f => ({ ...f, importo: f.importo || settings.prezzoDefaultSeduta || "" })); try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) {} }, numeri: { oggi: { incassato: incassatoOggi, speso: spesoOggi, n: transazioniOggi.length }, oggiLista: transazioniOggi, prossimiLista: prossimiIncassiList, incassiMese: incassiMeseCorrente, daIncassare: prossimiIncassiList.reduce((s, i) => s + i.importo, 0), nProssimi: prossimiIncassiList.length, pacchettiAttivi, inChiusura: pacchettiInEsaurimento.length || pacchetti.filter(pk => { const f = new Set(pk.sedute || []).size; const t = Number(pk.numeroSedute) || 0; return t && f < t && t - f <= 1; }).length, insoluti: { n: insolutiList.length, tot: insolutiTotale }, certificatiLista: certificati || [], incassiTutti: ricavaIncassi(guanti || [], pacchetti || [], entrate || [], eventi || [], sponsorComm || []), certificati: certificatiInScadenza.length, eventi: eventiImminenti.length, compleanni: compleanniImminenti } }), /*#__PURE__*/React.createElement("div", {
     className: "no-print mb-kpis",
     style: {
       display: "flex",
@@ -30017,6 +30065,23 @@ function HomeNuova({
     onClick: apriSedutaVeloce
   }, "\u26A1 Seduta veloce")))), (() => {
     const W = {
+      confronto: {
+        nome: "Confronto anni",
+        ico: "📈",
+        misura: "c4",
+        corpo: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+          className: "hn-ch"
+        }, hnBub(HN_VERDE, "📈"), /*#__PURE__*/React.createElement("h3", null, "Rispetto agli anni passati"), /*#__PURE__*/React.createElement("button", {
+          className: "hn-lnk",
+          onClick: () => setView({
+            page: "confronto"
+          })
+        }, "tutto \u203A")), /*#__PURE__*/React.createElement(ConfrontoWidget, {
+          voci: N.incassiTutti || [],
+          setView: setView,
+          nascondi: nascondi
+        }))
+      },
       situazione: {
         nome: "Situazione",
         ico: "🧭",
@@ -30543,8 +30608,8 @@ function HomeNuova({
 }
 
 // ---------- riquadri della home: aggiungi, togli, sposta, cambia misura ----------
-const HW_PRIMA = ["situazione"];
-const HW_ORDINE = ["situazione", "oggi", "note", "calendario", "lavagna", "camp", "incassiOggi", "incassiArrivo", "sistemare", "portieri", "annate"];
+const HW_PRIMA = ["situazione", "confronto"];
+const HW_ORDINE = ["situazione", "confronto", "oggi", "note", "calendario", "lavagna", "camp", "incassiOggi", "incassiArrivo", "sistemare", "portieri", "annate"];
 const HW_MISURE = [["c4", "piccolo"], ["c6", "medio"], ["c12", "grande"]];
 function HomeWidget({
   W,
@@ -32703,7 +32768,7 @@ function PaginaReportPortiere({
 // Gira in una piccola "finestra" a parte; legge i dati che il gestionale ha già aperto
 // (solo in memoria, solo quando sei dentro) e li dimentica quando esci.
 // =====================================================================
-const CERCA_PAGINE = [["lista", "🏠 Home"], ["campo", "🥅 In campo"], ["pacchetti", "📦 Pacchetti"], ["appuntamenti-pacchetti", "🗓️ Appuntamenti pacchetti"], ["agenda", "📅 Agenda (calendario)"], ["calendario", "🗓️ Calendario del mese"], ["contabilita", "💶 Contabilità"], ["prossimi-incassi", "💰 Prossimi incassi"], ["insoluti", "⚠️ Insoluti"], ["recap-giorno", "📅 Recap di oggi"], ["certificati", "🩺 Certificati medici"], ["eventi", "🎉 Eventi"], ["camp", "🏕️ Camp"], ["situazione", "🧭 Situazione"], ["campi", "🏟️ Campi e orari"], ["lavagna", "🎯 Lavagna tecnica"], ["note", "📝 Note"], ["partite-live", "⚽ Partite live"], ["guanti", "🧰 Materiale"], ["spese", "🧾 Spese"], ["impostazioni", "⚙️ Impostazioni"]];
+const CERCA_PAGINE = [["lista", "🏠 Home"], ["campo", "🥅 In campo"], ["pacchetti", "📦 Pacchetti"], ["appuntamenti-pacchetti", "🗓️ Appuntamenti pacchetti"], ["agenda", "📅 Agenda (calendario)"], ["calendario", "🗓️ Calendario del mese"], ["contabilita", "💶 Contabilità"], ["prossimi-incassi", "💰 Prossimi incassi"], ["insoluti", "⚠️ Insoluti"], ["recap-giorno", "📅 Recap di oggi"], ["certificati", "🩺 Certificati medici"], ["eventi", "🎉 Eventi"], ["camp", "🏕️ Camp"], ["situazione", "🧭 Situazione"], ["confronto", "📈 Confronto con gli anni passati"], ["campi", "🏟️ Campi e orari"], ["lavagna", "🎯 Lavagna tecnica"], ["note", "📝 Note"], ["partite-live", "⚽ Partite live"], ["guanti", "🧰 Materiale"], ["spese", "🧾 Spese"], ["impostazioni", "⚙️ Impostazioni"]];
 function cercaNorm(s) {
   return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 }
@@ -34444,8 +34509,8 @@ function PaginaAgenda(props) {
       tipo: "pdf",
       giorno
     }),
-    title: "PDF del giorno o della settimana"
-  }, "PDF")), /*#__PURE__*/React.createElement("div", {
+    title: "PDF, iPhone"
+  }, "Esporta")), /*#__PURE__*/React.createElement("div", {
     className: "age-mese"
   }, /*#__PURE__*/React.createElement("button", {
     onClick: () => vaiSett(-1),
@@ -35437,6 +35502,16 @@ function AgendaSheet(props) {
       className: "age-lnk",
       onClick: chiudi
     }, "annulla"));
+  } else if (sheet.tipo === "telefono") {
+    corpo = /*#__PURE__*/React.createElement(AgendaTelefono, {
+      tutte: tutte,
+      oggi: oggi,
+      settings: settings,
+      fatto: fatto,
+      indietro: () => apriSheet({
+        tipo: "pdf"
+      })
+    });
   } else if (sheet.tipo === "gruppo") {
     corpo = /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
       className: "age-sh-t"
@@ -35462,7 +35537,7 @@ function AgendaSheet(props) {
       s1 = agePiu(s0, 6);
     corpo = /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
       className: "age-sh-t"
-    }, "\uD83D\uDCC4 PDF del programma"), /*#__PURE__*/React.createElement("div", {
+    }, "Esporta"), /*#__PURE__*/React.createElement("div", {
       className: "age-menu"
     }, /*#__PURE__*/React.createElement("button", {
       onClick: () => {
@@ -35473,7 +35548,11 @@ function AgendaSheet(props) {
           data: g
         });
       }
-    }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDCC4"), /*#__PURE__*/React.createElement("div", null, "Il giorno", /*#__PURE__*/React.createElement("small", null, AGE_GGL[ageD(g).getDay()], " ", ageD(g).getDate(), " ", AGE_MM[ageD(g).getMonth()]))), /*#__PURE__*/React.createElement("button", {
+    }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDCC4"), /*#__PURE__*/React.createElement("div", null, "PDF del giorno", /*#__PURE__*/React.createElement("small", null, AGE_GGL[ageD(g).getDay()], " ", ageD(g).getDate(), " ", AGE_MM[ageD(g).getMonth()]))), /*#__PURE__*/React.createElement("button", {
+      onClick: () => apriSheet({
+        tipo: "telefono"
+      })
+    }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDCF2"), /*#__PURE__*/React.createElement("div", null, "Sul Calendario dell'iPhone", /*#__PURE__*/React.createElement("small", null, "per vederlo nel widget della schermata"))), /*#__PURE__*/React.createElement("button", {
       onClick: () => {
         chiudi();
         setView({
@@ -35482,7 +35561,7 @@ function AgendaSheet(props) {
           data: s0
         });
       }
-    }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDDD3\uFE0F"), /*#__PURE__*/React.createElement("div", null, "La settimana", /*#__PURE__*/React.createElement("small", null, ageD(s0).getDate(), " ", AGE_MM[ageD(s0).getMonth()].slice(0, 3), " \u2013 ", ageD(s1).getDate(), " ", AGE_MM[ageD(s1).getMonth()].slice(0, 3))))), /*#__PURE__*/React.createElement("p", {
+    }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDDD3\uFE0F"), /*#__PURE__*/React.createElement("div", null, "PDF della settimana", /*#__PURE__*/React.createElement("small", null, ageD(s0).getDate(), " ", AGE_MM[ageD(s0).getMonth()].slice(0, 3), " \u2013 ", ageD(s1).getDate(), " ", AGE_MM[ageD(s1).getMonth()].slice(0, 3))))), /*#__PURE__*/React.createElement("p", {
       className: "age-nota"
     }, "Nella pagina del PDF puoi cambiare giorno o settimana, nascondere i tuoi impegni e accorciare i nomi prima di mandarlo."));
   } else if (sheet.tipo === "nuovo") {
@@ -36017,7 +36096,7 @@ function icsData(val, params) {
     tutto: false
   };
 }
-function icsTesto(s) {
+function icsSmonta(s) {
   return String(s || "").replace(/\\n/gi, " ").replace(/\\([,;\\])/g, "$1").trim();
 }
 function icsLeggi(testo, oggi) {
@@ -36043,7 +36122,7 @@ function icsLeggi(testo, oggi) {
       val = r.slice(i + 1),
       nome = testa.split(";")[0].toUpperCase(),
       params = testa.slice(nome.length);
-    if (nome === "SUMMARY") cur.titolo = icsTesto(val);else if (nome === "UID") cur.uid = val.trim();else if (nome === "DTSTART") cur.inizio = icsData(val, params);else if (nome === "DTEND") cur.fine = icsData(val, params);else if (nome === "RRULE") cur.rrule = val.trim();else if (nome === "EXDATE") val.split(",").forEach(x => {
+    if (nome === "SUMMARY") cur.titolo = icsSmonta(val);else if (nome === "UID") cur.uid = val.trim();else if (nome === "DTSTART") cur.inizio = icsData(val, params);else if (nome === "DTEND") cur.fine = icsData(val, params);else if (nome === "RRULE") cur.rrule = val.trim();else if (nome === "EXDATE") val.split(",").forEach(x => {
       const d = icsData(x, params);
       if (d) cur.exdate.push(d.data);
     });else if (nome === "RECURRENCE-ID") cur.ricorrenza = icsData(val, params);else if (nome === "STATUS") cur.stato = val.trim().toUpperCase();
@@ -36474,6 +36553,188 @@ function PaginaAgendaPdf({
   }, "Nessun appuntamento."))), /*#__PURE__*/React.createElement("p", {
     className: "apdf-piede"
   }, "Creato il ", ageD(oggi).getDate(), " ", AGE_MM[ageD(oggi).getMonth()], " ", ageD(oggi).getFullYear(), " \xB7 MBgest"));
+}
+
+// ---------- Sul telefono: file per il Calendario dell'iPhone (così lo vedi nel widget) ----------
+function ageSigla(completo, modo) {
+  const p = String(completo || "").trim().split(/\s+/).filter(Boolean);
+  if (!p.length) return "";
+  const maiusc = x => x === x.toUpperCase() && /[A-ZÀ-Ý]/.test(x);
+  // "COGNOME Nome" oppure "Nome Cognome"
+  const cognome = maiusc(p[0]) ? p.filter(maiusc).join(" ") : p.slice(1).join(" ") || p[0];
+  const nome = maiusc(p[0]) ? p.find(x => !maiusc(x)) || "" : p[0];
+  const C = x => x.charAt(0).toUpperCase();
+  if (modo === "iniziali") return `${C(nome) ? C(nome) + "." : ""}${C(cognome)}.`;
+  return ageBreve(nome && cognome ? maiusc(p[0]) ? p.join(" ") : `${cognome.toUpperCase()} ${nome}` : nome || cognome);
+}
+function ageIcsTelefono({
+  voci,
+  nomi,
+  personali,
+  avviso,
+  settings
+}) {
+  const p2 = n => String(n).padStart(2, "0");
+  const t = s => String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+  const piega = r => {
+    const out = [];
+    let x = r;
+    while (x.length > 74) {
+      out.push(x.slice(0, 74));
+      x = " " + x.slice(74);
+    }
+    out.push(x);
+    return out.join("\r\n");
+  };
+  const dt = (d, m) => `${d.replace(/-/g, "")}T${p2(Math.floor(m / 60))}${p2(m % 60)}00`;
+  const ora = new Date(),
+    stamp = `${ora.getUTCFullYear()}${p2(ora.getUTCMonth() + 1)}${p2(ora.getUTCDate())}T${p2(ora.getUTCHours())}${p2(ora.getUTCMinutes())}00Z`;
+  const r = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//MBgest//Agenda//IT", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:MBgest"];
+  // stesso giorno e stesso orario = un solo evento con tutti i nomi
+  const gruppi = {};
+  voci.filter(v => v.ora && v.stato !== "assenza" && (personali || v.kind !== "personale")).forEach(v => {
+    const insieme = v.kind === "pacchetto" || v.kind === "singola";
+    const k = insieme ? `${v.data}-${v.ora}-${v.dur || 60}` : v.key;
+    (gruppi[k] = gruppi[k] || {
+      k,
+      insieme,
+      data: v.data,
+      ora: v.ora,
+      dur: v.dur || 60,
+      voci: []
+    }).voci.push(v);
+  });
+  const lista = Object.values(gruppi).sort((a, b) => (a.data + a.ora).localeCompare(b.data + b.ora));
+  lista.forEach(g => {
+    const s = ageMin(g.ora),
+      e = s + g.dur,
+      v0 = g.voci[0];
+    const campo = g.insieme ? campoDiOra(settings, g.data, g.ora) : null;
+    const chi = g.voci.filter(v => v.p).map(v => nomi === "nessuno" ? "" : ageSigla(v.titolo, nomi)).filter(Boolean);
+    let titolo;
+    if (!g.insieme) titolo = (v0.kind === "personale" ? "🔒 " : "") + v0.titolo;else if (nomi === "nessuno") titolo = `🧤 ${g.voci.length === 1 ? "Seduta" : g.voci.length + " portieri"}`;else titolo = `🧤 ${g.voci.length > 1 ? g.voci.length + " · " : ""}${chi.join(", ")}`;
+    if (campo) titolo += ` · ${campo.nome}`;
+    const uid = g.insieme ? `mbgest-${g.data}-${g.ora.replace(":", "")}` : `mbgest-${String(v0.key).replace(/[^\w-]/g, "")}-${g.data}`;
+    r.push("BEGIN:VEVENT", `UID:${uid}@mbgkacademy.it`, `DTSTAMP:${stamp}`, `DTSTART:${dt(g.data, s)}`, `DTEND:${dt(g.data, Math.min(1439, e))}`);
+    r.push(piega(`SUMMARY:${t(titolo)}`));
+    if (g.insieme && chi.length > 1) r.push(piega(`DESCRIPTION:${t(chi.join("\n"))}`));
+    if (campo) r.push(piega(`LOCATION:${t(campo.nome + (campo.sotto ? " (" + campo.sotto + ")" : ""))}`));
+    if (avviso > 0) r.push("BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${t(titolo)}`, `TRIGGER:-PT${avviso}M`, "END:VALARM");
+    r.push("END:VEVENT");
+  });
+  r.push("END:VCALENDAR");
+  return {
+    testo: r.join("\r\n") + "\r\n",
+    n: lista.length
+  };
+}
+function AgendaTelefono({
+  tutte,
+  oggi,
+  settings,
+  fatto,
+  indietro
+}) {
+  const [giorni, setGiorni] = useState(7);
+  const [nomi, setNomi] = useState("iniziali");
+  const [personali, setPersonali] = useState(true);
+  const [avviso, setAvviso] = useState(0);
+  const fine = agePiu(oggi, giorni - 1);
+  const voci = tutte.filter(v => v.data >= oggi && v.data <= fine);
+  const prova = ageIcsTelefono({
+    voci,
+    nomi,
+    personali,
+    avviso,
+    settings
+  });
+  const esempio = (() => {
+    const v = voci.find(x => x.p && x.ora);
+    return v ? nomi === "nessuno" ? "🧤 Seduta" : "🧤 " + ageSigla(v.titolo, nomi) : null;
+  })();
+  const manda = () => {
+    const blob = new Blob([prova.testo], {
+      type: "text/calendar;charset=utf-8"
+    });
+    const url = URL.createObjectURL(blob);
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+    if (ios) {
+      window.location.href = url;
+    } else {
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `MBgest-${oggi}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    fatto(`Preparati ${prova.n} appuntamenti per il Calendario`);
+  };
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "age-sh-t"
+  }, "\uD83D\uDCF2 Sul Calendario dell'iPhone"), /*#__PURE__*/React.createElement("p", {
+    className: "age-nota",
+    style: {
+      marginTop: 0
+    }
+  }, "Cos\xEC vedi le sedute nel ", /*#__PURE__*/React.createElement("b", null, "widget Calendario"), " della schermata, senza aprire il gestionale."), /*#__PURE__*/React.createElement("div", {
+    className: "age-lb"
+  }, "Quanti giorni"), /*#__PURE__*/React.createElement("div", {
+    className: "age-chips"
+  }, [[7, "7 giorni"], [14, "14 giorni"], [30, "30 giorni"]].map(([n, l]) => /*#__PURE__*/React.createElement("button", {
+    key: n,
+    className: giorni === n ? "on" : "",
+    onClick: () => setGiorni(n)
+  }, l))), /*#__PURE__*/React.createElement("div", {
+    className: "age-lb",
+    style: {
+      marginTop: 10
+    }
+  }, "Nomi dei ragazzi sul telefono"), /*#__PURE__*/React.createElement("div", {
+    className: "age-chips"
+  }, [["iniziali", "Solo iniziali (M.R.)"], ["breve", "Cognome e iniziale"], ["nessuno", "Senza nomi"]].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
+    key: k,
+    className: nomi === k ? "on" : "",
+    onClick: () => setNomi(k)
+  }, l))), esempio && /*#__PURE__*/React.createElement("p", {
+    className: "age-nota"
+  }, "Esempio: ", /*#__PURE__*/React.createElement("b", null, esempio)), /*#__PURE__*/React.createElement("div", {
+    className: "age-lb",
+    style: {
+      marginTop: 10
+    }
+  }, "I miei impegni personali"), /*#__PURE__*/React.createElement("div", {
+    className: "age-chips"
+  }, [[true, "Metti anche quelli"], [false, "Solo le sedute"]].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
+    key: String(k),
+    className: personali === k ? "on" : "",
+    onClick: () => setPersonali(k)
+  }, l))), /*#__PURE__*/React.createElement("div", {
+    className: "age-lb",
+    style: {
+      marginTop: 10
+    }
+  }, "Promemoria del telefono"), /*#__PURE__*/React.createElement("div", {
+    className: "age-chips"
+  }, [[0, "Nessuno"], [30, "30 min prima"], [60, "1 ora prima"]].map(([n, l]) => /*#__PURE__*/React.createElement("button", {
+    key: n,
+    className: avviso === n ? "on" : "",
+    onClick: () => setAvviso(n)
+  }, l))), /*#__PURE__*/React.createElement("button", {
+    className: "age-btn",
+    disabled: !prova.n,
+    onClick: manda
+  }, "\uD83D\uDCF2 Aggiungi ", prova.n, " ", prova.n === 1 ? "appuntamento" : "appuntamenti", " al Calendario"), /*#__PURE__*/React.createElement("details", {
+    className: "age-come"
+  }, /*#__PURE__*/React.createElement("summary", null, "Come si fa (la prima volta)"), /*#__PURE__*/React.createElement("ol", {
+    className: "age-passi"
+  }, /*#__PURE__*/React.createElement("li", null, "Tocca il pulsante qui sopra: si apre il Calendario dell'iPhone con gli appuntamenti. Tocca ", /*#__PURE__*/React.createElement("b", null, "Aggiungi tutti"), "."), /*#__PURE__*/React.createElement("li", null, "Se non si apre dall'app, apri ", /*#__PURE__*/React.createElement("b", null, "mbgkacademy.it"), " in Safari e rifallo da l\xEC."), /*#__PURE__*/React.createElement("li", null, "Per il widget: tieni premuto sulla schermata Home \u2192 ", /*#__PURE__*/React.createElement("b", null, "+"), " in alto \u2192 ", /*#__PURE__*/React.createElement("b", null, "Calendario"), " \u2192 scegli ", /*#__PURE__*/React.createElement("b", null, "Prossimo"), " o ", /*#__PURE__*/React.createElement("b", null, "Elenco"), " \u2192 Aggiungi widget."), /*#__PURE__*/React.createElement("li", null, "Quando cambiano gli appuntamenti, rifallo: gli eventi gi\xE0 presenti vengono aggiornati, non doppiati. Se ne vedi di doppi, eliminali dal Calendario."))), /*#__PURE__*/React.createElement("p", {
+    className: "age-nota"
+  }, "Va nel Calendario di Apple (e in iCloud se \xE8 attivo): per questo di base mando solo le iniziali."), /*#__PURE__*/React.createElement("button", {
+    className: "age-lnk",
+    onClick: indietro
+  }, "\u2039 indietro"));
 }
 // ---------- SITUAZIONE: il quadro completo (soldi, ragazzi, giornata) ----------
 // Solo lettura dei dati di sempre. Le uniche modifiche possibili sono quelle che c'erano già
@@ -37275,6 +37536,332 @@ function SituazioneWidget({
   }, /*#__PURE__*/React.createElement("span", {
     className: "sit-wi verde"
   }, "\uD83D\uDCC5"), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("b", null, giorno.voci.length), " ", giorno.voci.length === 1 ? "appuntamento" : "appuntamenti", " oggi", /*#__PURE__*/React.createElement("small", null, giorno.daIncassareOggi.length ? `${giorno.daIncassareOggi.length} da incassare oggi` : "niente da incassare oggi", giorno.daSegnare.length ? ` · ${giorno.daSegnare.length} da segnare` : ""))));
+}
+// ---------- CONFRONTO CON GLI ANNI PASSATI: quanto avevo incassato allo stesso giorno ----------
+// Usa gli stessi incassi della Contabilità (ricavaIncassi): pacchetti (acconti e saldi), singole, entrate importate, Camp, materiale, sponsor.
+const CNF_MM = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+const CNF_COL = ["#F3DDA4", "#4a9eea", "#5fd08f", "#e07a5f", "#b08be0", "#9a8c72"];
+function cnfEuro(n, nascondi) {
+  if (nascondi) return "••••";
+  return "€" + Math.round(Number(n) || 0).toLocaleString("it-IT");
+}
+function cnfDiff(a, b) {
+  if (!b) return a ? {
+    t: "nuovo",
+    cl: "su"
+  } : {
+    t: "—",
+    cl: ""
+  };
+  const d = a - b,
+    p = Math.round(d / b * 100);
+  return {
+    t: `${d >= 0 ? "+" : "−"}€${Math.abs(Math.round(d)).toLocaleString("it-IT")} (${p >= 0 ? "+" : ""}${p}%)`,
+    cl: d >= 0 ? "su" : "giu"
+  };
+}
+function cnfDati(voci) {
+  // per anno → per giorno "MM-GG" → somma
+  const perAnno = {};
+  voci.forEach(v => {
+    if (!v.data || !(Number(v.importo) > 0)) return;
+    const a = v.data.slice(0, 4),
+      md = v.data.slice(5, 10);
+    const A = perAnno[a] || (perAnno[a] = {});
+    A[md] = (A[md] || 0) + Number(v.importo);
+  });
+  return perAnno;
+}
+function cnfSomma(A, da, a) {
+  let s = 0;
+  Object.keys(A || {}).forEach(md => {
+    if (md >= da && md <= a) s += A[md];
+  });
+  return s;
+}
+function PaginaConfronto({
+  guanti,
+  pacchetti,
+  entrate,
+  eventi,
+  sponsorComm,
+  settings,
+  setView,
+  Menu,
+  TopBar,
+  printStyle
+}) {
+  const oggi = oggiISO();
+  const annoOra = oggi.slice(0, 4),
+    mdOggi = oggi.slice(5, 10),
+    meseOra = oggi.slice(5, 7);
+  const nascondi = !!(settings && settings.modalitaPresentazione);
+  const E = n => cnfEuro(n, nascondi);
+  const dati = useMemo(() => cnfDati(ricavaIncassi(guanti || [], pacchetti || [], entrate || [], eventi || [], sponsorComm || [])), [guanti, pacchetti, entrate, eventi, sponsorComm]);
+  const tuttiAnni = Object.keys(dati).filter(a => a <= annoOra).sort().reverse();
+  if (!tuttiAnni.includes(annoOra)) tuttiAnni.unshift(annoOra);
+  const [anni, setAnni] = useState(() => tuttiAnni.slice(0, 3));
+  const [mese, setMese] = useState(meseOra);
+  const [vista, setVista] = useState("progressivo");
+  const scelti = tuttiAnni.filter(a => anni.includes(a));
+  const col = a => CNF_COL[tuttiAnni.indexOf(a) % CNF_COL.length];
+  const dGG = Number(mdOggi.slice(3, 5));
+  // stagione: dal 1 settembre
+  const stagione = a => meseOra >= "09" ? cnfSomma(dati[a], "09-01", mdOggi) : cnfSomma(dati[String(Number(a) - 1)], "09-01", "12-31") + cnfSomma(dati[a], "01-01", mdOggi);
+  const etStag = a => meseOra >= "09" ? `${a}/${String(Number(a) + 1).slice(2)}` : `${Number(a) - 1}/${a.slice(2)}`;
+  const righe = [{
+    k: "mese",
+    t: `${CNF_MM[Number(meseOra) - 1].replace(/^./, c => c.toUpperCase())} dal 1 al ${dGG}`,
+    f: a => cnfSomma(dati[a], `${meseOra}-01`, mdOggi),
+    extra: a => a !== annoOra ? `mese intero: ${E(cnfSomma(dati[a], `${meseOra}-01`, `${meseOra}-31`))}` : ""
+  }, {
+    k: "anno",
+    t: `Dal 1 gennaio al ${dGG} ${CNF_MM[Number(meseOra) - 1]}`,
+    f: a => cnfSomma(dati[a], "01-01", mdOggi),
+    extra: a => a !== annoOra ? `anno intero: ${E(cnfSomma(dati[a], "01-01", "12-31"))}` : ""
+  }, {
+    k: "stag",
+    t: `Stagione (dal 1 settembre) a oggi`,
+    f: stagione,
+    et: etStag
+  }];
+  // mese per mese
+  const mesiTab = Array.from({
+    length: 12
+  }, (_, i) => String(i + 1).padStart(2, "0"));
+  const valMese = (a, m) => cnfSomma(dati[a], `${m}-01`, `${m}-31`);
+  const maxMese = Math.max(1, ...scelti.flatMap(a => mesiTab.map(m => valMese(a, m))));
+  // giorno per giorno del mese scelto
+  const nGiorni = new Date(2024, Number(mese), 0).getDate();
+  const giorniTab = Array.from({
+    length: nGiorni
+  }, (_, i) => `${mese}-${String(i + 1).padStart(2, "0")}`);
+  const cumul = a => {
+    let s = 0;
+    return giorniTab.map(md => s += (dati[a] || {})[md] || 0);
+  };
+  const maxCum = Math.max(1, ...scelti.map(a => cumul(a)[nGiorni - 1]));
+  const W = 720,
+    H = 240,
+    pl = 8,
+    pr = 8,
+    pt = 10,
+    pb = 22;
+  const x = i => pl + i / Math.max(1, nGiorni - 1) * (W - pl - pr),
+    y = v => pt + (1 - v / maxCum) * (H - pt - pb);
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: bg,
+      minHeight: "100%"
+    }
+  }, printStyle, /*#__PURE__*/React.createElement(Menu, null), TopBar && /*#__PURE__*/React.createElement("div", {
+    className: "mb-topbar-pagina"
+  }, /*#__PURE__*/React.createElement(TopBar, {
+    title: ""
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "mb-cnf"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "cnf-testa"
+  }, /*#__PURE__*/React.createElement("h1", null, "Confronto con gli anni passati"), /*#__PURE__*/React.createElement("p", null, "Quanto avevi incassato allo stesso giorno. Oggi \xE8 il ", dGG, " ", CNF_MM[Number(meseOra) - 1], " ", annoOra, ".")), /*#__PURE__*/React.createElement("div", {
+    className: "cnf-anni"
+  }, /*#__PURE__*/React.createElement("span", null, "Anni:"), tuttiAnni.map(a => /*#__PURE__*/React.createElement("button", {
+    key: a,
+    className: anni.includes(a) ? "on" : "",
+    style: anni.includes(a) ? {
+      borderColor: col(a),
+      color: col(a)
+    } : {},
+    onClick: () => setAnni(anni.includes(a) ? anni.filter(x => x !== a) : [...anni, a])
+  }, /*#__PURE__*/React.createElement("i", {
+    style: {
+      background: col(a)
+    }
+  }), a))), /*#__PURE__*/React.createElement("div", {
+    className: "cnf-griglia"
+  }, righe.map(r => /*#__PURE__*/React.createElement("section", {
+    key: r.k,
+    className: "cnf-card"
+  }, /*#__PURE__*/React.createElement("h2", null, r.t), scelti.map(a => {
+    const v = r.f(a),
+      base = r.f(annoOra),
+      d = a !== annoOra ? cnfDiff(base, v) : null;
+    return /*#__PURE__*/React.createElement("div", {
+      key: a,
+      className: "cnf-riga" + (a === annoOra ? " ora" : "")
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "cnf-a"
+    }, /*#__PURE__*/React.createElement("i", {
+      style: {
+        background: col(a)
+      }
+    }), r.et ? r.et(a) : a), /*#__PURE__*/React.createElement("b", null, E(v)), d ? /*#__PURE__*/React.createElement("small", {
+      className: d.cl
+    }, nascondi ? "" : `quest'anno ${d.t}`) : /*#__PURE__*/React.createElement("small", null, "adesso"), r.extra && r.extra(a) && /*#__PURE__*/React.createElement("small", {
+      className: "cnf-x"
+    }, r.extra(a)));
+  })))), /*#__PURE__*/React.createElement("section", {
+    className: "cnf-card"
+  }, /*#__PURE__*/React.createElement("h2", null, "Mese per mese"), /*#__PURE__*/React.createElement("div", {
+    className: "cnf-barre"
+  }, mesiTab.map(m => /*#__PURE__*/React.createElement("div", {
+    key: m,
+    className: "cnf-mb" + (m === meseOra ? " ora" : "") + (m === mese ? " scelto" : ""),
+    onClick: () => setMese(m),
+    title: "Vedi giorno per giorno"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "cnf-col"
+  }, scelti.slice().reverse().map(a => /*#__PURE__*/React.createElement("i", {
+    key: a,
+    style: {
+      height: `${valMese(a, m) / maxMese * 100}%`,
+      background: col(a)
+    },
+    title: `${a}: ${E(valMese(a, m))}`
+  }))), /*#__PURE__*/React.createElement("span", null, CNF_MM[Number(m) - 1].slice(0, 3))))), /*#__PURE__*/React.createElement("div", {
+    className: "cnf-tabwrap"
+  }, /*#__PURE__*/React.createElement("table", {
+    className: "cnf-tab"
+  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", null, "Mese"), scelti.map(a => /*#__PURE__*/React.createElement("th", {
+    key: a,
+    style: {
+      color: col(a)
+    }
+  }, a)), scelti.length > 1 && /*#__PURE__*/React.createElement("th", null, scelti[0], " vs ", scelti[1]))), /*#__PURE__*/React.createElement("tbody", null, mesiTab.map(m => {
+    const parziale = m === meseOra;
+    const v = a => parziale ? cnfSomma(dati[a], `${m}-01`, mdOggi) : valMese(a, m);
+    const d = scelti.length > 1 ? cnfDiff(v(scelti[0]), v(scelti[1])) : null;
+    const futuro = scelti[0] === annoOra && m > meseOra;
+    return /*#__PURE__*/React.createElement("tr", {
+      key: m,
+      className: (parziale ? "ora " : "") + (m === mese ? "scelto" : ""),
+      onClick: () => setMese(m)
+    }, /*#__PURE__*/React.createElement("td", null, CNF_MM[Number(m) - 1], parziale ? /*#__PURE__*/React.createElement("small", null, " (1\u2013", dGG, ")") : ""), scelti.map(a => /*#__PURE__*/React.createElement("td", {
+      key: a
+    }, futuro && a === annoOra ? "—" : E(v(a)))), d && /*#__PURE__*/React.createElement("td", {
+      className: futuro ? "" : d.cl
+    }, futuro ? "" : nascondi ? "" : d.t));
+  }), /*#__PURE__*/React.createElement("tr", {
+    className: "tot"
+  }, /*#__PURE__*/React.createElement("td", null, "Totale"), scelti.map(a => /*#__PURE__*/React.createElement("td", {
+    key: a
+  }, E(cnfSomma(dati[a], "01-01", "12-31")))), scelti.length > 1 && /*#__PURE__*/React.createElement("td", null))))), /*#__PURE__*/React.createElement("p", {
+    className: "cnf-nota"
+  }, "Il mese in corso \xE8 confrontato solo fino a oggi (", dGG, "): cos\xEC il paragone \xE8 giusto. Tocca un mese per vederlo giorno per giorno.")), /*#__PURE__*/React.createElement("section", {
+    className: "cnf-card"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "cnf-h2r"
+  }, /*#__PURE__*/React.createElement("h2", null, "Giorno per giorno \xB7 ", CNF_MM[Number(mese) - 1]), /*#__PURE__*/React.createElement("div", {
+    className: "cnf-sw"
+  }, [["progressivo", "Progressivo"], ["giorno", "Del giorno"]].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
+    key: k,
+    className: vista === k ? "on" : "",
+    onClick: () => setVista(k)
+  }, l)))), /*#__PURE__*/React.createElement("div", {
+    className: "cnf-mesi"
+  }, mesiTab.map(m => /*#__PURE__*/React.createElement("button", {
+    key: m,
+    className: mese === m ? "on" : "",
+    onClick: () => setMese(m)
+  }, CNF_MM[Number(m) - 1].slice(0, 3)))), !nascondi && /*#__PURE__*/React.createElement("svg", {
+    viewBox: `0 0 ${W} ${H}`,
+    className: "cnf-graf",
+    role: "img",
+    "aria-label": "Incasso progressivo del mese"
+  }, [0.25, 0.5, 0.75, 1].map(f => /*#__PURE__*/React.createElement("line", {
+    key: f,
+    x1: pl,
+    x2: W - pr,
+    y1: y(maxCum * f),
+    y2: y(maxCum * f),
+    stroke: "rgba(233,209,159,.08)"
+  })), mese === meseOra && /*#__PURE__*/React.createElement("line", {
+    x1: x(dGG - 1),
+    x2: x(dGG - 1),
+    y1: pt,
+    y2: H - pb,
+    stroke: "rgba(243,221,164,.45)",
+    strokeDasharray: "4 4"
+  }), scelti.slice().reverse().map(a => {
+    const c = cumul(a),
+      fino = a === annoOra && mese === meseOra ? dGG : a === annoOra && mese > meseOra ? 0 : nGiorni;
+    if (!fino) return null;
+    return /*#__PURE__*/React.createElement("polyline", {
+      key: a,
+      fill: "none",
+      stroke: col(a),
+      strokeWidth: a === annoOra ? 3 : 2,
+      points: c.slice(0, fino).map((v, i) => `${x(i)},${y(v)}`).join(" ")
+    });
+  }), [1, 8, 15, 22, nGiorni].map(g => /*#__PURE__*/React.createElement("text", {
+    key: g,
+    x: x(g - 1),
+    y: H - 6,
+    fontSize: "11",
+    fill: "#8a7d62",
+    textAnchor: "middle"
+  }, g))), /*#__PURE__*/React.createElement("div", {
+    className: "cnf-tabwrap alto"
+  }, /*#__PURE__*/React.createElement("table", {
+    className: "cnf-tab"
+  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", null, "Giorno"), scelti.map(a => /*#__PURE__*/React.createElement("th", {
+    key: a,
+    style: {
+      color: col(a)
+    }
+  }, a)))), /*#__PURE__*/React.createElement("tbody", null, giorniTab.map((md, i) => {
+    const futuro = a => a === annoOra && `${mese}-${md.slice(3)}` > mdOggi;
+    return /*#__PURE__*/React.createElement("tr", {
+      key: md,
+      className: mese === meseOra && i + 1 === dGG ? "ora" : ""
+    }, /*#__PURE__*/React.createElement("td", null, i + 1), scelti.map(a => {
+      const g = (dati[a] || {})[md] || 0,
+        c = cumul(a)[i];
+      return /*#__PURE__*/React.createElement("td", {
+        key: a
+      }, futuro(a) ? "—" : vista === "progressivo" ? E(c) : g ? E(g) : /*#__PURE__*/React.createElement("span", {
+        className: "cnf-zero"
+      }, "\xB7"));
+    }));
+  })))), /*#__PURE__*/React.createElement("p", {
+    className: "cnf-nota"
+  }, "\"Progressivo\" = quanto avevi incassato dal 1 del mese fino a quel giorno. \"Del giorno\" = solo gli incassi di quel giorno.")), /*#__PURE__*/React.createElement("p", {
+    className: "cnf-nota"
+  }, "Contano gli incassi registrati nel gestionale con la loro data di pagamento (acconti e saldi dei pacchetti, singole, Camp, materiale, sponsor ed entrate importate), come nella Contabilit\xE0.")));
+}
+function ConfrontoWidget({
+  voci,
+  setView,
+  nascondi
+}) {
+  const oggi = oggiISO(),
+    annoOra = oggi.slice(0, 4),
+    md = oggi.slice(5, 10),
+    m = oggi.slice(5, 7);
+  const dati = useMemo(() => cnfDati(voci || []), [voci]);
+  const anni = [annoOra, String(Number(annoOra) - 1), String(Number(annoOra) - 2)].filter((a, i) => i === 0 || dati[a]);
+  const E = n => cnfEuro(n, nascondi);
+  const ora = cnfSomma(dati[annoOra], `${m}-01`, md);
+  return /*#__PURE__*/React.createElement("div", {
+    className: "cnf-w",
+    onClick: () => setView({
+      page: "confronto"
+    })
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "cnf-wt"
+  }, CNF_MM[Number(m) - 1], " dal 1 al ", Number(md.slice(3))), anni.map((a, i) => {
+    const v = cnfSomma(dati[a], `${m}-01`, md),
+      d = i ? cnfDiff(ora, v) : null;
+    return /*#__PURE__*/React.createElement("div", {
+      key: a,
+      className: "cnf-wr" + (i ? "" : " ora")
+    }, /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("i", {
+      style: {
+        background: CNF_COL[i]
+      }
+    }), a), /*#__PURE__*/React.createElement("b", null, E(v)), d && !nascondi && /*#__PURE__*/React.createElement("small", {
+      className: d.cl
+    }, d.t));
+  }));
 }
 function PaginaContabilita({
   spese,
