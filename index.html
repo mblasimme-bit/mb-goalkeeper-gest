@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-GJx+JcjEvj9PbcJHjAdEGU3Vgy8ceqN3u0or1n378RY=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-yIN0iTgFKzt0KU/DM1sFTVv4AiCKoSrjpQX95bVmnmw=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Goalkeeper Academy Gest</title>
@@ -705,6 +705,22 @@
   .age-blk { position: absolute; border-radius: 12px; border: 1px solid; padding: 5px 8px; text-align: left; color: var(--text-primary, #f7f1e4); font-family: inherit; cursor: pointer; overflow: hidden; }
   .age-blk b { display: block; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .age-blk small { display: block; font-size: 11px; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .age-blk.spenta { opacity: .45; }
+  .age-blk .age-bo { font-size: 11px; font-weight: 800; opacity: .85; letter-spacing: .01em; margin-bottom: 2px; }
+  .age-blk b { font-size: 14px; }
+  .age-blk.gruppo { cursor: default; padding: 4px 6px; display: flex; flex-direction: column; gap: 2px; }
+  .age-blk.gruppo.fatte { opacity: .6; }
+  .age-blk.gruppo > * { flex-shrink: 0; }
+  .age-nome { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 20px; padding: 1px 4px; border: 0; border-radius: 6px; background: rgba(255,255,255,.04); color: var(--text-primary, #f7f1e4); font-family: inherit; font-size: 13.5px; font-weight: 750; text-align: left; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .age-nome i { width: 3px; height: 13px; border-radius: 2px; flex-shrink: 0; }
+  .age-nome span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .age-nome em { font-style: normal; font-size: 10.5px; font-weight: 900; padding: 0 4px; border-radius: 4px; }
+  .age-nome em.ok { color: #8ff0b5; } .age-nome em.wa { color: #f0b46b; }
+  .age-nome.spenta { opacity: .4; text-decoration: line-through; }
+  .age-nome.via { opacity: .25; }
+  .age-nome.altri { color: #F3DDA4; font-size: 12.5px; background: none; }
+  .age-blk.fantasma { pointer-events: none; z-index: 8; }
+  @media (hover: hover) { .age-nome.muovi { cursor: grab; } .age-nome:hover { background: rgba(255,255,255,.1); } }
+  .age-ic.casa { color: #fff; }
   .age-libero { position: absolute; left: 52px; right: 6px; padding: 0 6px; line-height: 1.25; overflow: hidden; border: 1.5px dashed rgba(95,208,143,.55); border-radius: 12px; background: rgba(31,157,85,.06); color: #6fdc9c; font-size: 12px; font-weight: 750; cursor: pointer; font-family: inherit; }
   .age-now { position: absolute; left: 46px; right: 0; height: 2px; background: #f19a7b; z-index: 3; } .age-now::before { content: ""; position: absolute; left: -5px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: #f19a7b; }
   .age-velo { position: fixed; inset: 0; z-index: 9000; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; justify-content: center; }
@@ -34222,9 +34238,9 @@ function PaginaAgenda(props) {
   const [giorno, setGiorno] = useState(oggi);
   const [vista, setVista] = useState(() => {
     try {
-      return localStorage.getItem("mb-agenda-vista") || "agenda";
+      return localStorage.getItem("mb-agenda-vista2") || "giorno";
     } catch (e) {
-      return "agenda";
+      return "giorno";
     }
   });
   const [filtro, setFiltro] = useState("tutto");
@@ -34236,7 +34252,7 @@ function PaginaAgenda(props) {
   }, []);
   useEffect(() => {
     try {
-      localStorage.setItem("mb-agenda-vista", vista);
+      localStorage.setItem("mb-agenda-vista2", vista);
     } catch (e) {}
   }, [vista]);
   const tutte = useMemo(() => ageVoci({
@@ -34395,6 +34411,12 @@ function PaginaAgenda(props) {
   }, /*#__PURE__*/React.createElement("div", {
     className: "age-testa"
   }, /*#__PURE__*/React.createElement("h1", null, "Calendario"), /*#__PURE__*/React.createElement("button", {
+    className: "age-ic casa",
+    onClick: () => setView({
+      page: "lista"
+    }),
+    title: "Torna alla home del gestionale"
+  }, "\uD83C\uDFE0 Home"), /*#__PURE__*/React.createElement("button", {
     className: "age-ic",
     onClick: () => setView({
       page: "campi"
@@ -34466,12 +34488,12 @@ function PaginaAgenda(props) {
   }, l))), !largo && /*#__PURE__*/React.createElement("div", {
     className: "age-vista"
   }, /*#__PURE__*/React.createElement("button", {
-    className: vista === "agenda" ? "on" : "",
-    onClick: () => setVista("agenda")
-  }, "\uD83D\uDCCB Lista"), /*#__PURE__*/React.createElement("button", {
     className: vista === "giorno" ? "on" : "",
     onClick: () => setVista("giorno")
-  }, "\uD83D\uDD52 Giorno a orari")), prossima && sett <= oggi && oggi <= agePiu(sett, 6) && /*#__PURE__*/React.createElement("button", {
+  }, "\uD83D\uDD52 Calendario"), /*#__PURE__*/React.createElement("button", {
+    className: vista === "agenda" ? "on" : "",
+    onClick: () => setVista("agenda")
+  }, "\uD83D\uDCCB Lista")), prossima && sett <= oggi && oggi <= agePiu(sett, 6) && /*#__PURE__*/React.createElement("button", {
     className: "age-prox",
     onClick: () => setSheet({
       tipo: "voce",
@@ -34520,6 +34542,10 @@ function PaginaAgenda(props) {
     orario: orario,
     settings: settings,
     trascina: trascina,
+    apriGruppo: lista => setSheet({
+      tipo: "gruppo",
+      lista
+    }),
     cambia: spostaGiorno,
     apri: v => setSheet({
       tipo: "voce",
@@ -34565,6 +34591,7 @@ function AgendaGiorno({
   orario,
   settings,
   apri,
+  apriGruppo,
   nuovo,
   cambia,
   trascina
@@ -34579,22 +34606,43 @@ function AgendaGiorno({
     fine = Math.max(fA, ...vv.map(v => ageMin(v.ora) + (v.dur || 60)));
   const ini = Math.floor(da / 60) * 60,
     end = Math.ceil(fine / 60) * 60,
-    PX = 64 / 60;
-  const colonne = [];
-  const pos = vv.map(v => {
-    const s = ageMin(v.ora),
-      e = s + (v.dur || 60);
-    let c = 0;
-    while (colonne[c] && colonne[c] > s) c++;
-    colonne[c] = e;
-    return {
-      v,
-      s,
-      e,
-      c
-    };
+    PX = 100 / 60;
+  // stesso orario = un solo blocco con i nomi uno sotto l'altro (allenamento di gruppo)
+  const gruppi = [];
+  vv.slice().sort((x, y) => ageMin(x.ora) - ageMin(y.ora)).forEach(v => {
+    const s0 = ageMin(v.ora),
+      e0 = s0 + (v.dur || 60),
+      insieme = v.kind === "pacchetto" || v.kind === "singola";
+    const g = insieme && gruppi.find(x => x.insieme && x.s === s0 && x.e === e0);
+    if (g) g.voci.push(v);else gruppi.push({
+      k: insieme ? "g" + s0 + "-" + e0 : v.key,
+      s: s0,
+      e: e0,
+      insieme,
+      voci: [v]
+    });
   });
-  const nCol = Math.max(1, colonne.length);
+  // colonne solo dove i blocchi si sovrappongono davvero
+  gruppi.sort((x, y) => x.s - y.s || y.e - x.e);
+  let grappolo = [],
+    fineGr = -1;
+  const chiudiGr = () => {
+    const n = Math.max(1, ...grappolo.map(x => x.c + 1));
+    grappolo.forEach(x => {
+      x.n = n;
+    });
+    grappolo = [];
+  };
+  gruppi.forEach(g => {
+    if (g.s >= fineGr && grappolo.length) chiudiGr();
+    const occ = grappolo.filter(x => x.e > g.s).map(x => x.c);
+    let c = 0;
+    while (occ.includes(c)) c++;
+    g.c = c;
+    grappolo.push(g);
+    fineGr = Math.max(fineGr, g.e);
+  });
+  if (grappolo.length) chiudiGr();
   const liberi = giorno >= oggi ? ageLiberi(tutte, giorno, 0, 1440, 30, giorno === oggi ? adessoMin : null, fin) : [];
   const blocchiLiberi = [];
   liberi.forEach(t => {
@@ -34764,8 +34812,6 @@ function AgendaGiorno({
   }), /*#__PURE__*/React.createElement("div", {
     className: "age-legenda"
   }, /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("i", {
-    className: "l"
-  }), "libero: tocca per aggiungere"), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("i", {
     style: {
       background: AGE_COL.pacchetto
     }
@@ -34777,7 +34823,7 @@ function AgendaGiorno({
     style: {
       background: AGE_COL.personale
     }
-  }), "tuo impegno"), /*#__PURE__*/React.createElement("span", null, "\u270B tieni premuto e trascina per cambiare orario")), senzaOra.map(v => /*#__PURE__*/React.createElement("button", {
+  }), "tuo impegno"), /*#__PURE__*/React.createElement("span", null, "\u270B tieni premuto un nome per spostarlo")), senzaOra.map(v => /*#__PURE__*/React.createElement("button", {
     key: v.key,
     className: "age-r",
     onClick: () => apri(v)
@@ -34842,34 +34888,99 @@ function AgendaGiorno({
       },
       onClick: () => nuovo(giorno, ageHHMM(s))
     }, e - s < 60 ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("b", null, "LIBERO"), " ", e - s, "'") : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("b", null, "LIBERO"), " ", ageHHMM(s), "\u2013", ageHHMM(e), /*#__PURE__*/React.createElement("small", null, c ? c.campo.nome + " · " : "", e - s >= 120 ? `${Math.floor((e - s) / 60)} ore${(e - s) % 60 ? " e mezza" : ""} · ` : "", "tocca per aggiungere")));
-  }), pos.map(({
-    v,
-    s,
-    e,
-    c
-  }) => {
-    const d = drag && drag.k === v.key ? drag.s : null,
-      top = d != null ? d : s;
-    const cmp = v.kind === "pacchetto" || v.kind === "singola" ? campoDiOra(settings, giorno, ageHHMM(top)) : null;
-    return /*#__PURE__*/React.createElement("button", {
-      key: v.key,
-      "data-k": muovibile(v) ? v.key : undefined,
-      "data-s": s,
-      className: "age-blk" + (v.stato === "assenza" ? " spenta" : "") + (d != null ? " preso" : "") + (muovibile(v) ? " muovi" : ""),
-      onClick: () => {
-        if (blocca.current) return;
-        apri(v);
-      },
+  }), gruppi.map(g => {
+    const dopo = gruppi.filter(x => x !== g && x.c === g.c && x.s >= g.e).reduce((m, x) => Math.min(m, x.s), end + 60);
+    const serve = g.insieme ? 28 + g.voci.length * 22 : 0;
+    const h = Math.max(30, (g.e - g.s) * PX - 3, Math.min(serve, (dopo - g.s) * PX - 3)),
+      sx = `calc(52px + (100% - 56px) * ${g.c / g.n})`,
+      w = `calc((100% - 56px) / ${g.n} - 4px)`;
+    if (!g.insieme) {
+      const v = g.voci[0],
+        d = drag && drag.k === v.key ? drag.s : null,
+        top = d != null ? d : g.s;
+      return /*#__PURE__*/React.createElement("button", {
+        key: g.k,
+        "data-k": muovibile(v) ? v.key : undefined,
+        "data-s": g.s,
+        className: "age-blk" + (v.stato === "assenza" ? " spenta" : "") + (d != null ? " preso" : "") + (muovibile(v) ? " muovi" : ""),
+        onClick: () => {
+          if (blocca.current) return;
+          apri(v);
+        },
+        style: {
+          top: (top - ini) * PX + 1,
+          height: h,
+          left: sx,
+          width: w,
+          background: AGE_COL[v.kind] + (d != null ? "55" : "2e"),
+          borderColor: AGE_COL[v.kind] + "aa"
+        }
+      }, /*#__PURE__*/React.createElement("small", {
+        className: "age-bo"
+      }, d != null ? `→ ${ageHHMM(d)}` : `${v.ora}–${ageHHMM(Math.min(1439, g.e))}`), /*#__PURE__*/React.createElement("b", null, v.kind === "personale" ? "🔒 " : "", v.titolo));
+    }
+    const cmp = campoDiOra(settings, giorno, ageHHMM(g.s));
+    const righe = Math.max(1, Math.floor((h - 20) / 22));
+    const visibili = g.voci.length > righe ? g.voci.slice(0, righe - 1) : g.voci;
+    const altri = g.voci.length - visibili.length;
+    const tutteFatte = g.voci.every(v => v.stato === "svolta");
+    return /*#__PURE__*/React.createElement("div", {
+      key: g.k,
+      className: "age-blk gruppo" + (tutteFatte ? " fatte" : ""),
       style: {
-        top: (top - ini) * PX + 1,
-        height: Math.max(26, (e - s) * PX - 3),
-        left: `calc(52px + (100% - 58px) * ${c / nCol})`,
-        width: `calc((100% - 58px) / ${nCol} - 4px)`,
-        background: AGE_COL[v.kind] + (d != null ? "55" : "2e"),
-        borderColor: AGE_COL[v.kind] + "aa"
+        top: (g.s - ini) * PX + 3,
+        height: h - 2,
+        zIndex: 2,
+        left: sx,
+        width: w,
+        background: AGE_COL[g.voci[0].kind] + "24",
+        borderColor: AGE_COL[g.voci[0].kind] + "aa"
       }
-    }, /*#__PURE__*/React.createElement("b", null, d != null ? `→ ${ageHHMM(d)}` : v.ora + (v.dur && v.dur !== 60 ? "–" + ageHHMM(Math.min(1439, s + v.dur)) : ""), " ", v.kind === "personale" ? "🔒 " : "", v.p ? ageBreve(v.titolo) : v.titolo), /*#__PURE__*/React.createElement("small", null, v.stato === "svolta" ? "✓ fatta · " : v.stato === "dapagare" ? "da pagare · " : "", v.sotto, cmp ? " · " + cmp.nome : ""));
-  }), giorno === oggi && adessoMin >= ini && adessoMin <= end && /*#__PURE__*/React.createElement("div", {
+    }, /*#__PURE__*/React.createElement("small", {
+      className: "age-bo"
+    }, ageHHMM(g.s), "\u2013", ageHHMM(Math.min(1439, g.e)), g.voci.length > 1 ? ` · ${g.voci.length}` : "", cmp && g.n === 1 ? ` · ${cmp.nome}` : ""), visibili.map(v => {
+      const d = drag && drag.k === v.key;
+      return /*#__PURE__*/React.createElement("button", {
+        key: v.key,
+        "data-k": muovibile(v) ? v.key : undefined,
+        "data-s": g.s,
+        className: "age-nome" + (v.stato === "assenza" ? " spenta" : "") + (d ? " via" : "") + (muovibile(v) ? " muovi" : ""),
+        onClick: () => {
+          if (blocca.current) return;
+          apri(v);
+        }
+      }, /*#__PURE__*/React.createElement("i", {
+        style: {
+          background: AGE_COL[v.kind]
+        }
+      }), /*#__PURE__*/React.createElement("span", null, v.p ? ageBreve(v.titolo) : v.titolo), v.stato === "svolta" ? /*#__PURE__*/React.createElement("em", {
+        className: "ok"
+      }, "\u2713") : v.stato === "dapagare" ? /*#__PURE__*/React.createElement("em", {
+        className: "wa"
+      }, "\u20AC") : v.stato === "pagata" ? /*#__PURE__*/React.createElement("em", {
+        className: "ok"
+      }, "\u20AC") : null);
+    }), altri > 0 && /*#__PURE__*/React.createElement("button", {
+      className: "age-nome altri",
+      onClick: () => apriGruppo(g.voci)
+    }, "+ altri ", altri));
+  }), drag && (() => {
+    const v = vv.find(x => x.key === drag.k);
+    if (!v || !(v.kind === "pacchetto" || v.kind === "singola")) return null;
+    return /*#__PURE__*/React.createElement("div", {
+      className: "age-blk preso fantasma",
+      style: {
+        top: (drag.s - ini) * PX + 1,
+        height: Math.max(30, (v.dur || 60) * PX - 3),
+        left: "56px",
+        width: "calc(100% - 60px)",
+        background: AGE_COL[v.kind] + "66",
+        borderColor: AGE_COL[v.kind]
+      }
+    }, /*#__PURE__*/React.createElement("small", {
+      className: "age-bo"
+    }, "\u2192 ", ageHHMM(drag.s), "\u2013", ageHHMM(Math.min(1439, drag.s + (v.dur || 60)))), /*#__PURE__*/React.createElement("b", null, v.p ? ageBreve(v.titolo) : v.titolo));
+  })(), giorno === oggi && adessoMin >= ini && adessoMin <= end && /*#__PURE__*/React.createElement("div", {
     className: "age-now",
     style: {
       top: (adessoMin - ini) * PX
@@ -35322,6 +35433,25 @@ function AgendaSheet(props) {
       className: "age-lnk",
       onClick: chiudi
     }, "annulla"));
+  } else if (sheet.tipo === "gruppo") {
+    corpo = /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+      className: "age-sh-t"
+    }, sheet.lista[0].ora, " \xB7 ", sheet.lista.length, " ragazzi"), sheet.lista.map(v => /*#__PURE__*/React.createElement("button", {
+      key: v.key,
+      className: "age-r",
+      onClick: () => apriSheet({
+        tipo: "voce",
+        v
+      })
+    }, /*#__PURE__*/React.createElement("i", {
+      style: {
+        background: AGE_COL[v.kind]
+      }
+    }), /*#__PURE__*/React.createElement("span", {
+      className: "age-o"
+    }, v.ora), /*#__PURE__*/React.createElement("span", {
+      className: "age-t"
+    }, /*#__PURE__*/React.createElement("b", null, v.titolo), /*#__PURE__*/React.createElement("small", null, v.sotto)))));
   } else if (sheet.tipo === "pdf") {
     const g = sheet.giorno || oggi,
       s0 = ageLun(sheet.giorno || oggi),
