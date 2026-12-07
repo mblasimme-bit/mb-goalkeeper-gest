@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-R7gnep91sYJ9xT0eJvGdDi+hMc4xzzCpnR8uQTJV/Fg=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-GJx+JcjEvj9PbcJHjAdEGU3Vgy8ceqN3u0or1n378RY=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Goalkeeper Academy Gest</title>
@@ -806,6 +806,12 @@
   .apdf-giorno.sett .apdf-gt { font-size: 14px; padding: 4px 0 3px; margin-bottom: 3px; }
   .apdf-vuoto { color: #9a8f78 !important; font-size: 13px; margin: 2px 0 8px; }
   .apdf-piede { text-align: center; font-size: 10.5px; color: #9a8f78 !important; border-top: 1px solid #eee4cf; padding-top: 10px; margin-top: 26px; }
+  .age-durata { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 12px; }
+  .age-durata span { font-size: 13px; color: #ab9f88; font-weight: 750; margin-right: 4px; }
+  .age-durata button { border-radius: 999px; padding: 6px 12px; background: #221c13; border: 1px solid rgba(233,209,159,.16); color: #eadfc6; font-weight: 750; font-size: 13px; cursor: pointer; font-family: inherit; }
+  .age-durata button.on { background: linear-gradient(135deg,#F3DDA4,#C9A24E); color: #1a140b; border-color: transparent; }
+  .age-durfine { text-transform: none; letter-spacing: 0; color: #cbbf9f; font-weight: 650; } .age-durfine b { color: #F3DDA4; }
+  .age-durx { display: inline-flex; align-items: center; gap: 6px; }
   .age-oralibera { width: 110px; padding: 7px 8px !important; border-radius: 12px !important; }
   .age-nota { color: #ab9f88; font-size: 13px; margin: 8px 0 0; white-space: normal; }
   .age-btn { display: block; width: 100%; margin-top: 14px; border-radius: 14px; padding: 13px; text-align: center; font-weight: 850; font-size: 15px; border: 0; background: linear-gradient(135deg,#F3DDA4,#D4AF6A 50%,#A47C3B); color: #17140e; cursor: pointer; font-family: inherit; text-decoration: none; }
@@ -10964,7 +10970,7 @@ function GestionalePortieri() {
     return /*#__PURE__*/React.createElement(PaginaSituazione, { portieri: portieri || [], pacchetti: pacchetti || [], entrate: entrate || [], eventi: eventi || [], certificati: certificati || [], settings, noteVeloci: noteVeloci || [], setView, modificaEntrata, Menu, printStyle });
   }
   if (view.page === "agenda") {
-    return /*#__PURE__*/React.createElement(PaginaAgenda, { portieri: portieri || [], pacchetti: pacchetti || [], entrate: entrate || [], eventi: eventi || [], settings, updateSettings, setView, Menu, printStyle, aggiungiSeduta, modificaPacchetto, aggiungiEntrata, modificaEntrata, rimuoviEntrata, aggiungiEvento, aggiungiEntrateSerie: lista => { const base = generaId(); persist(ENTRATE_KEY, [...entrate, ...lista.map((e, i) => { const { id: _x, ...r } = e; return { ...r, id: base - 64 * i }; })], setEntrate); }, aggiornaEventi: fn => { let n = 0; const base = generaId(); persist(EVENTI_KEY, fn(eventi, () => base - 64 * (n++)), setEventi); }, aggiungiEventiMolti: lista => { const base = generaId(); persist(EVENTI_KEY, [...eventi, ...lista.map((e, i) => ({ ...e, id: base - 64 * i }))], setEventi); }, rimuoviEntrateIds: ids => persist(ENTRATE_KEY, entrate.filter(e => !ids.includes(e.id)), setEntrate, { saltaFusione: true }), modificaEvento, rimuoviEvento, confirmAction });
+    return /*#__PURE__*/React.createElement(PaginaAgenda, { portieri: portieri || [], pacchetti: pacchetti || [], entrate: entrate || [], eventi: eventi || [], settings, updateSettings, setView, Menu, printStyle, aggiungiSeduta, modificaPacchetto, aggiungiEntrata, modificaEntrata, rimuoviEntrata, aggiungiEvento, aggiungiEntrateSerie: lista => { const base = generaId(); persist(ENTRATE_KEY, [...entrate, ...lista.map((e, i) => { const { id: _x, ...r } = e; return { ...r, id: base - 64 * i }; })], setEntrate); }, aggiornaEventi: fn => { let n = 0; const base = generaId(); persist(EVENTI_KEY, fn(eventi, () => base - 64 * (n++)), setEventi); }, aggiungiEventiMolti: lista => { const base = generaId(); persist(EVENTI_KEY, [...eventi, ...lista.map((e, i) => ({ ...e, id: base - 64 * i }))], setEventi); }, modificaEntrateIds: (ids, patch) => persist(ENTRATE_KEY, entrate.map(e => ids.includes(e.id) ? { ...e, ...patch } : e), setEntrate), rimuoviEntrateIds: ids => persist(ENTRATE_KEY, entrate.filter(e => !ids.includes(e.id)), setEntrate, { saltaFusione: true }), modificaEvento, rimuoviEvento, confirmAction });
   }
   if (view.page === "camp") {
     return /*#__PURE__*/React.createElement(PaginaCamp, { eventi, view, setView, portieri, modificaEvento, rimuoviEvento, rimuoviEntrata, confirmAction, Menu, TopBar, printStyle, handlePrint,
@@ -34016,6 +34022,41 @@ function ageSettimane(da, fino) {
 function ageFinoDi(modo, data, finoData) {
   return modo === "4" ? agePiu(data, 21) : modo === "8" ? agePiu(data, 49) : modo === "stagione" ? ageFineStagione(data) : modo === "anno" ? agePiu(data, 7 * 51) : modo === "data" ? finoData : "";
 }
+function AgeDurata({
+  ora,
+  dur,
+  setDur
+}) {
+  const fine = ageMin(ora) != null ? ageHHMM(Math.min(1439, ageMin(ora) + dur)) : "";
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "age-lb",
+    style: {
+      marginTop: 12
+    }
+  }, "\u23F1\uFE0F Durata", fine ? /*#__PURE__*/React.createElement("span", {
+    className: "age-durfine"
+  }, " \xB7 dalle ", ora, " alle ", /*#__PURE__*/React.createElement("b", null, fine)) : null), /*#__PURE__*/React.createElement("div", {
+    className: "age-chips"
+  }, [[60, "1 ora"], [90, "1 ora e ½"], [120, "2 ore"]].map(([n, l]) => /*#__PURE__*/React.createElement("button", {
+    key: n,
+    className: dur === n ? "on" : "",
+    onClick: () => setDur(n)
+  }, l)), ageMin(ora) != null && /*#__PURE__*/React.createElement("span", {
+    className: "age-durx"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "age-nota"
+  }, "fino alle"), /*#__PURE__*/React.createElement("input", {
+    type: "time",
+    className: "age-oralibera",
+    value: fine,
+    onChange: e => {
+      const m = ageMin(e.target.value),
+        a = ageMin(ora);
+      if (m != null && a != null && m > a) setDur(m - a);
+    },
+    "aria-label": "Fine seduta"
+  }))));
+}
 function AgeRipeti({
   data,
   modo,
@@ -34099,7 +34140,7 @@ function ageVoci({
         kind: "singola",
         data: v.data,
         ora: v.ora,
-        dur: 60,
+        dur: Number(e.durata) > 0 ? Number(e.durata) : 60,
         titolo: p ? p.nome : e.note || "Seduta singola",
         p,
         ent: e,
@@ -34827,7 +34868,7 @@ function AgendaGiorno({
         background: AGE_COL[v.kind] + (d != null ? "55" : "2e"),
         borderColor: AGE_COL[v.kind] + "aa"
       }
-    }, /*#__PURE__*/React.createElement("b", null, d != null ? `→ ${ageHHMM(d)}` : v.ora, " ", v.kind === "personale" ? "🔒 " : "", v.p ? ageBreve(v.titolo) : v.titolo), /*#__PURE__*/React.createElement("small", null, v.stato === "svolta" ? "✓ fatta · " : v.stato === "dapagare" ? "da pagare · " : "", v.sotto, cmp ? " · " + cmp.nome : ""));
+    }, /*#__PURE__*/React.createElement("b", null, d != null ? `→ ${ageHHMM(d)}` : v.ora + (v.dur && v.dur !== 60 ? "–" + ageHHMM(Math.min(1439, s + v.dur)) : ""), " ", v.kind === "personale" ? "🔒 " : "", v.p ? ageBreve(v.titolo) : v.titolo), /*#__PURE__*/React.createElement("small", null, v.stato === "svolta" ? "✓ fatta · " : v.stato === "dapagare" ? "da pagare · " : "", v.sotto, cmp ? " · " + cmp.nome : ""));
   }), giorno === oggi && adessoMin >= ini && adessoMin <= end && /*#__PURE__*/React.createElement("div", {
     className: "age-now",
     style: {
@@ -34861,6 +34902,7 @@ function AgendaSheet(props) {
     modificaEvento,
     rimuoviEvento,
     aggiornaEventi,
+    modificaEntrateIds,
     confirmAction
   } = props;
   const [passo, setPasso] = useState(sheet.passo || null);
@@ -34926,9 +34968,22 @@ function AgendaSheet(props) {
     };
     corpo = /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
       className: "age-sh-t"
-    }, v.kind === "personale" ? "🔒 " : "", v.titolo, v.ora ? ` · ${v.ora}` : ""), /*#__PURE__*/React.createElement("div", {
+    }, v.kind === "personale" ? "🔒 " : "", v.titolo, v.ora ? ` · ${v.ora}${v.dur && v.dur !== 60 ? "–" + ageHHMM(Math.min(1439, ageMin(v.ora) + v.dur)) : ""}` : ""), /*#__PURE__*/React.createElement("div", {
       className: "age-sh-s"
-    }, data, " \xB7 ", v.sotto), serie && !passo && /*#__PURE__*/React.createElement("div", {
+    }, data, " \xB7 ", v.sotto), v.kind === "singola" && !passo && v.ora && /*#__PURE__*/React.createElement("div", {
+      className: "age-durata"
+    }, /*#__PURE__*/React.createElement("span", null, "\u23F1\uFE0F Durata", serie && serieDopo.length > 1 ? " (anche le prossime)" : ""), [[60, "1 ora"], [90, "1 ora e ½"], [120, "2 ore"]].map(([n, l]) => /*#__PURE__*/React.createElement("button", {
+      key: n,
+      className: v.dur === n ? "on" : "",
+      onClick: () => {
+        if (v.dur === n) return;
+        const quante = serie && serieDopo.length > 1 ? serieDopo : [v.ent];
+        modificaEntrateIds(quante.map(e => e.id), {
+          durata: n
+        });
+        fatto(`Durata ${l}: fino alle ${ageHHMM(Math.min(1439, ageMin(v.ora) + n))}${quante.length > 1 ? ` (anche le prossime ${quante.length - 1})` : ""}`);
+      }
+    }, l))), serie && !passo && /*#__PURE__*/React.createElement("div", {
       className: "age-serie"
     }, "\uD83D\uDD01 Ogni ", AGE_GGL[ageD(serie[0].data).getDay()].toLowerCase(), v.ora ? ` alle ${v.ora}` : "", " \xB7 ancora ", serieDopo.length, " ", serieDopo.length === 1 ? "seduta" : "sedute", ", l'ultima ", ageD(serie[serie.length - 1].data).getDate(), " ", AGE_MM[ageD(serie[serie.length - 1].data).getMonth()], /*#__PURE__*/React.createElement("button", {
       className: "age-lnk",
@@ -35410,6 +35465,7 @@ function AgendaNuovo({
   const [cerca, setCerca] = useState("");
   const [chi, setChi] = useState(null);
   const [prezzo, setPrezzo] = useState(String(settings && settings.prezzoDefaultSeduta || 40));
+  const [durS, setDurS] = useState(60);
   const [titolo, setTitolo] = useState("");
   const [fine, setFine] = useState("");
   const [modoRip, setModoRip] = useState("no");
@@ -35499,7 +35555,11 @@ function AgendaNuovo({
   }, trovati.map(p => /*#__PURE__*/React.createElement("button", {
     key: p.id,
     onClick: () => setChi(p)
-  }, p.nome)))), /*#__PURE__*/React.createElement("div", {
+  }, p.nome)))), /*#__PURE__*/React.createElement(AgeDurata, {
+    ora: ora,
+    dur: durS,
+    setDur: setDurS
+  }), /*#__PURE__*/React.createElement("div", {
     className: "age-riga",
     style: {
       marginTop: 10
@@ -35531,6 +35591,7 @@ function AgendaNuovo({
         portiereId: Number(chi.id),
         importo: Number(String(prezzo).replace(",", ".")) || 0,
         orario: ora,
+        durata: durS,
         note: "",
         metodoPagamento: null,
         pagato: false,
