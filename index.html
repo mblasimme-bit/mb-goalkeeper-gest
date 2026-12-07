@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-brzOsrew+IQ3mT21oGKyeuqCkMTPG2To2KHWd3KXTRc=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-jUAOleaPeBqOKr8i0acMlAlMWlKx6GysaKw7Fd+GNCM=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Goalkeeper Academy Gest</title>
@@ -732,6 +732,7 @@
   @media (max-width: 760px) { .age-apertura { display: flex; } }
   .age-serie { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 4px 0 12px; padding: 10px 12px; border-radius: 12px; background: rgba(140,196,239,.08); border: 1px solid rgba(140,196,239,.22); color: #cfe3f3; font-size: 13px; }
   .age-serie .age-lnk { margin: 0; padding: 0; color: #F3DDA4; font-weight: 800; }
+  .age-fino { width: 160px !important; flex: 0 0 auto !important; padding: 6px 8px !important; }
   .age-oralibera { width: 110px; padding: 7px 8px !important; border-radius: 12px !important; }
   .age-nota { color: #ab9f88; font-size: 13px; margin: 8px 0 0; white-space: normal; }
   .age-btn { display: block; width: 100%; margin-top: 14px; border-radius: 14px; padding: 13px; text-align: center; font-weight: 850; font-size: 15px; border: 0; background: linear-gradient(135deg,#F3DDA4,#D4AF6A 50%,#A47C3B); color: #17140e; cursor: pointer; font-family: inherit; text-decoration: none; }
@@ -33437,6 +33438,58 @@ function ageBreve(nome) {
   const maiusc = p[0] === p[0].toUpperCase() && p[0].length > 1;
   return maiusc ? `${p[0].charAt(0)}${p[0].slice(1).toLowerCase()} ${p[1].charAt(0)}.` : `${p[0]} ${p[1].charAt(0)}.`;
 }
+function ageFineStagione(d) {
+  const x = ageD(d);
+  return `${x.getMonth() >= 6 ? x.getFullYear() + 1 : x.getFullYear()}-06-30`;
+}
+function ageSettimane(da, fino) {
+  const out = [];
+  if (!da) return out;
+  for (let d = da; (!fino ? out.length < 1 : d <= fino) && out.length < 60; d = agePiu(d, 7)) out.push(d);
+  return out;
+}
+function ageFinoDi(modo, data, finoData) {
+  return modo === "4" ? agePiu(data, 21) : modo === "8" ? agePiu(data, 49) : modo === "stagione" ? ageFineStagione(data) : modo === "anno" ? agePiu(data, 7 * 51) : modo === "data" ? finoData : "";
+}
+function AgeRipeti({
+  data,
+  modo,
+  setModo,
+  finoData,
+  setFinoData,
+  cosa
+}) {
+  const fino = ageFinoDi(modo, data, finoData),
+    volte = fino ? ageSettimane(data, fino).length : 1;
+  const gg = AGE_GGL[ageD(data).getDay()].toLowerCase();
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "age-lb",
+    style: {
+      marginTop: 12
+    }
+  }, "\uD83D\uDD01 Si ripete ogni ", gg, "?"), /*#__PURE__*/React.createElement("div", {
+    className: "age-chips"
+  }, [["no", "No, solo questa"], ["4", "4 settimane"], ["8", "8 settimane"], ["stagione", "Fino a fine giugno"], ["anno", "Tutto l'anno"], ["data", "Fino al…"]].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
+    key: k,
+    className: modo === k ? "on" : "",
+    onClick: () => {
+      setModo(k);
+      if (k === "data" && !finoData) setFinoData(agePiu(data, 7 * 12));
+    }
+  }, l)), modo === "data" && /*#__PURE__*/React.createElement("input", {
+    type: "date",
+    className: "hn-input age-fino",
+    value: finoData,
+    min: data,
+    onChange: e => setFinoData(e.target.value),
+    "aria-label": "Fino al"
+  })), fino && volte > 1 && (() => {
+    const u = ageD(ageSettimane(data, fino).pop());
+    return /*#__PURE__*/React.createElement("p", {
+      className: "age-nota"
+    }, "Ogni ", gg, " fino a ", gg, " ", u.getDate(), " ", AGE_MM[u.getMonth()], " ", u.getFullYear(), ": ", /*#__PURE__*/React.createElement("b", null, volte, " volte"), ".", cosa ? " " + cosa : "");
+  })());
+}
 function ageVoci({
   portieri,
   pacchetti,
@@ -34126,10 +34179,56 @@ function AgendaSheet(props) {
     }, /*#__PURE__*/React.createElement("b", null, "\uD83D\uDDD1\uFE0F"), "Elimina"), v.kind === "personale" && /*#__PURE__*/React.createElement("button", {
       className: "age-a ko",
       onClick: () => {
+        if ((v.ev.giorni || []).length > 1) {
+          setPasso("eliminaP");
+          return;
+        }
         chiudi();
-        confirmAction(`Eliminare "${v.titolo}"${(v.ev.giorni || []).length > 1 ? " (tutte le ripetizioni)" : ""}?`, () => rimuoviEvento(v.ev.id));
+        confirmAction(`Eliminare "${v.titolo}"?`, () => rimuoviEvento(v.ev.id));
       }
-    }, /*#__PURE__*/React.createElement("b", null, "\uD83D\uDDD1\uFE0F"), "Elimina")), passo === "elimina" && /*#__PURE__*/React.createElement("div", {
+    }, /*#__PURE__*/React.createElement("b", null, "\uD83D\uDDD1\uFE0F"), "Elimina")), passo === "eliminaP" && (() => {
+      const ev = v.ev,
+        gg = (ev.giorni || []).slice().sort();
+      const tieni = l => {
+        if (!l.length) rimuoviEvento(ev.id);else modificaEvento(ev.id, {
+          giorni: l,
+          dataInizio: l[0],
+          dataFine: l[l.length - 1]
+        });
+      };
+      const prossime = gg.filter(g => g >= v.data).length;
+      return /*#__PURE__*/React.createElement("div", {
+        className: "age-box"
+      }, /*#__PURE__*/React.createElement("div", {
+        className: "age-lb"
+      }, "Si ripete ", gg.length, " volte. Cosa vuoi eliminare?"), /*#__PURE__*/React.createElement("div", {
+        className: "age-az",
+        style: {
+          gridTemplateColumns: "1fr 1fr 1fr"
+        }
+      }, /*#__PURE__*/React.createElement("button", {
+        className: "age-a",
+        onClick: () => {
+          tieni(gg.filter(g => g !== v.data));
+          fatto("Eliminata solo questa");
+        }
+      }, /*#__PURE__*/React.createElement("b", null, "1"), "Solo ", data.split(" ").slice(0, 2).join(" ").toLowerCase()), /*#__PURE__*/React.createElement("button", {
+        className: "age-a ko",
+        onClick: () => {
+          tieni(gg.filter(g => g < v.data));
+          fatto(`Eliminate ${prossime} volte`);
+        }
+      }, /*#__PURE__*/React.createElement("b", null, "\u23ED"), "Questa e le prossime (", prossime, ")"), /*#__PURE__*/React.createElement("button", {
+        className: "age-a ko",
+        onClick: () => {
+          rimuoviEvento(ev.id);
+          fatto("Eliminato tutto");
+        }
+      }, /*#__PURE__*/React.createElement("b", null, "\uD83D\uDDD1\uFE0F"), "Tutte (", gg.length, ")")), /*#__PURE__*/React.createElement("button", {
+        className: "age-lnk",
+        onClick: () => setPasso(null)
+      }, "\u2039 indietro"));
+    })(), passo === "elimina" && /*#__PURE__*/React.createElement("div", {
       className: "age-box"
     }, /*#__PURE__*/React.createElement("div", {
       className: "age-lb"
@@ -34328,7 +34427,11 @@ function AgendaNuovo({
   const [prezzo, setPrezzo] = useState(String(settings && settings.prezzoDefaultSeduta || 40));
   const [titolo, setTitolo] = useState("");
   const [fine, setFine] = useState("");
-  const [ripeti, setRipeti] = useState(0);
+  const [modoRip, setModoRip] = useState("no");
+  const [finoData, setFinoData] = useState("");
+  const finoRip = ageFinoDi(modoRip, data, finoData),
+    dateRip = finoRip ? ageSettimane(data, finoRip) : [data];
+  const ripeti = dateRip.length - 1;
   const norm = x => String(x || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   const parole = norm(cerca).split(/\s+/).filter(Boolean);
   const trovati = parole.length ? (portieri || []).filter(p => {
@@ -34419,20 +34522,14 @@ function AgendaNuovo({
     onChange: e => setPrezzo(e.target.value)
   }), /*#__PURE__*/React.createElement("span", {
     className: "age-nota"
-  }, "a seduta")), /*#__PURE__*/React.createElement("div", {
-    className: "age-lb",
-    style: {
-      marginTop: 12
-    }
-  }, "\uD83D\uDD01 Si ripete ogni ", AGE_GGL[ageD(data).getDay()].toLowerCase(), "?"), /*#__PURE__*/React.createElement("div", {
-    className: "age-chips"
-  }, [[0, "No, solo questa"], [3, "4 settimane"], [7, "8 settimane"], [11, "12 settimane"]].map(([n, l]) => /*#__PURE__*/React.createElement("button", {
-    key: n,
-    className: ripeti === n ? "on" : "",
-    onClick: () => setRipeti(n)
-  }, l))), ripeti > 0 && /*#__PURE__*/React.createElement("p", {
-    className: "age-nota"
-  }, "Fino a ", AGE_GGL[ageD(agePiu(data, 7 * ripeti)).getDay()].toLowerCase(), " ", ageD(agePiu(data, 7 * ripeti)).getDate(), " ", AGE_MM[ageD(agePiu(data, 7 * ripeti)).getMonth()], ". Ogni seduta \xE8 una singola a s\xE9: la segni pagata quando ti paga. Quando finiscono, dalla seduta tocchi \"+ altre 4 settimane\"."), /*#__PURE__*/React.createElement("button", {
+  }, "a seduta")), /*#__PURE__*/React.createElement(AgeRipeti, {
+    data: data,
+    modo: modoRip,
+    setModo: setModoRip,
+    finoData: finoData,
+    setFinoData: setFinoData,
+    cosa: "Ogni seduta \xE8 una singola a s\xE9: la segni pagata quando ti paga."
+  }), /*#__PURE__*/React.createElement("button", {
     className: "age-btn",
     disabled: !chi || !/^\d{1,2}:\d{2}$/.test(ora),
     onClick: () => {
@@ -34448,11 +34545,9 @@ function AgendaNuovo({
       };
       if (ripeti > 0) {
         const serie = "r" + Date.now();
-        aggiungiEntrateSerie(Array.from({
-          length: ripeti + 1
-        }, (_, i) => ({
+        aggiungiEntrateSerie(dateRip.map(d => ({
           ...base,
-          data: agePiu(data, 7 * i),
+          data: d,
           serie
         })));
         fatto(`${ageBreve(chi.nome)}: ${ripeti + 1} sedute, ogni ${AGE_GGL[ageD(data).getDay()].toLowerCase()} alle ${ora}`);
@@ -34510,9 +34605,7 @@ function AgendaNuovo({
     onClick: () => setCosa(null)
   }, "\u2039 indietro"));
   if (cosa === "personale") {
-    const giorni = Array.from({
-      length: ripeti + 1
-    }, (_, i) => agePiu(data, i * 7));
+    const giorni = dateRip;
     return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
       className: "age-sh-t"
     }, "\uD83D\uDD12 Impegno personale"), /*#__PURE__*/React.createElement("input", {
@@ -34543,18 +34636,13 @@ function AgendaNuovo({
       className: "hn-input",
       value: fine,
       onChange: e => setFine(e.target.value)
-    })), /*#__PURE__*/React.createElement("div", {
-      className: "age-lb",
-      style: {
-        marginTop: 10
-      }
-    }, "Si ripete"), /*#__PURE__*/React.createElement("div", {
-      className: "age-chips"
-    }, [[0, "No"], [3, "4 settimane"], [7, "8 settimane"], [15, "16 settimane"]].map(([n, l]) => /*#__PURE__*/React.createElement("button", {
-      key: n,
-      className: ripeti === n ? "on" : "",
-      onClick: () => setRipeti(n)
-    }, l))), /*#__PURE__*/React.createElement("button", {
+    })), /*#__PURE__*/React.createElement(AgeRipeti, {
+      data: data,
+      modo: modoRip,
+      setModo: setModoRip,
+      finoData: finoData,
+      setFinoData: setFinoData
+    }), /*#__PURE__*/React.createElement("button", {
       className: "age-btn",
       disabled: !titolo.trim() || !data,
       onClick: () => {
@@ -34575,7 +34663,7 @@ function AgendaNuovo({
           materialeDaPortare: "",
           materialeDaRichiedere: ""
         });
-        fatto(ripeti ? `Impegno aggiunto per ${giorni.length} settimane` : "Impegno aggiunto");
+        fatto(ripeti ? `Impegno aggiunto: ${giorni.length} volte, ogni ${AGE_GGL[ageD(data).getDay()].toLowerCase()}` : "Impegno aggiunto");
       }
     }, "Aggiungi", ripeti ? ` (${giorni.length} volte)` : ""), /*#__PURE__*/React.createElement("p", {
       className: "age-nota"
@@ -34772,6 +34860,8 @@ function sitSoldi({
   (entrate || []).forEach(e => {
     const imp = (Number(e.importo) || 0) - (Number(e.acconto) || 0);
     if (!eNonPagato(e.pagato) || imp <= 0.009) return;
+    // le sedute ricorrenti contano "in arrivo" solo per il prossimo mese (una serie di tutto l'anno non gonfia i numeri)
+    if (e.serie && e.data && sitGiorni(oggi, e.data) > 31) return;
     const p = perId[String(e.portiereId)];
     const sing = !e.fonte || e.fonte === "Seduta singola";
     voci.push({
