@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-gFoAMnsqHSR6sz1hc9vau44r6X2WQVDfPq2nEWxiRSg=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-R7gnep91sYJ9xT0eJvGdDi+hMc4xzzCpnR8uQTJV/Fg=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Goalkeeper Academy Gest</title>
@@ -785,6 +785,27 @@
   .cmp-vedi { display: grid; gap: 6px; } .cmp-vg { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 12px; background: #17130d; flex-wrap: wrap; }
   .cmp-vg > b { width: 96px; flex-shrink: 0; font-size: 14px; } .cmp-vg.oggi > b { color: #F3DDA4; } .cmp-vg .cmp-chips { margin: 0; }
   @media (max-width: 760px) { .mb-campi { padding: 14px 14px 90px; } .cmp-griglia { grid-template-columns: 1fr; } .cmp-testa { flex-wrap: wrap; } .cmp-ore input { width: 108px !important; flex-basis: 108px !important; } }
+  .apdf-kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 22px 0 18px; }
+  .apdf-kpi div { background: #faf6ec; border-radius: 10px; padding: 10px 12px; } .apdf-kpi b { display: block; font-size: 22px; font-weight: 850; } .apdf-kpi span { font-size: 11.5px; color: #7a6f5a !important; }
+  .apdf-giorno { margin-bottom: 16px; break-inside: avoid; page-break-inside: avoid; }
+  .apdf-gt { font-size: 15px; font-weight: 850; padding: 6px 0 4px; border-bottom: 1.5px solid #1d1a14; margin-bottom: 6px; }
+  .apdf-campi { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: #5d5444 !important; margin: 4px 0 6px; }
+  .apdf-campi span { display: inline-flex; align-items: center; gap: 5px; } .apdf-campi i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .apdf-campi .chiuso { color: #b0452a !important; font-weight: 800; } .apdf-campi .nota { color: #b26a12 !important; font-style: italic; } .apdf-campi .vuoto { color: #9a8f78 !important; }
+  .apdf-tab { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .apdf-tab th { text-align: left; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #8a7d62 !important; border-bottom: 1px solid #1d1a14; padding: 6px 4px; }
+  .apdf-tab td { padding: 7px 4px; border-bottom: 1px solid #eee4cf; vertical-align: middle; }
+  .apdf-tab td small { margin-left: 5px; color: #9a8f78 !important; font-size: 11px; }
+  .apdf-tab td i { display: inline-block; width: 4px; height: 14px; border-radius: 2px; margin-right: 8px; vertical-align: -2px; }
+  .apdf-tab tr.lib td { color: #1f7a45 !important; font-style: italic; background: #f2faf5; }
+  .apdf-tab tr.ass td { color: #9a8f78 !important; text-decoration: line-through; }
+  .apdf-tab { table-layout: fixed; }
+  .apdf-tab td { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .apdf-giorno.sett { margin-bottom: 10px; }
+  .apdf-giorno.sett .apdf-tab td { padding: 4px 4px; font-size: 12.5px; }
+  .apdf-giorno.sett .apdf-gt { font-size: 14px; padding: 4px 0 3px; margin-bottom: 3px; }
+  .apdf-vuoto { color: #9a8f78 !important; font-size: 13px; margin: 2px 0 8px; }
+  .apdf-piede { text-align: center; font-size: 10.5px; color: #9a8f78 !important; border-top: 1px solid #eee4cf; padding-top: 10px; margin-top: 26px; }
   .age-oralibera { width: 110px; padding: 7px 8px !important; border-radius: 12px !important; }
   .age-nota { color: #ab9f88; font-size: 13px; margin: 8px 0 0; white-space: normal; }
   .age-btn { display: block; width: 100%; margin-top: 14px; border-radius: 14px; padding: 13px; text-align: center; font-weight: 850; font-size: 15px; border: 0; background: linear-gradient(135deg,#F3DDA4,#D4AF6A 50%,#A47C3B); color: #17140e; cursor: pointer; font-family: inherit; text-decoration: none; }
@@ -803,7 +824,7 @@
   .age-lista button:disabled { opacity: .45; } .age-lista b { display: block; } .age-lista small { color: #ab9f88; }
   .age-liberi > div { margin-top: 12px; }
   .age-msg { white-space: pre-wrap; background: #0f3d2a; border-radius: 18px 18px 4px 18px; padding: 12px 14px; font-size: 14px; line-height: 1.45; margin: 14px 0 0 24px; color: #e9fff2; }
-  @media (max-width: 760px) { .mb-agenda { padding: 12px 12px 110px; } .age-testa h1 { font-size: 27px; } }
+  @media (max-width: 760px) { .mb-agenda { padding: 12px 12px 110px; } .age-testa { flex-wrap: wrap; } .age-testa h1 { font-size: 27px; flex: 1 0 100%; } .age-testa .age-ic { flex: 1; padding: 0 6px; } }
 
   /* --- SITUAZIONE --- */
   .mb-sit { max-width: 1240px; margin: 0 auto; padding: 18px 20px 90px; color: var(--text-primary, #f7f1e4); }
@@ -10933,6 +10954,9 @@ function GestionalePortieri() {
   if (view.page === "lavagna") {
     return /*#__PURE__*/React.createElement(PaginaLavagna, { portieri: portieri || [], pacchetti: pacchetti || [], entrate: entrate || [], setView, Menu, TopBar, printStyle });
   }
+  if (view.page === "agenda-pdf") {
+    return /*#__PURE__*/React.createElement(PaginaAgendaPdf, { view, portieri: portieri || [], pacchetti: pacchetti || [], entrate: entrate || [], eventi: eventi || [], settings, setView, goBack, Menu, printStyle });
+  }
   if (view.page === "campi") {
     return /*#__PURE__*/React.createElement(PaginaCampi, { settings, updateSettings, setView, Menu, printStyle });
   }
@@ -13209,7 +13233,7 @@ Matteo`;
         durata: x.durata
       })) : (pk.datePrestabilite || []).map(d => ({
         data: d,
-        orario: pk.orario,
+        orario: orarioPkData(pk, d),
         durata: null
       }));
       const daFare = programma.filter(x => !fatteSet.has(x.data)).sort((x, y) => x.data.localeCompare(y.data));
@@ -17943,7 +17967,7 @@ function PaginaAnalisi({
     (pacchetti || []).forEach(pk => (pk.sedute || []).forEach(d => d && sedute.push({
       data: d,
       portiereId: pk.portiereId,
-      orario: pk.tipo === "speciale" ? ((pk.pianificazione || []).find(x => x.data === d) || {}).orario : pk.orario,
+      orario: pk.tipo === "speciale" ? ((pk.pianificazione || []).find(x => x.data === d) || {}).orario : orarioPkData(pk, d),
       tipo: "pacchetto"
     })));
     (entrate || []).forEach(e => {
@@ -19525,7 +19549,7 @@ function sgAgenda(giorno, {
       ora: x.orario || null
     })) : (pk.datePrestabilite || []).filter(Boolean).map(d => ({
       data: d,
-      ora: pk.orario || null
+      ora: orarioPkData(pk, d)
     }));
     const dateOrd = slot.map(s => s.data).sort();
     const assenze = pk.assenze || [];
@@ -19626,7 +19650,7 @@ function sgDaCompilare({
       ora: x.orario
     })) : (pk.datePrestabilite || []).map(d => ({
       data: d,
-      ora: pk.orario
+      ora: orarioPkData(pk, d)
     }));
     slot.filter(x => x.data === oggi).forEach(x => {
       if ((pk.assenze || []).some(a => a.data === oggi)) return;
@@ -24417,7 +24441,7 @@ function settVoci({
       dur: x.durata ? Number(x.durata) * 60 : 60
     })) : (pk.datePrestabilite || []).filter(Boolean).map(d => ({
       data: d,
-      ora: pk.orario || null,
+      ora: orarioPkData(pk, d),
       dur: 60
     }));
     slot.forEach((x, i) => out.push({
@@ -24793,7 +24817,7 @@ function sedutePacchettoDaSegnare(pacchetti, portieri, oggi) {
       ora: x.orario || null
     })) : (pk.datePrestabilite || []).filter(Boolean).map(d => ({
       data: d,
-      ora: pk.orario || null
+      ora: orarioPkData(pk, d)
     }));
     const fatte = new Set(pk.sedute || []);
     const assenti = new Set((pk.assenze || []).map(a => a.data));
@@ -26716,7 +26740,7 @@ function CalendarioCompleto({
         dur: x.durata ? Number(x.durata) * 60 : durataStd
       })) : (pk.datePrestabilite || []).filter(Boolean).map(d => ({
         data: d,
-        ora: pk.orario || null,
+        ora: orarioPkData(pk, d),
         dur: durataStd
       }));
       const dateSlot = new Set(slot.map(s => s.data));
@@ -34100,6 +34124,9 @@ function ageVoci({
     return null;
   }).filter(Boolean).sort((a, b) => (a.data + (a.ora || "99")).localeCompare(b.data + (b.ora || "99")));
 }
+function orarioPkData(pk, d) {
+  return pk && pk.orariSedute && d && pk.orariSedute[d] || pk && pk.orario || null;
+}
 function ageLiberi(voci, data, da, a, durata, adesso, finestre) {
   if (finestre) return [...new Set([].concat(...finestre.map(([x, y]) => ageLiberi(voci, data, Math.max(da, x), Math.min(a, y), durata, adesso))))].sort((p, q) => p - q);
   const occ = voci.filter(v => v.data === data && v.ora && v.stato !== "assenza").map(v => [ageMin(v.ora), ageMin(v.ora) + (v.dur || 60)]);
@@ -34344,7 +34371,14 @@ function PaginaAgenda(props) {
       page: "calendario"
     }),
     title: "Vista mese"
-  }, "Mese")), /*#__PURE__*/React.createElement("div", {
+  }, "Mese"), /*#__PURE__*/React.createElement("button", {
+    className: "age-ic",
+    onClick: () => setSheet({
+      tipo: "pdf",
+      giorno
+    }),
+    title: "PDF del giorno o della settimana"
+  }, "PDF")), /*#__PURE__*/React.createElement("div", {
     className: "age-mese"
   }, /*#__PURE__*/React.createElement("button", {
     onClick: () => vaiSett(-1),
@@ -35101,9 +35135,19 @@ function AgendaSheet(props) {
               data: nd,
               orario: no || x.orario
             } : x)
-          });else modificaPacchetto(pk.id, {
-            datePrestabilite: [...new Set((pk.datePrestabilite || []).map(x => x === v.data ? nd : x))].sort()
-          });
+          });else {
+            const os = {
+                ...(pk.orariSedute || {})
+              },
+              vecchia = os[v.data];
+            delete os[v.data];
+            const nuovaOra = no || vecchia;
+            if (nuovaOra && nuovaOra !== pk.orario) os[nd] = nuovaOra;
+            modificaPacchetto(pk.id, {
+              datePrestabilite: [...new Set((pk.datePrestabilite || []).map(x => x === v.data ? nd : x))].sort(),
+              orariSedute: os
+            });
+          }
         } else if (v.kind === "singola") modificaEntrata(v.ent.id, {
           data: nd,
           orario: no || v.ent.orario
@@ -35136,22 +35180,45 @@ function AgendaSheet(props) {
       data = `${AGE_GGL[ageD(v.data).getDay()].toLowerCase()} ${ageD(v.data).getDate()}`;
     corpo = v.kind === "pacchetto" ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
       className: "age-sh-t"
-    }, "Cambiare orario al pacchetto?"), /*#__PURE__*/React.createElement("div", {
+    }, v.titolo), /*#__PURE__*/React.createElement("div", {
       className: "age-sh-s"
-    }, v.titolo, " \xB7 da ", v.ora || "--", " alle ", /*#__PURE__*/React.createElement("b", null, nuova)), /*#__PURE__*/React.createElement("p", {
-      className: "age-nota"
-    }, "L'orario di un pacchetto \xE8 lo stesso per tutte le sue sedute. Se lo cambi, vale per tutte le prossime. Per spostare solo questa volta, usa \"Sposta\" e scegli un altro giorno."), /*#__PURE__*/React.createElement("button", {
-      className: "age-btn",
-      onClick: () => {
-        modificaPacchetto(v.pk.id, {
-          orario: nuova
-        });
-        fatto(`Pacchetto ora alle ${nuova}`);
+    }, "Alle ", /*#__PURE__*/React.createElement("b", null, nuova), " invece che alle ", v.ora || "--", ": quale seduta?"), /*#__PURE__*/React.createElement("div", {
+      className: "age-az",
+      style: {
+        gridTemplateColumns: "1fr 1fr"
       }
-    }, "S\xEC, tutte alle ", nuova), /*#__PURE__*/React.createElement("button", {
+    }, /*#__PURE__*/React.createElement("button", {
+      className: "age-a",
+      onClick: () => {
+        const pk = v.pk;
+        modificaPacchetto(pk.id, {
+          orariSedute: {
+            ...(pk.orariSedute || {}),
+            [v.data]: nuova
+          }
+        });
+        fatto(`Solo ${data}: alle ${nuova}`);
+      }
+    }, /*#__PURE__*/React.createElement("b", null, "1"), "Solo ", data), /*#__PURE__*/React.createElement("button", {
+      className: "age-a",
+      onClick: () => {
+        const pk = v.pk,
+          os = {
+            ...(pk.orariSedute || {})
+          };
+        Object.keys(os).forEach(k => {
+          if (k >= oggi) delete os[k];
+        });
+        modificaPacchetto(pk.id, {
+          orario: nuova,
+          orariSedute: os
+        });
+        fatto(`Tutte le prossime alle ${nuova}`);
+      }
+    }, /*#__PURE__*/React.createElement("b", null, "\uD83D\uDD01"), "Tutte le prossime")), /*#__PURE__*/React.createElement("button", {
       className: "age-lnk",
       onClick: chiudi
-    }, "No, lascia ", v.ora)) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    }, "annulla")) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
       className: "age-sh-t"
     }, "\uD83D\uDD12 ", v.titolo), /*#__PURE__*/React.createElement("div", {
       className: "age-sh-s"
@@ -35200,6 +35267,35 @@ function AgendaSheet(props) {
       className: "age-lnk",
       onClick: chiudi
     }, "annulla"));
+  } else if (sheet.tipo === "pdf") {
+    const g = sheet.giorno || oggi,
+      s0 = ageLun(sheet.giorno || oggi),
+      s1 = agePiu(s0, 6);
+    corpo = /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+      className: "age-sh-t"
+    }, "\uD83D\uDCC4 PDF del programma"), /*#__PURE__*/React.createElement("div", {
+      className: "age-menu"
+    }, /*#__PURE__*/React.createElement("button", {
+      onClick: () => {
+        chiudi();
+        setView({
+          page: "agenda-pdf",
+          tipo: "giorno",
+          data: g
+        });
+      }
+    }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDCC4"), /*#__PURE__*/React.createElement("div", null, "Il giorno", /*#__PURE__*/React.createElement("small", null, AGE_GGL[ageD(g).getDay()], " ", ageD(g).getDate(), " ", AGE_MM[ageD(g).getMonth()]))), /*#__PURE__*/React.createElement("button", {
+      onClick: () => {
+        chiudi();
+        setView({
+          page: "agenda-pdf",
+          tipo: "settimana",
+          data: s0
+        });
+      }
+    }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDDD3\uFE0F"), /*#__PURE__*/React.createElement("div", null, "La settimana", /*#__PURE__*/React.createElement("small", null, ageD(s0).getDate(), " ", AGE_MM[ageD(s0).getMonth()].slice(0, 3), " \u2013 ", ageD(s1).getDate(), " ", AGE_MM[ageD(s1).getMonth()].slice(0, 3))))), /*#__PURE__*/React.createElement("p", {
+      className: "age-nota"
+    }, "Nella pagina del PDF puoi cambiare giorno o settimana, nascondere i tuoi impegni e accorciare i nomi prima di mandarlo."));
   } else if (sheet.tipo === "nuovo") {
     corpo = /*#__PURE__*/React.createElement(AgendaNuovo, _extends({}, props, {
       fatto: fatto
@@ -35243,8 +35339,9 @@ function AgendaSposta({
     length: 14
   }, (_, i) => agePiu(oggi, i));
   const [g, setG] = useState(v.data >= oggi ? v.data : oggi);
-  const pacchettoFisso = v.kind === "pacchetto" && v.pk.tipo !== "speciale";
-  const [o, setO] = useState(pacchettoFisso ? v.ora : null);
+  const pacchettoFisso = false;
+  const pkNormale = v.kind === "pacchetto" && v.pk.tipo !== "speciale";
+  const [o, setO] = useState(pkNormale ? v.ora : null);
   const altre = tutte.filter(x => x.key !== v.key);
   const liberi = ageLiberi(altre, g, 0, 1440, v.dur || 60, g === oggi ? adessoMin : null, campiFinestre(settings, g, orario)).map(ageHHMM);
   const occupato = d => pacchettoFisso && v.ora && altre.some(x => x.data === d && x.ora && x.stato !== "assenza" && ageMin(x.ora) < ageMin(v.ora) + (v.dur || 60) && ageMin(x.ora) + (x.dur || 60) > ageMin(v.ora));
@@ -35280,7 +35377,9 @@ function AgendaSposta({
     value: o && !liberi.includes(o) ? o : "",
     onChange: e => setO(e.target.value),
     "aria-label": "Altro orario"
-  }))), /*#__PURE__*/React.createElement("button", {
+  })), pkNormale && /*#__PURE__*/React.createElement("p", {
+    className: "age-nota"
+  }, "Cambia solo questa seduta: le altre del pacchetto restano alle ", v.pk.orario || "solite ore", ".")), /*#__PURE__*/React.createElement("button", {
     className: "age-btn",
     disabled: !ok,
     onClick: () => conferma(g, pacchettoFisso ? null : o)
@@ -35970,6 +36069,216 @@ function AgendaImporta({
     className: "age-lnk",
     onClick: indietro
   }, "\u2039 indietro"));
+}
+
+// ---------- PDF della giornata o della settimana ----------
+function PaginaAgendaPdf({
+  view,
+  portieri,
+  pacchetti,
+  entrate,
+  eventi,
+  settings,
+  setView,
+  goBack,
+  Menu,
+  printStyle
+}) {
+  const oggi = oggiISO();
+  const [tipo, setTipo] = useState(view.tipo === "settimana" ? "settimana" : "giorno");
+  const [data, setData] = useState(view.data || oggi);
+  const [personali, setPersonali] = useState(true);
+  const [liberi, setLiberi] = useState(true);
+  const [nomi, setNomi] = useState("completi");
+  const tutte = useMemo(() => ageVoci({
+    portieri,
+    pacchetti,
+    entrate,
+    eventi
+  }), [portieri, pacchetti, entrate, eventi]);
+  const orario = settings && settings.orarioLavoro || {
+    da: "14:00",
+    a: "21:00"
+  };
+  const inizio = tipo === "settimana" ? ageLun(data) : data;
+  const giorni = tipo === "settimana" ? [0, 1, 2, 3, 4, 5, 6].map(i => agePiu(inizio, i)) : [data];
+  const sposta = n => setData(agePiu(data, tipo === "settimana" ? 7 * n : n));
+  const nomeDi = v => v.p && nomi === "iniziali" ? ageBreve(v.titolo) : v.titolo;
+  const statoDi = v => v.stato === "svolta" ? "fatta" : v.stato === "assenza" ? "assente" : v.stato === "pagata" ? "pagata" : v.stato === "dapagare" ? "da pagare" : "";
+  const tipoDi = v => v.kind === "pacchetto" ? v.sotto.replace(/^Pacchetto · /, "Pacchetto ") : v.kind === "singola" ? v.ent && v.ent.serie ? "Ricorrente" : "Singola" : v.kind === "personale" ? "Mio impegno" : v.kind === "camp" ? "Camp" : "Evento";
+  const dGiorno = g => `${AGE_GGL[ageD(g).getDay()]} ${ageD(g).getDate()} ${AGE_MM[ageD(g).getMonth()]}`;
+  const titolo = tipo === "settimana" ? (() => {
+    const a = ageD(inizio),
+      b = ageD(agePiu(inizio, 6));
+    return `Settimana ${a.getDate()}${a.getMonth() !== b.getMonth() ? " " + AGE_MM[a.getMonth()] : ""} – ${b.getDate()} ${AGE_MM[b.getMonth()]} ${b.getFullYear()}`;
+  })() : `${dGiorno(data)} ${ageD(data).getFullYear()}`;
+  const perGiorno = giorni.map(g => {
+    const vv = tutte.filter(v => v.data === g && (personali || v.kind !== "personale"));
+    const lib = liberi && g >= oggi ? (() => {
+      const l = ageLiberi(tutte, g, 0, 1440, 30, g === oggi ? new Date().getHours() * 60 + new Date().getMinutes() : null, campiFinestre(settings, g, orario));
+      const b = [];
+      l.forEach(t => {
+        const u = b[b.length - 1];
+        if (u && u[1] >= t) u[1] = t + 30;else b.push([t, t + 30]);
+      });
+      return b.filter(([s, e]) => e - s >= 60);
+    })() : [];
+    const righe = [...vv.map(v => ({
+      v,
+      m: v.ora ? ageMin(v.ora) : -1
+    })), ...lib.map(([s, e]) => ({
+      lib: [s, e],
+      m: s
+    }))].sort((a, b) => a.m - b.m);
+    return {
+      g,
+      vv,
+      righe,
+      cg: campiDelGiorno(settings, g)
+    };
+  });
+  const attivi = l => l.filter(v => v.stato !== "assenza");
+  const tot = perGiorno.reduce((s, x) => s + attivi(x.vv).filter(v => v.kind !== "personale").length, 0);
+  const nPk = perGiorno.reduce((s, x) => s + attivi(x.vv).filter(v => v.kind === "pacchetto").length, 0);
+  const nSing = perGiorno.reduce((s, x) => s + attivi(x.vv).filter(v => v.kind === "singola").length, 0);
+  const nomeFile = tipo === "settimana" ? `Programma_settimana_${inizio}` : `Programma_${data}`;
+  const pannello = /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "doc-campo"
+  }, "Cosa", /*#__PURE__*/React.createElement("div", {
+    className: "doc-scelte"
+  }, [["giorno", "Un giorno"], ["settimana", "La settimana"]].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
+    key: k,
+    className: tipo === k ? "hn-gold" : "hn-ghost",
+    onClick: () => setTipo(k)
+  }, l)))), /*#__PURE__*/React.createElement("div", {
+    className: "doc-campo"
+  }, tipo === "settimana" ? "Settimana" : "Giorno", /*#__PURE__*/React.createElement("div", {
+    className: "doc-scelte",
+    style: {
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "hn-ghost",
+    onClick: () => sposta(-1)
+  }, "\u2039"), /*#__PURE__*/React.createElement("input", {
+    type: "date",
+    className: "hn-input",
+    value: data,
+    onChange: e => e.target.value && setData(e.target.value),
+    style: {
+      flex: 1
+    }
+  }), /*#__PURE__*/React.createElement("button", {
+    className: "hn-ghost",
+    onClick: () => sposta(1)
+  }, "\u203A"))), /*#__PURE__*/React.createElement("div", {
+    className: "doc-campo"
+  }, "I miei impegni personali", /*#__PURE__*/React.createElement("div", {
+    className: "doc-scelte"
+  }, [[true, "Mostra"], [false, "Nascondi"]].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
+    key: String(k),
+    className: personali === k ? "hn-gold" : "hn-ghost",
+    onClick: () => setPersonali(k)
+  }, l)))), /*#__PURE__*/React.createElement("div", {
+    className: "doc-campo"
+  }, "Spazi liberi", /*#__PURE__*/React.createElement("div", {
+    className: "doc-scelte"
+  }, [[true, "Mostra"], [false, "Nascondi"]].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
+    key: String(k),
+    className: liberi === k ? "hn-gold" : "hn-ghost",
+    onClick: () => setLiberi(k)
+  }, l)))), /*#__PURE__*/React.createElement("div", {
+    className: "doc-campo"
+  }, "Nomi dei ragazzi", /*#__PURE__*/React.createElement("div", {
+    className: "doc-scelte"
+  }, [["completi", "Completi"], ["iniziali", "Solo iniziale cognome"]].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
+    key: k,
+    className: nomi === k ? "hn-gold" : "hn-ghost",
+    onClick: () => setNomi(k)
+  }, l)))), /*#__PURE__*/React.createElement("p", {
+    className: "hn-mini",
+    style: {
+      margin: 0,
+      whiteSpace: "normal"
+    }
+  }, "Se lo mandi a qualcuno, puoi nascondere i tuoi impegni e accorciare i nomi."));
+  return /*#__PURE__*/React.createElement(DocPagina, {
+    titolo: tipo === "settimana" ? "Programma della settimana" : "Programma del giorno",
+    nomeFile: nomeFile,
+    testo: `Programma · ${titolo}`,
+    goBack: () => setView({
+      page: "agenda"
+    }),
+    Menu: Menu,
+    printStyle: printStyle,
+    pannello: pannello
+  }, /*#__PURE__*/React.createElement(DocTesta, {
+    settings: settings,
+    titolo: tipo === "settimana" ? "Programma della settimana" : "Programma del giorno",
+    sotto: titolo
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "apdf-kpi"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("b", null, tot), /*#__PURE__*/React.createElement("span", null, "appuntamenti")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("b", null, nPk), /*#__PURE__*/React.createElement("span", null, "sedute pacchetto")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("b", null, nSing), /*#__PURE__*/React.createElement("span", null, "singole")), tipo === "settimana" && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("b", null, perGiorno.filter(x => attivi(x.vv).length).length), /*#__PURE__*/React.createElement("span", null, "giorni con allenamenti"))), perGiorno.map(({
+    g,
+    righe,
+    cg
+  }) => /*#__PURE__*/React.createElement("div", {
+    key: g,
+    className: "apdf-giorno" + (tipo === "settimana" ? " sett" : "")
+  }, tipo === "settimana" && /*#__PURE__*/React.createElement("div", {
+    className: "apdf-gt"
+  }, dGiorno(g)), cg.attivo && /*#__PURE__*/React.createElement("div", {
+    className: "apdf-campi"
+  }, cg.chiuso ? /*#__PURE__*/React.createElement("span", {
+    className: "chiuso"
+  }, "Campi chiusi", cg.ecc && cg.ecc.nota ? " · " + cg.ecc.nota : "") : cg.fasce.length ? cg.fasce.map((f, i) => /*#__PURE__*/React.createElement("span", {
+    key: i
+  }, /*#__PURE__*/React.createElement("i", {
+    style: {
+      background: f.campo.colore
+    }
+  }), f.campo.nome, " ", f.da, "\u2013", f.a)) : /*#__PURE__*/React.createElement("span", {
+    className: "vuoto"
+  }, "Nessun campo"), cg.ecc && !cg.chiuso && cg.ecc.nota ? /*#__PURE__*/React.createElement("span", {
+    className: "nota"
+  }, cg.ecc.nota) : null), righe.length ? /*#__PURE__*/React.createElement("table", {
+    className: "apdf-tab"
+  }, /*#__PURE__*/React.createElement("colgroup", null, /*#__PURE__*/React.createElement("col", {
+    style: {
+      width: 74
+    }
+  }), /*#__PURE__*/React.createElement("col", null), /*#__PURE__*/React.createElement("col", {
+    style: {
+      width: 150
+    }
+  }), /*#__PURE__*/React.createElement("col", {
+    style: {
+      width: 120
+    }
+  }), /*#__PURE__*/React.createElement("col", {
+    style: {
+      width: 80
+    }
+  })), tipo === "giorno" && /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", null, "Ora"), /*#__PURE__*/React.createElement("th", null, "Chi / cosa"), /*#__PURE__*/React.createElement("th", null, "Tipo"), /*#__PURE__*/React.createElement("th", null, "Campo"), /*#__PURE__*/React.createElement("th", null, "Stato"))), /*#__PURE__*/React.createElement("tbody", null, righe.map((r, i) => r.lib ? /*#__PURE__*/React.createElement("tr", {
+    key: "l" + i,
+    className: "lib"
+  }, /*#__PURE__*/React.createElement("td", null, ageHHMM(r.lib[0])), /*#__PURE__*/React.createElement("td", {
+    colSpan: 4
+  }, "Libero fino alle ", ageHHMM(r.lib[1]))) : /*#__PURE__*/React.createElement("tr", {
+    key: r.v.key,
+    className: r.v.stato === "assenza" ? "ass" : ""
+  }, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("b", null, r.v.ora || "—"), r.v.dur && r.v.ora ? /*#__PURE__*/React.createElement("small", null, r.v.dur, "'") : null), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("i", {
+    style: {
+      background: AGE_COL[r.v.kind]
+    }
+  }), /*#__PURE__*/React.createElement("b", null, nomeDi(r.v))), /*#__PURE__*/React.createElement("td", null, tipoDi(r.v)), /*#__PURE__*/React.createElement("td", null, (() => {
+    const c = r.v.ora && (r.v.kind === "pacchetto" || r.v.kind === "singola") ? campoDiOra(settings, r.v.data, r.v.ora) : null;
+    return c ? c.nome : "";
+  })()), /*#__PURE__*/React.createElement("td", null, statoDi(r.v)))))) : /*#__PURE__*/React.createElement("p", {
+    className: "apdf-vuoto"
+  }, "Nessun appuntamento."))), /*#__PURE__*/React.createElement("p", {
+    className: "apdf-piede"
+  }, "Creato il ", ageD(oggi).getDate(), " ", AGE_MM[ageD(oggi).getMonth()], " ", ageD(oggi).getFullYear(), " \xB7 MBgest"));
 }
 // ---------- SITUAZIONE: il quadro completo (soldi, ragazzi, giornata) ----------
 // Solo lettura dei dati di sempre. Le uniche modifiche possibili sono quelle che c'erano già
@@ -41027,7 +41336,7 @@ function PacchettoTesta({
     ora: x.orario || pk.orario || null
   })) : (pk.datePrestabilite || []).filter(Boolean).map(d => ({
     data: d,
-    ora: pk.orario || null
+    ora: orarioPkData(pk, d)
   }));
   const tutte = {};
   slot.forEach(s => {
@@ -41038,13 +41347,13 @@ function PacchettoTesta({
   assenze.forEach(a => {
     if (a.data && !tutte[a.data]) tutte[a.data] = {
       data: a.data,
-      ora: pk.orario || null
+      ora: orarioPkData(pk, a.data)
     };
   });
   (pk.sedute || []).forEach(d => {
     if (d && !tutte[d]) tutte[d] = {
       data: d,
-      ora: pk.orario || null,
+      ora: orarioPkData(pk, d),
       extra: true
     };
   });
@@ -42196,7 +42505,7 @@ function PaginaPacchettoDettaglio({
         margin: "6px 0",
         color: "#222"
       }
-    }, pk.sedute.includes(d) ? "✅" : "⬜", " Seduta ", i + 1, ": ", /*#__PURE__*/React.createElement("strong", null, formatData(d), pk.orario ? ` – ${pk.orario}` : ""))), (pk.assenze || []).filter(a => a.tipo === "recuperata" && !a.dataRecupero).map((a, i) => /*#__PURE__*/React.createElement("p", {
+    }, pk.sedute.includes(d) ? "✅" : "⬜", " Seduta ", i + 1, ": ", /*#__PURE__*/React.createElement("strong", null, formatData(d), orarioPkData(pk, d) ? ` – ${orarioPkData(pk, d)}` : ""))), (pk.assenze || []).filter(a => a.tipo === "recuperata" && !a.dataRecupero).map((a, i) => /*#__PURE__*/React.createElement("p", {
       key: "rec" + i,
       style: {
         fontSize: 15,
@@ -42972,7 +43281,7 @@ function PaginaPacchettoDettaglio({
           cursor: "pointer",
           textAlign: "left"
         }
-      }, "Seduta ", nSed, ": ", formatData(d), pk.orario ? ` alle ${pk.orario}` : "", (() => {
+      }, "Seduta ", nSed, ": ", formatData(d), orarioPkData(pk, d) ? ` alle ${orarioPkData(pk, d)}` : "", (() => {
         const rc = elencoAssenze.find(a => a.tipo === "recuperata" && a.dataRecupero === d);
         return rc ? ` · 🔁 recupero del ${formatData(rc.data)}` : "";
       })(), " ✎"), /*#__PURE__*/React.createElement("button", {
