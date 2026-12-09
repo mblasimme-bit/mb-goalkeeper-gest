@@ -175,6 +175,7 @@ function render() {
     <div class="card">
       <div class="send"><div style="flex:1"><b>${pending.length ? `${pending.length} da mandare al Mac` : 'Tutto mandato al Mac ✓'}</b><div class="muted" style="font-size:12.5px">${pending.length ? 'La sera: Invia → AirDrop → il tuo Mac' : 'Quando segni qualcosa, lo trovi qui'}</div></div>
         ${pending.length ? `<button class="btn" data-a="send">${ic('upload')} Invia</button>` : ''}</div>
+      ${pending.length ? `<button class="more" data-a="marksent" style="margin-top:6px">Già arrivati al Mac? Segnali come inviati</button>` : ''}
       ${todays.length ? `<div class="sec" style="margin-top:12px">Oggi · tocca per correggere</div>${todays.map(row).join('')}` : ''}
       ${older.length ? (ui.more ? `<div class="sec" style="margin-top:12px">Giorni prima</div>${older.map(row).join('')}<button class="more" data-a="more">Nascondi i giorni prima</button>` : `<button class="more" data-a="more">Mostra anche gli ultimi 7 giorni (${older.length})</button>`) : ''}
     </div>
@@ -242,6 +243,10 @@ async function sign(text) {
     const sig = new Uint8Array(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(text)));
     return text + '#mblife-firma;' + btoa(String.fromCharCode(...sig)) + '\n'; } catch { return text; }
 }
+function markSent(list, nPhotos = 0) {
+  list.forEach(i => { i.sent = true; i.fmt = 2; if (i.ph) i.phSent = i.ph; }); save(); ui.sheet = null; render();
+  toast(nPhotos ? `Mandato ✓ con ${nPhotos === 1 ? '1 foto' : nPhotos + ' foto'} · Apri MBlife sul Mac` : 'Mandato ✓ Apri MBlife sul Mac');
+}
 async function sendList(list, allPhotos = false) {
   if (!list.length) return;
   const text = await sign(fileText(list)); const name = 'MBlife-movimenti.txt';
@@ -252,8 +257,11 @@ async function sendList(list, allPhotos = false) {
   try {
     if (navigator.canShare && navigator.canShare({files})) { await navigator.share({files, title:'MBlife'}); }
     else { for (const f of files) { const url = URL.createObjectURL(f); const a = document.createElement('a'); a.href = url; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000); } }
-    list.forEach(i => { i.sent = true; i.fmt = 2; if (i.ph) i.phSent = i.ph; }); save(); ui.sheet = null; render(); toast(photos.length ? `Mandato ✓ con ${photos.length === 1 ? '1 foto' : photos.length + ' foto'} · Apri MBlife sul Mac` : 'Mandato ✓ Apri MBlife sul Mac');
-  } catch (e) { if (e && e.name === 'AbortError') return; toast('Invio non riuscito: riprova'); }
+    markSent(list, photos.length);
+  } catch (e) {
+    // con AirDrop l'iPhone a volte dice "annullato" anche quando il file è arrivato: chiedo
+    if (e && e.name === 'AbortError') { if (confirm('Il Mac ha ricevuto il file?\n\nSe sì, li segno come inviati. Se non sei sicuro, premi Annulla e rimandali: il Mac salta da solo quelli che ha già.')) markSent(list, photos.length); return; }
+    toast('Invio non riuscito: riprova'); }
 }
 function importCfg(text) {
   try {
@@ -308,6 +316,7 @@ document.addEventListener('click', e => {
   else if (a === 'more') ui.more = !ui.more;
   else if (a === 'del') { if (!confirm('Eliminare questo movimento?')) return; S.items = S.items.filter(i => i.id !== el.dataset.id); save(); }
   else if (a === 'send') { sendList(S.items.filter(i => !i.sent)); return; }
+  else if (a === 'marksent') { const l = S.items.filter(i => !i.sent); if (!l.length) return; if (!confirm(`Segnare ${l.length === 1 ? 'questo movimento' : 'questi ' + l.length + ' movimenti'} come già arrivati al Mac?\n\nFallo solo se in MBlife sul Mac li vedi già. Se non sei sicuro, rimandali: il Mac salta quelli che ha già.`)) return; markSent(l); return; }
   else if (a === 'resend') { const lim = Date.now() - 7 * 864e5; sendList(S.items.filter(i => i.ts > lim), true); return; }
   else if (a === 'clearsent') { if (!confirm('Cancellare dal telefono i movimenti già mandati al Mac?')) return; S.items = S.items.filter(i => !i.sent); save(); phGC(); toast('Fatto ✓'); }
   else if (a === 'settings') ui.sheet = 'settings';
