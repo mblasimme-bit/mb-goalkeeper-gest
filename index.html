@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-cWOP+Wbp3F6QtFt7IyLalgiNH4iPapUcbo7sfdWK0wU=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-35G11UPOB1+ZVx41hCXG+tukwAFCjSeJ5zSQEKR4jwk=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Goalkeeper Academy Gest</title>
@@ -965,6 +965,13 @@
   .cnf-wr small { grid-column: 2; font-size: 12px; } .cnf-wr small.su { color: #8ff0b5; } .cnf-wr small.giu { color: #ff9a80; }
   @media (max-width: 1000px) { .cnf-griglia { grid-template-columns: 1fr; } }
   @media (max-width: 760px) { .mb-cnf { padding: 8px 12px 90px; } .cnf-testa h1 { font-size: 25px; } .cnf-barre { gap: 3px; height: 120px; } .cnf-tab { font-size: 13px; } .cnf-tab td, .cnf-tab th { padding: 6px 5px; } }
+
+  /* --- 14/12: pacchetto, sposta data e avviso date --- */
+  .pkt-sposta { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .pkt-sposta input { width: 150px !important; padding: 6px 8px !important; }
+  .pkt-avviso { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 12px; padding: 10px 12px; border-radius: 14px; background: rgba(217,130,43,.1); border: 1px solid rgba(217,130,43,.4); color: #f0c48b; font-size: 13.5px; }
+  .pkt-avviso b { width: 100%; color: #ffd29a; }
+  .pkt-avviso span { color: #e8d6b5; }
 </style>
 </head>
 <body>
@@ -6655,7 +6662,8 @@ function GestionalePortieri() {
     const newPk = {
       ...entry,
       id: generaId(),
-      sedute: []
+      sedute: [],
+      creatoIl: oggiISO()
     };
     persist(PACCHETTI_KEY, [...pacchetti, newPk], setPacchetti);
     return newPk.id;
@@ -6664,7 +6672,8 @@ function GestionalePortieri() {
     const newPk = {
       ...entry,
       id: generaId(),
-      sedute: []
+      sedute: [],
+      creatoIl: oggiISO()
     };
     const next = pacchetti.map(pk => pk.id === idVecchio ? {
       ...pk,
@@ -6700,7 +6709,7 @@ function GestionalePortieri() {
       const slot = pk.tipo === "speciale" ? (pk.pianificazione || []).filter(x => x && x.data).map(x => x.data) : (pk.datePrestabilite || []).filter(Boolean);
       const fatte = new Set(pk.sedute || []);
       const assenti = new Set((pk.assenze || []).map(a => a.data));
-      const nuove = slot.filter(d => d >= dal && d < oggi && !fatte.has(d) && !assenti.has(d));
+      const nuove = slot.filter(d => d >= dal && d < oggi && (!pk.creatoIl || d >= pk.creatoIl) && !fatte.has(d) && !assenti.has(d));
       if (!nuove.length) return pk;
       cambiati += nuove.length;
       return { ...pk, sedute: [...new Set([...(pk.sedute || []), ...nuove])].sort() };
@@ -28754,7 +28763,7 @@ function AccessoTesta() {
 // - seduta singola con un tocco sul nome (+ Annulla, + segna pagata)
 // Usa le stesse regole delle pagine Pacchetto e Seduta veloce.
 // =====================================================================
-const CAMPO_METODI = ["Contanti", "Bonifico", "Satispay", "PayPal"];
+const CAMPO_METODI = ["Contanti", "Bonifico", "Satispay", "PayPal", "Carta"];
 const campoEuro = n => {
   const x = Math.round((Number(n) || 0) * 100) / 100;
   return "€" + x.toLocaleString("it-IT", {
@@ -29010,6 +29019,47 @@ function ModalitaCampo({
     setChiede(null);
   };
   const [incasso, setIncasso] = useState({}); // per pacchetto: cifra scelta
+  const [metodoPer, setMetodoPer] = useState(null); // singola: scelta del metodo di pagamento
+  const pagaSingola = (id, m) => {
+    modificaEntrata(id, {
+      pagato: true,
+      metodoPagamento: m
+    });
+    setMetodoPer(null);
+    setToast(t => t && t.id === id ? {
+      ...t,
+      pagata: true,
+      metodo: m
+    } : t);
+  };
+  const metodiSingola = id => /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: "100%",
+      display: "flex",
+      gap: 6,
+      flexWrap: "wrap",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      color: textMuted,
+      fontWeight: 700,
+      marginRight: 2
+    }
+  }, "Come ha pagato?"), CAMPO_METODI.map(m => /*#__PURE__*/React.createElement("button", {
+    key: m,
+    onClick: () => pagaSingola(id, m),
+    style: bPiccolo(false)
+  }, m)), /*#__PURE__*/React.createElement("button", {
+    onClick: () => setMetodoPer(null),
+    style: {
+      ...bPiccolo(false),
+      background: "none",
+      border: 0,
+      color: textMuted
+    }
+  }, "Chiudi"));
   const incassa = (pk, metodo) => {
     const dovuto = daSaldare(pk);
     const cifra = Number(incasso[pk.id]) > 0 ? Number(incasso[pk.id]) : dovuto;
@@ -29594,11 +29644,8 @@ function ModalitaCampo({
         color: "#7ee2a6",
         cursor: "pointer"
       }
-    }, "\u2713 Pagata") : /*#__PURE__*/React.createElement("button", {
-      onClick: () => modificaEntrata(e.id, {
-        pagato: true,
-        metodoPagamento: e.metodoPagamento || "Contanti"
-      }),
+    }, "\u2713 Pagata", e.metodoPagamento ? ` \xB7 ${String(e.metodoPagamento).replace(/^[^A-Za-z\xC0-\xFF]+/, "").toLowerCase()}` : "") : /*#__PURE__*/React.createElement("button", {
+      onClick: () => setMetodoPer(metodoPer === e.id ? null : e.id),
       style: {
         border: "1px solid rgba(217,130,43,.6)",
         background: "rgba(217,130,43,.12)",
@@ -29609,7 +29656,7 @@ function ModalitaCampo({
         fontWeight: 800,
         cursor: "pointer"
       }
-    }, "\uD83D\uDCB6 Pagata?"), modPrezzo === e.id && /*#__PURE__*/React.createElement(CampoPrezzo, {
+    }, "\uD83D\uDCB6 Pagata?"), metodoPer === e.id && metodiSingola(e.id), modPrezzo === e.id && /*#__PURE__*/React.createElement(CampoPrezzo, {
       valore: e.importo,
       testo: `Prezzo della singola di ${nome(p)}`,
       onSalva: n => {
@@ -29698,17 +29745,8 @@ function ModalitaCampo({
       fontWeight: 850,
       cursor: "pointer"
     }
-  }, toast.importo ? campoEuro(toast.importo) : "€ ?", " \u270E"), " \xB7 ", toast.pagata ? "pagata" : "da pagare")), !toast.pagata && /*#__PURE__*/React.createElement("button", {
-    onClick: () => {
-      modificaEntrata(toast.id, {
-        pagato: true,
-        metodoPagamento: "Contanti"
-      });
-      setToast(t => ({
-        ...t,
-        pagata: true
-      }));
-    },
+  }, toast.importo ? campoEuro(toast.importo) : "€ ?", " \u270E"), " \xB7 ", toast.pagata ? "pagata" + (toast.metodo ? " (" + toast.metodo.toLowerCase() + ")" : "") : "da pagare")), !toast.pagata && metodoPer === "toast" && metodiSingola(toast.id), !toast.pagata && metodoPer !== "toast" && /*#__PURE__*/React.createElement("button", {
+    onClick: () => setMetodoPer("toast"),
     style: {
       border: 0,
       background: "#1f9d55",
@@ -37014,6 +37052,48 @@ function sitRagazzi({
       vai
     }));
   });
+  const daControllare = [];
+  pks.forEach(pk => {
+    if (pk.tipo === "speciale") return;
+    const fS = new Set(pk.sedute || []),
+      aS = new Set((pk.assenze || []).map(a => a && a.data));
+    const v = (pk.datePrestabilite || []).filter(d => d && d < aggiungiGiorni(oggi, -2) && !fS.has(d) && !aS.has(d)).sort();
+    if (!v.length || sitGiorni(v[v.length - 1], oggi) > 60) return;
+    daControllare.push({
+      k: "dc" + pk.id,
+      nome: nomeDi(pk.portiereId, pk.nome),
+      pid: pk.portiereId,
+      t: v.length === 1 ? "1 data passata non segnata" : `${v.length} date passate non segnate`,
+      sotto: v.slice(0, 4).map(sitData).join(", "),
+      vai: {
+        page: "pacchetto-dettaglio",
+        id: pk.id
+      },
+      rosso: true
+    });
+  });
+  pks.forEach(pk => {
+    const tot = Number(pk.numeroSedute) || 0,
+      f = new Set(pk.sedute || []).size;
+    if (tot && f > tot && (pk.sedute || []).some(d => sitGiorni(d, oggi) <= 90)) daControllare.push({
+      k: "tr" + pk.id,
+      nome: nomeDi(pk.portiereId, pk.nome),
+      pid: pk.portiereId,
+      t: `${f} sedute segnate su ${tot}`,
+      sotto: "più del previsto: controlla le sedute",
+      vai: {
+        page: "pacchetto-dettaglio",
+        id: pk.id
+      },
+      rosso: true
+    });
+  });
+  if (daControllare.length) gruppi.push({
+    k: "date",
+    ico: "\u26A0\uFE0F",
+    titolo: "Date da controllare",
+    righe: daControllare
+  });
   if (finendo.length) gruppi.push({
     k: "finendo",
     ico: "📦",
@@ -41154,11 +41234,12 @@ function PaginaPacchetti({
     return out;
   };
   const setDataInizio = val => {
+    // le date si rifanno dalla nuova data di inizio; restano solo quelle cambiate a mano
     setForm(f => ({
       ...f,
       dataInizio: val,
-      datePrestabilite: rigeneraDate(val, f.numeroSedute, f.datePrestabilite),
-      dataScadenzaSaldo: f.dataScadenzaSaldo || val
+      datePrestabilite: rigeneraDate(val, f.numeroSedute, (f.datePrestabilite || []).map((d, i) => (f.dateToccate || []).includes(i) ? d : null)),
+      dataScadenzaSaldo: !f.dataScadenzaSaldo || f.dataScadenzaSaldo === f.dataInizio ? val : f.dataScadenzaSaldo
     }));
   };
   const setNumeroSedute = val => {
@@ -41175,7 +41256,8 @@ function PaginaPacchetti({
       next[i] = val;
       return {
         ...f,
-        datePrestabilite: next
+        datePrestabilite: next,
+        dateToccate: [...new Set([...(f.dateToccate || []), i])]
       };
     });
   };
@@ -42096,6 +42178,21 @@ function PktAnello({
     fill: "#ab9f88"
   }, "sedute"));
 }
+// Prima data utile per continuare un pacchetto: una settimana dopo l'ultima seduta prevista;
+// se è già passata (rinnovo fatto in ritardo) il primo stesso giorno della settimana da oggi in poi.
+function pkDopoUltima(pk, oggi) {
+  const regolari = [...(pk.datePrestabilite || []), ...(pk.sedute || []), ...(pk.pianificazione || []).map(x => x && x.data)].filter(Boolean).sort();
+  const tutte = [...regolari, ...(pk.assenze || []).map(a => a && a.dataRecupero)].filter(Boolean).sort();
+  const base = regolari[regolari.length - 1] || pk.dataInizio || oggi;
+  const max = tutte[tutte.length - 1] || base;
+  let d = aggiungiGiorni(base, 7);
+  let giri = 0;
+  while ((d <= max || d < oggi) && giri < 600) { d = aggiungiGiorni(d, 7); giri++; }
+  return d;
+}
+function pkRinnovoDa(pk) {
+  return { portiereId: pk.portiereId, orario: pk.orario || "17:00", numeroSedute: pk.numeroSedute, dataInizio: pkDopoUltima(pk, oggiISO()), idVecchio: pk.id };
+}
 function PacchettoTesta({
   pk,
   pacchetti,
@@ -42116,6 +42213,7 @@ function PacchettoTesta({
   const [dettagli, setDettagli] = useState(false);
   const [sel, setSel] = useState(null);
   const [chiediAss, setChiediAss] = useState(false);
+  const [nuovaD, setNuovaD] = useState("");
   useEffect(() => {
     const el = rif.current && rif.current.parentElement;
     if (el) el.classList.toggle("mb-pk-dettagli", dettagli);
@@ -42196,7 +42294,14 @@ function PacchettoTesta({
   };
   const completo = fatte >= tot;
   const aggiungi = () => {
-    if (!completo) estendi();
+    if (completo) {
+      setView({
+        page: "pacchetti",
+        rinnovoDa: pkRinnovoDa(pk)
+      });
+      return;
+    }
+    estendi();
     apriDettagli();
   };
   const apriDettagli = () => {
@@ -42249,6 +42354,48 @@ function PacchettoTesta({
     dettaglio: dateOrd.length ? `Dal ${pktData(dateOrd[0])} al ${pktData(dateOrd[dateOrd.length - 1])}${pk.orario ? ` · ore ${pk.orario}` : ""}` : ""
   };
   const selT = tessere.find(x => x.data === sel);
+  const spostaData = (d, nd) => {
+    if (!nd || nd === d) return;
+    const os = {
+      ...(pk.orariSedute || {})
+    };
+    if (os[d]) {
+      os[nd] = os[d];
+      delete os[d];
+    }
+    modificaPacchetto(pk.id, {
+      datePrestabilite: [...new Set((pk.datePrestabilite || []).map(x => x === d ? nd : x))].sort(),
+      orariSedute: os
+    });
+    setSel(null);
+    setNuovaD("");
+  };
+  // date già passate da più di 2 giorni, né svolte né assenze: spesso sono date sbagliate di un rinnovo
+  const vecchieNonSegnate = pk.tipo === "speciale" ? [] : tessere.filter(t => t.st === "manca" && !t.recupero && !t.vuota && t.data < aggiungiGiorni(oggi, -2));
+  const riallinea = () => {
+    const via = new Set(vecchieNonSegnate.map(t => t.data));
+    const resto = (pk.datePrestabilite || []).filter(d => d && !via.has(d)).sort();
+    let d = pkDopoUltima({
+      ...pk,
+      datePrestabilite: resto,
+      sedute: pk.sedute || []
+    }, oggi);
+    const prossimaRegolare = resto.find(x => x >= oggi && !fatteSet.has(x));
+    if (!prossimaRegolare) {
+      // nessuna data futura: si riparte dal primo stesso giorno della settimana da oggi
+      d = vecchieNonSegnate[0].data;
+      while (d < oggi) d = aggiungiGiorni(d, 7);
+    }
+    const nuove = [];
+    vecchieNonSegnate.forEach(() => {
+      while (resto.includes(d) || nuove.includes(d)) d = aggiungiGiorni(d, 7);
+      nuove.push(d);
+      d = aggiungiGiorni(d, 7);
+    });
+    modificaPacchetto(pk.id, {
+      datePrestabilite: [...resto, ...nuove].sort()
+    });
+  };
   const azioneSel = selT && /*#__PURE__*/React.createElement("div", {
     className: "pkt-azione"
   }, /*#__PURE__*/React.createElement("b", null, PKT_GG[pktD(selT.data).getDay()], " ", pktData(selT.data), selT.ora ? ` · ${selT.ora}` : ""), (selT.st === "oggi" || selT.st === "manca" || selT.st === "fut") && /*#__PURE__*/React.createElement(React.Fragment, null, selT.st !== "fut" && /*#__PURE__*/React.createElement("button", {
@@ -42265,12 +42412,19 @@ function PacchettoTesta({
   }, "Da recuperare"), /*#__PURE__*/React.createElement("button", {
     className: "pkt-b",
     onClick: () => assente(selT.data, "persa")
-  }, "Persa")), selT.st === "fut" && /*#__PURE__*/React.createElement("span", {
-    className: "hn-mini",
-    style: {
-      whiteSpace: "normal"
-    }
-  }, "Seduta in programma. Per spostarla o cambiare l'orario usa \"Modifica e dettagli\".")), selT.st === "ok" && /*#__PURE__*/React.createElement("button", {
+  }, "Persa")), pk.tipo !== "speciale" && !selT.recupero && (pk.datePrestabilite || []).includes(selT.data) && /*#__PURE__*/React.createElement("span", {
+    className: "pkt-sposta"
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "date",
+    className: "hn-input",
+    value: nuovaD || selT.data,
+    onChange: e => setNuovaD(e.target.value),
+    "aria-label": "Nuova data"
+  }), /*#__PURE__*/React.createElement("button", {
+    className: "pkt-b",
+    disabled: !nuovaD || nuovaD === selT.data,
+    onClick: () => spostaData(selT.data, nuovaD)
+  }, "\uD83D\uDCC5 Sposta qui"))), selT.st === "ok" && /*#__PURE__*/React.createElement("button", {
     className: "pkt-b",
     onClick: () => togliFatta(selT.data)
   }, "\u21A9 Non era svolta"), (selT.st === "persa" || selT.st === "rec") && /*#__PURE__*/React.createElement("button", {
@@ -42396,7 +42550,12 @@ function PacchettoTesta({
     style: {
       marginLeft: "auto"
     }
-  }, fatte, " svolte", assenze.length ? ` · ${assenze.length} ${assenze.length === 1 ? "assenza" : "assenze"}` : "", tessere.filter(t => t.st === "fut" || t.st === "oggi").length ? ` · ${tessere.filter(t => t.st === "fut" || t.st === "oggi").length} da fare` : "")), /*#__PURE__*/React.createElement("div", {
+  }, fatte, " svolte", assenze.length ? ` · ${assenze.length} ${assenze.length === 1 ? "assenza" : "assenze"}` : "", tessere.filter(t => t.st === "fut" || t.st === "oggi").length ? ` · ${tessere.filter(t => t.st === "fut" || t.st === "oggi").length} da fare` : "")), vecchieNonSegnate.length > 0 && /*#__PURE__*/React.createElement("div", {
+    className: "pkt-avviso"
+  }, /*#__PURE__*/React.createElement("b", null, "\u26A0\uFE0F ", vecchieNonSegnate.length === 1 ? "1 data gi\xE0 passata non segnata" : `${vecchieNonSegnate.length} date gi\xE0 passate non segnate`, ": ", vecchieNonSegnate.map(t => pktData(t.data)).join(", ")), /*#__PURE__*/React.createElement("span", null, "Se il ragazzo c'era, tocca la data e segna \u2713 Svolta. Se invece le date sono sbagliate (succede col rinnovo), spostale avanti:"), /*#__PURE__*/React.createElement("button", {
+    className: "pkt-b ok",
+    onClick: riallinea
+  }, vecchieNonSegnate.length === 1 ? "Sposta questa data dopo l'ultima in programma" : "Sposta queste date dopo l'ultima in programma")), /*#__PURE__*/React.createElement("div", {
     className: "pkt-tessere"
   }, tessere.map(t => /*#__PURE__*/React.createElement("button", {
     key: t.data,
@@ -43034,19 +43193,24 @@ function PaginaPacchettoDettaglio({
         });
       }
       modificaPacchetto(pk.id, {
-        numeroSedute: pk.numeroSedute + n,
+        numeroSedute: (Number(pk.numeroSedute) || 0) + n,
         pianificazione: [...pianificazione, ...nuove],
         oreTotali: (pk.oreTotali || pianificazione.reduce((s, x) => s + (Number(x.durata) || 0), 0)) + n
       });
     } else {
-      const base = datePrestabilite.length ? datePrestabilite[datePrestabilite.length - 1] : pk.dataInizio;
+      const ordinate = [...datePrestabilite].filter(Boolean).sort();
+      let dd = pkDopoUltima({
+        ...pk,
+        datePrestabilite: ordinate
+      }, oggiISO());
       const nuove = [];
       for (let i = 0; i < n; i++) {
-        nuove.push(aggiungiGiorni(base, 7 * (i + 1)));
+        nuove.push(dd);
+        dd = aggiungiGiorni(dd, 7);
       }
       modificaPacchetto(pk.id, {
-        numeroSedute: pk.numeroSedute + n,
-        datePrestabilite: [...datePrestabilite, ...nuove]
+        numeroSedute: (Number(pk.numeroSedute) || 0) + n,
+        datePrestabilite: [...ordinate, ...nuove]
       });
     }
     setShowEstendi(false);
@@ -43545,18 +43709,9 @@ function PaginaPacchettoDettaglio({
     }
   }, "Il nuovo pacchetto riprenderà dallo stesso giorno della settimana (", pk.orario ? `ore ${pk.orario}` : "stesso orario", "), potrai comunque modificare le date prima di salvare."), /*#__PURE__*/React.createElement("button", {
     onClick: () => {
-      const tutteLeDate = [...(datePrestabilite.length ? datePrestabilite : pk.sedute)].sort();
-      const ultima = tutteLeDate[tutteLeDate.length - 1] || pk.dataInizio;
-      const prossima = aggiungiGiorni(ultima, 7);
       setView({
         page: "pacchetti",
-        rinnovoDa: {
-          portiereId: pk.portiereId,
-          orario: pk.orario || "17:00",
-          numeroSedute: pk.numeroSedute,
-          dataInizio: prossima,
-          idVecchio: pk.id
-        }
+        rinnovoDa: pkRinnovoDa(pk)
       });
     },
     style: {
