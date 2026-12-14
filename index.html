@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-JmuCCRjGAcxPXhm6OtHEUl2KbCJFCETOk84TEtoem0g=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-UXExBteJXXfleNZVYeF7f4wmlvOqmBe5MCwvUuK9hXo=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Goalkeeper Academy Gest</title>
@@ -1005,6 +1005,49 @@
   .nat-pdf-f { margin: 18px 0 6px; break-inside: avoid; }
   .nat-pdf-t { font-size: 17px; font-weight: 850; border-bottom: 1.5px solid #1d1a14; padding-bottom: 4px; margin-bottom: 6px; } .nat-pdf-t span { float: right; font-size: 13px; color: #8a7d62 !important; }
   .nat-pdf-l { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: row; gap: 2px 28px; font-size: 13.5px; } .nat-pdf-l div { padding: 3px 0; } .nat-pdf-l b { display: inline-block; min-width: 28px; color: #8a7d62 !important; font-weight: 700; }
+  .nat-kpi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+  .nat-k { display: flex; align-items: center; gap: 10px; text-align: left; border-radius: 18px; padding: 12px 14px; background: #17130d; border: 1px solid rgba(233,209,159,.1); color: inherit; cursor: pointer; font-family: inherit; min-width: 0; }
+  .nat-k.sel { outline: 2px solid rgba(243,221,164,.6); }
+  .nat-ki { font-size: 26px; width: 40px; text-align: center; flex-shrink: 0; }
+  .nat-kt { display: flex; flex-direction: column; min-width: 0; } .nat-kt small { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: #ab9f88; }
+  .nat-kt b { font-size: 26px; letter-spacing: -.5px; font-variant-numeric: tabular-nums; } .nat-kt b i { font-style: normal; font-size: 15px; color: #8a7d62; } .nat-kt b.troppi { color: #ffb37a; }
+  .nat-kt em { font-style: normal; font-size: 12px; color: #cbbf9f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nat-k.nat-platinum { border-color: rgba(207,227,243,.35); } .nat-k.nat-gold { border-color: rgba(243,221,164,.35); } .nat-k.nat-argento { border-color: rgba(201,201,201,.28); }
+  .nat-warn { margin: 0 0 10px; padding: 8px 12px; border-radius: 12px; background: rgba(217,130,43,.1); border: 1px solid rgba(217,130,43,.35); color: #f0c48b; font-size: 13px; }
+  .nat-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin: 6px 0 10px; }
+  .nat-filtro { margin: 0 0 8px; font-size: 13.5px; color: #cbbf9f; }
+  .nat-sc { display: inline-flex; gap: 3px; align-items: center; flex-shrink: 0; }
+  .nat-sc button { width: 30px; height: 28px; border-radius: 8px; border: 1px solid rgba(233,209,159,.12); background: #1f1a12; cursor: pointer; font-size: 14px; color: #8a7d62; opacity: .55; padding: 0; font-family: inherit; }
+  .nat-sc button:hover { opacity: 1; }
+  .nat-sc button.on { opacity: 1; color: #1a140b; font-weight: 900; }
+  .nat-sc button.on.platinum { background: #cfe3f3; border-color: #cfe3f3; } .nat-sc button.on.gold { background: #F3DDA4; border-color: #F3DDA4; } .nat-sc button.on.argento { background: #c9c9c9; border-color: #c9c9c9; } .nat-sc button.on.nessuna { background: #5d5444; border-color: #5d5444; color: #fff; }
+  .nat-sc .nat-auto { width: auto; padding: 0 7px; opacity: .9; color: #F3DDA4; border-style: dashed; }
+  .nat-mano { margin-left: 6px; font-size: 12px; }
+  .nat-quadro { background: #17130d; border: 1px solid rgba(233,209,159,.09); border-radius: 20px; padding: 10px 12px; }
+  .nat-tabwrap { overflow-x: auto; }
+  .nat-tab { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .nat-tab th { text-align: left; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: #ab9f88; padding: 8px 8px; border-bottom: 1px solid rgba(233,209,159,.14); cursor: pointer; white-space: nowrap; user-select: none; }
+  .nat-tab th.on { color: #F3DDA4; } .nat-tab th.det { cursor: default; }
+  .nat-tab td { padding: 6px 8px; border-bottom: 1px solid rgba(233,209,159,.05); white-space: nowrap; }
+  .nat-tab .n { text-align: right; font-variant-numeric: tabular-nums; } .nat-tab td.det { color: #ab9f88; font-size: 13px; } .nat-tab td.det small { color: #8a7d62; }
+  .nat-tab td.pos { color: #8a7d62; width: 30px; }
+  .nat-tab td.nome button { background: none; border: 0; color: inherit; font-weight: 750; font-size: 14px; cursor: pointer; padding: 0; font-family: inherit; }
+  .nat-tab tr.r-platinum td.pos { box-shadow: inset 3px 0 0 #cfe3f3; } .nat-tab tr.r-gold td.pos { box-shadow: inset 3px 0 0 #F3DDA4; } .nat-tab tr.r-argento td.pos { box-shadow: inset 3px 0 0 #c9c9c9; } .nat-tab tr.r-nessuna td { opacity: .7; }
+  .nat-tab tr.mano td { background: rgba(243,221,164,.04); }
+  .nat-card-l { display: none; }
+  .nat-r .nat-sc button { width: 26px; height: 24px; font-size: 12px; }
+  .nat-r.mano { background: rgba(243,221,164,.04); }
+  @media (max-width: 1050px) { .nat-kpi { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) {
+    .nat-kt em { white-space: normal; } .nat-ki { font-size: 22px; width: 28px; } .nat-kt b { font-size: 22px; }
+    .nat-tabwrap { display: none; } .nat-card-l { display: grid; gap: 8px; } .nat-quadro { background: none; border: 0; padding: 0; }
+    .nat-card { background: #17130d; border: 1px solid rgba(233,209,159,.09); border-radius: 14px; padding: 10px 12px; display: grid; gap: 6px; }
+    .nat-card.r-platinum { border-left: 4px solid #cfe3f3; } .nat-card.r-gold { border-left: 4px solid #F3DDA4; } .nat-card.r-argento { border-left: 4px solid #c9c9c9; } .nat-card.r-nessuna { opacity: .8; }
+    .nat-ct { display: flex; align-items: center; gap: 8px; } .nat-ct .pos { color: #8a7d62; width: 22px; } .nat-ct .nome { flex: 1; min-width: 0; text-align: left; background: none; border: 0; color: inherit; font-weight: 800; font-size: 15px; padding: 0; font-family: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .nat-ct .pt { font-size: 12px; color: #ab9f88; }
+    .nat-cd { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 13px; color: #cbbf9f; } .nat-cd small { color: #8a7d62; }
+    .nat-card .nat-sc button { width: 44px; height: 34px; font-size: 16px; }
+    .nat-r { flex-wrap: wrap; } .nat-r .nat-sc { margin-left: 32px; }
+  }
   @media (max-width: 1050px) { .nat-ctrl { grid-template-columns: 1fr; } .nat-griglia { grid-template-columns: 1fr; } }
   @media (max-width: 760px) { .mb-nat { padding: 8px 12px 90px; } .nat-testa h1 { font-size: 25px; } }
 </style>
@@ -11074,7 +11117,7 @@ function GestionalePortieri() {
     return /*#__PURE__*/React.createElement(PaginaCampi, { settings, updateSettings, setView, Menu, TopBar, printStyle });
   }
   if (view.page === "natale") {
-    return /*#__PURE__*/React.createElement(PaginaNatale, { portieri: portieri || [], pacchetti: pacchetti || [], entrate: entrate || [], eventi: eventi || [], guanti: guanti || [], sponsorComm: sponsorComm || [], settings, setView, Menu, TopBar, printStyle });
+    return /*#__PURE__*/React.createElement(PaginaNatale, { portieri: portieri || [], pacchetti: pacchetti || [], entrate: entrate || [], eventi: eventi || [], guanti: guanti || [], sponsorComm: sponsorComm || [], settings, updateSettings, setView, Menu, TopBar, printStyle });
   }
   if (view.page === "confronto") {
     return /*#__PURE__*/React.createElement(PaginaConfronto, { guanti: guanti || [], pacchetti: pacchetti || [], entrate: entrate || [], eventi: eventi || [], sponsorComm: sponsorComm || [], settings, setView, Menu, TopBar, printStyle });
@@ -37982,7 +38025,7 @@ function ConfrontoWidget({
     }, d.t));
   }));
 }
-// ---------- PROMOZIONI: classifica per presenze e fatturato (Platinum / Gold / Argento) ----------
+// ---------- PROMOZIONI: classifica per presenze e fatturato (Platinum / Gold / Argento), con spostamenti a mano ----------
 const NAT_FASCE = [{
   k: "platinum",
   nome: "Platinum",
@@ -37999,6 +38042,12 @@ const NAT_FASCE = [{
   ico: "🥈",
   col: "#c9c9c9"
 }];
+const NAT_NESSUNA = {
+  k: "nessuna",
+  nome: "Nessuna",
+  ico: "—",
+  col: "#8a7d62"
+};
 function natIso(d) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
@@ -38039,44 +38088,133 @@ function natCalcola({
   a,
   pesoPresenze
 }) {
-  const pres = {},
-    soldi = {};
-  const piu = (o, id, n) => {
-    if (id == null || id === "") return;
+  const R = {};
+  const r = id => {
     const k = String(id);
-    o[k] = (o[k] || 0) + n;
-  };
-  (pacchetti || []).forEach(pk => {
-    const perse = new Set((pk.assenze || []).filter(x => x && x.tipo === "persa").map(x => x.data));
-    new Set(pk.sedute || []).forEach(d => {
-      if (d >= da && d <= a && !perse.has(d)) piu(pres, pk.portiereId, 1);
+    return R[k] || (R[k] = {
+      pk: 0,
+      sing: 0,
+      camp: 0,
+      soldi: 0,
+      ultima: "",
+      nPk: 0,
+      perse: 0
     });
+  };
+  const valido = id => id != null && id !== "";
+  (pacchetti || []).forEach(pk => {
+    if (!valido(pk.portiereId)) return;
+    const perse = new Set((pk.assenze || []).filter(x => x && x.tipo === "persa").map(x => x.data));
+    let usato = false;
+    new Set(pk.sedute || []).forEach(d => {
+      if (d < da || d > a) return;
+      if (perse.has(d)) {
+        r(pk.portiereId).perse++;
+        return;
+      }
+      const x = r(pk.portiereId);
+      x.pk++;
+      usato = true;
+      if (d > x.ultima) x.ultima = d;
+    });
+    if (usato || pk.dataInizio && pk.dataInizio >= da && pk.dataInizio <= a) r(pk.portiereId).nPk++;
   });
   (entrate || []).forEach(e => {
-    if ((!e.fonte || e.fonte === "Seduta singola") && e.data >= da && e.data <= a) piu(pres, e.portiereId, 1);
+    if (valido(e.portiereId) && (!e.fonte || e.fonte === "Seduta singola") && e.data >= da && e.data <= a && e.data <= oggiISO()) {
+      const x = r(e.portiereId);
+      x.sing++;
+      if (e.data > x.ultima) x.ultima = e.data;
+    }
   });
   (eventi || []).forEach(c => {
     if (c && c.tipo === "camp") (c.iscritti || []).forEach(i => {
+      if (!valido(i.portiereId)) return;
       (i.presenze || []).forEach(d => {
-        if (d >= da && d <= a) piu(pres, i.portiereId, 1);
+        if (d >= da && d <= a) {
+          const x = r(i.portiereId);
+          x.camp++;
+          if (d > x.ultima) x.ultima = d;
+        }
       });
     });
   });
   ricavaIncassi(guanti || [], pacchetti || [], entrate || [], eventi || [], sponsorComm || []).forEach(v => {
-    if (v.data && v.data >= da && v.data <= a && v.portiereId != null) piu(soldi, v.portiereId, Number(v.importo) || 0);
+    if (v.data && v.data >= da && v.data <= a && valido(v.portiereId)) r(v.portiereId).soldi += Number(v.importo) || 0;
   });
-  const righe = (portieri || []).map(p => ({
-    p,
-    pres: pres[String(p.id)] || 0,
-    soldi: soldi[String(p.id)] || 0
-  })).filter(r => r.pres > 0 || r.soldi > 0);
-  const maxP = Math.max(1, ...righe.map(r => r.pres)),
-    maxS = Math.max(1, ...righe.map(r => r.soldi));
+  const righe = (portieri || []).map(p => {
+    const x = R[String(p.id)] || {
+      pk: 0,
+      sing: 0,
+      camp: 0,
+      soldi: 0,
+      ultima: "",
+      nPk: 0,
+      perse: 0
+    };
+    return {
+      p,
+      ...x,
+      pres: x.pk + x.sing + x.camp
+    };
+  }).filter(x => x.pres > 0 || x.soldi > 0);
+  const maxP = Math.max(1, ...righe.map(x => x.pres)),
+    maxS = Math.max(1, ...righe.map(x => x.soldi));
   const w = pesoPresenze / 100;
-  righe.forEach(r => {
-    r.punti = Math.round((w * (r.pres / maxP) + (1 - w) * (r.soldi / maxS)) * 1000) / 10;
+  righe.forEach(x => {
+    x.punti = Math.round((w * (x.pres / maxP) + (1 - w) * (x.soldi / maxS)) * 1000) / 10;
   });
-  return righe.sort((x, y) => y.punti - x.punti || y.pres - x.pres || y.soldi - x.soldi);
+  righe.sort((x, y) => y.punti - x.punti || y.pres - x.pres || y.soldi - x.soldi);
+  righe.forEach((x, i) => {
+    x.pos = i + 1;
+  });
+  return righe;
+}
+// assegna le fasce: prima le scelte fatte a mano, poi il resto in ordine di classifica fino a riempire i posti
+function natAssegna(righe, quanti, scelte) {
+  const fissi = {
+    platinum: 0,
+    gold: 0,
+    argento: 0
+  };
+  righe.forEach(x => {
+    const s = scelte[String(x.p.id)];
+    if (fissi[s] != null) fissi[s]++;
+  });
+  const posti = {
+    platinum: Math.max(0, quanti[0] - fissi.platinum),
+    gold: Math.max(0, quanti[1] - fissi.gold),
+    argento: Math.max(0, quanti[2] - fissi.argento)
+  };
+  righe.forEach(x => {
+    const s = scelte[String(x.p.id)];
+    if (s) {
+      x.fascia = s;
+      x.mano = true;
+      return;
+    }
+    x.mano = false;
+    x.fascia = posti.platinum > 0 ? (posti.platinum--, "platinum") : posti.gold > 0 ? (posti.gold--, "gold") : posti.argento > 0 ? (posti.argento--, "argento") : "nessuna";
+  });
+  return righe;
+}
+function NatScegli({
+  x,
+  sposta
+}) {
+  return /*#__PURE__*/React.createElement("span", {
+    className: "nat-sc",
+    role: "group",
+    "aria-label": "Fascia"
+  }, [...NAT_FASCE, NAT_NESSUNA].map(f => /*#__PURE__*/React.createElement("button", {
+    key: f.k,
+    className: x.fascia === f.k ? "on " + f.k : "",
+    title: f.nome,
+    onClick: () => sposta(x, f.k)
+  }, f.ico)), x.mano && /*#__PURE__*/React.createElement("button", {
+    className: "nat-auto",
+    title: "Torna alla scelta automatica",
+    onClick: () => sposta(x, null)
+  }, "↺"));
 }
 function PaginaNatale({
   portieri,
@@ -38086,12 +38224,14 @@ function PaginaNatale({
   guanti,
   sponsorComm,
   settings,
+  updateSettings,
   setView,
   Menu,
   TopBar,
   printStyle
 }) {
   const oggi = oggiISO();
+  const conf = settings && settings.promozioni || {};
   const leggi = (k, d) => {
     try {
       const v = localStorage.getItem(k);
@@ -38100,22 +38240,52 @@ function PaginaNatale({
       return d;
     }
   };
-  const [tipo, setTipo] = useState(() => leggi("mb-natale-periodo", "stagione"));
-  const [peso, setPeso] = useState(() => leggi("mb-natale-peso", 50));
-  const [quanti, setQuanti] = useState(() => leggi("mb-natale-quanti", [10, 10, 15]));
-  const [esclusi, setEsclusi] = useState(() => leggi("mb-natale-esclusi", []));
+  const [tipo, setTipo] = useState(conf.periodo || "stagione");
+  const [peso, setPeso] = useState(conf.peso != null ? conf.peso : 50);
+  const [quanti, setQuanti] = useState(conf.quanti || [10, 10, 15]);
+  const [scelte, setScelte] = useState(() => {
+    if (conf.scelte) return conf.scelte;
+    const vecchi = leggi("mb-natale-esclusi", []);
+    const s = {};
+    (vecchi || []).forEach(id => {
+      s[String(id)] = "nessuna";
+    });
+    return s;
+  });
+  const [vista, setVista] = useState(() => leggi("mb-promo-vista", "quadro"));
+  const [ordina, setOrdina] = useState({
+    k: "pos",
+    su: true
+  });
+  const [filtro, setFiltro] = useState("tutte");
   const [pdf, setPdf] = useState(false);
   const [nomiPdf, setNomiPdf] = useState("completi");
+  const [copiato, setCopiato] = useState(false);
+  const primo = useRef(true);
+  useEffect(() => {
+    if (primo.current) {
+      primo.current = false;
+      return;
+    }
+    const t = setTimeout(() => {
+      if (updateSettings) updateSettings({
+        promozioni: {
+          periodo: tipo,
+          peso,
+          quanti,
+          scelte
+        }
+      });
+    }, 600);
+    return () => clearTimeout(t);
+  }, [tipo, peso, quanti, scelte]);
   useEffect(() => {
     try {
-      localStorage.setItem("mb-natale-periodo", JSON.stringify(tipo));
-      localStorage.setItem("mb-natale-peso", JSON.stringify(peso));
-      localStorage.setItem("mb-natale-quanti", JSON.stringify(quanti));
-      localStorage.setItem("mb-natale-esclusi", JSON.stringify(esclusi));
+      localStorage.setItem("mb-promo-vista", JSON.stringify(vista));
     } catch (e) {}
-  }, [tipo, peso, quanti, esclusi]);
+  }, [vista]);
   const per = natPeriodo(tipo, oggi);
-  const tutti = useMemo(() => natCalcola({
+  const base = useMemo(() => natCalcola({
     portieri,
     pacchetti,
     entrate,
@@ -38126,31 +38296,124 @@ function PaginaNatale({
     a: per.a,
     pesoPresenze: peso
   }), [portieri, pacchetti, entrate, eventi, guanti, sponsorComm, per.da, per.a, peso]);
-  const dentro = tutti.filter(r => !esclusi.includes(String(r.p.id)));
-  const fuori = tutti.filter(r => esclusi.includes(String(r.p.id)));
-  const fasce = [];
-  let i0 = 0;
-  NAT_FASCE.forEach((f, i) => {
-    const n = Math.max(0, Number(quanti[i]) || 0);
-    fasce.push({
-      ...f,
-      righe: dentro.slice(i0, i0 + n),
-      da: i0,
-      q: n
-    });
-    i0 += n;
+  const tutti = useMemo(() => natAssegna(base.map(x => ({
+    ...x
+  })), quanti, scelte), [base, quanti, scelte]);
+  const sposta = (x, f) => setScelte(s => {
+    const n = {
+      ...s
+    };
+    if (f == null) delete n[String(x.p.id)];else n[String(x.p.id)] = f;
+    return n;
   });
-  const resto = dentro.slice(i0);
+  const nMano = tutti.filter(x => x.mano).length;
   const euro = n => "€" + Math.round(n).toLocaleString("it-IT");
-  const escludi = id => setEsclusi(l => l.includes(String(id)) ? l.filter(x => x !== String(id)) : [...l, String(id)]);
-  const nomeDi = r => nomiPdf === "iniziali" && typeof ageBreve === "function" ? ageBreve(r.p.nome) : r.p.nome;
-  const testoWa = fasce.map(f => `${f.ico} ${f.nome.toUpperCase()} (${f.righe.length})\n` + f.righe.map((r, i) => `${f.da + i + 1}. ${r.p.nome}`).join("\n")).join("\n\n");
+  const dataBreve = d => d ? `${d.slice(8, 10)}/${d.slice(5, 7)}` : "—";
+  const fasce = NAT_FASCE.map((f, i) => {
+    const righe = tutti.filter(x => x.fascia === f.k);
+    return {
+      ...f,
+      q: quanti[i],
+      righe,
+      soldi: righe.reduce((s, x) => s + x.soldi, 0),
+      pres: righe.reduce((s, x) => s + x.pres, 0)
+    };
+  });
+  const fuori = tutti.filter(x => x.fascia === "nessuna");
+  const testoLista = fasce.map(f => `${f.ico} ${f.nome.toUpperCase()} (${f.righe.length})\n` + f.righe.map((x, i) => `${i + 1}. ${x.p.nome}`).join("\n")).join("\n\n");
   const copia = () => {
     try {
-      navigator.clipboard.writeText(`🎁 Promozioni · ${per.et}\n\n${testoWa}`);
+      navigator.clipboard.writeText(`🎁 Promozioni · ${per.et}\n\n${testoLista}`);
+      setCopiato(true);
+      setTimeout(() => setCopiato(false), 1800);
     } catch (e) {}
   };
-  const controlli = /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+  const nomeDi = x => nomiPdf === "iniziali" && typeof ageBreve === "function" ? ageBreve(x.p.nome) : x.p.nome;
+  const ordinati = (() => {
+    const l = tutti.filter(x => filtro === "tutte" || x.fascia === filtro);
+    const ordF = {
+      platinum: 0,
+      gold: 1,
+      argento: 2,
+      nessuna: 3
+    };
+    const v = x => ordina.k === "nome" ? x.p.nome.toLowerCase() : ordina.k === "fascia" ? ordF[x.fascia] * 1000 + x.pos : x[ordina.k];
+    return l.slice().sort((p, q) => {
+      const a = v(p),
+        b = v(q);
+      const c = a < b ? -1 : a > b ? 1 : 0;
+      return ordina.su ? c : -c;
+    });
+  })();
+  const th = (k, l, cl) => /*#__PURE__*/React.createElement("th", {
+    className: (cl || "") + (ordina.k === k ? " on" : ""),
+    onClick: () => setOrdina({
+      k,
+      su: ordina.k === k ? !ordina.su : k === "pos" || k === "nome" || k === "fascia"
+    })
+  }, l, ordina.k === k ? ordina.su ? " ▲" : " ▼" : "");
+  const fasciaDi = k => [...NAT_FASCE, NAT_NESSUNA].find(f => f.k === k);
+  if (pdf) {
+    const pannello = /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+      className: "doc-campo"
+    }, "Nomi", /*#__PURE__*/React.createElement("div", {
+      className: "doc-scelte"
+    }, [["completi", "Completi"], ["iniziali", "Cognome e iniziale"]].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
+      key: k,
+      className: nomiPdf === k ? "hn-gold" : "hn-ghost",
+      onClick: () => setNomiPdf(k)
+    }, l)))), /*#__PURE__*/React.createElement("p", {
+      className: "hn-mini",
+      style: {
+        margin: 0,
+        whiteSpace: "normal"
+      }
+    }, "Il foglio mostra solo i nomi per fascia, senza presenze né cifre. Tiene conto degli spostamenti fatti a mano."));
+    return /*#__PURE__*/React.createElement(DocPagina, {
+      titolo: "Promozioni",
+      nomeFile: `Promozioni_${oggi}`,
+      testo: "Promozioni",
+      goBack: () => setPdf(false),
+      Menu: Menu,
+      printStyle: printStyle,
+      pannello: pannello
+    }, /*#__PURE__*/React.createElement(DocTesta, {
+      settings: settings,
+      titolo: "Promozioni",
+      sotto: `Classifica per presenze e fatturato · ${per.et}`
+    }), fasce.map(f => /*#__PURE__*/React.createElement("div", {
+      key: f.k,
+      className: "nat-pdf-f"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "nat-pdf-t"
+    }, f.ico, " ", f.nome, " ", /*#__PURE__*/React.createElement("span", null, f.righe.length)), /*#__PURE__*/React.createElement("div", {
+      className: "nat-pdf-l"
+    }, f.righe.map((x, i) => /*#__PURE__*/React.createElement("div", {
+      key: x.p.id
+    }, /*#__PURE__*/React.createElement("b", null, i + 1, "."), nomeDi(x)))))));
+  }
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: bg,
+      minHeight: "100%"
+    }
+  }, printStyle, /*#__PURE__*/React.createElement(Menu, null), TopBar && /*#__PURE__*/React.createElement("div", {
+    className: "mb-topbar-pagina"
+  }, /*#__PURE__*/React.createElement(TopBar, {
+    title: ""
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "mb-nat"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "nat-testa"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h1", null, "🎁 Promozioni"), /*#__PURE__*/React.createElement("p", null, "Classifica per presenze e fatturato · ", per.et, " · ", tutti.length, " ragazzi in classifica")), /*#__PURE__*/React.createElement("div", {
+    className: "nat-az"
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "hn-ghost",
+    onClick: copia
+  }, copiato ? "✓ Copiata" : "📋 Copia lista"), /*#__PURE__*/React.createElement("button", {
+    className: "hn-gold",
+    onClick: () => setPdf(true)
+  }, "📄 PDF / Stampa"))), /*#__PURE__*/React.createElement("div", {
     className: "nat-ctrl"
   }, /*#__PURE__*/React.createElement("div", {
     className: "nat-c"
@@ -38172,9 +38435,9 @@ function PaginaNatale({
     value: peso,
     onChange: e => setPeso(Number(e.target.value)),
     "aria-label": "Peso presenze"
-  }), /*#__PURE__*/React.createElement("small", null, "Presenze")), /*#__PURE__*/React.createElement("em", null, peso === 50 ? "metà presenze, metà fatturato" : peso > 50 ? `${peso}% presenze · ${100 - peso}% fatturato` : `${100 - peso}% fatturato · ${peso}% presenze`)), /*#__PURE__*/React.createElement("div", {
+  }), /*#__PURE__*/React.createElement("small", null, "Presenze")), /*#__PURE__*/React.createElement("em", null, peso === 50 ? "metà presenze, metà fatturato" : `${peso}% presenze · ${100 - peso}% fatturato`)), /*#__PURE__*/React.createElement("div", {
     className: "nat-c"
-  }, /*#__PURE__*/React.createElement("span", null, "Quanti per fascia"), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("span", null, "Posti per fascia"), /*#__PURE__*/React.createElement("div", {
     className: "nat-q"
   }, NAT_FASCE.map((f, i) => /*#__PURE__*/React.createElement("label", {
     key: f.k
@@ -38185,120 +38448,154 @@ function PaginaNatale({
     className: "hn-input",
     value: quanti[i],
     onChange: e => setQuanti(quanti.map((q, j) => j === i ? Math.max(0, Math.min(99, Number(e.target.value) || 0)) : q))
-  })))))));
-  if (pdf) {
-    const pannello = /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
-      className: "doc-campo"
-    }, "Nomi", /*#__PURE__*/React.createElement("div", {
-      className: "doc-scelte"
-    }, [["completi", "Completi"], ["iniziali", "Cognome e iniziale"]].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
-      key: k,
-      className: nomiPdf === k ? "hn-gold" : "hn-ghost",
-      onClick: () => setNomiPdf(k)
-    }, l)))), /*#__PURE__*/React.createElement("p", {
-      className: "hn-mini",
-      style: {
-        margin: 0,
-        whiteSpace: "normal"
-      }
-    }, "Il foglio non mostra presenze né cifre: solo i nomi per fascia."));
-    return /*#__PURE__*/React.createElement(DocPagina, {
-      titolo: "Promozioni",
-      nomeFile: `Promozioni_${oggi.slice(0, 10)}`,
-      testo: "Promozioni",
-      goBack: () => setPdf(false),
-      Menu: Menu,
-      printStyle: printStyle,
-      pannello: pannello
-    }, /*#__PURE__*/React.createElement(DocTesta, {
-      settings: settings,
-      titolo: "Promozioni",
-      sotto: `Classifica per presenze e fatturato · ${per.et}`
-    }), fasce.map(f => /*#__PURE__*/React.createElement("div", {
-      key: f.k,
-      className: "nat-pdf-f"
-    }, /*#__PURE__*/React.createElement("div", {
-      className: "nat-pdf-t"
-    }, f.ico, " ", f.nome, " ", /*#__PURE__*/React.createElement("span", null, f.righe.length)), /*#__PURE__*/React.createElement("div", {
-      className: "nat-pdf-l"
-    }, f.righe.map((r, i) => /*#__PURE__*/React.createElement("div", {
-      key: r.p.id
-    }, /*#__PURE__*/React.createElement("b", null, f.da + i + 1, "."), nomeDi(r)))))));
-  }
-  return /*#__PURE__*/React.createElement("div", {
-    style: {
-      background: bg,
-      minHeight: "100%"
+  })))))), /*#__PURE__*/React.createElement("div", {
+    className: "nat-kpi"
+  }, fasce.map(f => /*#__PURE__*/React.createElement("button", {
+    key: f.k,
+    className: "nat-k nat-" + f.k + (filtro === f.k ? " sel" : ""),
+    onClick: () => {
+      setFiltro(filtro === f.k ? "tutte" : f.k);
     }
-  }, printStyle, /*#__PURE__*/React.createElement(Menu, null), TopBar && /*#__PURE__*/React.createElement("div", {
-    className: "mb-topbar-pagina"
-  }, /*#__PURE__*/React.createElement(TopBar, {
-    title: ""
-  })), /*#__PURE__*/React.createElement("div", {
-    className: "mb-nat"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "nat-ki"
+  }, f.ico), /*#__PURE__*/React.createElement("span", {
+    className: "nat-kt"
+  }, /*#__PURE__*/React.createElement("small", null, f.nome), /*#__PURE__*/React.createElement("b", {
+    className: f.righe.length > f.q ? "troppi" : ""
+  }, f.righe.length, /*#__PURE__*/React.createElement("i", null, "/", f.q)), /*#__PURE__*/React.createElement("em", null, f.pres, " presenze · ", euro(f.soldi))))), /*#__PURE__*/React.createElement("button", {
+    className: "nat-k nat-nessuna" + (filtro === "nessuna" ? " sel" : ""),
+    onClick: () => setFiltro(filtro === "nessuna" ? "tutte" : "nessuna")
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "nat-ki"
+  }, "—"), /*#__PURE__*/React.createElement("span", {
+    className: "nat-kt"
+  }, /*#__PURE__*/React.createElement("small", null, "Fuori"), /*#__PURE__*/React.createElement("b", null, fuori.length), /*#__PURE__*/React.createElement("em", null, nMano ? `${nMano} spostati a mano` : "nessuno spostato a mano")))), fasce.some(f => f.righe.length > f.q) && /*#__PURE__*/React.createElement("p", {
+    className: "nat-warn"
+  }, "⚠️ Con gli spostamenti a mano una fascia ha più posti del previsto: va bene così se l'hai voluto tu, altrimenti sposta qualcuno."), /*#__PURE__*/React.createElement("div", {
+    className: "nat-bar"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "nat-testa"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h1", null, "🎁 Promozioni"), /*#__PURE__*/React.createElement("p", null, "Chi ha fatto più presenze e chi ha portato più fatturato · ", per.et)), /*#__PURE__*/React.createElement("div", {
-    className: "nat-az"
-  }, /*#__PURE__*/React.createElement("button", {
+    className: "sit-tabs",
+    style: {
+      margin: 0
+    }
+  }, [["quadro", "📊 Quadro generale"], ["fasce", "🎁 Per fascia"]].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
+    key: k,
+    className: vista === k ? "on" : "",
+    onClick: () => setVista(k)
+  }, l))), nMano > 0 && /*#__PURE__*/React.createElement("button", {
     className: "hn-ghost",
-    onClick: copia,
-    title: "Copia la lista per WhatsApp o note"
-  }, "📋 Copia lista"), /*#__PURE__*/React.createElement("button", {
-    className: "hn-gold",
-    onClick: () => setPdf(true)
-  }, "📄 PDF / Stampa"))), controlli, !tutti.length && /*#__PURE__*/React.createElement("p", {
-    className: "sit-vuoto"
-  }, "Nessuna presenza o incasso nel periodo scelto."), /*#__PURE__*/React.createElement("div", {
+    onClick: () => setScelte({})
+  }, "↺ Rimetti tutto automatico (", nMano, ")")), vista === "quadro" && /*#__PURE__*/React.createElement("section", {
+    className: "nat-quadro"
+  }, filtro !== "tutte" && /*#__PURE__*/React.createElement("p", {
+    className: "nat-filtro"
+  }, "Stai vedendo solo: ", /*#__PURE__*/React.createElement("b", null, fasciaDi(filtro).ico, " ", fasciaDi(filtro).nome), " ", /*#__PURE__*/React.createElement("button", {
+    className: "age-lnk",
+    onClick: () => setFiltro("tutte")
+  }, "mostra tutti")), /*#__PURE__*/React.createElement("div", {
+    className: "nat-tabwrap"
+  }, /*#__PURE__*/React.createElement("table", {
+    className: "nat-tab"
+  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, th("pos", "#"), th("nome", "Ragazzo"), th("fascia", "Fascia"), th("pres", "Presenze", "n"), /*#__PURE__*/React.createElement("th", {
+    className: "n det"
+  }, "Pacchetti · singole · camp"), th("soldi", "Fatturato", "n"), th("punti", "Punti", "n"), th("ultima", "Ultima", "n"))), /*#__PURE__*/React.createElement("tbody", null, ordinati.map(x => /*#__PURE__*/React.createElement("tr", {
+    key: x.p.id,
+    className: "r-" + x.fascia + (x.mano ? " mano" : "")
+  }, /*#__PURE__*/React.createElement("td", {
+    className: "pos"
+  }, x.pos), /*#__PURE__*/React.createElement("td", {
+    className: "nome"
+  }, /*#__PURE__*/React.createElement("button", {
+    onClick: () => setView({
+      page: "dettaglio",
+      id: x.p.id
+    })
+  }, x.p.nome), x.mano && /*#__PURE__*/React.createElement("span", {
+    className: "nat-mano",
+    title: "Spostato a mano"
+  }, "✋")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement(NatScegli, {
+    x: x,
+    sposta: sposta
+  })), /*#__PURE__*/React.createElement("td", {
+    className: "n"
+  }, /*#__PURE__*/React.createElement("b", null, x.pres)), /*#__PURE__*/React.createElement("td", {
+    className: "n det"
+  }, x.pk, " · ", x.sing, " · ", x.camp, x.perse ? /*#__PURE__*/React.createElement("small", null, " (", x.perse, " perse)") : null), /*#__PURE__*/React.createElement("td", {
+    className: "n"
+  }, /*#__PURE__*/React.createElement("b", null, euro(x.soldi))), /*#__PURE__*/React.createElement("td", {
+    className: "n"
+  }, x.punti.toLocaleString("it-IT")), /*#__PURE__*/React.createElement("td", {
+    className: "n"
+  }, dataBreve(x.ultima))))))), /*#__PURE__*/React.createElement("div", {
+    className: "nat-card-l"
+  }, ordinati.map(x => /*#__PURE__*/React.createElement("div", {
+    key: x.p.id,
+    className: "nat-card r-" + x.fascia + (x.mano ? " mano" : "")
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "nat-ct"
+  }, /*#__PURE__*/React.createElement("b", {
+    className: "pos"
+  }, x.pos), /*#__PURE__*/React.createElement("button", {
+    className: "nome",
+    onClick: () => setView({
+      page: "dettaglio",
+      id: x.p.id
+    })
+  }, x.p.nome), x.mano && /*#__PURE__*/React.createElement("span", {
+    className: "nat-mano"
+  }, "✋"), /*#__PURE__*/React.createElement("span", {
+    className: "pt"
+  }, x.punti.toLocaleString("it-IT"), " pt")), /*#__PURE__*/React.createElement("div", {
+    className: "nat-cd"
+  }, /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("b", null, x.pres), " presenze ", /*#__PURE__*/React.createElement("small", null, "(", x.pk, " pac · ", x.sing, " sing · ", x.camp, " camp)")), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("b", null, euro(x.soldi))), /*#__PURE__*/React.createElement("span", null, "ultima ", dataBreve(x.ultima))), /*#__PURE__*/React.createElement(NatScegli, {
+    x: x,
+    sposta: sposta
+  }))))), vista === "fasce" && /*#__PURE__*/React.createElement("div", {
     className: "nat-griglia"
   }, fasce.map(f => /*#__PURE__*/React.createElement("section", {
     key: f.k,
     className: "nat-f nat-" + f.k
-  }, /*#__PURE__*/React.createElement("h2", null, /*#__PURE__*/React.createElement("span", null, f.ico), f.nome, /*#__PURE__*/React.createElement("em", null, f.righe.length, f.q > f.righe.length ? ` di ${f.q}` : "")), f.righe.map((r, i) => /*#__PURE__*/React.createElement("div", {
-    key: r.p.id,
-    className: "nat-r"
+  }, /*#__PURE__*/React.createElement("h2", null, /*#__PURE__*/React.createElement("span", null, f.ico), f.nome, /*#__PURE__*/React.createElement("em", {
+    className: f.righe.length > f.q ? "troppi" : ""
+  }, f.righe.length, "/", f.q)), f.righe.map((x, i) => /*#__PURE__*/React.createElement("div", {
+    key: x.p.id,
+    className: "nat-r" + (x.mano ? " mano" : "")
   }, /*#__PURE__*/React.createElement("b", {
     className: "nat-n"
-  }, f.da + i + 1), /*#__PURE__*/React.createElement("button", {
+  }, i + 1), /*#__PURE__*/React.createElement("button", {
     className: "nat-nome",
     onClick: () => setView({
       page: "dettaglio",
-      id: r.p.id
+      id: x.p.id
     })
-  }, r.p.nome), /*#__PURE__*/React.createElement("span", {
+  }, x.p.nome, x.mano ? " ✋" : ""), /*#__PURE__*/React.createElement("span", {
     className: "nat-dati"
-  }, /*#__PURE__*/React.createElement("b", null, r.pres), " pres. · ", /*#__PURE__*/React.createElement("b", null, euro(r.soldi))), /*#__PURE__*/React.createElement("button", {
-    className: "nat-x",
-    title: "Togli da questa lista",
-    onClick: () => escludi(r.p.id)
-  }, "✕"))), !f.righe.length && /*#__PURE__*/React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("b", null, x.pres), " · ", /*#__PURE__*/React.createElement("b", null, euro(x.soldi))), /*#__PURE__*/React.createElement(NatScegli, {
+    x: x,
+    sposta: sposta
+  }))), !f.righe.length && /*#__PURE__*/React.createElement("p", {
     className: "sit-vuoto"
-  }, "—")))), resto.length > 0 && /*#__PURE__*/React.createElement("details", {
+  }, "—")))), vista === "fasce" && fuori.length > 0 && /*#__PURE__*/React.createElement("details", {
     className: "nat-resto"
-  }, /*#__PURE__*/React.createElement("summary", null, "Gli altri (", resto.length, ")"), resto.map((r, i) => /*#__PURE__*/React.createElement("div", {
-    key: r.p.id,
-    className: "nat-r"
+  }, /*#__PURE__*/React.createElement("summary", null, "Fuori dalle fasce (", fuori.length, ")"), fuori.map(x => /*#__PURE__*/React.createElement("div", {
+    key: x.p.id,
+    className: "nat-r" + (x.mano ? " mano" : "")
   }, /*#__PURE__*/React.createElement("b", {
     className: "nat-n"
-  }, i0 + i + 1), /*#__PURE__*/React.createElement("button", {
+  }, x.pos), /*#__PURE__*/React.createElement("button", {
     className: "nat-nome",
     onClick: () => setView({
       page: "dettaglio",
-      id: r.p.id
+      id: x.p.id
     })
-  }, r.p.nome), /*#__PURE__*/React.createElement("span", {
+  }, x.p.nome, x.mano ? " ✋" : ""), /*#__PURE__*/React.createElement("span", {
     className: "nat-dati"
-  }, /*#__PURE__*/React.createElement("b", null, r.pres), " pres. · ", /*#__PURE__*/React.createElement("b", null, euro(r.soldi))), /*#__PURE__*/React.createElement("button", {
-    className: "nat-x",
-    onClick: () => escludi(r.p.id)
-  }, "✕")))), fuori.length > 0 && /*#__PURE__*/React.createElement("div", {
-    className: "nat-fuori"
-  }, /*#__PURE__*/React.createElement("span", null, "Tolti a mano:"), fuori.map(r => /*#__PURE__*/React.createElement("button", {
-    key: r.p.id,
-    onClick: () => escludi(r.p.id)
-  }, r.p.nome, " ↩"))), /*#__PURE__*/React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("b", null, x.pres), " · ", /*#__PURE__*/React.createElement("b", null, euro(x.soldi))), /*#__PURE__*/React.createElement(NatScegli, {
+    x: x,
+    sposta: sposta
+  })))), /*#__PURE__*/React.createElement("p", {
     className: "cnf-nota"
-  }, "Presenze = sedute dei pacchetti fatte (le assenze perse non contano), sedute singole e giorni di Camp presenti nel periodo. Fatturato = incassi davvero ricevuti nel periodo, come in Contabilità. Il punteggio mette insieme le due cose secondo la barra \"Conta di più\". Con ✕ togli un ragazzo dalla lista (resta solo su questo dispositivo).")));
+  }, "Presenze = sedute dei pacchetti fatte (le assenze perse non contano), sedute singole e giorni di Camp. Fatturato = incassi davvero ricevuti nel periodo, come in Contabilità. I punti mettono insieme le due cose secondo \"Conta di più\" (100 = il migliore). Con 💎 🥇 🥈 — sposti un ragazzo in un'altra fascia: resta lì (✋) e gli altri scorrono per riempire i posti; ↺ lo rimette in automatico. Le scelte si salvano e le ritrovi anche sull'altro dispositivo.")));
 }
 function PaginaContabilita({
   spese,
