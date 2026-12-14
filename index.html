@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-35G11UPOB1+ZVx41hCXG+tukwAFCjSeJ5zSQEKR4jwk=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-JmuCCRjGAcxPXhm6OtHEUl2KbCJFCETOk84TEtoem0g=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Goalkeeper Academy Gest</title>
@@ -972,6 +972,41 @@
   .pkt-avviso { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 12px; padding: 10px 12px; border-radius: 14px; background: rgba(217,130,43,.1); border: 1px solid rgba(217,130,43,.4); color: #f0c48b; font-size: 13.5px; }
   .pkt-avviso b { width: 100%; color: #ffd29a; }
   .pkt-avviso span { color: #e8d6b5; }
+
+  /* --- PENSIERI DI NATALE --- */
+  .mb-nat { max-width: 1240px; margin: 0 auto; padding: 18px 20px 90px; color: var(--text-primary, #f7f1e4); }
+  .nat-testa { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+  .nat-testa h1 { margin: 0; font-size: 30px; letter-spacing: -.7px; } .nat-testa p { margin: 2px 0 0; color: #ab9f88; font-size: 14px; }
+  .nat-az { display: flex; gap: 8px; flex-wrap: wrap; }
+  .nat-ctrl { display: grid; grid-template-columns: 1.1fr 1fr 1.2fr; gap: 10px; margin-bottom: 14px; }
+  .nat-c { background: #17130d; border: 1px solid rgba(233,209,159,.09); border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .nat-c > span { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: #ab9f88; }
+  .nat-c em { font-style: normal; font-size: 12.5px; color: #F3DDA4; }
+  .nat-chips { display: flex; gap: 5px; flex-wrap: wrap; }
+  .nat-chips button { border-radius: 999px; padding: 6px 11px; background: #1f1a12; border: 1px solid rgba(233,209,159,.14); color: #cbbf9f; font-weight: 750; font-size: 13px; cursor: pointer; font-family: inherit; }
+  .nat-chips button.on { background: linear-gradient(135deg,#F3DDA4,#C9A24E); color: #1a140b; border-color: transparent; }
+  .nat-peso { display: flex; align-items: center; gap: 8px; } .nat-peso input { flex: 1; accent-color: #C9A24E; } .nat-peso small { font-size: 12px; color: #cbbf9f; font-weight: 700; }
+  .nat-q { display: flex; gap: 8px; flex-wrap: wrap; } .nat-q label { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 750; color: #eadfc6; }
+  .nat-q input { width: 60px !important; padding: 6px 8px !important; text-align: center; }
+  .nat-griglia { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .nat-f { background: #17130d; border: 1px solid rgba(233,209,159,.1); border-radius: 20px; padding: 12px 12px 8px; min-width: 0; }
+  .nat-f h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 19px; } .nat-f h2 span { font-size: 22px; } .nat-f h2 em { margin-left: auto; font-style: normal; font-size: 13px; color: #ab9f88; }
+  .nat-platinum { border-color: rgba(207,227,243,.35); background: linear-gradient(180deg, rgba(207,227,243,.07), #17130d 120px); } .nat-platinum h2 { color: #e3f0fa; }
+  .nat-gold { border-color: rgba(243,221,164,.35); background: linear-gradient(180deg, rgba(243,221,164,.08), #17130d 120px); } .nat-gold h2 { color: #F3DDA4; }
+  .nat-argento { border-color: rgba(201,201,201,.28); background: linear-gradient(180deg, rgba(201,201,201,.06), #17130d 120px); } .nat-argento h2 { color: #dcdcdc; }
+  .nat-r { display: flex; align-items: center; gap: 8px; padding: 7px 6px; border-top: 1px solid rgba(233,209,159,.06); }
+  .nat-n { width: 24px; text-align: right; color: #8a7d62; font-size: 13px; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  .nat-nome { flex: 1; min-width: 0; text-align: left; background: none; border: 0; color: inherit; font-weight: 750; font-size: 14px; cursor: pointer; padding: 0; font-family: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nat-dati { font-size: 12px; color: #ab9f88; white-space: nowrap; } .nat-dati b { color: #eadfc6; font-variant-numeric: tabular-nums; }
+  .nat-x { background: none; border: 0; color: #6d6250; cursor: pointer; font-size: 13px; padding: 2px 4px; } .nat-x:hover { color: #ff9a80; }
+  .nat-resto { margin-top: 12px; background: #17130d; border-radius: 16px; padding: 10px 12px; } .nat-resto summary { cursor: pointer; color: #ab9f88; font-weight: 750; }
+  .nat-fuori { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; font-size: 13px; color: #ab9f88; }
+  .nat-fuori button { border-radius: 999px; padding: 4px 10px; background: #1f1a12; border: 1px solid rgba(233,209,159,.14); color: #cbbf9f; font-size: 12.5px; cursor: pointer; font-family: inherit; }
+  .nat-pdf-f { margin: 18px 0 6px; break-inside: avoid; }
+  .nat-pdf-t { font-size: 17px; font-weight: 850; border-bottom: 1.5px solid #1d1a14; padding-bottom: 4px; margin-bottom: 6px; } .nat-pdf-t span { float: right; font-size: 13px; color: #8a7d62 !important; }
+  .nat-pdf-l { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: row; gap: 2px 28px; font-size: 13.5px; } .nat-pdf-l div { padding: 3px 0; } .nat-pdf-l b { display: inline-block; min-width: 28px; color: #8a7d62 !important; font-weight: 700; }
+  @media (max-width: 1050px) { .nat-ctrl { grid-template-columns: 1fr; } .nat-griglia { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .mb-nat { padding: 8px 12px 90px; } .nat-testa h1 { font-size: 25px; } }
 </style>
 </head>
 <body>
@@ -2239,6 +2274,7 @@ const sectionLabelStyle = {
   margin: "0 0 10px"
 };
 const ICONE_MENU = {
+  "natale": "<rect x=\"3\" y=\"8\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M12 8v13\"/><path d=\"M3 12h18\"/><path d=\"M12 8c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z\"/>",
   "confronto": "<path d=\"M4 20V10\"/><path d=\"M10 20V4\"/><path d=\"M16 20v-7\"/><path d=\"M22 20H2\"/>",
   "situazione": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15.5 8.5l-2 5-5 2 2-5z\"/>",
   "agenda": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"17\" rx=\"3\"/><path d=\"M3 9h18M8 2v4M16 2v4M7 13h4M7 17h7\"/>",
@@ -7687,7 +7723,7 @@ function GestionalePortieri() {
       flexDirection: "column",
       overflowY: "auto"
     }
-  }, /*#__PURE__*/React.createElement("div", { className: "mb-brand", role: "button", title: "Home", onClick: () => setView({ page: "lista" }), style: { display: "flex", alignItems: "center", gap: 12, padding: "2px 4px 18px", whiteSpace: "nowrap", cursor: "pointer" } }, /*#__PURE__*/React.createElement("img", { src: "icon-1024.png?v=3", alt: "", width: 40, height: 40, style: { width: 40, height: 40, borderRadius: 11, flexShrink: 0, boxShadow: "0 6px 18px rgba(0,0,0,0.45), 0 0 0 1px rgba(233,209,159,0.18)" } }), /*#__PURE__*/React.createElement("span", { className: "mb-tx", style: { fontSize: 24, fontWeight: 800, letterSpacing: "-0.8px", color: textPrimary } }, "MB", /*#__PURE__*/React.createElement("span", { style: { background: "linear-gradient(135deg,#F3DDA4 0%,#D4AF6A 48%,#A47C3B 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } }, "gest"))), /*#__PURE__*/React.createElement(BottoneCerca, null), [["Gestione", [["lista", "🏠 Home", pitch, pitchDim], ["situazione", "🧭 Situazione", goldSoft, goldDim], ["guanti", "🧰 Materiale", goldSoft, goldDim], ["pacchetti", "📦 Pacchetti", sky, skyDim], ["allenamento-mirato", "🎯 Allenamento mirato", coral, coralDim], ["agenda", "📅 Agenda", "#1f9d55", "rgba(31,157,85,0.12)"], ["calendario", "🗓️ Calendario del mese", "#1f9d55", "rgba(31,157,85,0.12)"], ["appuntamenti-pacchetti", "📋 A che punto sono i pacchetti", sky, skyDim], ["storico-assenze", "🚫 Storico assenze", coral, coralDim]]], ["Amministrazione", [["contabilita", "📊 Contabilità", "#1f9d55", "rgba(31,157,85,0.12)"], ["confronto", "📈 Confronto anni", gold, goldDim], ["analisi", "📈 Analisi", "#3987e5", "rgba(57,135,229,0.12)"], ["classifica-presenze", "🏆 Classifica presenze", "#3b82f6", "rgba(59,130,246,0.12)"], ["collega-entrate", "🔗 Ricollega entrate", "#f59e0b", "rgba(245,158,11,0.12)"], ["profili-incompleti", "📋 Profili da completare", "#f59e0b", "rgba(245,158,11,0.12)"], ["estratto-conto", "📑 Estratto conto", "#3b82f6", "rgba(59,130,246,0.12)"], ["spese", "💼 Spese Academy", coral, coralDim], ["insoluti", "⚠️ Insoluti", "#c9522f", coralDim], ["certificati", "🩺 Certificati", "#c9522f", coralDim], ["sponsor", "🤝 Sponsor", "#7a4fa0", "rgba(122,79,160,0.12)"], ["eventi", "🗓️ Eventi", "#7a4fa0", "rgba(122,79,160,0.12)"]]], ["Comunicazioni", [["iscrizioni", "📋 Iscrizioni", sky, skyDim], ["messaggio-inattivi", "👋 Scrivi agli inattivi", whatsapp, whatsappDim], ["dati-fattura", "🧾 Dati per le fatture", goldSoft, goldDim], ["campo", "🥅 In campo", goldSoft, goldDim], ["lavagna", "🎯 Lavagna tecnica", goldSoft, goldDim], ["camp", "🏕️ Camp", goldSoft, goldDim], ["partite-live", "⚽ Partite live", goldSoft, goldDim], ["verifiche", "📈 Verifiche periodiche", whatsapp, whatsappDim], ["richieste", "💬 Richieste e informazioni", gold, goldDim], ["gare", "⚽ Valutazioni gara", pitch, pitchDim], ["note", "📝 Note veloci", lilla, lillaDim], ["documenti", "📄 Documenti", "#c9522f", "rgba(201,82,47,0.12)"]]], ["Sistema", [["database", "☁️ Database", "#3b82f6", "rgba(59,130,246,0.12)"], ["impostazioni", "⚙️ Impostazioni", "#8b5cf6", "rgba(139,92,246,0.12)"]]]].map(([gruppo, voci]) => /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", { className: "mb-brand", role: "button", title: "Home", onClick: () => setView({ page: "lista" }), style: { display: "flex", alignItems: "center", gap: 12, padding: "2px 4px 18px", whiteSpace: "nowrap", cursor: "pointer" } }, /*#__PURE__*/React.createElement("img", { src: "icon-1024.png?v=3", alt: "", width: 40, height: 40, style: { width: 40, height: 40, borderRadius: 11, flexShrink: 0, boxShadow: "0 6px 18px rgba(0,0,0,0.45), 0 0 0 1px rgba(233,209,159,0.18)" } }), /*#__PURE__*/React.createElement("span", { className: "mb-tx", style: { fontSize: 24, fontWeight: 800, letterSpacing: "-0.8px", color: textPrimary } }, "MB", /*#__PURE__*/React.createElement("span", { style: { background: "linear-gradient(135deg,#F3DDA4 0%,#D4AF6A 48%,#A47C3B 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } }, "gest"))), /*#__PURE__*/React.createElement(BottoneCerca, null), [["Gestione", [["lista", "🏠 Home", pitch, pitchDim], ["situazione", "🧭 Situazione", goldSoft, goldDim], ["guanti", "🧰 Materiale", goldSoft, goldDim], ["pacchetti", "📦 Pacchetti", sky, skyDim], ["allenamento-mirato", "🎯 Allenamento mirato", coral, coralDim], ["agenda", "📅 Agenda", "#1f9d55", "rgba(31,157,85,0.12)"], ["calendario", "🗓️ Calendario del mese", "#1f9d55", "rgba(31,157,85,0.12)"], ["appuntamenti-pacchetti", "📋 A che punto sono i pacchetti", sky, skyDim], ["storico-assenze", "🚫 Storico assenze", coral, coralDim]]], ["Amministrazione", [["contabilita", "📊 Contabilità", "#1f9d55", "rgba(31,157,85,0.12)"], ["confronto", "📈 Confronto anni", gold, goldDim], ["natale", "🎁 Promozioni", gold, goldDim], ["analisi", "📈 Analisi", "#3987e5", "rgba(57,135,229,0.12)"], ["classifica-presenze", "🏆 Classifica presenze", "#3b82f6", "rgba(59,130,246,0.12)"], ["collega-entrate", "🔗 Ricollega entrate", "#f59e0b", "rgba(245,158,11,0.12)"], ["profili-incompleti", "📋 Profili da completare", "#f59e0b", "rgba(245,158,11,0.12)"], ["estratto-conto", "📑 Estratto conto", "#3b82f6", "rgba(59,130,246,0.12)"], ["spese", "💼 Spese Academy", coral, coralDim], ["insoluti", "⚠️ Insoluti", "#c9522f", coralDim], ["certificati", "🩺 Certificati", "#c9522f", coralDim], ["sponsor", "🤝 Sponsor", "#7a4fa0", "rgba(122,79,160,0.12)"], ["eventi", "🗓️ Eventi", "#7a4fa0", "rgba(122,79,160,0.12)"]]], ["Comunicazioni", [["iscrizioni", "📋 Iscrizioni", sky, skyDim], ["messaggio-inattivi", "👋 Scrivi agli inattivi", whatsapp, whatsappDim], ["dati-fattura", "🧾 Dati per le fatture", goldSoft, goldDim], ["campo", "🥅 In campo", goldSoft, goldDim], ["lavagna", "🎯 Lavagna tecnica", goldSoft, goldDim], ["camp", "🏕️ Camp", goldSoft, goldDim], ["partite-live", "⚽ Partite live", goldSoft, goldDim], ["verifiche", "📈 Verifiche periodiche", whatsapp, whatsappDim], ["richieste", "💬 Richieste e informazioni", gold, goldDim], ["gare", "⚽ Valutazioni gara", pitch, pitchDim], ["note", "📝 Note veloci", lilla, lillaDim], ["documenti", "📄 Documenti", "#c9522f", "rgba(201,82,47,0.12)"]]], ["Sistema", [["database", "☁️ Database", "#3b82f6", "rgba(59,130,246,0.12)"], ["impostazioni", "⚙️ Impostazioni", "#8b5cf6", "rgba(139,92,246,0.12)"]]]].map(([gruppo, voci]) => /*#__PURE__*/React.createElement("div", {
     key: gruppo,
     style: {
       marginBottom: 14
@@ -11036,6 +11072,9 @@ function GestionalePortieri() {
   }
   if (view.page === "campi") {
     return /*#__PURE__*/React.createElement(PaginaCampi, { settings, updateSettings, setView, Menu, TopBar, printStyle });
+  }
+  if (view.page === "natale") {
+    return /*#__PURE__*/React.createElement(PaginaNatale, { portieri: portieri || [], pacchetti: pacchetti || [], entrate: entrate || [], eventi: eventi || [], guanti: guanti || [], sponsorComm: sponsorComm || [], settings, setView, Menu, TopBar, printStyle });
   }
   if (view.page === "confronto") {
     return /*#__PURE__*/React.createElement(PaginaConfronto, { guanti: guanti || [], pacchetti: pacchetti || [], entrate: entrate || [], eventi: eventi || [], sponsorComm: sponsorComm || [], settings, setView, Menu, TopBar, printStyle });
@@ -32806,7 +32845,7 @@ function PaginaReportPortiere({
 // Gira in una piccola "finestra" a parte; legge i dati che il gestionale ha già aperto
 // (solo in memoria, solo quando sei dentro) e li dimentica quando esci.
 // =====================================================================
-const CERCA_PAGINE = [["lista", "🏠 Home"], ["campo", "🥅 In campo"], ["pacchetti", "📦 Pacchetti"], ["appuntamenti-pacchetti", "🗓️ Appuntamenti pacchetti"], ["agenda", "📅 Agenda (calendario)"], ["calendario", "🗓️ Calendario del mese"], ["contabilita", "💶 Contabilità"], ["prossimi-incassi", "💰 Prossimi incassi"], ["insoluti", "⚠️ Insoluti"], ["recap-giorno", "📅 Recap di oggi"], ["certificati", "🩺 Certificati medici"], ["eventi", "🎉 Eventi"], ["camp", "🏕️ Camp"], ["situazione", "🧭 Situazione"], ["confronto", "📈 Confronto con gli anni passati"], ["campi", "🏟️ Campi e orari"], ["lavagna", "🎯 Lavagna tecnica"], ["note", "📝 Note"], ["partite-live", "⚽ Partite live"], ["guanti", "🧰 Materiale"], ["spese", "🧾 Spese"], ["impostazioni", "⚙️ Impostazioni"]];
+const CERCA_PAGINE = [["lista", "🏠 Home"], ["campo", "🥅 In campo"], ["pacchetti", "📦 Pacchetti"], ["appuntamenti-pacchetti", "🗓️ Appuntamenti pacchetti"], ["agenda", "📅 Agenda (calendario)"], ["calendario", "🗓️ Calendario del mese"], ["contabilita", "💶 Contabilità"], ["prossimi-incassi", "💰 Prossimi incassi"], ["insoluti", "⚠️ Insoluti"], ["recap-giorno", "📅 Recap di oggi"], ["certificati", "🩺 Certificati medici"], ["eventi", "🎉 Eventi"], ["camp", "🏕️ Camp"], ["situazione", "🧭 Situazione"], ["confronto", "📈 Confronto con gli anni passati"], ["natale", "🎁 Promozioni (Platinum, Gold, Argento)"], ["campi", "🏟️ Campi e orari"], ["lavagna", "🎯 Lavagna tecnica"], ["note", "📝 Note"], ["partite-live", "⚽ Partite live"], ["guanti", "🧰 Materiale"], ["spese", "🧾 Spese"], ["impostazioni", "⚙️ Impostazioni"]];
 function cercaNorm(s) {
   return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 }
@@ -37942,6 +37981,324 @@ function ConfrontoWidget({
       className: d.cl
     }, d.t));
   }));
+}
+// ---------- PROMOZIONI: classifica per presenze e fatturato (Platinum / Gold / Argento) ----------
+const NAT_FASCE = [{
+  k: "platinum",
+  nome: "Platinum",
+  ico: "💎",
+  col: "#cfe3f3"
+}, {
+  k: "gold",
+  nome: "Gold",
+  ico: "🥇",
+  col: "#F3DDA4"
+}, {
+  k: "argento",
+  nome: "Argento",
+  ico: "🥈",
+  col: "#c9c9c9"
+}];
+function natIso(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+function natPeriodo(tipo, oggi) {
+  const d = new Date(oggi + "T12:00:00"),
+    y = d.getFullYear(),
+    m = d.getMonth() + 1;
+  if (tipo === "anno") return {
+    da: `${y}-01-01`,
+    a: oggi,
+    et: `dal 1 gennaio ${y}`
+  };
+  if (tipo === "12mesi") {
+    const x = new Date(d);
+    x.setFullYear(y - 1);
+    x.setDate(x.getDate() + 1);
+    return {
+      da: natIso(x),
+      a: oggi,
+      et: "ultimi 12 mesi"
+    };
+  }
+  const ys = m >= 9 ? y : y - 1;
+  return {
+    da: `${ys}-09-01`,
+    a: oggi,
+    et: `stagione ${ys}/${String(ys + 1).slice(2)} (dal 1 settembre)`
+  };
+}
+function natCalcola({
+  portieri,
+  pacchetti,
+  entrate,
+  eventi,
+  guanti,
+  sponsorComm,
+  da,
+  a,
+  pesoPresenze
+}) {
+  const pres = {},
+    soldi = {};
+  const piu = (o, id, n) => {
+    if (id == null || id === "") return;
+    const k = String(id);
+    o[k] = (o[k] || 0) + n;
+  };
+  (pacchetti || []).forEach(pk => {
+    const perse = new Set((pk.assenze || []).filter(x => x && x.tipo === "persa").map(x => x.data));
+    new Set(pk.sedute || []).forEach(d => {
+      if (d >= da && d <= a && !perse.has(d)) piu(pres, pk.portiereId, 1);
+    });
+  });
+  (entrate || []).forEach(e => {
+    if ((!e.fonte || e.fonte === "Seduta singola") && e.data >= da && e.data <= a) piu(pres, e.portiereId, 1);
+  });
+  (eventi || []).forEach(c => {
+    if (c && c.tipo === "camp") (c.iscritti || []).forEach(i => {
+      (i.presenze || []).forEach(d => {
+        if (d >= da && d <= a) piu(pres, i.portiereId, 1);
+      });
+    });
+  });
+  ricavaIncassi(guanti || [], pacchetti || [], entrate || [], eventi || [], sponsorComm || []).forEach(v => {
+    if (v.data && v.data >= da && v.data <= a && v.portiereId != null) piu(soldi, v.portiereId, Number(v.importo) || 0);
+  });
+  const righe = (portieri || []).map(p => ({
+    p,
+    pres: pres[String(p.id)] || 0,
+    soldi: soldi[String(p.id)] || 0
+  })).filter(r => r.pres > 0 || r.soldi > 0);
+  const maxP = Math.max(1, ...righe.map(r => r.pres)),
+    maxS = Math.max(1, ...righe.map(r => r.soldi));
+  const w = pesoPresenze / 100;
+  righe.forEach(r => {
+    r.punti = Math.round((w * (r.pres / maxP) + (1 - w) * (r.soldi / maxS)) * 1000) / 10;
+  });
+  return righe.sort((x, y) => y.punti - x.punti || y.pres - x.pres || y.soldi - x.soldi);
+}
+function PaginaNatale({
+  portieri,
+  pacchetti,
+  entrate,
+  eventi,
+  guanti,
+  sponsorComm,
+  settings,
+  setView,
+  Menu,
+  TopBar,
+  printStyle
+}) {
+  const oggi = oggiISO();
+  const leggi = (k, d) => {
+    try {
+      const v = localStorage.getItem(k);
+      return v == null ? d : JSON.parse(v);
+    } catch (e) {
+      return d;
+    }
+  };
+  const [tipo, setTipo] = useState(() => leggi("mb-natale-periodo", "stagione"));
+  const [peso, setPeso] = useState(() => leggi("mb-natale-peso", 50));
+  const [quanti, setQuanti] = useState(() => leggi("mb-natale-quanti", [10, 10, 15]));
+  const [esclusi, setEsclusi] = useState(() => leggi("mb-natale-esclusi", []));
+  const [pdf, setPdf] = useState(false);
+  const [nomiPdf, setNomiPdf] = useState("completi");
+  useEffect(() => {
+    try {
+      localStorage.setItem("mb-natale-periodo", JSON.stringify(tipo));
+      localStorage.setItem("mb-natale-peso", JSON.stringify(peso));
+      localStorage.setItem("mb-natale-quanti", JSON.stringify(quanti));
+      localStorage.setItem("mb-natale-esclusi", JSON.stringify(esclusi));
+    } catch (e) {}
+  }, [tipo, peso, quanti, esclusi]);
+  const per = natPeriodo(tipo, oggi);
+  const tutti = useMemo(() => natCalcola({
+    portieri,
+    pacchetti,
+    entrate,
+    eventi,
+    guanti,
+    sponsorComm,
+    da: per.da,
+    a: per.a,
+    pesoPresenze: peso
+  }), [portieri, pacchetti, entrate, eventi, guanti, sponsorComm, per.da, per.a, peso]);
+  const dentro = tutti.filter(r => !esclusi.includes(String(r.p.id)));
+  const fuori = tutti.filter(r => esclusi.includes(String(r.p.id)));
+  const fasce = [];
+  let i0 = 0;
+  NAT_FASCE.forEach((f, i) => {
+    const n = Math.max(0, Number(quanti[i]) || 0);
+    fasce.push({
+      ...f,
+      righe: dentro.slice(i0, i0 + n),
+      da: i0,
+      q: n
+    });
+    i0 += n;
+  });
+  const resto = dentro.slice(i0);
+  const euro = n => "€" + Math.round(n).toLocaleString("it-IT");
+  const escludi = id => setEsclusi(l => l.includes(String(id)) ? l.filter(x => x !== String(id)) : [...l, String(id)]);
+  const nomeDi = r => nomiPdf === "iniziali" && typeof ageBreve === "function" ? ageBreve(r.p.nome) : r.p.nome;
+  const testoWa = fasce.map(f => `${f.ico} ${f.nome.toUpperCase()} (${f.righe.length})\n` + f.righe.map((r, i) => `${f.da + i + 1}. ${r.p.nome}`).join("\n")).join("\n\n");
+  const copia = () => {
+    try {
+      navigator.clipboard.writeText(`🎁 Promozioni · ${per.et}\n\n${testoWa}`);
+    } catch (e) {}
+  };
+  const controlli = /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "nat-ctrl"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "nat-c"
+  }, /*#__PURE__*/React.createElement("span", null, "Periodo"), /*#__PURE__*/React.createElement("div", {
+    className: "nat-chips"
+  }, [["stagione", "Stagione"], ["anno", "Anno solare"], ["12mesi", "Ultimi 12 mesi"]].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
+    key: k,
+    className: tipo === k ? "on" : "",
+    onClick: () => setTipo(k)
+  }, l)))), /*#__PURE__*/React.createElement("div", {
+    className: "nat-c"
+  }, /*#__PURE__*/React.createElement("span", null, "Conta di più"), /*#__PURE__*/React.createElement("div", {
+    className: "nat-peso"
+  }, /*#__PURE__*/React.createElement("small", null, "Fatturato"), /*#__PURE__*/React.createElement("input", {
+    type: "range",
+    min: "0",
+    max: "100",
+    step: "10",
+    value: peso,
+    onChange: e => setPeso(Number(e.target.value)),
+    "aria-label": "Peso presenze"
+  }), /*#__PURE__*/React.createElement("small", null, "Presenze")), /*#__PURE__*/React.createElement("em", null, peso === 50 ? "metà presenze, metà fatturato" : peso > 50 ? `${peso}% presenze · ${100 - peso}% fatturato` : `${100 - peso}% fatturato · ${peso}% presenze`)), /*#__PURE__*/React.createElement("div", {
+    className: "nat-c"
+  }, /*#__PURE__*/React.createElement("span", null, "Quanti per fascia"), /*#__PURE__*/React.createElement("div", {
+    className: "nat-q"
+  }, NAT_FASCE.map((f, i) => /*#__PURE__*/React.createElement("label", {
+    key: f.k
+  }, f.ico, " ", f.nome, /*#__PURE__*/React.createElement("input", {
+    type: "number",
+    min: "0",
+    max: "99",
+    className: "hn-input",
+    value: quanti[i],
+    onChange: e => setQuanti(quanti.map((q, j) => j === i ? Math.max(0, Math.min(99, Number(e.target.value) || 0)) : q))
+  })))))));
+  if (pdf) {
+    const pannello = /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+      className: "doc-campo"
+    }, "Nomi", /*#__PURE__*/React.createElement("div", {
+      className: "doc-scelte"
+    }, [["completi", "Completi"], ["iniziali", "Cognome e iniziale"]].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
+      key: k,
+      className: nomiPdf === k ? "hn-gold" : "hn-ghost",
+      onClick: () => setNomiPdf(k)
+    }, l)))), /*#__PURE__*/React.createElement("p", {
+      className: "hn-mini",
+      style: {
+        margin: 0,
+        whiteSpace: "normal"
+      }
+    }, "Il foglio non mostra presenze né cifre: solo i nomi per fascia."));
+    return /*#__PURE__*/React.createElement(DocPagina, {
+      titolo: "Promozioni",
+      nomeFile: `Promozioni_${oggi.slice(0, 10)}`,
+      testo: "Promozioni",
+      goBack: () => setPdf(false),
+      Menu: Menu,
+      printStyle: printStyle,
+      pannello: pannello
+    }, /*#__PURE__*/React.createElement(DocTesta, {
+      settings: settings,
+      titolo: "Promozioni",
+      sotto: `Classifica per presenze e fatturato · ${per.et}`
+    }), fasce.map(f => /*#__PURE__*/React.createElement("div", {
+      key: f.k,
+      className: "nat-pdf-f"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "nat-pdf-t"
+    }, f.ico, " ", f.nome, " ", /*#__PURE__*/React.createElement("span", null, f.righe.length)), /*#__PURE__*/React.createElement("div", {
+      className: "nat-pdf-l"
+    }, f.righe.map((r, i) => /*#__PURE__*/React.createElement("div", {
+      key: r.p.id
+    }, /*#__PURE__*/React.createElement("b", null, f.da + i + 1, "."), nomeDi(r)))))));
+  }
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: bg,
+      minHeight: "100%"
+    }
+  }, printStyle, /*#__PURE__*/React.createElement(Menu, null), TopBar && /*#__PURE__*/React.createElement("div", {
+    className: "mb-topbar-pagina"
+  }, /*#__PURE__*/React.createElement(TopBar, {
+    title: ""
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "mb-nat"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "nat-testa"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h1", null, "🎁 Promozioni"), /*#__PURE__*/React.createElement("p", null, "Chi ha fatto più presenze e chi ha portato più fatturato · ", per.et)), /*#__PURE__*/React.createElement("div", {
+    className: "nat-az"
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "hn-ghost",
+    onClick: copia,
+    title: "Copia la lista per WhatsApp o note"
+  }, "📋 Copia lista"), /*#__PURE__*/React.createElement("button", {
+    className: "hn-gold",
+    onClick: () => setPdf(true)
+  }, "📄 PDF / Stampa"))), controlli, !tutti.length && /*#__PURE__*/React.createElement("p", {
+    className: "sit-vuoto"
+  }, "Nessuna presenza o incasso nel periodo scelto."), /*#__PURE__*/React.createElement("div", {
+    className: "nat-griglia"
+  }, fasce.map(f => /*#__PURE__*/React.createElement("section", {
+    key: f.k,
+    className: "nat-f nat-" + f.k
+  }, /*#__PURE__*/React.createElement("h2", null, /*#__PURE__*/React.createElement("span", null, f.ico), f.nome, /*#__PURE__*/React.createElement("em", null, f.righe.length, f.q > f.righe.length ? ` di ${f.q}` : "")), f.righe.map((r, i) => /*#__PURE__*/React.createElement("div", {
+    key: r.p.id,
+    className: "nat-r"
+  }, /*#__PURE__*/React.createElement("b", {
+    className: "nat-n"
+  }, f.da + i + 1), /*#__PURE__*/React.createElement("button", {
+    className: "nat-nome",
+    onClick: () => setView({
+      page: "dettaglio",
+      id: r.p.id
+    })
+  }, r.p.nome), /*#__PURE__*/React.createElement("span", {
+    className: "nat-dati"
+  }, /*#__PURE__*/React.createElement("b", null, r.pres), " pres. · ", /*#__PURE__*/React.createElement("b", null, euro(r.soldi))), /*#__PURE__*/React.createElement("button", {
+    className: "nat-x",
+    title: "Togli da questa lista",
+    onClick: () => escludi(r.p.id)
+  }, "✕"))), !f.righe.length && /*#__PURE__*/React.createElement("p", {
+    className: "sit-vuoto"
+  }, "—")))), resto.length > 0 && /*#__PURE__*/React.createElement("details", {
+    className: "nat-resto"
+  }, /*#__PURE__*/React.createElement("summary", null, "Gli altri (", resto.length, ")"), resto.map((r, i) => /*#__PURE__*/React.createElement("div", {
+    key: r.p.id,
+    className: "nat-r"
+  }, /*#__PURE__*/React.createElement("b", {
+    className: "nat-n"
+  }, i0 + i + 1), /*#__PURE__*/React.createElement("button", {
+    className: "nat-nome",
+    onClick: () => setView({
+      page: "dettaglio",
+      id: r.p.id
+    })
+  }, r.p.nome), /*#__PURE__*/React.createElement("span", {
+    className: "nat-dati"
+  }, /*#__PURE__*/React.createElement("b", null, r.pres), " pres. · ", /*#__PURE__*/React.createElement("b", null, euro(r.soldi))), /*#__PURE__*/React.createElement("button", {
+    className: "nat-x",
+    onClick: () => escludi(r.p.id)
+  }, "✕")))), fuori.length > 0 && /*#__PURE__*/React.createElement("div", {
+    className: "nat-fuori"
+  }, /*#__PURE__*/React.createElement("span", null, "Tolti a mano:"), fuori.map(r => /*#__PURE__*/React.createElement("button", {
+    key: r.p.id,
+    onClick: () => escludi(r.p.id)
+  }, r.p.nome, " ↩"))), /*#__PURE__*/React.createElement("p", {
+    className: "cnf-nota"
+  }, "Presenze = sedute dei pacchetti fatte (le assenze perse non contano), sedute singole e giorni di Camp presenti nel periodo. Fatturato = incassi davvero ricevuti nel periodo, come in Contabilità. Il punteggio mette insieme le due cose secondo la barra \"Conta di più\". Con ✕ togli un ragazzo dalla lista (resta solo su questo dispositivo).")));
 }
 function PaginaContabilita({
   spese,
