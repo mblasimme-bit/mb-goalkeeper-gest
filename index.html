@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-UXExBteJXXfleNZVYeF7f4wmlvOqmBe5MCwvUuK9hXo=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-J4YneGe1K8tK3g1J8A1G9u0e6WWY//k7RFVa3oyoDJA=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Goalkeeper Academy Gest</title>
@@ -969,6 +969,7 @@
   /* --- 14/12: pacchetto, sposta data e avviso date --- */
   .pkt-sposta { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .pkt-sposta input { width: 150px !important; padding: 6px 8px !important; }
+  .pkt-sposta input[type=time] { width: 135px !important; }
   .pkt-avviso { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 12px; padding: 10px 12px; border-radius: 14px; background: rgba(217,130,43,.1); border: 1px solid rgba(217,130,43,.4); color: #f0c48b; font-size: 13.5px; }
   .pkt-avviso b { width: 100%; color: #ffd29a; }
   .pkt-avviso span { color: #e8d6b5; }
@@ -42868,6 +42869,7 @@ function PacchettoTesta({
   const [sel, setSel] = useState(null);
   const [chiediAss, setChiediAss] = useState(false);
   const [nuovaD, setNuovaD] = useState("");
+  const [nuovaO, setNuovaO] = useState("");
   useEffect(() => {
     const el = rif.current && rif.current.parentElement;
     if (el) el.classList.toggle("mb-pk-dettagli", dettagli);
@@ -43008,21 +43010,24 @@ function PacchettoTesta({
     dettaglio: dateOrd.length ? `Dal ${pktData(dateOrd[0])} al ${pktData(dateOrd[dateOrd.length - 1])}${pk.orario ? ` · ore ${pk.orario}` : ""}` : ""
   };
   const selT = tessere.find(x => x.data === sel);
-  const spostaData = (d, nd) => {
-    if (!nd || nd === d) return;
+  const spostaData = (d, nd, no) => {
+    nd = nd || d;
+    const vecchiaO = orarioPkData(pk, d) || "";
+    const ora = no || vecchiaO;
+    if (nd === d && ora === vecchiaO) return;
     const os = {
       ...(pk.orariSedute || {})
     };
-    if (os[d]) {
-      os[nd] = os[d];
-      delete os[d];
-    }
-    modificaPacchetto(pk.id, {
-      datePrestabilite: [...new Set((pk.datePrestabilite || []).map(x => x === d ? nd : x))].sort(),
+    delete os[d];
+    if (ora && ora !== pk.orario) os[nd] = ora;else delete os[nd];
+    const agg = {
       orariSedute: os
-    });
+    };
+    if (nd !== d) agg.datePrestabilite = [...new Set((pk.datePrestabilite || []).map(x => x === d ? nd : x))].sort();
+    modificaPacchetto(pk.id, agg);
     setSel(null);
     setNuovaD("");
+    setNuovaO("");
   };
   // date già passate da più di 2 giorni, né svolte né assenze: spesso sono date sbagliate di un rinnovo
   const vecchieNonSegnate = pk.tipo === "speciale" ? [] : tessere.filter(t => t.st === "manca" && !t.recupero && !t.vuota && t.data < aggiungiGiorni(oggi, -2));
@@ -43074,11 +43079,17 @@ function PacchettoTesta({
     value: nuovaD || selT.data,
     onChange: e => setNuovaD(e.target.value),
     "aria-label": "Nuova data"
+  }), /*#__PURE__*/React.createElement("input", {
+    type: "time",
+    className: "hn-input",
+    value: nuovaO || selT.ora || "",
+    onChange: e => setNuovaO(e.target.value),
+    "aria-label": "Orario di questa seduta"
   }), /*#__PURE__*/React.createElement("button", {
     className: "pkt-b",
-    disabled: !nuovaD || nuovaD === selT.data,
-    onClick: () => spostaData(selT.data, nuovaD)
-  }, "\uD83D\uDCC5 Sposta qui"))), selT.st === "ok" && /*#__PURE__*/React.createElement("button", {
+    disabled: (!nuovaD || nuovaD === selT.data) && (!nuovaO || nuovaO === (selT.ora || "")),
+    onClick: () => spostaData(selT.data, nuovaD, nuovaO)
+  }, "\uD83D\uDCBE Salva data e ora"))), selT.st === "ok" && /*#__PURE__*/React.createElement("button", {
     className: "pkt-b",
     onClick: () => togliFatta(selT.data)
   }, "\u21A9 Non era svolta"), (selT.st === "persa" || selT.st === "rec") && /*#__PURE__*/React.createElement("button", {
@@ -43221,6 +43232,8 @@ function PacchettoTesta({
       }
       setSel(sel === t.data ? null : t.data);
       setChiediAss(false);
+      setNuovaD("");
+      setNuovaO("");
     }
   }, /*#__PURE__*/React.createElement("span", {
     className: "n"
@@ -43810,6 +43823,10 @@ function PaginaPacchettoDettaglio({
   const [editData, setEditData] = useState("");
   const [modalitaCliente, setModalitaCliente] = useState(false);
   const [editIdxPrestabilita, setEditIdxPrestabilita] = useState(null);
+  const [editTmp, setEditTmp] = useState({
+    d: "",
+    o: ""
+  });
   const [showEstendi, setShowEstendi] = useState(false);
   const [nSedudeDaAggiungere, setNSedudeDaAggiungere] = useState("2");
   const [assenzaPer, setAssenzaPer] = useState(null);
@@ -43984,6 +44001,24 @@ function PaginaPacchettoDettaglio({
         recuperoNuovo: false
       } : x)
     });
+  };
+  const salvaSeduta = (idx, vecchia) => {
+    const nd = editTmp.d || vecchia;
+    const ora = editTmp.o;
+    const os = {
+      ...(pk.orariSedute || {})
+    };
+    delete os[vecchia];
+    if (ora && ora !== pk.orario) os[nd] = ora;else delete os[nd];
+    const nuove = [...datePrestabilite];
+    nuove[idx] = nd;
+    const agg = {
+      datePrestabilite: nuove,
+      orariSedute: os
+    };
+    if (nd !== vecchia && (pk.sedute || []).includes(vecchia)) agg.sedute = pk.sedute.map(x => x === vecchia ? nd : x);
+    modificaPacchetto(pk.id, agg);
+    setEditIdxPrestabilita(null);
   };
   const salvaDataPrestabilita = (idx, val) => {
     const nuove = [...datePrestabilite];
@@ -44869,15 +44904,67 @@ function PaginaPacchettoDettaglio({
           padding: "6px 0",
           borderTop: pos > 0 ? `1px solid ${border}` : "none"
         }
-      }, editIdxPrestabilita === i ? /*#__PURE__*/React.createElement("input", {
-        style: inputStyle,
+      }, editIdxPrestabilita === i ? /*#__PURE__*/React.createElement("div", {
+        className: "no-print",
+        style: {
+          display: "flex",
+          flexWrap: "wrap",
+          gap: 8,
+          alignItems: "center",
+          flex: "1 1 100%"
+        }
+      }, /*#__PURE__*/React.createElement("span", {
+        style: {
+          fontSize: 13,
+          color: textMuted
+        }
+      }, "Seduta ", nSed, ":"), /*#__PURE__*/React.createElement("input", {
+        style: {
+          ...inputStyle,
+          width: 150
+        },
         type: "date",
-        value: d,
-        onChange: e => salvaDataPrestabilita(i, e.target.value),
-        onBlur: () => setEditIdxPrestabilita(null),
-        autoFocus: true
-      }) : /*#__PURE__*/React.createElement("button", {
-        onClick: () => setEditIdxPrestabilita(i),
+        value: editTmp.d,
+        onChange: e => setEditTmp(t => ({
+          ...t,
+          d: e.target.value
+        })),
+        "aria-label": "Data della seduta"
+      }), /*#__PURE__*/React.createElement("input", {
+        style: {
+          ...inputStyle,
+          width: 135
+        },
+        type: "time",
+        value: editTmp.o,
+        onChange: e => setEditTmp(t => ({
+          ...t,
+          o: e.target.value
+        })),
+        "aria-label": "Orario di questa seduta"
+      }), /*#__PURE__*/React.createElement("button", {
+        onClick: () => salvaSeduta(i, d),
+        style: {
+          ...primaryBtn,
+          padding: "8px 14px"
+        }
+      }, "Salva"), /*#__PURE__*/React.createElement("button", {
+        onClick: () => setEditIdxPrestabilita(null),
+        style: ghostBtn
+      }, "Annulla"), /*#__PURE__*/React.createElement("span", {
+        style: {
+          fontSize: 12,
+          color: textMuted,
+          flexBasis: "100%"
+        }
+      }, "Cambia solo questa seduta: le altre restano ", pk.orario ? `alle ${pk.orario}` : "come sono", ".")) : /*#__PURE__*/React.createElement("button", {
+        onClick: () => {
+          setEditIdxPrestabilita(i);
+          setEditTmp({
+            d,
+            o: orarioPkData(pk, d) || ""
+          });
+        },
         style: {
           background: "none",
           border: "none",
