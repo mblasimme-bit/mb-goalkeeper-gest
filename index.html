@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-Oqp8C53ujg1vOlSf/KSm4JuXOysuLyDZ6scjoZInr+4=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-KpJ58IgHcQwZMlrJPlMiXxijtQcF/F2a2+mTICNejBU=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Goalkeeper Academy Gest</title>
@@ -734,6 +734,11 @@
   .age-box { background: #241e15; border: 1px solid rgba(212,175,106,.3); border-radius: 18px; padding: 14px; }
   .age-lb { font-size: 11px; font-weight: 800; letter-spacing: .08em; color: #ab9f88; text-transform: uppercase; margin-bottom: 8px; }
   .age-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .ric-giorni { display: grid; gap: 6px; margin-top: 8px; }
+  .ric-g { display: grid; grid-template-columns: 92px 110px minmax(0, 1fr) auto; gap: 6px; align-items: center; } .ric-g b { font-size: 14px; } .ric-g .hn-input { padding: 7px 8px !important; min-width: 0; width: 100%; box-sizing: border-box; } .ric-imp { font-weight: 800; color: #F3DDA4; font-variant-numeric: tabular-nums; }
+  .ric-riep { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(201,162,78,.08); border: 1px solid rgba(201,162,78,.25); font-size: 13.5px; } .ric-riep p { margin: 0 0 6px; } .ric-riep p:last-child { margin: 0; }
+  .age-prezzo { margin: 8px 0 4px; display: grid; gap: 6px; } .age-prezzo-t { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; align-items: center; font-size: 14px; } .ric-ins { margin: 0; color: #f0b56f; }
+  @media (max-width: 420px) { .ric-g { grid-template-columns: 1fr 1fr; } .ric-g b { grid-column: 1 / -1; } }
   .age-chips button { border-radius: 12px; padding: 8px 11px; font-size: 13.5px; font-weight: 750; border: 1px solid rgba(233,209,159,.2); background: none; color: var(--text-primary, #f7f1e4); cursor: pointer; font-family: inherit; }
   .age-chips button.on { background: linear-gradient(135deg,#F3DDA4,#D4AF6A); color: #17140e; border-color: transparent; }
   .age-chips button.occ { border-style: dashed; color: #f0b56f; }
@@ -970,6 +975,8 @@
   .pkt-sposta { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .pkt-sposta input { width: 150px !important; padding: 6px 8px !important; }
   .pkt-sposta input[type=time] { width: 135px !important; }
+  .pkt-ctl { display: grid; gap: 10px; } .pkt-ctl-r { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; } .pkt-ctl-r > b { flex: 1 1 100%; } .pkt-ctl-b { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pkt-err { flex: 1 1 100%; color: #ff9a80; font-size: 13px; font-weight: 700; }
   .pkt-avviso { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 12px; padding: 10px 12px; border-radius: 14px; background: rgba(217,130,43,.1); border: 1px solid rgba(217,130,43,.4); color: #f0c48b; font-size: 13.5px; }
   .pkt-avviso b { width: 100%; color: #ffd29a; }
   .pkt-avviso span { color: #e8d6b5; }
@@ -2047,7 +2054,7 @@ function ricavaIncassi(guanti, pacchetti, entrate, eventi, sponsorComm) {
       const saldo = tot - acconto;
       if (saldo > 0.009) {
         voci.push({
-          data: e.data,
+          data: e.dataIncasso || e.data,
           importo: saldo,
           fonte: e.fonte || "Manuale",
           dettaglio: acconto > 0 ? `${dettaglioBase} · saldo` : dettaglioBase,
@@ -2060,7 +2067,7 @@ function ricavaIncassi(guanti, pacchetti, entrate, eventi, sponsorComm) {
         });
       } else if (acconto <= 0) {
         voci.push({
-          data: e.data,
+          data: e.dataIncasso || e.data,
           importo: tot,
           fonte: e.fonte || "Manuale",
           dettaglio: dettaglioBase,
@@ -5134,6 +5141,10 @@ function GestionalePortieri() {
   const [portieri, setPortieri] = useState(null);
   const [guanti, setGuanti] = useState(null);
   const [pacchetti, setPacchetti] = useState(null);
+  // salvataggi in fila per ogni chiave: un salvataggio vecchio non può più arrivare dopo uno nuovo
+  const codaScritture = useRef({});
+  // ultima versione dei pacchetti calcolata qui (due modifiche di fila non si cancellano a vicenda)
+  const pkUltimi = useRef(null);
   const [spese, setSpese] = useState(null);
   const [entrate, setEntrate] = useState(null);
   const [eventi, setEventi] = useState(null);
@@ -6198,6 +6209,8 @@ function GestionalePortieri() {
   const [refreshing, setRefreshing] = useState(false);
   const aggiornaDati = async () => {
     if (refreshing) return;
+    // se c'è ancora un salvataggio in viaggio, non ricarico: rischierei di rimettere dati vecchi
+    if (Object.values(codaScritture.current || {}).some(c => c && c.attesa > 0)) return;
     if (CRYPTO_STATE.attiva && !CRYPTO_STATE.key) return;
     setRefreshing(true);
     try {
@@ -6287,8 +6300,22 @@ function GestionalePortieri() {
         aggiornaDati();
       }
     };
+    let sfocataDalle = null;
+    const onBlur = () => {
+      sfocataDalle = Date.now();
+    };
+    const onFocus = () => {
+      if (sfocataDalle && Date.now() - sfocataDalle > 2 * 60 * 1000 && !loading && dbConfig && !document.hidden) aggiornaDati();
+      sfocataDalle = null;
+    };
     document.addEventListener("visibilitychange", onVisibility);
-    return () => document.removeEventListener("visibilitychange", onVisibility);
+    window.addEventListener("blur", onBlur);
+    window.addEventListener("focus", onFocus);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("blur", onBlur);
+      window.removeEventListener("focus", onFocus);
+    };
   }, [loading, dbConfig, session]);
   useEffect(() => {
     const preset = ACCENT_PRESETS[settings.accentPreset] || ACCENT_PRESETS.oro;
@@ -6414,15 +6441,26 @@ function GestionalePortieri() {
   const persist = (key, value, setter, opzioni) => {
     setter(value);
     setSaveState("saving");
-    writeKey(key, value, dbConfig, session && session.access_token, opzioni).then(valoreEffettivo => {
+    const coda = codaScritture.current[key] || (codaScritture.current[key] = {
+      gen: 0,
+      p: Promise.resolve(),
+      attesa: 0
+    });
+    const mio = ++coda.gen;
+    coda.attesa++;
+    const SALTATO = {};
+    coda.p = coda.p.then(() => mio !== coda.gen ? SALTATO : writeKey(key, value, dbConfig, session && session.access_token, opzioni)).then(valoreEffettivo => {
+      coda.attesa--;
+      if (valoreEffettivo === SALTATO) return;
       // Se durante il salvataggio sono stati recuperati elementi presenti sul server ma non
       // qui (aggiunti da un altro dispositivo), aggiorno la vista per mostrarli davvero.
-      if (Array.isArray(valoreEffettivo) && valoreEffettivo.length !== value.length) {
+      if (mio === coda.gen && Array.isArray(valoreEffettivo) && valoreEffettivo.length !== value.length) {
         setter(valoreEffettivo);
       }
       setSaveState("saved");
       setTimeout(() => setSaveState(s => s === "saved" ? "idle" : s), 1500);
-    }).catch(() => {
+    }, () => {
+      coda.attesa--;
       setSaveState("error");
       setTimeout(() => setSaveState(s => s === "error" ? "idle" : s), 8000);
     });
@@ -6783,11 +6821,19 @@ function GestionalePortieri() {
       ...patch
     } : g), setGuanti);
   };
+  const pkBase = () => pkUltimi.current && pkUltimi.current.da === pacchetti ? pkUltimi.current.v : pacchetti;
+  const pkSalva = next => {
+    pkUltimi.current = {
+      da: pacchetti,
+      v: next
+    };
+    persist(PACCHETTI_KEY, next, setPacchetti);
+  };
   const modificaPacchetto = (id, patch) => {
-    persist(PACCHETTI_KEY, pacchetti.map(pk => pk.id === id ? {
+    pkSalva(pkBase().map(pk => pk.id === id ? pkTracciaSvolte(pk, {
       ...pk,
       ...patch
-    } : pk), setPacchetti);
+    }) : pk));
   };
   const aggiungiPacchetto = entry => {
     const newPk = {
@@ -6814,18 +6860,27 @@ function GestionalePortieri() {
     return newPk.id;
   };
   const aggiungiSeduta = (pacchettoId, data) => {
-    const next = pacchetti.map(pk => pk.id === pacchettoId ? {
-      ...pk,
-      sedute: pk.sedute.includes(data) ? pk.sedute : [...pk.sedute, data].sort()
-    } : pk);
-    persist(PACCHETTI_KEY, next, setPacchetti);
+    const next = pkBase().map(pk => {
+      if (pk.id !== pacchettoId || (pk.sedute || []).includes(data)) return pk;
+      let dopo = {
+        ...pk,
+        sedute: [...(pk.sedute || []), data].sort()
+      };
+      // svolta in un giorno fuori programma: entra tra le date e, se il pacchetto è pieno, esce l'ultima da fare
+      if (pk.tipo !== "speciale") dopo = {
+        ...dopo,
+        ...pkConSvolta(dopo, data)
+      };
+      return pkTracciaSvolte(pk, dopo);
+    });
+    pkSalva(next);
   };
   const rimuoviSeduta = (pacchettoId, idx) => {
-    const next = pacchetti.map(pk => pk.id === pacchettoId ? {
+    const next = pkBase().map(pk => pk.id === pacchettoId ? pkTracciaSvolte(pk, {
       ...pk,
-      sedute: pk.sedute.filter((_, i) => i !== idx)
-    } : pk);
-    persist(PACCHETTI_KEY, next, setPacchetti);
+      sedute: (pk.sedute || []).filter((_, i) => i !== idx)
+    }) : pk);
+    pkSalva(next);
   };
   // Presenze "al contrario": dal giorno in cui è attiva, le sedute dei pacchetti dei giorni passati
   // non toccate (né svolte né assenze) diventano svolte. Il passato prima di quel giorno non si tocca.
@@ -6840,12 +6895,13 @@ function GestionalePortieri() {
       const slot = pk.tipo === "speciale" ? (pk.pianificazione || []).filter(x => x && x.data).map(x => x.data) : (pk.datePrestabilite || []).filter(Boolean);
       const fatte = new Set(pk.sedute || []);
       const assenti = new Set((pk.assenze || []).map(a => a.data));
-      const nuove = slot.filter(d => d >= dal && d < oggi && (!pk.creatoIl || d >= pk.creatoIl) && !fatte.has(d) && !assenti.has(d));
+      const tolte = new Set(pk.nonSvolte || []);
+      const nuove = slot.filter(d => d >= dal && d < oggi && (!pk.creatoIl || d >= pk.creatoIl) && !fatte.has(d) && !assenti.has(d) && !tolte.has(d));
       if (!nuove.length) return pk;
       cambiati += nuove.length;
       return { ...pk, sedute: [...new Set([...(pk.sedute || []), ...nuove])].sort() };
     });
-    if (cambiati) persist(PACCHETTI_KEY, next, setPacchetti);
+    if (cambiati) pkSalva(next);
   }, [loading, loadError, pacchetti, settings && settings.autoSvolte, settings && settings.autoSvolteDal]);
   // Sul telefono, se apri il gestionale nell'orario delle sedute di oggi, parte da "In campo" (una volta per apertura)
   useEffect(() => {
@@ -6918,10 +6974,7 @@ function GestionalePortieri() {
     });
   };
   const modificaEntrata = (id, patch) => {
-    persist(ENTRATE_KEY, entrate.map(e => e.id === id ? {
-      ...e,
-      ...patch
-    } : e), setEntrate);
+    persist(ENTRATE_KEY, entApplica(entrate, [id], patch), setEntrate);
   };
 
   // Importa più righe insieme (usato dall'import Excel): aggiunge in blocco a spese e/o entrate
@@ -11178,7 +11231,7 @@ function GestionalePortieri() {
     return /*#__PURE__*/React.createElement(PaginaSituazione, { portieri: portieri || [], pacchetti: pacchetti || [], entrate: entrate || [], eventi: eventi || [], certificati: certificati || [], settings, noteVeloci: noteVeloci || [], setView, modificaEntrata, Menu, TopBar, printStyle });
   }
   if (view.page === "agenda") {
-    return /*#__PURE__*/React.createElement(PaginaAgenda, { portieri: portieri || [], pacchetti: pacchetti || [], entrate: entrate || [], eventi: eventi || [], settings, updateSettings, setView, Menu, TopBar, printStyle, aggiungiSeduta, modificaPacchetto, aggiungiEntrata, modificaEntrata, rimuoviEntrata, aggiungiEvento, aggiungiEntrateSerie: lista => { const base = generaId(); persist(ENTRATE_KEY, [...entrate, ...lista.map((e, i) => { const { id: _x, ...r } = e; return { ...r, id: base - 64 * i }; })], setEntrate); }, aggiornaEventi: fn => { let n = 0; const base = generaId(); persist(EVENTI_KEY, fn(eventi, () => base - 64 * (n++)), setEventi); }, aggiungiEventiMolti: lista => { const base = generaId(); persist(EVENTI_KEY, [...eventi, ...lista.map((e, i) => ({ ...e, id: base - 64 * i }))], setEventi); }, modificaEntrateIds: (ids, patch) => persist(ENTRATE_KEY, entrate.map(e => ids.includes(e.id) ? { ...e, ...patch } : e), setEntrate), rimuoviEntrateIds: ids => persist(ENTRATE_KEY, entrate.filter(e => !ids.includes(e.id)), setEntrate, { saltaFusione: true }), modificaEvento, rimuoviEvento, confirmAction });
+    return /*#__PURE__*/React.createElement(PaginaAgenda, { portieri: portieri || [], pacchetti: pacchetti || [], entrate: entrate || [], eventi: eventi || [], settings, updateSettings, setView, Menu, TopBar, printStyle, aggiungiSeduta, modificaPacchetto, aggiungiEntrata, modificaEntrata, rimuoviEntrata, aggiungiEvento, aggiungiEntrateSerie: lista => { const base = generaId(); persist(ENTRATE_KEY, [...entrate, ...lista.map((e, i) => { const { id: _x, ...r } = e; return { ...r, id: base - 64 * i }; })], setEntrate); }, aggiornaEventi: fn => { let n = 0; const base = generaId(); persist(EVENTI_KEY, fn(eventi, () => base - 64 * (n++)), setEventi); }, aggiungiEventiMolti: lista => { const base = generaId(); persist(EVENTI_KEY, [...eventi, ...lista.map((e, i) => ({ ...e, id: base - 64 * i }))], setEventi); }, modificaEntrateIds: (ids, patch) => persist(ENTRATE_KEY, entApplica(entrate, ids, patch), setEntrate), rimuoviEntrateIds: ids => persist(ENTRATE_KEY, entrate.filter(e => !ids.includes(e.id)), setEntrate, { saltaFusione: true }), modificaEvento, rimuoviEvento, confirmAction });
   }
   if (view.page === "camp") {
     return /*#__PURE__*/React.createElement(PaginaCamp, { eventi, view, setView, portieri, modificaEvento, rimuoviEvento, rimuoviEntrata, confirmAction, Menu, TopBar, printStyle, handlePrint,
@@ -29790,7 +29843,14 @@ function ModalitaCampo({
         fontWeight: 800,
         cursor: "pointer"
       }
-    }, "\uD83D\uDCB6 Pagata?"), metodoPer === e.id && metodiSingola(e.id), modPrezzo === e.id && /*#__PURE__*/React.createElement(CampoPrezzo, {
+    }, "\uD83D\uDCB6 Pagata?"), !pagata && entInsiemeTesto(e, entrate) && /*#__PURE__*/React.createElement("div", {
+      style: {
+        flex: "1 1 100%",
+        fontSize: 13,
+        color: "#f0b56f",
+        fontWeight: 700
+      }
+    }, "\uD83E\uDD1D ", entInsiemeTesto(e, entrate)), metodoPer === e.id && metodiSingola(e.id), modPrezzo === e.id && /*#__PURE__*/React.createElement(CampoPrezzo, {
       valore: e.importo,
       testo: `Prezzo della singola di ${nome(p)}`,
       onSalva: n => {
@@ -35322,7 +35382,12 @@ function AgendaSheet(props) {
       className: "age-sh-t"
     }, v.kind === "personale" ? "🔒 " : "", v.titolo, v.ora ? ` · ${v.ora}${v.dur && v.dur !== 60 ? "–" + ageHHMM(Math.min(1439, ageMin(v.ora) + v.dur)) : ""}` : ""), /*#__PURE__*/React.createElement("div", {
       className: "age-sh-s"
-    }, data, " \xB7 ", v.sotto), v.kind === "singola" && !passo && v.ora && /*#__PURE__*/React.createElement("div", {
+    }, data, " \xB7 ", v.sotto), v.kind === "singola" && !passo && /*#__PURE__*/React.createElement(AgeSingolaPrezzo, {
+      v: v,
+      entrate: entrate,
+      modificaEntrateIds: modificaEntrateIds,
+      fatto: fatto
+    }), v.kind === "singola" && !passo && v.ora && /*#__PURE__*/React.createElement("div", {
       className: "age-durata"
     }, /*#__PURE__*/React.createElement("span", null, "\u23F1\uFE0F Durata", serie && serieDopo.length > 1 ? " (anche le prossime)" : ""), [[60, "1 ora"], [90, "1 ora e ½"], [120, "2 ore"]].map(([n, l]) => /*#__PURE__*/React.createElement("button", {
       key: n,
@@ -35535,6 +35600,10 @@ function AgendaSheet(props) {
       adessoMin: adessoMin,
       indietro: () => setPasso(null),
       conferma: (nd, no) => {
+        if (v.kind === "pacchetto" && nd !== v.data && (pkDataStrana(nd, oggi) || (pk.datePrestabilite || []).includes(nd))) {
+          fatto(pkDataStrana(nd, oggi) || `C'è già una seduta il ${pkDataLunga(nd)}`);
+          return;
+        }
         if (v.kind === "pacchetto") {
           if (pk.tipo === "speciale") modificaPacchetto(pk.id, {
             pianificazione: (pk.pianificazione || []).map(x => x && x.data === v.data ? {
@@ -35828,6 +35897,417 @@ function AgendaSposta({
     onClick: indietro
   }, "\u2039 indietro"));
 }
+// ---------- SINGOLE: cliente fisso (più giorni a settimana, prezzo all'ora, paga tutto insieme) ----------
+const RIC_DUR = [[60, "1 ora"], [90, "1 ora e ½"], [120, "2 ore"], [150, "2 ore e ½"], [180, "3 ore"]];
+const RIC_ORDINE = [1, 2, 3, 4, 5, 6, 0];
+const ricEuro = n => {
+  const x = Math.round((Number(n) || 0) * 100) / 100;
+  return "€" + x.toLocaleString("it-IT", {
+    minimumFractionDigits: x % 1 ? 2 : 0,
+    maximumFractionDigits: 2
+  });
+};
+const ricOre = min => {
+  const h = Math.floor(min / 60),
+    m = min % 60;
+  return (h ? `${h} ${h === 1 ? "ora" : "ore"}` : "") + (m ? `${h ? " e " : ""}${m} min` : "");
+};
+const ricNum = s => Number(String(s || "").replace(",", ".")) || 0;
+// prima data >= da con quel giorno della settimana
+function ricPrimo(da, wd) {
+  let d = da;
+  for (let i = 0; i < 7 && ageD(d).getDay() !== wd; i++) d = agePiu(d, 1);
+  return d;
+}
+
+// prezzo, ore e pagamento: applicati anche a chi è pagato insieme
+function entRicalcola(e, patch) {
+  const n = {
+    ...e,
+    ...patch
+  };
+  if (n.tariffaOra && ("durata" in patch || "tariffaOra" in patch) && !("importo" in patch) && eNonPagato(n.pagato)) {
+    n.importo = Math.round(ricNum(n.tariffaOra) * (Number(n.durata) || 60) / 60 * 100) / 100;
+  }
+  return n;
+}
+function entApplica(entrate, ids, patch) {
+  const idS = new Set(ids.map(String));
+  let next = (entrate || []).map(e => idS.has(String(e.id)) ? entRicalcola(e, patch) : e);
+  if ("pagato" in patch) {
+    const paga = eDavveroPagato(patch.pagato);
+    ids.forEach(id => {
+      const e0 = (entrate || []).find(e => String(e.id) === String(id));
+      if (!e0) return;
+      if (paga) {
+        if (e0.pagaCon) next = next.map(e => e.pagaCon === e0.pagaCon && String(e.id) !== String(e0.id) && !idS.has(String(e.id)) && eNonPagato(e.pagato) ? {
+          ...e,
+          pagato: true,
+          metodoPagamento: patch.metodoPagamento || e0.metodoPagamento || e.metodoPagamento || null,
+          dataIncasso: e0.data,
+          pagatoCon: e0.id
+        } : e);
+        if (patch.metodoPagamento) next = next.map(e => String(e.pagatoCon) === String(e0.id) ? {
+          ...e,
+          metodoPagamento: patch.metodoPagamento
+        } : e);
+      } else {
+        next = next.map(e => {
+          if (String(e.pagatoCon) === String(e0.id)) {
+            const {
+              dataIncasso,
+              pagatoCon,
+              ...r
+            } = e;
+            return {
+              ...r,
+              pagato: false
+            };
+          }
+          if (String(e.id) === String(e0.id) && (e.pagatoCon || e.dataIncasso)) {
+            const {
+              dataIncasso,
+              pagatoCon,
+              ...r
+            } = e;
+            return r;
+          }
+          return e;
+        });
+      }
+    });
+  }
+  return next;
+}
+// le altre sedute da pagare insieme a questa (stesso giro di pagamento)
+function entInsieme(e, entrate) {
+  if (!e || !e.pagaCon) return [];
+  return (entrate || []).filter(x => x.pagaCon === e.pagaCon && String(x.id) !== String(e.id)).sort((a, b) => (a.data || "").localeCompare(b.data || ""));
+}
+function entInsiemeTesto(e, entrate) {
+  const altre = entInsieme(e, entrate).filter(x => eNonPagato(x.pagato));
+  if (!altre.length || !eNonPagato(e.pagato)) return "";
+  const tot = altre.reduce((s, x) => s + (Number(x.importo) || 0), Number(e.importo) || 0);
+  return `Paga anche ${altre.map(x => `${AGE_GG[ageD(x.data).getDay()]} ${ageD(x.data).getDate()}/${ageD(x.data).getMonth() + 1} (${ricEuro(x.importo)})`).join(", ")}: totale ${ricEuro(tot)}`;
+}
+function AgendaRicorrente({
+  portieri,
+  settings,
+  aggiungiEntrateSerie,
+  data0,
+  ora0,
+  fatto,
+  oggi,
+  indietro
+}) {
+  const [cerca, setCerca] = useState("");
+  const [chi, setChi] = useState(null);
+  const [dal, setDal] = useState(data0 || oggi);
+  const [giorni, setGiorni] = useState(() => ({
+    [ageD(data0 || oggi).getDay()]: {
+      ora: ora0 || "",
+      dur: 60
+    }
+  }));
+  const [modoPrezzo, setModoPrezzo] = useState("ora");
+  const [prezzo, setPrezzo] = useState(String(settings && settings.prezzoDefaultSeduta || 40));
+  const [modoFino, setModoFino] = useState("8");
+  const [finoData, setFinoData] = useState("");
+  const [paga, setPaga] = useState("insieme");
+  const [giornoPaga, setGiornoPaga] = useState(null);
+  const norm = x => String(x || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const parole = norm(cerca).split(/\s+/).filter(Boolean);
+  const trovati = parole.length ? (portieri || []).filter(p => parole.every(w => norm(p.nome).includes(w))).slice(0, 8) : [];
+  const scelti = RIC_ORDINE.filter(wd => giorni[wd]);
+  const fino = ageFinoDi(modoFino, dal, finoData);
+  const wdPaga = giornoPaga != null && giorni[giornoPaga] ? giornoPaga : scelti[0];
+  const importoDi = g => Math.round((modoPrezzo === "ora" ? ricNum(prezzo) * g.dur / 60 : ricNum(prezzo)) * 100) / 100;
+  const insieme = scelti.length > 1 && paga === "insieme";
+  const voci = [];
+  scelti.forEach(wd => {
+    const g = giorni[wd];
+    ageSettimane(ricPrimo(dal, wd), fino).forEach(d => voci.push({
+      d,
+      wd,
+      g
+    }));
+  });
+  voci.sort((a, b) => a.d.localeCompare(b.d));
+  const settimana = scelti.reduce((s, wd) => s + importoDi(giorni[wd]), 0);
+  const okOre = scelti.every(wd => /^\d{1,2}:\d{2}$/.test(giorni[wd].ora || ""));
+  const ok = chi && scelti.length && okOre && ricNum(prezzo) > 0 && voci.length && fino;
+  const tocca = wd => setGiorni(g => {
+    const n = {
+      ...g
+    };
+    if (n[wd]) {
+      if (Object.keys(n).length > 1) delete n[wd];
+    } else {
+      const primo = n[scelti[0]] || {
+        ora: "",
+        dur: 60
+      };
+      n[wd] = {
+        ora: primo.ora,
+        dur: primo.dur
+      };
+    }
+    return n;
+  });
+  const cambia = (wd, k, v) => setGiorni(g => ({
+    ...g,
+    [wd]: {
+      ...g[wd],
+      [k]: v
+    }
+  }));
+  const crea = () => {
+    const base = "r" + Date.now();
+    const lista = voci.map(({
+      d,
+      wd,
+      g
+    }) => {
+      const off = (wd - wdPaga + 7) % 7;
+      const giro = agePiu(d, -off);
+      return {
+        portiereId: Number(chi.id),
+        importo: importoDi(g),
+        orario: g.ora,
+        durata: g.dur,
+        note: "",
+        metodoPagamento: null,
+        pagato: false,
+        fonte: "Seduta singola",
+        tipoSeduta: "Singola esclusiva",
+        data: d,
+        serie: `${base}-${wd}`,
+        gruppo: base,
+        ...(modoPrezzo === "ora" ? {
+          tariffaOra: ricNum(prezzo)
+        } : {}),
+        ...(insieme ? {
+          pagaCon: `${base}-${giro}`
+        } : {})
+      };
+    });
+    aggiungiEntrateSerie(lista);
+    fatto(`${ageBreve(chi.nome)}: ${lista.length} sedute (${scelti.map(wd => AGE_GG[wd]).join(" e ")})${insieme ? `, paga il ${AGE_GGL[wdPaga].toLowerCase()} ${ricEuro(settimana)}` : ""}`);
+  };
+  const ultima = voci.length ? ageD(voci[voci.length - 1].d) : null;
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "age-sh-t"
+  }, "🔁 Cliente fisso"), /*#__PURE__*/React.createElement("div", {
+    className: "age-sh-s"
+  }, "Più giorni a settimana, prezzo all'ora o a seduta, e se vuoi paga tutta la settimana in un giorno."), chi ? /*#__PURE__*/React.createElement("div", {
+    className: "age-scelto"
+  }, /*#__PURE__*/React.createElement("b", null, chi.nome), /*#__PURE__*/React.createElement("button", {
+    className: "age-lnk",
+    onClick: () => setChi(null)
+  }, "cambia")) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    placeholder: "Cerca il portiere (anche nome e cognome)",
+    value: cerca,
+    onChange: e => setCerca(e.target.value),
+    autoFocus: true
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "age-chips",
+    style: {
+      marginTop: 8
+    }
+  }, trovati.map(p => /*#__PURE__*/React.createElement("button", {
+    key: p.id,
+    onClick: () => setChi(p)
+  }, p.nome)))), /*#__PURE__*/React.createElement("div", {
+    className: "age-lb",
+    style: {
+      marginTop: 12
+    }
+  }, "📅 Quali giorni?"), /*#__PURE__*/React.createElement("div", {
+    className: "age-chips"
+  }, RIC_ORDINE.map(wd => /*#__PURE__*/React.createElement("button", {
+    key: wd,
+    className: giorni[wd] ? "on" : "",
+    onClick: () => tocca(wd)
+  }, AGE_GGL[wd]))), /*#__PURE__*/React.createElement("div", {
+    className: "ric-giorni"
+  }, scelti.map(wd => {
+    const g = giorni[wd];
+    return /*#__PURE__*/React.createElement("div", {
+      key: wd,
+      className: "ric-g"
+    }, /*#__PURE__*/React.createElement("b", null, AGE_GGL[wd]), /*#__PURE__*/React.createElement("input", {
+      type: "time",
+      className: "hn-input",
+      value: g.ora,
+      onChange: e => cambia(wd, "ora", e.target.value),
+      "aria-label": "Orario " + AGE_GGL[wd]
+    }), /*#__PURE__*/React.createElement("select", {
+      className: "hn-input",
+      value: g.dur,
+      onChange: e => cambia(wd, "dur", Number(e.target.value)),
+      "aria-label": "Durata " + AGE_GGL[wd]
+    }, RIC_DUR.map(([n, l]) => /*#__PURE__*/React.createElement("option", {
+      key: n,
+      value: n
+    }, l))), /*#__PURE__*/React.createElement("span", {
+      className: "ric-imp"
+    }, ricEuro(importoDi(g))));
+  })), !okOre && /*#__PURE__*/React.createElement("p", {
+    className: "age-nota"
+  }, "Scegli l'orario di ogni giorno."), /*#__PURE__*/React.createElement("div", {
+    className: "age-lb",
+    style: {
+      marginTop: 12
+    }
+  }, "💶 Prezzo"), /*#__PURE__*/React.createElement("div", {
+    className: "age-riga"
+  }, /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    inputMode: "decimal",
+    style: {
+      width: 100
+    },
+    value: prezzo,
+    onChange: e => setPrezzo(e.target.value.replace(/[^\d.,]/g, "")),
+    "aria-label": "Prezzo"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "age-chips"
+  }, [["ora", "all'ora"], ["seduta", "a seduta"]].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
+    key: k,
+    className: modoPrezzo === k ? "on" : "",
+    onClick: () => setModoPrezzo(k)
+  }, l)))), /*#__PURE__*/React.createElement("div", {
+    className: "age-lb",
+    style: {
+      marginTop: 12
+    }
+  }, "🗓️ Fino a quando?"), /*#__PURE__*/React.createElement("div", {
+    className: "age-chips"
+  }, [["4", "4 settimane"], ["8", "8 settimane"], ["stagione", "Fino a fine giugno"], ["anno", "Tutto l'anno"], ["data", "Fino al…"]].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
+    key: k,
+    className: modoFino === k ? "on" : "",
+    onClick: () => {
+      setModoFino(k);
+      if (k === "data" && !finoData) setFinoData(agePiu(dal, 7 * 12));
+    }
+  }, l)), modoFino === "data" && /*#__PURE__*/React.createElement("input", {
+    type: "date",
+    className: "hn-input age-fino",
+    value: finoData,
+    min: dal,
+    onChange: e => setFinoData(e.target.value),
+    "aria-label": "Fino al"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "age-riga",
+    style: {
+      marginTop: 8
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "age-nota"
+  }, "Si parte da"), /*#__PURE__*/React.createElement("input", {
+    type: "date",
+    className: "hn-input",
+    value: dal,
+    onChange: e => setDal(e.target.value || oggi),
+    "aria-label": "Dal"
+  })), scelti.length > 1 && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "age-lb",
+    style: {
+      marginTop: 12
+    }
+  }, "🤝 Come paga?"), /*#__PURE__*/React.createElement("div", {
+    className: "age-chips"
+  }, scelti.map(wd => /*#__PURE__*/React.createElement("button", {
+    key: wd,
+    className: insieme && wdPaga === wd ? "on" : "",
+    onClick: () => {
+      setPaga("insieme");
+      setGiornoPaga(wd);
+    }
+  }, "Tutta la settimana il ", AGE_GGL[wd].toLowerCase())), /*#__PURE__*/React.createElement("button", {
+    className: paga === "ognuna" ? "on" : "",
+    onClick: () => setPaga("ognuna")
+  }, "Ogni seduta a parte"))), voci.length > 0 && /*#__PURE__*/React.createElement("div", {
+    className: "ric-riep"
+  }, /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("b", null, "A settimana:"), " ", scelti.map(wd => `${AGE_GG[wd]} ${giorni[wd].ora || "--:--"} ${ricOre(giorni[wd].dur)} ${ricEuro(importoDi(giorni[wd]))}`).join(" + "), " = ", /*#__PURE__*/React.createElement("b", null, ricEuro(settimana))), insieme && /*#__PURE__*/React.createElement("p", null, "💶 Paga ", /*#__PURE__*/React.createElement("b", null, ricEuro(settimana)), " ogni ", AGE_GGL[wdPaga].toLowerCase(), ": quando la segni pagata, si segnano pagate anche le altre sedute della settimana, con l'incasso nel giorno in cui ti paga."), /*#__PURE__*/React.createElement("p", null, "In tutto ", /*#__PURE__*/React.createElement("b", null, voci.length, " sedute"), ultima ? `, fino a ${AGE_GG[ultima.getDay()]} ${ultima.getDate()} ${AGE_MM[ultima.getMonth()]} ${ultima.getFullYear()}` : "", " · ", ricEuro(voci.reduce((s, v) => s + importoDi(v.g), 0)))), /*#__PURE__*/React.createElement("button", {
+    className: "age-btn",
+    disabled: !ok,
+    onClick: crea
+  }, voci.length ? `Aggiungi ${voci.length} sedute` : "Aggiungi"), !chi && /*#__PURE__*/React.createElement("p", {
+    className: "age-nota"
+  }, "Scegli il portiere."), /*#__PURE__*/React.createElement("button", {
+    className: "age-lnk",
+    onClick: indietro
+  }, "‹ indietro"));
+}
+
+// nella scheda della singola in Agenda: prezzo modificabile e chi paga insieme
+function AgeSingolaPrezzo({
+  v,
+  entrate,
+  modificaEntrateIds,
+  fatto
+}) {
+  const e = v.ent;
+  const [apri, setApri] = useState(false);
+  const allOra = !!e.tariffaOra;
+  const [val, setVal] = useState(String(allOra ? e.tariffaOra : e.importo || ""));
+  useEffect(() => {
+    setVal(String(allOra ? e.tariffaOra : e.importo || ""));
+  }, [e.id]);
+  const giro = (entrate || []).filter(x => (e.gruppo ? x.gruppo === e.gruppo : e.serie ? x.serie === e.serie : false) && (x.data || "") >= (e.data || "") && eNonPagato(x.pagato));
+  const pagatoCon = e.pagatoCon ? (entrate || []).find(x => String(x.id) === String(e.pagatoCon)) : null;
+  const testoIns = entInsiemeTesto(e, entrate);
+  const salva = tutte => {
+    const n = ricNum(val);
+    if (!(n > 0)) return;
+    const ids = tutte ? giro.map(x => x.id) : [e.id];
+    if (!ids.includes(e.id)) ids.push(e.id);
+    modificaEntrateIds(ids, allOra ? {
+      tariffaOra: n
+    } : {
+      importo: n
+    });
+    setApri(false);
+    fatto(`${allOra ? `${ricEuro(n)} all'ora` : `Prezzo ${ricEuro(n)}`}${ids.length > 1 ? ` (anche le prossime ${ids.length - 1})` : ""}`);
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    className: "age-prezzo"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "age-prezzo-t"
+  }, /*#__PURE__*/React.createElement("span", null, "💶 ", /*#__PURE__*/React.createElement("b", null, ricEuro(e.importo)), allOra ? ` · ${ricOre(Number(e.durata) || 60)} a ${ricEuro(e.tariffaOra)}/ora` : " a seduta"), eNonPagato(e.pagato) && /*#__PURE__*/React.createElement("button", {
+    className: "age-lnk",
+    onClick: () => setApri(!apri)
+  }, apri ? "chiudi" : "✎ cambia prezzo")), testoIns && /*#__PURE__*/React.createElement("p", {
+    className: "age-nota ric-ins"
+  }, "🤝 ", testoIns), pagatoCon && /*#__PURE__*/React.createElement("p", {
+    className: "age-nota ric-ins"
+  }, "🤝 Pagata insieme alla seduta di ", AGE_GGL[ageD(pagatoCon.data).getDay()].toLowerCase(), " ", ageD(pagatoCon.data).getDate(), "/", ageD(pagatoCon.data).getMonth() + 1), apri && /*#__PURE__*/React.createElement("div", {
+    className: "age-riga",
+    style: {
+      flexWrap: "wrap"
+    }
+  }, /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    inputMode: "decimal",
+    style: {
+      width: 100
+    },
+    value: val,
+    onChange: x => setVal(x.target.value.replace(/[^\d.,]/g, "")),
+    "aria-label": allOra ? "Prezzo all'ora" : "Prezzo",
+    autoFocus: true
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "age-nota"
+  }, allOra ? "€ all'ora" : "€"), /*#__PURE__*/React.createElement("button", {
+    className: "pkt-b ok",
+    onClick: () => salva(false)
+  }, "Solo questa"), giro.length > 1 && /*#__PURE__*/React.createElement("button", {
+    className: "pkt-b",
+    onClick: () => salva(true)
+  }, "Questa e le prossime (", giro.length, ")")));
+}
 function AgendaNuovo({
   sheet,
   portieri,
@@ -35891,6 +36371,8 @@ function AgendaNuovo({
   }, /*#__PURE__*/React.createElement("button", {
     onClick: () => setCosa("singola")
   }, /*#__PURE__*/React.createElement("span", null, "\u26A1"), /*#__PURE__*/React.createElement("div", null, "Seduta singola", /*#__PURE__*/React.createElement("small", null, "scegli il portiere e il prezzo"))), /*#__PURE__*/React.createElement("button", {
+    onClick: () => setCosa("ricorrente")
+  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDD01"), /*#__PURE__*/React.createElement("div", null, "Cliente fisso", /*#__PURE__*/React.createElement("small", null, "pi\xF9 giorni a settimana, prezzo all'ora, paga tutto insieme"))), /*#__PURE__*/React.createElement("button", {
     onClick: () => setCosa("pacchetto")
   }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDCE6"), /*#__PURE__*/React.createElement("div", null, "Data di un pacchetto", /*#__PURE__*/React.createElement("small", null, "aggiunge questo giorno al suo pacchetto"))), /*#__PURE__*/React.createElement("button", {
     onClick: () => setCosa("personale")
@@ -35912,6 +36394,16 @@ function AgendaNuovo({
   }, /*#__PURE__*/React.createElement("span", null, "\uD83C\uDFD5\uFE0F"), /*#__PURE__*/React.createElement("div", null, "Camp", /*#__PURE__*/React.createElement("small", null, "giornate a numero chiuso"))), /*#__PURE__*/React.createElement("button", {
     onClick: () => setCosa("importa")
   }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDCE5"), /*#__PURE__*/React.createElement("div", null, "Dal Calendario del Mac", /*#__PURE__*/React.createElement("small", null, "porta qui i tuoi impegni gi\xE0 segnati")))));
+  if (cosa === "ricorrente") return /*#__PURE__*/React.createElement(AgendaRicorrente, {
+    portieri: portieri,
+    settings: settings,
+    aggiungiEntrateSerie: aggiungiEntrateSerie,
+    data0: data,
+    ora0: ora,
+    fatto: fatto,
+    oggi: oggi,
+    indietro: () => setCosa(null)
+  });
   if (cosa === "importa") return /*#__PURE__*/React.createElement(AgendaImporta, {
     eventi: eventi,
     aggiungiEventiMolti: aggiungiEventiMolti,
@@ -36002,6 +36494,9 @@ function AgendaNuovo({
   }, ripeti > 0 ? `Aggiungi ${ripeti + 1} sedute` : "Aggiungi la singola"), !/^\d{1,2}:\d{2}$/.test(ora) && /*#__PURE__*/React.createElement("p", {
     className: "age-nota"
   }, "Scegli l'orario."), /*#__PURE__*/React.createElement("button", {
+    className: "age-lnk",
+    onClick: () => setCosa("ricorrente")
+  }, "\uD83D\uDD01 Pi\xF9 giorni a settimana, prezzo all'ora o paga tutto insieme? Cliente fisso \u203A"), /*#__PURE__*/React.createElement("button", {
     className: "age-lnk",
     onClick: () => setCosa(null)
   }, "\u2039 indietro"));
@@ -37199,6 +37694,26 @@ function sitRagazzi({
       pid: pk.portiereId,
       t: v.length === 1 ? "1 data passata non segnata" : `${v.length} date passate non segnate`,
       sotto: v.slice(0, 4).map(sitData).join(", "),
+      vai: {
+        page: "pacchetto-dettaglio",
+        id: pk.id
+      },
+      rosso: true
+    });
+  });
+  pks.forEach(pk => {
+    if (pk.tipo === "speciale") return;
+    const c = pkControllo(pk, oggi);
+    if (!c.extra.length && !c.troppe && !c.lontane.length) return;
+    const tutte = [...(pk.datePrestabilite || []), ...(pk.sedute || [])].filter(Boolean).sort();
+    if (!tutte.length || sitGiorni(tutte[tutte.length - 1], oggi) > 90) return;
+    const cosa = [c.lontane.length ? `anno da controllare: ${c.lontane.map(x => sitData(x.d) + " " + x.d.slice(0, 4)).join(", ")}` : "", c.extra.length ? `svolta fuori dalle date: ${c.extra.map(sitData).join(", ")}` : "", c.troppe ? `${c.num} sedute su ${c.tot}` : ""].filter(Boolean);
+    daControllare.push({
+      k: "ct" + pk.id,
+      nome: nomeDi(pk.portiereId, pk.nome),
+      pid: pk.portiereId,
+      t: "pacchetto da sistemare",
+      sotto: cosa.join(" · "),
       vai: {
         page: "pacchetto-dettaglio",
         id: pk.id
@@ -44111,6 +44626,122 @@ function pkDopoUltima(pk, oggi) {
 function pkRinnovoDa(pk) {
   return { portiereId: pk.portiereId, orario: pk.orario || "17:00", numeroSedute: pk.numeroSedute, dataInizio: pkDopoUltima(pk, oggiISO()), idVecchio: pk.id };
 }
+// ---- controllo pacchetti: date con l'anno sbagliato, sedute fuori programma, più sedute del previsto ----
+function pkGiorniTra(a, b) {
+  return Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5);
+}
+function pkDataLunga(d) {
+  return d ? `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}` : "";
+}
+function pkDataStrana(d, oggi) {
+  if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return "Data non valida.";
+  if (Math.abs(pkGiorniTra(oggi, d)) > 300) return `Controlla l'anno: ${pkDataLunga(d)} è a più di 10 mesi da oggi.`;
+  return "";
+}
+// tiene nota delle spunte tolte a mano, così la spunta automatica non le rimette
+function pkTracciaSvolte(prima, dopo) {
+  if (!prima || !dopo || prima.sedute === dopo.sedute) return dopo;
+  const p = new Set(prima.sedute || []),
+    n = new Set(dopo.sedute || []);
+  const ns = new Set(dopo.nonSvolte || []);
+  p.forEach(d => {
+    if (!n.has(d)) ns.add(d);
+  });
+  n.forEach(d => ns.delete(d));
+  const dp = new Set([...(dopo.datePrestabilite || []), ...(dopo.pianificazione || []).map(x => x && x.data)]);
+  const arr = [...ns].filter(d => dp.has(d)).sort();
+  if (!arr.length && !dopo.nonSvolte) return dopo;
+  return {
+    ...dopo,
+    nonSvolte: arr
+  };
+}
+function pkLegate(pk) {
+  const s = new Set();
+  (pk.assenze || []).forEach(a => {
+    if (a && a.data) s.add(a.data);
+    if (a && a.dataRecupero) s.add(a.dataRecupero);
+  });
+  return s;
+}
+function pkConta(pk) {
+  const ass = pk.assenze || [];
+  const rec = new Set(ass.filter(a => a && a.tipo !== "persa").map(a => a.data));
+  const tutte = new Set([...(pk.datePrestabilite || []), ...ass.map(a => a && a.data), ...(pk.sedute || [])].filter(Boolean));
+  return [...tutte].filter(d => !rec.has(d)).length;
+}
+// date libere (non svolte, non legate ad assenze), dalla più lontana
+function pkLibere(pk, salva) {
+  const f = new Set(pk.sedute || []),
+    l = pkLegate(pk);
+  return (pk.datePrestabilite || []).filter(d => d && d !== salva && !f.has(d) && !l.has(d)).sort().reverse();
+}
+// una seduta svolta in un giorno che non è tra le date: la metto tra le date e, se il pacchetto è pieno, tolgo l'ultima da fare
+function pkConSvolta(pk, d) {
+  const dp = (pk.datePrestabilite || []).filter(Boolean);
+  if (!d || dp.includes(d) || pkLegate(pk).has(d)) return {};
+  let nuove = [...new Set([...dp, d])].sort();
+  const os = {
+    ...(pk.orariSedute || {})
+  };
+  const tot = Number(pk.numeroSedute) || 0;
+  let troppe = tot ? pkConta({
+    ...pk,
+    datePrestabilite: nuove
+  }) - tot : 0;
+  for (const x of pkLibere({
+    ...pk,
+    datePrestabilite: nuove
+  }, d)) {
+    if (troppe <= 0) break;
+    nuove = nuove.filter(y => y !== x);
+    delete os[x];
+    troppe--;
+  }
+  return {
+    datePrestabilite: nuove,
+    orariSedute: os
+  };
+}
+function pkControllo(pk, oggi) {
+  const vuoto = {
+    extra: [],
+    lontane: [],
+    troppe: 0,
+    tot: 0,
+    num: 0
+  };
+  if (!pk || pk.tipo === "speciale") return vuoto;
+  const dp = (pk.datePrestabilite || []).filter(Boolean);
+  const dpS = new Set(dp),
+    leg = pkLegate(pk);
+  const extra = [...new Set(pk.sedute || [])].filter(d => d && !dpS.has(d) && !leg.has(d)).sort();
+  const tot = Number(pk.numeroSedute) || dp.length;
+  const num = pkConta(pk);
+  const ord = [...dp].sort();
+  const lontane = [];
+  ord.forEach((d, i) => {
+    const prev = ord[i - 1];
+    const futuraLontana = pkGiorniTra(oggi, d) > 300;
+    const salto = prev && pkGiorniTra(prev, d) > 180 && d >= aggiungiGiorni(oggi, -60);
+    if (!futuraLontana && !salto) return;
+    const base = prev || oggi;
+    let c = base.slice(0, 4) + d.slice(4);
+    if (c <= base) c = String(Number(base.slice(0, 4)) + 1) + d.slice(4);
+    const ok = c !== d && !dpS.has(c) && pkGiorniTra(base, c) <= 180 && !pkDataStrana(c, oggi);
+    lontane.push({
+      d,
+      s: ok ? c : null
+    });
+  });
+  return {
+    extra,
+    lontane,
+    troppe: Math.max(0, num - tot),
+    tot,
+    num
+  };
+}
 function PacchettoTesta({
   pk,
   pacchetti,
@@ -44133,6 +44764,7 @@ function PacchettoTesta({
   const [chiediAss, setChiediAss] = useState(false);
   const [nuovaD, setNuovaD] = useState("");
   const [nuovaO, setNuovaO] = useState("");
+  const [errT, setErrT] = useState("");
   useEffect(() => {
     const el = rif.current && rif.current.parentElement;
     if (el) el.classList.toggle("mb-pk-dettagli", dettagli);
@@ -44278,6 +44910,14 @@ function PacchettoTesta({
     const vecchiaO = orarioPkData(pk, d) || "";
     const ora = no || vecchiaO;
     if (nd === d && ora === vecchiaO) return;
+    if (nd !== d) {
+      const e = pkDataStrana(nd, oggi) || ((pk.datePrestabilite || []).includes(nd) || (pk.sedute || []).includes(nd) ? `C'è già una seduta il ${pkDataLunga(nd)}.` : "");
+      if (e) {
+        setErrT(e);
+        return;
+      }
+    }
+    setErrT("");
     const os = {
       ...(pk.orariSedute || {})
     };
@@ -44318,6 +44958,79 @@ function PacchettoTesta({
       datePrestabilite: [...resto, ...nuove].sort()
     });
   };
+  const ctl = pkControllo(pk, oggi);
+  const precPk = ctl.extra.length ? (pacchetti || []).find(q => q && q.id !== pk.id && q.tipo !== "speciale" && String(q.portiereId) === String(pk.portiereId) && ctl.extra.every(d => (q.datePrestabilite || []).includes(d) && !(q.sedute || []).includes(d))) : null;
+  const dpConExtra = [...new Set([...(pk.datePrestabilite || []).filter(Boolean), ...ctl.extra])].sort();
+  const libereCtl = pkLibere({
+    ...pk,
+    datePrestabilite: dpConExtra
+  });
+  const ctlTieni = () => {
+    let dp = dpConExtra;
+    const os = {
+      ...(pk.orariSedute || {})
+    };
+    libereCtl.slice(0, ctl.troppe).forEach(x => {
+      dp = dp.filter(y => y !== x);
+      delete os[x];
+    });
+    modificaPacchetto(pk.id, {
+      datePrestabilite: dp,
+      orariSedute: os
+    });
+  };
+  const ctlAllarga = () => modificaPacchetto(pk.id, {
+    numeroSedute: ctl.num,
+    datePrestabilite: dpConExtra
+  });
+  const ctlTogliExtra = () => modificaPacchetto(pk.id, {
+    sedute: (pk.sedute || []).filter(d => !ctl.extra.includes(d))
+  });
+  const ctlAlPrec = () => {
+    modificaPacchetto(precPk.id, {
+      sedute: [...new Set([...(precPk.sedute || []), ...ctl.extra])].sort()
+    });
+    modificaPacchetto(pk.id, {
+      sedute: (pk.sedute || []).filter(d => !ctl.extra.includes(d))
+    });
+  };
+  const ctlMostra = pk.tipo !== "speciale" && (ctl.extra.length > 0 || ctl.troppe > 0 || ctl.lontane.length > 0);
+  const avvisoCtl = ctlMostra && /*#__PURE__*/React.createElement("div", {
+    className: "pkt-avviso pkt-ctl"
+  }, ctl.lontane.map(x => /*#__PURE__*/React.createElement("div", {
+    key: "l" + x.d,
+    className: "pkt-ctl-r"
+  }, /*#__PURE__*/React.createElement("b", null, "\u26A0\uFE0F Seduta del ", pkDataLunga(x.d), ": l'anno sembra sbagliato."), x.s ? /*#__PURE__*/React.createElement("button", {
+    className: "pkt-b ok",
+    onClick: () => spostaData(x.d, x.s)
+  }, "Correggi in ", pkDataLunga(x.s)) : null, /*#__PURE__*/React.createElement("button", {
+    className: "pkt-b",
+    onClick: () => {
+      setSel(x.d);
+      setNuovaD("");
+      setNuovaO("");
+      setErrT("");
+    }
+  }, "\uD83D\uDCC5 Scegli la data giusta"))), (ctl.extra.length > 0 || ctl.troppe > 0) && /*#__PURE__*/React.createElement("div", {
+    className: "pkt-ctl-r"
+  }, /*#__PURE__*/React.createElement("b", null, "\u26A0\uFE0F ", ctl.extra.length ? `${ctl.extra.length === 1 ? "La seduta svolta del" : "Le sedute svolte del"} ${ctl.extra.map(pktData).join(", ")} non ${ctl.extra.length === 1 ? "è" : "sono"} tra le date del pacchetto` : "", ctl.extra.length && ctl.troppe ? ": " : "", ctl.troppe ? `il pacchetto è da ${ctl.tot} ma ci sono ${ctl.num} sedute` : "", "."), /*#__PURE__*/React.createElement("span", null, "Scegli cosa è giusto:"), /*#__PURE__*/React.createElement("div", {
+    className: "pkt-ctl-b"
+  }, precPk && /*#__PURE__*/React.createElement("button", {
+    className: "pkt-b ok",
+    onClick: ctlAlPrec
+  }, ctl.extra.length === 1 ? "Era del pacchetto precedente: spostala lì" : "Erano del pacchetto precedente: spostale lì"), ctl.troppe > 0 && libereCtl.length >= ctl.troppe && /*#__PURE__*/React.createElement("button", {
+    className: "pkt-b ok",
+    onClick: ctlTieni
+  }, `Giusto così: togli ${ctl.troppe === 1 ? "l'ultima da fare" : `le ultime ${ctl.troppe} da fare`} (${libereCtl.slice(0, ctl.troppe).map(pktData).join(", ")})`), ctl.troppe === 0 && ctl.extra.length > 0 && /*#__PURE__*/React.createElement("button", {
+    className: "pkt-b ok",
+    onClick: ctlTieni
+  }, "Mettila tra le date"), ctl.troppe > 0 && /*#__PURE__*/React.createElement("button", {
+    className: "pkt-b",
+    onClick: ctlAllarga
+  }, `Il pacchetto diventa da ${ctl.num} sedute`), ctl.extra.length > 0 && /*#__PURE__*/React.createElement("button", {
+    className: "pkt-b",
+    onClick: ctlTogliExtra
+  }, ctl.extra.length === 1 ? "Non era svolta: toglila" : "Non erano svolte: toglile"))));
   const azioneSel = selT && /*#__PURE__*/React.createElement("div", {
     className: "pkt-azione"
   }, /*#__PURE__*/React.createElement("b", null, PKT_GG[pktD(selT.data).getDay()], " ", pktData(selT.data), selT.ora ? ` · ${selT.ora}` : ""), (selT.st === "oggi" || selT.st === "manca" || selT.st === "fut") && /*#__PURE__*/React.createElement(React.Fragment, null, selT.st !== "fut" && /*#__PURE__*/React.createElement("button", {
@@ -44352,7 +45065,9 @@ function PacchettoTesta({
     className: "pkt-b",
     disabled: (!nuovaD || nuovaD === selT.data) && (!nuovaO || nuovaO === (selT.ora || "")),
     onClick: () => spostaData(selT.data, nuovaD, nuovaO)
-  }, "\uD83D\uDCBE Salva data e ora"))), selT.st === "ok" && /*#__PURE__*/React.createElement("button", {
+  }, "\uD83D\uDCBE Salva data e ora"), errT && /*#__PURE__*/React.createElement("span", {
+    className: "pkt-err"
+  }, errT))), selT.st === "ok" && /*#__PURE__*/React.createElement("button", {
     className: "pkt-b",
     onClick: () => togliFatta(selT.data)
   }, "\u21A9 Non era svolta"), (selT.st === "persa" || selT.st === "rec") && /*#__PURE__*/React.createElement("button", {
@@ -44483,7 +45198,7 @@ function PacchettoTesta({
   }, /*#__PURE__*/React.createElement("b", null, "\u26A0\uFE0F ", vecchieNonSegnate.length === 1 ? "1 data gi\xE0 passata non segnata" : `${vecchieNonSegnate.length} date gi\xE0 passate non segnate`, ": ", vecchieNonSegnate.map(t => pktData(t.data)).join(", ")), /*#__PURE__*/React.createElement("span", null, "Se il ragazzo c'era, tocca la data e segna \u2713 Svolta. Se invece le date sono sbagliate (succede col rinnovo), spostale avanti:"), /*#__PURE__*/React.createElement("button", {
     className: "pkt-b ok",
     onClick: riallinea
-  }, vecchieNonSegnate.length === 1 ? "Sposta questa data dopo l'ultima in programma" : "Sposta queste date dopo l'ultima in programma")), /*#__PURE__*/React.createElement("div", {
+  }, vecchieNonSegnate.length === 1 ? "Sposta questa data dopo l'ultima in programma" : "Sposta queste date dopo l'ultima in programma")), avvisoCtl, /*#__PURE__*/React.createElement("div", {
     className: "pkt-tessere"
   }, tessere.map(t => /*#__PURE__*/React.createElement("button", {
     key: t.data,
@@ -44497,12 +45212,13 @@ function PacchettoTesta({
       setChiediAss(false);
       setNuovaD("");
       setNuovaO("");
+      setErrT("");
     }
   }, /*#__PURE__*/React.createElement("span", {
     className: "n"
   }, t.recupero ? "Recupero" : t.n ? `Seduta ${t.n}` : "Assenza"), /*#__PURE__*/React.createElement("span", {
     className: "d"
-  }, t.vuota ? "--/--" : pktData(t.data)), /*#__PURE__*/React.createElement("span", {
+  }, t.vuota ? "--/--" : pktData(t.data) + (t.data.slice(0, 4) !== oggi.slice(0, 4) ? "/" + t.data.slice(2, 4) : "")), /*#__PURE__*/React.createElement("span", {
     className: "s"
   }, t.vuota ? "data da fissare" : t.st === "fut" ? t.ora ? `${PKT_GG[pktD(t.data).getDay()].slice(0, 3).toLowerCase()} ${t.ora}` : "in programma" : TXT[t.st]), ICO[t.st] && /*#__PURE__*/React.createElement("span", {
     className: "i"
@@ -45084,6 +45800,7 @@ function PaginaPacchettoDettaglio({
   const [nuovaData, setNuovaData] = useState("");
   const [editIdx, setEditIdx] = useState(null);
   const [editData, setEditData] = useState("");
+  const [errDate, setErrDate] = useState("");
   const [modalitaCliente, setModalitaCliente] = useState(false);
   const [editIdxPrestabilita, setEditIdxPrestabilita] = useState(null);
   const [editTmp, setEditTmp] = useState({
@@ -45152,6 +45869,12 @@ function PaginaPacchettoDettaglio({
   };
   const submit = () => {
     if (!nuovaData || completo) return;
+    const e = pkDataStrana(nuovaData, oggiISO()) || ((pk.sedute || []).includes(nuovaData) ? `Il ${pkDataLunga(nuovaData)} è già segnata.` : "");
+    if (e) {
+      setErrDate(e);
+      return;
+    }
+    setErrDate("");
     aggiungiSeduta(pk.id, nuovaData);
     setNuovaData("");
   };
@@ -45161,11 +45884,41 @@ function PaginaPacchettoDettaglio({
   };
   const salvaEditSeduta = idx => {
     if (!editData) return;
-    const nuove = [...pk.sedute];
-    nuove[idx] = editData;
-    nuove.sort();
+    const vecchia = pk.sedute[idx];
+    if (editData === vecchia) {
+      setEditIdx(null);
+      return;
+    }
+    const e = pkDataStrana(editData, oggiISO()) || (pk.sedute.includes(editData) ? `Il ${pkDataLunga(editData)} è già segnata.` : "");
+    if (e) {
+      setErrDate(e);
+      return;
+    }
+    setErrDate("");
+    const nuove = [...new Set(pk.sedute.map((x, i) => i === idx ? editData : x))].sort();
+    // la data cambia anche tra le date del pacchetto (prima restava la vecchia e la nuova finiva "fuori programma")
+    let dp = [...datePrestabilite];
+    const os = {
+      ...(pk.orariSedute || {})
+    };
+    if (dp.includes(vecchia) && !dp.includes(editData)) {
+      dp = dp.map(x => x === vecchia ? editData : x).sort();
+      if (os[vecchia]) {
+        os[editData] = os[vecchia];
+        delete os[vecchia];
+      }
+    }
+    const agg = {
+      sedute: nuove,
+      datePrestabilite: dp,
+      orariSedute: os
+    };
     modificaPacchetto(pk.id, {
-      sedute: nuove
+      ...agg,
+      ...pkConSvolta({
+        ...pk,
+        ...agg
+      }, editData)
     });
     setEditIdx(null);
   };
@@ -45187,6 +45940,10 @@ function PaginaPacchettoDettaglio({
       });
     } else {
       // Giustificata: la data esce dal programma. La data del recupero la scegli tu (adesso o dopo).
+      if (dataRec && pkDataStrana(dataRec, oggiISO())) {
+        setErroreSubito(pkDataStrana(dataRec, oggiISO()));
+        return;
+      }
       if (dataRec && (datePrestabilite.includes(dataRec) || pk.sedute.includes(dataRec))) {
         setErroreSubito("Questa data è già in programma: scegline una nuova (di solito dopo l'ultima seduta).");
         return;
@@ -45227,6 +45984,13 @@ function PaginaPacchettoDettaglio({
   const impostaRecupero = idx => {
     const v = recuperoTmp[idx];
     if (!v) return;
+    if (pkDataStrana(v, oggiISO())) {
+      setErroreRecupero(t => ({
+        ...t,
+        [idx]: pkDataStrana(v, oggiISO())
+      }));
+      return;
+    }
     if (datePrestabilite.includes(v) || pk.sedute.includes(v)) {
       setErroreRecupero(t => ({
         ...t,
@@ -45268,6 +46032,14 @@ function PaginaPacchettoDettaglio({
   const salvaSeduta = (idx, vecchia) => {
     const nd = editTmp.d || vecchia;
     const ora = editTmp.o;
+    if (nd !== vecchia) {
+      const e = pkDataStrana(nd, oggiISO()) || (datePrestabilite.includes(nd) || (pk.sedute || []).includes(nd) ? `C'è già una seduta il ${pkDataLunga(nd)}.` : "");
+      if (e) {
+        setErrDate(e);
+        return;
+      }
+    }
+    setErrDate("");
     const os = {
       ...(pk.orariSedute || {})
     };
@@ -46220,8 +46992,16 @@ function PaginaPacchettoDettaglio({
           color: textMuted,
           flexBasis: "100%"
         }
-      }, "Cambia solo questa seduta: le altre restano ", pk.orario ? `alle ${pk.orario}` : "come sono", ".")) : /*#__PURE__*/React.createElement("button", {
+      }, "Cambia solo questa seduta: le altre restano ", pk.orario ? `alle ${pk.orario}` : "come sono", "."), errDate && /*#__PURE__*/React.createElement("span", {
+        style: {
+          fontSize: 13,
+          color: "#ff9a80",
+          fontWeight: 700,
+          flexBasis: "100%"
+        }
+      }, errDate)) : /*#__PURE__*/React.createElement("button", {
         onClick: () => {
+          setErrDate("");
           setEditIdxPrestabilita(i);
           setEditTmp({
             d,
@@ -46662,6 +47442,7 @@ function PaginaPacchettoDettaglio({
         onChange: e => setEditData(e.target.value)
       }), /*#__PURE__*/React.createElement("button", {
         onClick: () => salvaEditSeduta(idx),
+        title: errDate || undefined,
         style: {
           ...primaryBtn,
           padding: "6px 12px",
@@ -46670,7 +47451,14 @@ function PaginaPacchettoDettaglio({
       }, "Salva"), /*#__PURE__*/React.createElement("button", {
         onClick: () => setEditIdx(null),
         style: ghostBtn
-      }, "Annulla"));
+      }, "Annulla"), errDate && /*#__PURE__*/React.createElement("span", {
+        style: {
+          fontSize: 13,
+          color: "#ff9a80",
+          fontWeight: 700,
+          flexBasis: "100%"
+        }
+      }, errDate));
     }
     return /*#__PURE__*/React.createElement("div", {
       key: idx,
@@ -46738,7 +47526,14 @@ function PaginaPacchettoDettaglio({
       opacity: nuovaData ? 1 : 0.5,
       cursor: nuovaData ? "pointer" : "not-allowed"
     }
-  }, "Aggiungi"))));
+  }, "Aggiungi")), errDate && editIdx == null && editIdxPrestabilita == null && /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontSize: 13,
+      color: "#ff9a80",
+      fontWeight: 700,
+      margin: "8px 0 0"
+    }
+  }, errDate)));
 }
 const App = () => {
   const search = typeof window !== "undefined" ? window.location.search : "";
