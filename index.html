@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-LRFhu3PaqkyMiYXYbQ8ZU8pFc62dbS5w7lNmklDMEHw=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-M1g2kQlFgEStGefoRHCqjR7IRsVMy4V5SJLvbAqV2UY=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Goalkeeper Academy Gest</title>
@@ -1083,6 +1083,16 @@
   .nat-img { display: flex; gap: 10px; align-items: center; } .nat-img img { width: 84px; height: 84px; object-fit: cover; border-radius: 12px; border: 1px solid rgba(233,209,159,.2); flex-shrink: 0; }
   .nat-img > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; } .nat-img > div > span { font-size: 12.5px; color: #ab9f88; }
   .nat-file { position: relative; overflow: hidden; cursor: pointer; display: inline-flex; align-items: center; } .nat-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; }
+  .nat-mag.poco { border-color: rgba(255,154,128,.45); } .nat-mag em.manca { color: #ff9a80; font-weight: 750; } .nat-mag b i { font-style: normal; font-size: 14px; color: #8a7d62; }
+  .nat-movf { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; } .nat-movf label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: #ab9f88; font-weight: 700; width: 120px; } .nat-movf label.lunga { flex: 1 1 200px; } .nat-movf label:first-child { width: 170px; } .nat-movf input { width: 100% !important; box-sizing: border-box; padding: 7px 9px !important; }
+  .nat-reg { display: grid; }
+  .nat-rr { display: grid; grid-template-columns: 130px 140px minmax(0, 1fr) minmax(0, 1.2fr); gap: 8px; align-items: center; padding: 7px 4px; border-top: 1px solid rgba(233,209,159,.06); font-size: 13.5px; } .nat-rr .q { color: #8a7d62; font-variant-numeric: tabular-nums; font-size: 12.5px; } .nat-rr .f { color: #ab9f88; font-size: 12.5px; }
+  .nat-pdf-reg { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; } .nat-pdf-reg th { text-align: left; border-bottom: 1.5px solid #1d1a14; padding: 4px 6px; } .nat-pdf-reg td { border-bottom: 1px solid #ddd; padding: 4px 6px; }
+  .nat-scheda { background: #17130d; border: 1px solid rgba(243,221,164,.25); border-radius: 14px; padding: 10px 12px; margin: 0 0 12px; }
+  .nat-scheda-t { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; } .nat-scheda-t b { color: #F3DDA4; }
+  .nat-sch-r { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; padding: 5px 0; border-top: 1px solid rgba(233,209,159,.06); font-size: 13.5px; color: #cbbf9f; } .nat-sch-r b { color: #eadfc6; }
+  .nat-sch-m { margin: 6px 0 0; font-size: 12.5px; color: #ab9f88; }
+  @media (max-width: 760px) { .nat-rr { grid-template-columns: 1fr auto; } .nat-rr b, .nat-rr .f { grid-column: 1 / -1; } .nat-movf label, .nat-movf label:first-child { width: calc(50% - 4px); } .nat-movf label.lunga { width: 100%; } .nat-movf button { width: 100%; } }
   @media (max-width: 900px) { .nat-mgrid { grid-template-columns: 1fr; } .nat-sl { grid-template-columns: 1fr; } }
   @media (max-width: 760px) {
     .nat-cr { grid-template-columns: 26px minmax(0, 1fr) auto; } .nat-cr .x { grid-column: 2; } .nat-cr .nat-forn { grid-column: 2; } .nat-cr .tot { grid-column: 3; grid-row: 1; }
@@ -8796,7 +8806,7 @@ function GestionalePortieri() {
       minHeight: 90
     })))), tab === "materiale" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("p", {
       style: sectionLabelStyle
-    }, "🧰 Materiale di ", p.nome), /*#__PURE__*/React.createElement("div", {
+    }, "🧰 Materiale di ", p.nome), /*#__PURE__*/React.createElement(NatScheda, { pid: p.id, settings: settings, setView: setView }), /*#__PURE__*/React.createElement("div", {
       style: {
         marginBottom: 12
       }
@@ -38296,6 +38306,324 @@ const natEuro = n => "€" + (Math.round((Number(n) || 0) * 100) / 100).toLocale
 const natDataIt = d => d ? `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}` : "";
 const natCostoF = f => f.fornitore ? (Number(String(f.costo).replace(",", ".")) || 0) * (f.persone || []).length : 0;
 const natCostoAltro = f => !f.fornitore ? (Number(String(f.costo).replace(",", ".")) || 0) * (f.persone || []).length : 0;
+const natNorm = t => String(t || "").trim().toLowerCase().replace(/\s+/g, " ");
+const natOra = () => new Date().toISOString();
+const natQuando = t => {
+  try {
+    const d = new Date(t);
+    return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  } catch (e) {
+    return "";
+  }
+};
+const natFIco = k => (NAT_GRUPPI.find(g => g.k === k) || {
+  ico: ""
+}).ico;
+const natFNome = k => (NAT_GRUPPI.find(g => g.k === k) || {
+  nome: k
+}).nome;
+// magazzino: caricati - scarichi a mano - consegne segnate nello storico
+function natMagazzino(movimenti, storico, costiOra) {
+  const A = {};
+  const art = nome => {
+    const k = natNorm(nome);
+    if (!k) return null;
+    return A[k] || (A[k] = {
+      k,
+      nome: String(nome).trim(),
+      caricati: 0,
+      scaricati: 0,
+      consegnati: 0,
+      daConsegnare: 0,
+      spesa: 0
+    });
+  };
+  Object.values(costiOra || {}).forEach(c => {
+    if (c && c.fornitore) art(c.regalo);
+  });
+  (movimenti || []).forEach(m => {
+    const a = art(m.art);
+    if (!a) return;
+    const q = Number(m.qta) || 0;
+    if (m.tipo === "scarico") a.scaricati += q;else {
+      a.caricati += q;
+      a.spesa += q * (Number(String(m.costo || "").replace(",", ".")) || 0);
+    }
+  });
+  const ord = (storico || []).slice().sort((x, y) => (y.data || "").localeCompare(x.data || "") || y.id - x.id);
+  ord.forEach((c, ci) => (c.fasce || []).forEach(f => {
+    if (!f.fornitore) return;
+    const a = art(f.regalo);
+    if (!a) return;
+    (f.persone || []).forEach(p => {
+      if (p.consegnato) a.consegnati++;else if (ci === 0) a.daConsegnare++;
+    });
+  }));
+  return Object.values(A).map(a => ({
+    ...a,
+    rimasti: a.caricati - a.scaricati - a.consegnati
+  })).sort((x, y) => x.nome.localeCompare(y.nome, "it"));
+}
+function NatMagazzino({
+  movimenti,
+  salvaMov,
+  storico,
+  costi,
+  oggi
+}) {
+  const C = {
+    ...NAT_COSTI,
+    ...(costi || {})
+  };
+  const art = natMagazzino(movimenti, storico, C);
+  const [form, setForm] = useState({
+    tipo: "carico",
+    art: art[0] && art[0].nome || "Guanti",
+    qta: "",
+    costo: "",
+    data: oggi,
+    nota: ""
+  });
+  const [elimina, setElimina] = useState(null);
+  const [err, setErr] = useState("");
+  const aggiungi = () => {
+    const q = Math.round(Number(String(form.qta).replace(",", ".")) || 0);
+    if (!String(form.art).trim()) {
+      setErr("Scrivi che cosa carichi (es. Guanti).");
+      return;
+    }
+    if (q <= 0) {
+      setErr("Scrivi una quantità maggiore di zero.");
+      return;
+    }
+    setErr("");
+    salvaMov([...(movimenti || []), {
+      id: Date.now(),
+      tipo: form.tipo,
+      art: String(form.art).trim(),
+      qta: q,
+      costo: form.tipo === "carico" ? form.costo : "",
+      data: form.data || oggi,
+      nota: form.nota.trim()
+    }]);
+    setForm(f => ({
+      ...f,
+      qta: "",
+      costo: "",
+      nota: ""
+    }));
+  };
+  const lista = (movimenti || []).slice().sort((a, b) => (b.data || "").localeCompare(a.data || "") || b.id - a.id);
+  return /*#__PURE__*/React.createElement("section", {
+    className: "nat-st"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "nat-anni"
+  }, art.map(a => /*#__PURE__*/React.createElement("div", {
+    key: a.k,
+    className: "nat-k nat-mag" + (a.rimasti < a.daConsegnare ? " poco" : "")
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "nat-kt"
+  }, /*#__PURE__*/React.createElement("small", null, "📦 ", a.nome), /*#__PURE__*/React.createElement("b", null, a.rimasti, /*#__PURE__*/React.createElement("i", null, " rimasti")), /*#__PURE__*/React.createElement("em", null, "caricati ", a.caricati, a.scaricati ? ` · scaricati ${a.scaricati}` : "", " · consegnati ", a.consegnati), a.daConsegnare > 0 && /*#__PURE__*/React.createElement("em", {
+    className: a.rimasti < a.daConsegnare ? "manca" : ""
+  }, "da consegnare ", a.daConsegnare, a.rimasti < a.daConsegnare ? ` · ne mancano ${a.daConsegnare - a.rimasti}` : ""), a.spesa > 0 && /*#__PURE__*/React.createElement("em", null, "spesa caricata ", natEuro(a.spesa)))))), /*#__PURE__*/React.createElement("div", {
+    className: "nat-c"
+  }, /*#__PURE__*/React.createElement("span", null, "Nuovo movimento"), /*#__PURE__*/React.createElement("div", {
+    className: "nat-chips"
+  }, [["carico", "➕ Carico (comprati)"], ["scarico", "➖ Scarico (rotti, persi, usati altrove)"]].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
+    key: k,
+    className: form.tipo === k ? "on" : "",
+    onClick: () => setForm(f => ({
+      ...f,
+      tipo: k
+    }))
+  }, l))), /*#__PURE__*/React.createElement("div", {
+    className: "nat-movf"
+  }, /*#__PURE__*/React.createElement("label", null, "Articolo", /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    list: "nat-art",
+    value: form.art,
+    onChange: e => setForm(f => ({
+      ...f,
+      art: e.target.value
+    }))
+  })), /*#__PURE__*/React.createElement("datalist", {
+    id: "nat-art"
+  }, art.map(a => /*#__PURE__*/React.createElement("option", {
+    key: a.k,
+    value: a.nome
+  }))), /*#__PURE__*/React.createElement("label", null, "Quantità", /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    inputMode: "numeric",
+    value: form.qta,
+    onChange: e => setForm(f => ({
+      ...f,
+      qta: e.target.value.replace(/[^\d]/g, "")
+    }))
+  })), form.tipo === "carico" && /*#__PURE__*/React.createElement("label", null, "Costo cad. €", /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    inputMode: "decimal",
+    value: form.costo,
+    placeholder: "facoltativo",
+    onChange: e => setForm(f => ({
+      ...f,
+      costo: e.target.value.replace(/[^\d.,]/g, "")
+    }))
+  })), /*#__PURE__*/React.createElement("label", null, "Data", /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    type: "date",
+    value: form.data,
+    onChange: e => setForm(f => ({
+      ...f,
+      data: e.target.value
+    }))
+  })), /*#__PURE__*/React.createElement("label", {
+    className: "lunga"
+  }, "Nota", /*#__PURE__*/React.createElement("input", {
+    className: "hn-input",
+    value: form.nota,
+    placeholder: form.tipo === "carico" ? "es. fornitore, n° fattura" : "es. 2 paia difettose",
+    onChange: e => setForm(f => ({
+      ...f,
+      nota: e.target.value
+    }))
+  })), /*#__PURE__*/React.createElement("button", {
+    className: "hn-gold",
+    onClick: aggiungi
+  }, form.tipo === "carico" ? "➕ Carica" : "➖ Scarica")), err && /*#__PURE__*/React.createElement("p", {
+    className: "nat-warn",
+    style: {
+      margin: 0
+    }
+  }, err), /*#__PURE__*/React.createElement("p", {
+    className: "hn-mini",
+    style: {
+      margin: 0,
+      whiteSpace: "normal"
+    }
+  }, "I regali si scalano da soli quando in \"📒 Storico e costi\" spunti chi li ha ricevuti. \"Da consegnare\" conta chi è nell'ultima promozione salvata e non ha ancora il regalo.")), /*#__PURE__*/React.createElement("div", {
+    className: "nat-c"
+  }, /*#__PURE__*/React.createElement("span", null, "Movimenti (", lista.length, ")"), lista.map(m => /*#__PURE__*/React.createElement("div", {
+    key: m.id,
+    className: "nat-mr"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "nat-mot " + (m.tipo === "scarico" ? "zero" : "ok")
+  }, m.tipo === "scarico" ? "➖" : "➕", " ", m.qta), /*#__PURE__*/React.createElement("span", {
+    className: "nat-mn",
+    style: {
+      cursor: "default"
+    }
+  }, /*#__PURE__*/React.createElement("span", null, m.art, m.costo ? ` · ${natEuro(Number(String(m.costo).replace(",", ".")))} cad.` : ""), /*#__PURE__*/React.createElement("small", null, natDataIt(m.data), m.nota ? " · " + m.nota : "")), elimina === m.id ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("button", {
+    className: "pkt-b ko",
+    onClick: () => {
+      salvaMov((movimenti || []).filter(x => x.id !== m.id));
+      setElimina(null);
+    }
+  }, "Elimina"), /*#__PURE__*/React.createElement("button", {
+    className: "pkt-b",
+    onClick: () => setElimina(null)
+  }, "No")) : /*#__PURE__*/React.createElement("button", {
+    className: "nat-x",
+    title: "Elimina",
+    onClick: () => setElimina(m.id)
+  }, "✕"))), !lista.length && /*#__PURE__*/React.createElement("p", {
+    className: "sit-vuoto"
+  }, "Nessun movimento: quando compri guanti o gadget, caricali qui.")));
+}
+function NatRegistro({
+  registro,
+  apriPdf
+}) {
+  const [tipo, setTipo] = useState("tutti");
+  const [copiato, setCopiato] = useState(false);
+  const l = (registro || []).filter(x => tipo === "tutti" || x.tipo === tipo).slice().sort((a, b) => (b.t || "").localeCompare(a.t || ""));
+  const riga = x => `${natQuando(x.t)} · ${x.tipo === "consegna" ? "🎁 consegnato" : "📨 messaggio"} · ${natFIco(x.f)} ${natFNome(x.f)} · ${x.nome}${x.regalo ? " · " + x.regalo : ""}${x.camp ? " · " + x.camp : ""}`;
+  const copia = () => {
+    try {
+      navigator.clipboard.writeText("🧾 Registro promozioni\n" + l.map(riga).join("\n"));
+      setCopiato(true);
+      setTimeout(() => setCopiato(false), 1800);
+    } catch (e) {}
+  };
+  const nM = (registro || []).filter(x => x.tipo === "msg").length,
+    nC = (registro || []).filter(x => x.tipo === "consegna").length;
+  return /*#__PURE__*/React.createElement("section", {
+    className: "nat-quadro"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "nat-mh"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "nat-chips"
+  }, [["tutti", `Tutto (${nM + nC})`], ["msg", `📨 Messaggi (${nM})`], ["consegna", `🎁 Consegne (${nC})`]].map(([k, lb]) => /*#__PURE__*/React.createElement("button", {
+    key: k,
+    className: tipo === k ? "on" : "",
+    onClick: () => setTipo(k)
+  }, lb))), /*#__PURE__*/React.createElement("div", {
+    className: "nat-az"
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "hn-ghost",
+    onClick: copia
+  }, copiato ? "✓ Copiato" : "📋 Copia"), /*#__PURE__*/React.createElement("button", {
+    className: "hn-gold",
+    onClick: () => apriPdf(tipo)
+  }, "📄 PDF / Stampa"))), /*#__PURE__*/React.createElement("div", {
+    className: "nat-reg"
+  }, l.map(x => /*#__PURE__*/React.createElement("div", {
+    key: x.id,
+    className: "nat-rr"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "q"
+  }, natQuando(x.t)), /*#__PURE__*/React.createElement("span", {
+    className: "nat-mot " + (x.tipo === "consegna" ? "ok" : "")
+  }, x.tipo === "consegna" ? "🎁 consegnato" : "📨 messaggio", x.img ? " 🖼️" : ""), /*#__PURE__*/React.createElement("b", null, x.nome), /*#__PURE__*/React.createElement("span", {
+    className: "f"
+  }, natFIco(x.f), " ", natFNome(x.f), x.regalo ? ` · ${x.regalo}` : "", x.camp ? ` · ${x.camp}` : ""))), !l.length && /*#__PURE__*/React.createElement("p", {
+    className: "sit-vuoto"
+  }, "Ancora niente: qui si scrive da solo ogni messaggio inviato e ogni regalo consegnato.")));
+}
+
+// sulla scheda del ragazzo: promozioni ricevute
+function NatScheda({
+  pid,
+  settings,
+  setView
+}) {
+  const st = settings && settings.promoStorico || [],
+    reg = settings && settings.promoRegistro || [];
+  const id = String(pid);
+  const camp = st.map(c => {
+    for (const f of c.fasce || []) {
+      const p = (f.persone || []).find(x => String(x.id) === id);
+      if (p) return {
+        c,
+        f,
+        p
+      };
+    }
+    return null;
+  }).filter(Boolean).sort((a, b) => (b.c.data || "").localeCompare(a.c.data || ""));
+  const msg = reg.filter(x => String(x.pid) === id && x.tipo === "msg").sort((a, b) => (b.t || "").localeCompare(a.t || ""));
+  if (!camp.length && !msg.length) return null;
+  return /*#__PURE__*/React.createElement("div", {
+    className: "nat-scheda"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "nat-scheda-t"
+  }, /*#__PURE__*/React.createElement("b", null, "🎁 Promozioni ricevute"), /*#__PURE__*/React.createElement("button", {
+    className: "age-lnk no-print",
+    onClick: () => setView({
+      page: "natale"
+    })
+  }, "Apri Promozioni →")), camp.map(({
+    c,
+    f,
+    p
+  }) => /*#__PURE__*/React.createElement("div", {
+    key: c.id,
+    className: "nat-sch-r"
+  }, /*#__PURE__*/React.createElement("span", null, f.ico, " ", /*#__PURE__*/React.createElement("b", null, f.nome), " · ", c.nome), /*#__PURE__*/React.createElement("span", null, f.regalo), /*#__PURE__*/React.createElement("span", {
+    className: "nat-mot " + (p.consegnato ? "ok" : "")
+  }, p.consegnato ? "✓ consegnato" : "da consegnare"))), msg.length > 0 && /*#__PURE__*/React.createElement("p", {
+    className: "nat-sch-m"
+  }, "📨 Messaggi inviati: ", msg.slice(0, 6).map(x => `${natQuando(x.t).slice(0, 10)} ${natFIco(x.f)}`).join(" · "), msg.length > 6 ? ` · +${msg.length - 6}` : ""));
+}
 function NatSenza({
   senza,
   per,
@@ -38388,7 +38716,10 @@ function NatMessaggi({
   inviati,
   salvaInviati,
   oggi,
-  updatePortiere
+  updatePortiere,
+  registro,
+  salvaTutto,
+  regali
 }) {
   const [f, setF] = useState("platinum");
   const [nomeEdit, setNomeEdit] = useState(null);
@@ -38468,15 +38799,38 @@ function NatMessaggi({
   const inv = inviati || {};
   const fatto = x => inv[String(x.p.id)] && inv[String(x.p.id)].f === f;
   const msg = x => bozza.split("{nome}").join(natNome(x.p));
-  const segna = (id, on) => {
-    const n = {
-      ...inv
-    };
-    if (on) n[String(id)] = {
-      f,
-      d: oggi
-    };else delete n[String(id)];
-    salvaInviati(n);
+  const segna = (x, on, img) => {
+    const id = String(x.p.id),
+      n = {
+        ...inv
+      };
+    let reg = (registro || []).slice();
+    if (on) {
+      n[id] = {
+        f,
+        d: oggi
+      };
+      reg.push({
+        id: Date.now(),
+        t: natOra(),
+        tipo: "msg",
+        pid: x.p.id,
+        nome: x.p.nome,
+        f,
+        regalo: f === "nessuna" ? "" : regali && regali[f] || "",
+        img: !!img
+      });
+    } else {
+      delete n[id];
+      for (let i = reg.length - 1; i >= 0; i--) if (reg[i].tipo === "msg" && String(reg[i].pid) === id && reg[i].f === f) {
+        reg.splice(i, 1);
+        break;
+      }
+    }
+    salvaTutto({
+      promoInviati: n,
+      promoRegistro: reg
+    });
   };
   const invia = x => {
     salva();
@@ -38485,13 +38839,13 @@ function NatMessaggi({
       navigator.share({
         files: [fl],
         text: msg(x)
-      }).then(() => segna(x.p.id, true)).catch(e => {
+      }).then(() => segna(x, true, true)).catch(e => {
         if (!e || e.name !== "AbortError") setAvviso("Condivisione non riuscita: riprova.");
       });
       return;
     }
     apriWhatsappA(x.p.telefono, msg(x));
-    segna(x.p.id, true);
+    segna(x, true, false);
     if (fl) setAvviso("Su questo dispositivo l'immagine non si può allegare da qui: in WhatsApp aggiungila dalla galleria con 📎.");
   };
   const nInv = lista.filter(fatto).length,
@@ -38657,7 +39011,7 @@ function NatMessaggi({
     }, "✓ inviato ", natDataIt(s.d).slice(0, 5)), /*#__PURE__*/React.createElement("button", {
       className: "nat-x",
       title: "Segna come non inviato",
-      onClick: () => segna(x.p.id, false)
+      onClick: () => segna(x, false)
     }, "↺")) : /*#__PURE__*/React.createElement("button", {
       className: "pkt-b",
       onClick: () => invia(x)
@@ -38713,7 +39067,9 @@ function NatStorico({
   salvaCosti,
   storico,
   salvaStorico,
-  oggi
+  oggi,
+  registro,
+  salvaTutto
 }) {
   const C = {
     ...NAT_COSTI,
@@ -38919,17 +39275,39 @@ function NatStorico({
       }, /*#__PURE__*/React.createElement("input", {
         type: "checkbox",
         checked: !!p.consegnato,
-        onChange: e => cambia(c.id, x => ({
-          ...x,
-          fasce: x.fasce.map((y, j) => j === fi ? {
-            ...y,
-            persone: y.persone.map((z, k) => k === pi ? {
-              ...z,
-              consegnato: e.target.checked
-            } : z)
-          } : y)
-        }))
-      }), " ", p.nome))));
+        onChange: e => {
+          const on = e.target.checked;
+          const nuovo = (storico || []).map(x => x.id === c.id ? {
+            ...x,
+            fasce: x.fasce.map((y, j) => j === fi ? {
+              ...y,
+              persone: y.persone.map((z, k) => k === pi ? {
+                ...z,
+                consegnato: on,
+                consegnatoIl: on ? oggi : null
+              } : z)
+            } : y)
+          } : x);
+          let reg = (registro || []).slice();
+          if (on) reg.push({
+            id: Date.now(),
+            t: natOra(),
+            tipo: "consegna",
+            pid: p.id,
+            nome: p.nome,
+            f: f.k,
+            regalo: f.regalo,
+            camp: c.nome
+          });else for (let i = reg.length - 1; i >= 0; i--) if (reg[i].tipo === "consegna" && String(reg[i].pid) === String(p.id) && reg[i].camp === c.nome) {
+            reg.splice(i, 1);
+            break;
+          }
+          salvaTutto({
+            promoStorico: nuovo,
+            promoRegistro: reg
+          });
+        }
+      }), " ", p.nome, p.consegnatoIl ? /*#__PURE__*/React.createElement("small", null, " ", natDataIt(p.consegnatoIl).slice(0, 5)) : null))));
     }), (c.senza || []).length > 0 && /*#__PURE__*/React.createElement("details", {
       className: "nat-resto"
     }, /*#__PURE__*/React.createElement("summary", null, "🚫 Senza regalo (", c.senza.length, ")"), /*#__PURE__*/React.createElement("div", {
@@ -39013,6 +39391,23 @@ function PaginaNatale({
     if (upd.current) upd.current({
       [k]: v
     });
+  };
+  const salvaTutto = o => {
+    if (upd.current) upd.current(o);
+  };
+  const regali = {
+    platinum: {
+      ...NAT_COSTI,
+      ...(settings && settings.promoCosti || {})
+    }.platinum.regalo,
+    gold: {
+      ...NAT_COSTI,
+      ...(settings && settings.promoCosti || {})
+    }.gold.regalo,
+    argento: {
+      ...NAT_COSTI,
+      ...(settings && settings.promoCosti || {})
+    }.argento.regalo
   };
   useEffect(() => {
     if (primo.current) {
@@ -39135,6 +39530,33 @@ function PaginaNatale({
     })
   }, l, ordina.k === k ? ordina.su ? " ▲" : " ▼" : "");
   const fasciaDi = k => [...NAT_FASCE, NAT_NESSUNA].find(f => f.k === k);
+  if (pdf && String(pdf).startsWith("reg-")) {
+    const tp = String(pdf).slice(4);
+    const l = (settings && settings.promoRegistro || []).filter(x => tp === "tutti" || x.tipo === tp).slice().sort((a, b) => (a.t || "").localeCompare(b.t || ""));
+    return /*#__PURE__*/React.createElement(DocPagina, {
+      titolo: "Registro promozioni",
+      nomeFile: `Registro_promozioni_${oggi}`,
+      testo: "Registro promozioni",
+      goBack: () => setPdf(false),
+      Menu: Menu,
+      printStyle: printStyle,
+      pannello: /*#__PURE__*/React.createElement("p", {
+        className: "hn-mini",
+        style: {
+          margin: 0,
+          whiteSpace: "normal"
+        }
+      }, l.length, " righe, in ordine di data.")
+    }, /*#__PURE__*/React.createElement(DocTesta, {
+      settings: settings,
+      titolo: "Registro promozioni",
+      sotto: tp === "msg" ? "Messaggi inviati" : tp === "consegna" ? "Regali consegnati" : "Messaggi inviati e regali consegnati"
+    }), /*#__PURE__*/React.createElement("table", {
+      className: "nat-pdf-reg"
+    }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", null, "Data"), /*#__PURE__*/React.createElement("th", null, "Cosa"), /*#__PURE__*/React.createElement("th", null, "Ragazzo"), /*#__PURE__*/React.createElement("th", null, "Fascia"), /*#__PURE__*/React.createElement("th", null, "Regalo"))), /*#__PURE__*/React.createElement("tbody", null, l.map(x => /*#__PURE__*/React.createElement("tr", {
+      key: x.id
+    }, /*#__PURE__*/React.createElement("td", null, natQuando(x.t)), /*#__PURE__*/React.createElement("td", null, x.tipo === "consegna" ? "Consegnato" : "Messaggio"), /*#__PURE__*/React.createElement("td", null, x.nome), /*#__PURE__*/React.createElement("td", null, natFNome(x.f)), /*#__PURE__*/React.createElement("td", null, x.regalo || "—", x.camp ? ` (${x.camp})` : ""))))));
+  }
   if (pdf) {
     const pannello = /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
       className: "doc-campo"
@@ -39263,7 +39685,7 @@ function PaginaNatale({
     style: {
       margin: 0
     }
-  }, [["quadro", "📊 Quadro generale"], ["fasce", "🎁 Per fascia"], ["senza", "🚫 Senza regalo"], ["msg", "📨 Messaggi"], ["storico", "📒 Storico e costi"]].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
+  }, [["quadro", "📊 Quadro generale"], ["fasce", "🎁 Per fascia"], ["senza", "🚫 Senza regalo"], ["msg", "📨 Messaggi"], ["storico", "📒 Storico e costi"], ["magazzino", "📦 Magazzino"], ["registro", "🧾 Registro"]].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
     key: k,
     className: vista === k ? "on" : "",
     onClick: () => setVista(k)
@@ -39384,6 +39806,9 @@ function PaginaNatale({
     setView: setView
   }), vista === "msg" && /*#__PURE__*/React.createElement(NatMessaggi, {
     updatePortiere: updatePortiere,
+    registro: settings && settings.promoRegistro,
+    salvaTutto: salvaTutto,
+    regali: regali,
     gruppi: gruppi,
     testi: settings && settings.promoTesti,
     salvaTesti: salvaK("promoTesti"),
@@ -39398,7 +39823,18 @@ function PaginaNatale({
     salvaCosti: salvaK("promoCosti"),
     storico: settings && settings.promoStorico,
     salvaStorico: salvaK("promoStorico"),
+    oggi: oggi,
+    registro: settings && settings.promoRegistro,
+    salvaTutto: salvaTutto
+  }), vista === "magazzino" && /*#__PURE__*/React.createElement(NatMagazzino, {
+    movimenti: settings && settings.promoMagazzino,
+    salvaMov: salvaK("promoMagazzino"),
+    storico: settings && settings.promoStorico,
+    costi: settings && settings.promoCosti,
     oggi: oggi
+  }), vista === "registro" && /*#__PURE__*/React.createElement(NatRegistro, {
+    registro: settings && settings.promoRegistro,
+    apriPdf: t => setPdf("reg-" + t)
   }), /*#__PURE__*/React.createElement("p", {
     className: "cnf-nota"
   }, "Presenze = sedute dei pacchetti fatte (le assenze perse non contano), sedute singole e giorni di Camp. Fatturato = incassi davvero ricevuti nel periodo, come in Contabilità. I punti mettono insieme le due cose secondo \"Conta di più\" (100 = il migliore). Con 💎 🥇 🥈 — sposti un ragazzo in un'altra fascia: resta lì (✋) e gli altri scorrono per riempire i posti; ↺ lo rimette in automatico. Le scelte si salvano e le ritrovi anche sull'altro dispositivo.")));
