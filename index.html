@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-M1g2kQlFgEStGefoRHCqjR7IRsVMy4V5SJLvbAqV2UY=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-Oqp8C53ujg1vOlSf/KSm4JuXOysuLyDZ6scjoZInr+4=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Goalkeeper Academy Gest</title>
@@ -1084,7 +1084,8 @@
   .nat-img > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; } .nat-img > div > span { font-size: 12.5px; color: #ab9f88; }
   .nat-file { position: relative; overflow: hidden; cursor: pointer; display: inline-flex; align-items: center; } .nat-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; }
   .nat-mag.poco { border-color: rgba(255,154,128,.45); } .nat-mag em.manca { color: #ff9a80; font-weight: 750; } .nat-mag b i { font-style: normal; font-size: 14px; color: #8a7d62; }
-  .nat-movf { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; } .nat-movf label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: #ab9f88; font-weight: 700; width: 120px; } .nat-movf label.lunga { flex: 1 1 200px; } .nat-movf label:first-child { width: 170px; } .nat-movf input { width: 100% !important; box-sizing: border-box; padding: 7px 9px !important; }
+  .nat-movf { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; } .nat-movf label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: #ab9f88; font-weight: 700; width: 120px; } .nat-movf label.lunga { flex: 1 1 200px; }  .nat-movf input { width: 100% !important; box-sizing: border-box; padding: 7px 9px !important; }
+  .nat-c-sub { font-size: 13.5px; color: #eadfc6; font-weight: 750; } .nat-artchips button { font-size: 14px; padding: 8px 14px; } .nat-artchips small { opacity: .7; margin-left: 4px; }
   .nat-reg { display: grid; }
   .nat-rr { display: grid; grid-template-columns: 130px 140px minmax(0, 1fr) minmax(0, 1.2fr); gap: 8px; align-items: center; padding: 7px 4px; border-top: 1px solid rgba(233,209,159,.06); font-size: 13.5px; } .nat-rr .q { color: #8a7d62; font-variant-numeric: tabular-nums; font-size: 12.5px; } .nat-rr .f { color: #ab9f88; font-size: 12.5px; }
   .nat-pdf-reg { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; } .nat-pdf-reg th { text-align: left; border-bottom: 1.5px solid #1d1a14; padding: 4px 6px; } .nat-pdf-reg td { border-bottom: 1px solid #ddd; padding: 4px 6px; }
@@ -38386,6 +38387,7 @@ function NatMagazzino({
   });
   const [elimina, setElimina] = useState(null);
   const [err, setErr] = useState("");
+  const [altro, setAltro] = useState(false);
   const aggiungi = () => {
     const q = Math.round(Number(String(form.qta).replace(",", ".")) || 0);
     if (!String(form.art).trim()) {
@@ -38412,6 +38414,7 @@ function NatMagazzino({
       costo: "",
       nota: ""
     }));
+    setAltro(false);
   };
   const lista = (movimenti || []).slice().sort((a, b) => (b.data || "").localeCompare(a.data || "") || b.id - a.id);
   return /*#__PURE__*/React.createElement("section", {
@@ -38437,21 +38440,40 @@ function NatMagazzino({
       tipo: k
     }))
   }, l))), /*#__PURE__*/React.createElement("div", {
+    className: "nat-c-sub"
+  }, "Che cosa ", form.tipo === "carico" ? "carichi" : "scarichi", "?"), /*#__PURE__*/React.createElement("div", {
+    className: "nat-chips nat-artchips"
+  }, art.map(a => /*#__PURE__*/React.createElement("button", {
+    key: a.k,
+    className: !altro && natNorm(form.art) === a.k ? "on" : "",
+    onClick: () => {
+      setAltro(false);
+      setForm(f => ({
+        ...f,
+        art: a.nome
+      }));
+    }
+  }, "📦 ", a.nome, " ", /*#__PURE__*/React.createElement("small", null, a.rimasti))), /*#__PURE__*/React.createElement("button", {
+    className: altro ? "on" : "",
+    onClick: () => {
+      setAltro(true);
+      setForm(f => ({
+        ...f,
+        art: ""
+      }));
+    }
+  }, "＋ Altro articolo")), /*#__PURE__*/React.createElement("div", {
     className: "nat-movf"
-  }, /*#__PURE__*/React.createElement("label", null, "Articolo", /*#__PURE__*/React.createElement("input", {
+  }, altro && /*#__PURE__*/React.createElement("label", null, "Nuovo articolo", /*#__PURE__*/React.createElement("input", {
     className: "hn-input",
-    list: "nat-art",
+    autoFocus: true,
     value: form.art,
+    placeholder: "es. Borraccia",
     onChange: e => setForm(f => ({
       ...f,
       art: e.target.value
     }))
-  })), /*#__PURE__*/React.createElement("datalist", {
-    id: "nat-art"
-  }, art.map(a => /*#__PURE__*/React.createElement("option", {
-    key: a.k,
-    value: a.nome
-  }))), /*#__PURE__*/React.createElement("label", null, "Quantità", /*#__PURE__*/React.createElement("input", {
+  })), /*#__PURE__*/React.createElement("label", null, "Quantità", /*#__PURE__*/React.createElement("input", {
     className: "hn-input",
     inputMode: "numeric",
     value: form.qta,
