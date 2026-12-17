@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-KpJ58IgHcQwZMlrJPlMiXxijtQcF/F2a2+mTICNejBU=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-LBYJXbRBCRTXFML+8IV8AyHS3SCOjIYwueeeLOOQj0Y=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Goalkeeper Academy Gest</title>
@@ -1667,6 +1667,75 @@ const pulisciCopieLocali = () => {
       if (k && !tieni.has(k)) localStorage.removeItem(k);
     }
   } catch (e) {}
+};
+
+// --- "Rimani connesso" su questo dispositivo ---
+// La chiave di cifratura viene tenuta nel portachiavi del browser (IndexedDB) come chiave NON esportabile:
+// il browser la può usare per leggere i dati, ma nessuno (nemmeno il gestionale) può tirarla fuori e
+// copiarla altrove. La frase segreta non viene mai salvata. Scade dopo 30 giorni; "Disconnetti" la cancella.
+const KC_GIORNI = 30;
+const kcDb = () => new Promise((ok, ko) => {
+  try {
+    const r = indexedDB.open("mb-portachiavi", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("k");
+    r.onsuccess = () => ok(r.result);
+    r.onerror = () => ko(r.error);
+  } catch (e) {
+    ko(e);
+  }
+});
+const kcOp = async (modo, fn) => {
+  const db = await kcDb();
+  try {
+    return await new Promise((ok, ko) => {
+      const t = db.transaction("k", modo);
+      const r = fn(t.objectStore("k"));
+      t.oncomplete = () => ok(r && r.result);
+      t.onerror = () => ko(t.error);
+      t.onabort = () => ko(t.error);
+    });
+  } finally {
+    try {
+      db.close();
+    } catch (e) {}
+  }
+};
+const kcEmailToken = token => {
+  try {
+    let b = String(token).split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    while (b.length % 4) b += "=";
+    return JSON.parse(atob(b)).email || "";
+  } catch (e) {
+    return "";
+  }
+};
+const kcSalva = (rec) => kcOp("readwrite", s => s.put(rec, "chiave")).catch(() => {});
+const kcLeggi = () => kcOp("readonly", s => s.get("chiave")).catch(() => null);
+const kcCancella = () => kcOp("readwrite", s => s.delete("chiave")).catch(() => {});
+// prova ad aprire con la chiave ricordata: la uso solo se è della stessa cifratura, della stessa persona e non è scaduta
+const kcProva = async (meta, email) => {
+  try {
+    const rec = await kcLeggi();
+    if (!rec || !rec.key) return null;
+    if (!(rec.scade > Date.now()) || rec.salt !== meta.salt || (rec.email && email && rec.email !== email)) {
+      await kcCancella();
+      return null;
+    }
+    const chk = await cryptoDec(rec.key, meta.check);
+    if (!(chk && chk.ok === "mb-academy")) {
+      await kcCancella();
+      return null;
+    }
+    const scade = Date.now() + KC_GIORNI * 864e5;
+    await kcSalva({
+      ...rec,
+      scade
+    });
+    CRYPTO_STATE.ricordato = scade;
+    return rec.key;
+  } catch (e) {
+    return null;
+  }
 };
 // Livello di accesso scritto nel token di Supabase: "aal2" = password + codice a 6 cifre.
 const livelloAccesso = token => {
@@ -5245,6 +5314,8 @@ function GestionalePortieri() {
   const [cifraCarta, setCifraCarta] = useState(false);
   const [cifraBackup, setCifraBackup] = useState(0);
   const [cifraBusy, setCifraBusy] = useState(false);
+  const [ricordami, setRicordami] = useState(false);
+  const [ricordatoFino, setRicordatoFino] = useState(null);
   const [cifraErrore, setCifraErrore] = useState("");
   const [logoBusy, setLogoBusy] = useState(false);
   const [logoErrore, setLogoErrore] = useState("");
@@ -5781,7 +5852,41 @@ function GestionalePortieri() {
       setMfaBusy(false);
     }
   };
+  // telefono perso: chiude l'accesso su TUTTI i dispositivi (servono di nuovo password e codice)
+  const disconnettiTutti = async () => {
+    try {
+      if (dbConfig && session && session.access_token) await fetchConTimeout(`${dbConfig.project_url}/auth/v1/logout?scope=global`, {
+        method: "POST",
+        headers: {
+          apikey: dbConfig.anon_key,
+          Authorization: `Bearer ${session.access_token}`
+        }
+      });
+    } catch (e) {}
+    await doLogout();
+  };
+  // tasto in Home: non chiedere / richiedi la frase segreta su questo dispositivo (l'account resta collegato)
+  const cambiaRicorda = async () => {
+    if (!CRYPTO_STATE.attiva || !CRYPTO_STATE.key) return;
+    if (CRYPTO_STATE.ricordato) {
+      await kcCancella();
+      CRYPTO_STATE.ricordato = null;
+      setRicordatoFino(null);
+    } else {
+      const scade = Date.now() + KC_GIORNI * 864e5;
+      await kcSalva({
+        key: CRYPTO_STATE.key,
+        salt: cifraMeta && cifraMeta.salt,
+        scade,
+        email: kcEmailToken(session && session.access_token) || session && session.email || ""
+      });
+      CRYPTO_STATE.ricordato = scade;
+      setRicordatoFino(scade);
+    }
+  };
   const doLogout = async () => {
+    await kcCancella();
+    CRYPTO_STATE.ricordato = null;
     await sessionStorageDelete();
     CRYPTO_STATE.key = null;
     CRYPTO_STATE.attiva = false;
@@ -5924,6 +6029,21 @@ function GestionalePortieri() {
       if (!ok) throw new Error("Frase non corretta.");
       CRYPTO_STATE.key = key;
       CRYPTO_STATE.attiva = true;
+      if (ricordami) {
+        const scade = Date.now() + KC_GIORNI * 864e5;
+        await kcSalva({
+          key,
+          salt: cifraMeta.salt,
+          scade,
+          email: kcEmailToken(session && session.access_token) || session && session.email || ""
+        });
+        CRYPTO_STATE.ricordato = scade;
+        setRicordatoFino(scade);
+      } else {
+        await kcCancella();
+        CRYPTO_STATE.ricordato = null;
+        setRicordatoFino(null);
+      }
       try {
         await cifraChiaviInChiaro(dbConfig, session && session.access_token);
       } catch (e2) {
@@ -6146,19 +6266,32 @@ function GestionalePortieri() {
           return;
         }
         if (cancelled || finito) return;
-        finito = true;
-        clearTimeout(watchdog);
         if (meta) {
-          CRYPTO_STATE.attiva = true;
-          pulisciCopieLocali();
-          setCifraMeta(meta);
-          setCifraStato("sblocca");
-        } else {
-          CRYPTO_STATE.attiva = false;
-          setCifraStato("crea");
+          const kRic = await kcProva(meta, kcEmailToken(token));
+          if (cancelled || finito) return;
+          if (kRic) {
+            CRYPTO_STATE.key = kRic;
+            CRYPTO_STATE.attiva = true;
+            pulisciCopieLocali();
+            setCifraMeta(meta);
+            setRicordatoFino(CRYPTO_STATE.ricordato);
+          }
         }
-        setLoading(false);
-        return;
+        if (!CRYPTO_STATE.key) {
+          finito = true;
+          clearTimeout(watchdog);
+          if (meta) {
+            CRYPTO_STATE.attiva = true;
+            pulisciCopieLocali();
+            setCifraMeta(meta);
+            setCifraStato("sblocca");
+          } else {
+            CRYPTO_STATE.attiva = false;
+            setCifraStato("crea");
+          }
+          setLoading(false);
+          return;
+        }
       }
       let d;
       try {
@@ -6255,7 +6388,7 @@ function GestionalePortieri() {
         nascostoDalle = Date.now();
         return;
       }
-      if (nascostoDalle && CRYPTO_STATE.attiva && CRYPTO_STATE.key && Date.now() - nascostoDalle > 10 * 60 * 1000) blocca();
+      if (nascostoDalle && CRYPTO_STATE.attiva && CRYPTO_STATE.key && !CRYPTO_STATE.ricordato && Date.now() - nascostoDalle > 10 * 60 * 1000) blocca();
       nascostoDalle = null;
     };
     // Ricaricare la pagina svuota la memoria (dati e chiave): al ritorno serve di nuovo la frase.
@@ -6275,7 +6408,7 @@ function GestionalePortieri() {
       capture: true
     }));
     const timer = setInterval(() => {
-      if (CRYPTO_STATE.attiva && CRYPTO_STATE.key && Date.now() - ultimoUso > 15 * 60 * 1000) blocca();
+      if (CRYPTO_STATE.attiva && CRYPTO_STATE.key && !CRYPTO_STATE.ricordato && Date.now() - ultimoUso > 15 * 60 * 1000) blocca();
     }, 30000);
     document.addEventListener("visibilitychange", onVis);
     return () => {
@@ -7455,7 +7588,35 @@ function GestionalePortieri() {
           fontSize: 13,
           marginBottom: 10
         }
-      }, cifraErrore), /*#__PURE__*/React.createElement("button", {
+      }, cifraErrore), /*#__PURE__*/React.createElement("label", {
+        style: {
+          display: "flex",
+          gap: 10,
+          alignItems: "flex-start",
+          margin: "4px 0 14px",
+          fontSize: 14,
+          color: textPrimary,
+          cursor: "pointer",
+          lineHeight: 1.4,
+          textAlign: "left"
+        }
+      }, /*#__PURE__*/React.createElement("input", {
+        type: "checkbox",
+        checked: ricordami,
+        onChange: e => setRicordami(e.target.checked),
+        style: {
+          width: 20,
+          height: 20,
+          marginTop: 1,
+          accentColor: "#C9A24E",
+          flexShrink: 0
+        }
+      }), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("b", null, "Non chiedere pi\xF9 la frase su questo dispositivo"), /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("span", {
+        style: {
+          fontSize: 12.5,
+          color: textMuted
+        }
+      }, "Utile in campo. Solo sul tuo telefono o computer, protetti da codice o Face ID. Per farla richiedere di nuovo: tasto \uD83D\uDD12 \u201CRichiedi la frase\u201D in Home, accanto a \u201CNascondi importi\u201D."))), /*#__PURE__*/React.createElement("button", {
         type: "submit",
         disabled: cifraBusy || !cifraFrase,
         style: {
@@ -13759,10 +13920,40 @@ Matteo`;
         color: textSecondary,
         marginBottom: 14
       }
-    }, "Connesso come ", session.email), /*#__PURE__*/React.createElement("button", {
+    }, "Connesso come ", session.email), /*#__PURE__*/React.createElement("div", {
+      style: {
+        margin: "4px 0 12px",
+        padding: "10px 12px",
+        borderRadius: 12,
+        background: ricordatoFino ? "rgba(31,157,85,0.10)" : "rgba(255,255,255,0.03)",
+        border: `1px solid ${ricordatoFino ? "rgba(31,157,85,0.35)" : border}`,
+        fontSize: 13.5,
+        color: textPrimary,
+        lineHeight: 1.45
+      }
+    }, ricordatoFino ? /*#__PURE__*/React.createElement(React.Fragment, null, "\uD83D\uDD13 Su questo dispositivo ", /*#__PURE__*/React.createElement("b", null, "la frase non viene chiesta"), ". Se non apri l'app per 30 giorni torna a chiederla. Per richiederla subito: tasto \uD83D\uDD12 \u201CRichiedi la frase\u201D in Home, accanto a \u201CNascondi importi\u201D.") : /*#__PURE__*/React.createElement(React.Fragment, null, "\uD83D\uDD12 Su questo dispositivo la frase segreta viene chiesta a ogni apertura e dopo 10 minuti fuori dall'app. Per non doverla scrivere ogni volta: tasto \uD83D\uDD13 \u201CNon chiedere la frase\u201D in Home, accanto a \u201CNascondi importi\u201D.")), /*#__PURE__*/React.createElement("div", {
+      style: {
+        display: "flex",
+        gap: 8,
+        flexWrap: "wrap"
+      }
+    }, /*#__PURE__*/React.createElement("button", {
       onClick: doLogout,
       style: ghostBtn
-    }, "Esci")));
+    }, "\uD83D\uDD12 Disconnetti questo dispositivo"), /*#__PURE__*/React.createElement("button", {
+      onClick: () => confirmAction("Chiudo l'accesso su TUTTI i dispositivi (telefono, computer, tablet). Per rientrare serviranno password, codice a 6 cifre e frase segreta. Da usare se perdi il telefono. Procedo?", disconnettiTutti),
+      style: {
+        ...ghostBtn,
+        color: coral,
+        borderColor: coral
+      }
+    }, "Telefono perso? Disconnetti tutti i dispositivi")), /*#__PURE__*/React.createElement("p", {
+      style: {
+        margin: "8px 0 0",
+        fontSize: 12.5,
+        color: textMuted
+      }
+    }, "Disconnetti serve solo per uscire dall'account: la prossima volta servono password, codice a 6 cifre e frase segreta. Per la frase basta il tasto in Home.")));
   }
   if (view.page === "impostazioni") {
     const PAGE_OPTIONS = [["lista", "Elenco Portieri"], ["contabilita", "Contabilità"], ["spese", "Spese Academy"], ["eventi", "Eventi"], ["certificati", "Certificati"], ["guanti", "Materiale/Guanti"], ["pacchetti", "Pacchetti"]];
@@ -15693,7 +15884,24 @@ Matteo`;
       alignItems: "center",
       gap: 8
     }
-  }, /*#__PURE__*/React.createElement("button", {
+  }, CRYPTO_STATE.attiva && /*#__PURE__*/React.createElement("button", {
+    onClick: cambiaRicorda,
+    "aria-pressed": !!ricordatoFino,
+    title: ricordatoFino ? "Adesso la frase non viene chiesta su questo dispositivo. Tocca per richiederla di nuovo." : "Adesso la frase viene chiesta a ogni apertura. Tocca per non chiederla pi\xF9 su questo dispositivo.",
+    style: {
+      ...ghostBtn,
+      display: "flex",
+      alignItems: "center",
+      gap: 6,
+      padding: "6px 12px",
+      fontSize: 12,
+      fontWeight: 800,
+      whiteSpace: "nowrap",
+      background: ricordatoFino ? "rgba(201,162,78,0.18)" : surface2,
+      borderColor: ricordatoFino ? "rgba(201,162,78,0.6)" : border,
+      color: textPrimary
+    }
+  }, ricordatoFino ? "\uD83D\uDD12 Richiedi la frase" : "\uD83D\uDD13 Non chiedere la frase"), /*#__PURE__*/React.createElement("button", {
     onClick: () => updateSettings({
       nascondiImportiHome: !settings.nascondiImportiHome
     }),
@@ -18150,6 +18358,320 @@ function AnTabella({
     }
   }, r[c.k])))))));
 }
+// ---------- ANALISI > NUMERI CHIAVE (valutazione commerciale) ----------
+function anNumeriCalcola({
+  portieri,
+  pacchetti,
+  entrate,
+  incassi,
+  anno,
+  oggi
+}) {
+  const annoOggi = Number(oggi.slice(0, 4));
+  const fino = anno === annoOggi ? oggi.slice(5) : "12-31";
+  const inAnno = (d, a) => d && Number(d.slice(0, 4)) === a;
+  const pari = (d, a) => inAnno(d, a) && d.slice(5) <= fino && d <= oggi;
+  const singola = e => e && e.portiereId != null && e.portiereId !== "" && (e.fonte === "Seduta singola" || e.tipoSeduta);
+  // sedute davvero svolte (le assenze "perse" non contano), con durata
+  const sed = [];
+  (pacchetti || []).forEach(pk => {
+    const perse = new Set((pk.assenze || []).filter(a => a && a.tipo === "persa").map(a => a.data));
+    [...new Set(pk.sedute || [])].forEach(d => {
+      if (d && d <= oggi && !perse.has(d)) sed.push({
+        d,
+        pid: String(pk.portiereId),
+        tipo: "pk",
+        min: Number(pk.durata) || 60,
+        pkId: pk.id
+      });
+    });
+  });
+  (entrate || []).forEach(e => {
+    if (singola(e) && e.data && e.data <= oggi) sed.push({
+      d: e.data,
+      pid: String(e.portiereId),
+      tipo: "sg",
+      min: Number(e.durata) || 60
+    });
+  });
+  const sedA = sed.filter(s => pari(s.d, anno)),
+    sedP = sed.filter(s => pari(s.d, anno - 1));
+  const sedAnnoIntero = sed.filter(s => inAnno(s.d, anno));
+  // soldi delle sedute (pacchetti + singole), stesso periodo
+  const sedSoldi = (incassi || []).filter(v => v.sourceType === "pacchetto" || v.sourceType === "manuale" && v.portiereId != null);
+  const incA = sedSoldi.filter(v => pari(v.data, anno)).reduce((s, v) => s + (Number(v.importo) || 0), 0);
+  const incP = sedSoldi.filter(v => pari(v.data, anno - 1)).reduce((s, v) => s + (Number(v.importo) || 0), 0);
+  const tuttoA = (incassi || []).filter(v => pari(v.data, anno)).reduce((s, v) => s + (Number(v.importo) || 0), 0);
+  // clienti
+  const prima = new Map();
+  sed.forEach(s => {
+    if (!prima.has(s.pid) || s.d < prima.get(s.pid)) prima.set(s.pid, s.d);
+  });
+  const attA = new Set(sedA.map(s => s.pid)),
+    attP = new Set(sed.filter(s => inAnno(s.d, anno - 1)).map(s => s.pid));
+  const attPpari = new Set(sedP.map(s => s.pid));
+  const nuovi = [...attA].filter(p => inAnno(prima.get(p), anno)).length;
+  const nuoviP = [...attPpari].filter(p => inAnno(prima.get(p), anno - 1)).length;
+  const tornati = [...attP].filter(p => attA.has(p)).length;
+  const persi = [...attP].filter(p => !sed.some(s => s.pid === p && inAnno(s.d, anno))).length;
+  const ore = sedA.reduce((s, x) => s + x.min, 0) / 60,
+    oreP = sedP.reduce((s, x) => s + x.min, 0) / 60;
+  // per cliente
+  const perCli = new Map();
+  sedA.forEach(s => perCli.set(s.pid, (perCli.get(s.pid) || 0) + 1));
+  const valCli = new Map();
+  sedSoldi.filter(v => pari(v.data, anno)).forEach(v => {
+    const k = String(v.portiereId);
+    if (v.portiereId != null) valCli.set(k, (valCli.get(k) || 0) + (Number(v.importo) || 0));
+  });
+  const top10 = [...valCli.values()].sort((a, b) => b - a).slice(0, 10).reduce((s, v) => s + v, 0);
+  const fasce = [["1 seduta", 1, 1], ["2–5", 2, 5], ["6–10", 6, 10], ["11–20", 11, 20], ["21–40", 21, 40], ["più di 40", 41, 1e9]].map(([n, a, b]) => ({
+    nome: n,
+    valore: [...perCli.values()].filter(v => v >= a && v <= b).length
+  }));
+  const nome = pid => {
+    const p = (portieri || []).find(x => String(x.id) === pid);
+    return p ? p.nome : "—";
+  };
+  const topSed = [...perCli.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([pid, n]) => ({
+    pid,
+    nome: nome(pid),
+    valore: n
+  }));
+  // mesi
+  const mesi = AN_MESI.map((m, i) => {
+    const mm = String(i + 1).padStart(2, "0");
+    const c = a => sed.filter(s => s.d.slice(0, 7) === `${a}-${mm}`).length;
+    return {
+      etichetta: m,
+      etichettaLunga: m,
+      valori: [c(anno - 1), c(anno)]
+    };
+  });
+  // pacchetti
+  const pkAnno = (pacchetti || []).filter(pk => pk.tipo !== "speciale" && inAnno(pk.dataInizio, anno));
+  const pkFiniti = (pacchetti || []).filter(pk => {
+    if (pk.tipo === "speciale") return false;
+    const tot = Number(pk.numeroSedute) || 0;
+    const f = new Set(pk.sedute || []).size;
+    return tot && f >= tot;
+  });
+  const ultimaDi = pk => [...(pk.sedute || [])].sort().pop();
+  const finitiAnno = pkFiniti.filter(pk => inAnno(ultimaDi(pk), anno) && ultimaDi(pk) <= aggiungiGiorni(oggi, -30));
+  const rinnovati = finitiAnno.filter(pk => (pacchetti || []).some(q => q.id !== pk.id && String(q.portiereId) === String(pk.portiereId) && q.dataInizio && q.dataInizio >= (pk.dataInizio || "") && q.dataInizio <= aggiungiGiorni(ultimaDi(pk), 60)));
+  const giorniFine = finitiAnno.map(pk => anGiorni(pk.dataInizio || (pk.sedute || []).slice().sort()[0], ultimaDi(pk))).filter(n => n >= 0);
+  const assA = [];
+  (pacchetti || []).forEach(pk => (pk.assenze || []).forEach(a => {
+    if (a && pari(a.data, anno)) assA.push(a);
+  }));
+  const perse = assA.filter(a => a.tipo === "persa").length,
+    recup = assA.filter(a => a.tipo !== "persa").length;
+  const valPk = pkAnno.map(pk => Number(pk.importoTotale) || 0).filter(n => n > 0);
+  const prezzoPk = pkAnno.map(pk => (Number(pk.importoTotale) || 0) / (Number(pk.numeroSedute) || 1)).filter(n => n > 0);
+  const prezzoSg = (entrate || []).filter(e => singola(e) && inAnno(e.data, anno)).map(e => Number(e.importo) || 0).filter(n => n > 0);
+  const media = a => a.length ? a.reduce((s, v) => s + v, 0) / a.length : null;
+  // valore di un cliente nel tempo
+  const totCli = new Map();
+  sedSoldi.forEach(v => {
+    if (v.portiereId != null && v.data <= oggi) {
+      const k = String(v.portiereId);
+      totCli.set(k, (totCli.get(k) || 0) + (Number(v.importo) || 0));
+    }
+  });
+  const durate = [...prima.keys()].map(pid => {
+    const ds = sed.filter(s => s.pid === pid).map(s => s.d).sort();
+    return anGiorni(ds[0], ds[ds.length - 1]) / 30.4;
+  });
+  // programmato e proiezione
+  let daIncassare = 0;
+  try {
+    daIncassare = ricavaProssimiIncassi(pacchetti || [], entrate || [], portieri || []).reduce((s, x) => s + (Number(x.importo) || 0), 0);
+  } catch (e) {}
+  const giorniPassati = anno === annoOggi ? Math.max(1, anGiorni(`${anno}-01-01`, oggi) + 1) : 365;
+  const proiezSed = anno === annoOggi ? Math.round(sedA.length / giorniPassati * 365) : sedAnnoIntero.length;
+  return {
+    fino,
+    sedute: sedA.length,
+    sedP: sedP.length,
+    sedPk: sedA.filter(s => s.tipo === "pk").length,
+    sedSg: sedA.filter(s => s.tipo === "sg").length,
+    ore,
+    oreP,
+    incA,
+    incP,
+    tuttoA,
+    clienti: attA.size,
+    clientiP: attPpari.size,
+    nuovi,
+    nuoviP,
+    tornati,
+    persi,
+    clientiAnnoPrima: attP.size,
+    perCliente: attA.size ? sedA.length / attA.size : null,
+    valCliente: attA.size ? incA / attA.size : null,
+    perSeduta: sedA.length ? incA / sedA.length : null,
+    perOra: ore ? incA / ore : null,
+    quotaTop10: incA ? top10 / incA : null,
+    fasce,
+    topSed,
+    mesi,
+    pkVenduti: pkAnno.length,
+    pkFinitiAnno: finitiAnno.length,
+    pkRinnovati: rinnovati.length,
+    giorniFine: media(giorniFine),
+    perse,
+    recup,
+    valPk: media(valPk),
+    prezzoPk: media(prezzoPk),
+    prezzoSg: media(prezzoSg),
+    ltv: totCli.size ? [...totCli.values()].reduce((s, v) => s + v, 0) / totCli.size : null,
+    mesiRapporto: media(durate),
+    clientiStorici: prima.size,
+    daIncassare,
+    proiezSed
+  };
+}
+function AnalisiNumeri({
+  portieri,
+  pacchetti,
+  entrate,
+  incassi,
+  anno,
+  setAnno,
+  anni,
+  euro,
+  num,
+  apri,
+  oggi
+}) {
+  const n = useMemo(() => anNumeriCalcola({
+    portieri,
+    pacchetti,
+    entrate,
+    incassi,
+    anno,
+    oggi
+  }), [portieri, pacchetti, entrate, incassi, anno, oggi]);
+  const annoOggi = Number(oggi.slice(0, 4));
+  const parziale = anno === annoOggi;
+  const conf = (a, b, inv) => {
+    if (!b) return {
+      sotto: parziale ? "anno prima: nessun dato allo stesso giorno" : null
+    };
+    const d = Math.round((a - b) / b * 100);
+    return {
+      sotto: `${d >= 0 ? "▲" : "▼"} ${Math.abs(d)}% su ${anno - 1}${parziale ? " allo stesso giorno" : ""}`,
+      coloreSotto: (inv ? d <= 0 : d >= 0) ? "#1f9d55" : coral
+    };
+  };
+  const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+  const dec = (x, c) => x == null ? "—" : (Math.round(x * 10) / 10).toLocaleString("it-IT", {
+    maximumFractionDigits: c == null ? 1 : c
+  });
+  const card = children => /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...cardStyle
+    }
+  }, children);
+  const kpi = (titolo, valore, extra) => /*#__PURE__*/React.createElement(AnKpi, {
+    titolo: titolo,
+    valore: valore,
+    ...(extra || {})
+  });
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      gap: 6,
+      flexWrap: "wrap",
+      marginBottom: 12
+    }
+  }, anni.map(a => /*#__PURE__*/React.createElement("button", {
+    key: a,
+    onClick: () => setAnno(a),
+    style: {
+      ...ghostBtn,
+      padding: "6px 14px",
+      fontSize: 13.5,
+      fontWeight: 700,
+      background: a === anno ? gold : surface,
+      borderColor: a === anno ? gold : border,
+      color: a === anno ? "#1a1a1a" : textPrimary
+    }
+  }, a))), /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: "0 0 12px",
+      fontSize: 13.5,
+      color: textSecondary
+    }
+  }, parziale ? `Dal 1 gennaio a oggi, confrontato con lo stesso periodo del ${anno - 1}.` : `Tutto il ${anno}, confrontato con il ${anno - 1}.`), /*#__PURE__*/React.createElement(AnTitolo, {
+    sotto: "Quanto lavori e quanto rende ogni ora in campo."
+  }, "Lavoro"), /*#__PURE__*/React.createElement(AnGriglia, null, kpi("Sedute svolte", num(n.sedute), conf(n.sedute, n.sedP)), kpi("Ore in campo", num(n.ore), conf(n.ore, n.oreP)), kpi("Pacchetti / singole", `${pct(n.sedPk, n.sedute)}% / ${pct(n.sedSg, n.sedute)}%`, {
+    sotto: `${num(n.sedPk)} sedute di pacchetto · ${num(n.sedSg)} singole`
+  }), kpi(parziale ? "Se continui così, a fine anno" : "Sedute nell'anno", `${num(n.proiezSed)} sedute`, {
+    sotto: parziale ? "stima sul ritmo di quest'anno" : null
+  })), /*#__PURE__*/React.createElement(AnTitolo, {
+    sotto: `Sedute svolte ogni mese: ${anno} contro ${anno - 1}.`
+  }, "Sedute mese per mese"), card(/*#__PURE__*/React.createElement(AnBarre, {
+    dati: n.mesi,
+    serie: [{
+      nome: String(anno - 1),
+      colore: AN_C2
+    }, {
+      nome: String(anno),
+      colore: AN_C1
+    }],
+    formato: v => `${v}`
+  })), /*#__PURE__*/React.createElement(AnTitolo, {
+    sotto: "Quanto vale il tuo lavoro: solo gli incassi di pacchetti e singole."
+  }, "Quanto rende"), /*#__PURE__*/React.createElement(AnGriglia, null, kpi("Incassi da sedute", euro(n.incA), conf(n.incA, n.incP)), kpi("Media a seduta", n.perSeduta != null ? euro(n.perSeduta) : "—", {
+    sotto: `pacchetto ${n.prezzoPk != null ? euro(n.prezzoPk) : "—"} · singola ${n.prezzoSg != null ? euro(n.prezzoSg) : "—"} (prezzo di listino medio)`
+  }), kpi("Media all'ora", n.perOra != null ? euro(n.perOra) : "—", {
+    sotto: "incasso diviso le ore in campo"
+  }), kpi("Da incassare", euro(n.daIncassare), {
+    sotto: "già programmato: singole e pacchetti non ancora pagati"
+  })), /*#__PURE__*/React.createElement(AnTitolo, {
+    sotto: "Chi si allena con te: quanti sono, quanti nuovi, quanti tornano."
+  }, "Clienti"), /*#__PURE__*/React.createElement(AnGriglia, null, kpi("Clienti attivi", num(n.clienti), conf(n.clienti, n.clientiP)), kpi("Clienti nuovi", num(n.nuovi), conf(n.nuovi, n.nuoviP)), kpi(`Tornati dal ${anno - 1}`, n.clientiAnnoPrima ? `${pct(n.tornati, n.clientiAnnoPrima)}%` : "—", {
+    sotto: n.clientiAnnoPrima ? `${num(n.tornati)} su ${num(n.clientiAnnoPrima)}${n.persi ? ` · ${num(n.persi)} non sono ancora tornati` : ""}` : "nessun cliente l'anno prima"
+  }), kpi("Sedute a cliente", dec(n.perCliente), {
+    sotto: n.valCliente != null ? `ogni cliente ti porta in media ${euro(n.valCliente)}` : null
+  }), kpi("Valore di un cliente nel tempo", n.ltv != null ? euro(n.ltv) : "—", {
+    sotto: `media su ${num(n.clientiStorici)} clienti di sempre · restano con te ${dec(n.mesiRapporto)} mesi in media`
+  }), kpi("Peso dei 10 clienti più grandi", n.quotaTop10 != null ? `${Math.round(n.quotaTop10 * 100)}%` : "—", {
+    sotto: n.quotaTop10 != null ? n.quotaTop10 > 0.5 ? "dipendi molto da pochi clienti" : "incassi ben distribuiti" : null,
+    coloreSotto: n.quotaTop10 > 0.5 ? coral : "#1f9d55"
+  })), /*#__PURE__*/React.createElement(AnTitolo, {
+    sotto: "Quanti clienti fanno poche sedute e quanti tante."
+  }, "Clienti per numero di sedute"), card(/*#__PURE__*/React.createElement(AnBarreOrizz, {
+    righe: n.fasce,
+    formato: v => `${v} clienti`,
+    colore: AN_C1
+  })), /*#__PURE__*/React.createElement(AnTitolo, {
+    sotto: "Tocca un nome per aprire la scheda."
+  }, "I più presenti"), card(/*#__PURE__*/React.createElement(AnBarreOrizz, {
+    righe: n.topSed,
+    formato: v => `${v} sedute`,
+    colore: AN_C3,
+    onRiga: r => apri(r.pid)
+  })), /*#__PURE__*/React.createElement(AnTitolo, {
+    sotto: "Come vanno i pacchetti: venduti, rinnovati, assenze."
+  }, "Pacchetti"), /*#__PURE__*/React.createElement(AnGriglia, null, kpi("Pacchetti venduti", num(n.pkVenduti), {
+    sotto: n.valPk != null ? `valore medio ${euro(n.valPk)}` : null
+  }), kpi("Rinnovati", n.pkFinitiAnno ? `${pct(n.pkRinnovati, n.pkFinitiAnno)}%` : "—", {
+    sotto: n.pkFinitiAnno ? `${num(n.pkRinnovati)} su ${num(n.pkFinitiAnno)} finiti (entro 2 mesi)` : "nessun pacchetto finito"
+  }), kpi("Giorni per finire un pacchetto", n.giorniFine != null ? num(n.giorniFine) : "—", {
+    sotto: "dalla prima all'ultima seduta"
+  }), kpi("Assenze", num(n.perse + n.recup), {
+    sotto: `${num(n.perse)} perse · ${num(n.recup)} da recuperare o recuperate`
+  })), /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: "14px 0 0",
+      fontSize: 12.5,
+      color: textMuted,
+      lineHeight: 1.5
+    }
+  }, "Sedute svolte = date segnate nei pacchetti (senza le assenze perse) + sedute singole fino a oggi. Le ore usano la durata della seduta (1 ora se non è scritta). I Camp non sono contati qui."));
+}
 function PaginaAnalisi({
   portieri,
   pacchetti,
@@ -18797,7 +19319,7 @@ function PaginaAnalisi({
   }, [base, pacchetti, guanti, entrate, oggi, annoOggi, portieri]);
 
   // ===== Interfaccia =====
-  const tabs = [["soldi", "💶 Soldi"], ["clienti", "👥 Clienti"], ["portieri", "🧤 Portieri"], ["organizzazione", "🗓️ Organizzazione"]];
+  const tabs = [["numeri", "📊 Numeri chiave"], ["soldi", "💶 Soldi"], ["clienti", "👥 Clienti"], ["portieri", "🧤 Portieri"], ["organizzazione", "🗓️ Organizzazione"]];
   const card = (children, extra) => /*#__PURE__*/React.createElement("div", {
     style: {
       ...cardStyle,
@@ -19779,7 +20301,19 @@ function PaginaAnalisi({
       fontSize: 13,
       color: textMuted
     }
-  }, "Modalità presentazione attiva: gli importi sono nascosti."), tab === "soldi" && vistaSoldi(), tab === "clienti" && vistaClienti(), tab === "portieri" && vistaPortieri(), tab === "organizzazione" && vistaOrg(), /*#__PURE__*/React.createElement("p", {
+  }, "Modalità presentazione attiva: gli importi sono nascosti."), tab === "numeri" && /*#__PURE__*/React.createElement(AnalisiNumeri, {
+    portieri: portieri,
+    pacchetti: pacchetti,
+    entrate: entrate,
+    incassi: base.incassi,
+    anno: anno,
+    setAnno: setAnno,
+    anni: soldi.anni,
+    euro: euro,
+    num: num,
+    apri: apri,
+    oggi: oggi
+  }), tab === "soldi" && vistaSoldi(), tab === "clienti" && vistaClienti(), tab === "portieri" && vistaPortieri(), tab === "organizzazione" && vistaOrg(), /*#__PURE__*/React.createElement("p", {
     style: {
       margin: "26px 0 0",
       fontSize: 12,
