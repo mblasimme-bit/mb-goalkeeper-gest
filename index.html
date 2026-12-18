@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-LBYJXbRBCRTXFML+8IV8AyHS3SCOjIYwueeeLOOQj0Y=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-DRxq2l5Jw0tWP+qYwkrPqK+k62KGJjWsED0N14XDsIU=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Goalkeeper Academy Gest</title>
@@ -1092,6 +1092,14 @@
   .nat-file { position: relative; overflow: hidden; cursor: pointer; display: inline-flex; align-items: center; } .nat-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; }
   .nat-mag.poco { border-color: rgba(255,154,128,.45); } .nat-mag em.manca { color: #ff9a80; font-weight: 750; } .nat-mag b i { font-style: normal; font-size: 14px; color: #8a7d62; }
   .nat-movf { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; } .nat-movf label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: #ab9f88; font-weight: 700; width: 120px; } .nat-movf label.lunga { flex: 1 1 200px; }  .nat-movf input { width: 100% !important; box-sizing: border-box; padding: 7px 9px !important; }
+  .nat-card { display: grid; gap: 6px; padding: 10px 12px; border-radius: 12px; background: rgba(201,162,78,.07); border: 1px dashed rgba(201,162,78,.35); } .nat-card > span { font-size: 13px; color: #cbbf9f; }
+  .nat-abb { display: grid; gap: 6px; padding: 10px; border-radius: 12px; background: #17130d; border: 1px solid rgba(243,221,164,.3); max-height: 460px; overflow-y: auto; }
+  .nat-abb > .nat-az:last-child { position: sticky; bottom: -10px; background: #17130d; padding: 8px 0 4px; margin-top: 4px; }
+  .nat-abb-r { display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1.2fr); gap: 8px; align-items: center; padding: 4px; border-radius: 10px; } .nat-abb-r:not(.ok) { background: rgba(255,154,128,.08); }
+  .nat-abb-r img { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; } .nat-abb-x { text-align: center; color: #ff9a80; } .nat-abb-n { font-size: 12.5px; color: #cbbf9f; overflow-wrap: anywhere; } .nat-abb-r select { padding: 6px 8px !important; font-size: 13px; min-width: 0; width: 100%; box-sizing: border-box; }
+  .nat-thumb { position: relative; display: inline-flex; flex-shrink: 0; } .nat-thumb img { width: 34px; height: 34px; object-fit: cover; border-radius: 7px; border: 1px solid rgba(243,221,164,.35); } .nat-thumb .nat-x { position: absolute; top: -7px; right: -7px; width: 18px; height: 18px; font-size: 10px; padding: 0; border-radius: 99px; background: #2a2218; }
+  .nat-addcard { font-size: 12px; color: #8a7d62; border: 1px dashed rgba(233,209,159,.25); border-radius: 8px; padding: 6px 6px; flex-shrink: 0; }
+  @media (max-width: 760px) { .nat-abb-r { grid-template-columns: 44px minmax(0, 1fr); } .nat-abb-r select { grid-column: 1 / -1; } }
   .nat-c-sub { font-size: 13.5px; color: #eadfc6; font-weight: 750; } .nat-artchips button { font-size: 14px; padding: 8px 14px; } .nat-artchips small { opacity: .7; margin-left: 4px; }
   .nat-reg { display: grid; }
   .nat-rr { display: grid; grid-template-columns: 130px 140px minmax(0, 1fr) minmax(0, 1.2fr); gap: 8px; align-items: center; padding: 7px 4px; border-top: 1px solid rgba(233,209,159,.06); font-size: 13.5px; } .nat-rr .q { color: #8a7d62; font-variant-numeric: tabular-nums; font-size: 12.5px; } .nat-rr .f { color: #ab9f88; font-size: 12.5px; }
@@ -39780,6 +39788,99 @@ function natLeggiImg(file, fatto) {
   rd.onerror = () => fatto(null);
   rd.readAsDataURL(file);
 }
+// --- card con il nome: una per ragazzo, tenute solo su questo dispositivo (IndexedDB) ---
+const pcDb = () => new Promise((ok, ko) => {
+  try {
+    const r = indexedDB.open("mb-promo-card", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("c");
+    r.onsuccess = () => ok(r.result);
+    r.onerror = () => ko(r.error);
+  } catch (e) {
+    ko(e);
+  }
+});
+const pcOp = async (modo, fn) => {
+  const db = await pcDb();
+  try {
+    return await new Promise((ok, ko) => {
+      const t = db.transaction("c", modo);
+      fn(t.objectStore("c"));
+      t.oncomplete = () => ok(true);
+      t.onerror = () => ko(t.error);
+      t.onabort = () => ko(t.error);
+    });
+  } finally {
+    try {
+      db.close();
+    } catch (e) {}
+  }
+};
+const pcTutte = async () => {
+  const db = await pcDb();
+  return new Promise(ok => {
+    const out = {};
+    const t = db.transaction("c", "readonly");
+    const q = t.objectStore("c").openCursor();
+    q.onsuccess = () => {
+      const c = q.result;
+      if (c) {
+        out[c.key] = c.value;
+        c.continue();
+      }
+    };
+    t.oncomplete = () => {
+      db.close();
+      ok(out);
+    };
+    t.onerror = () => {
+      db.close();
+      ok(out);
+    };
+  });
+};
+const pcSalvaMolte = coppie => pcOp("readwrite", st => coppie.forEach(([pid, blob]) => st.put(blob, String(pid))));
+const pcTogli = pid => pcOp("readwrite", st => st.delete(String(pid)));
+const pcSvuota = () => pcOp("readwrite", st => st.clear());
+const NAT_STOP = new Set(["card", "gift", "giftcard", "platinum", "gold", "argento", "natale", "buon", "mb", "academy", "goalkeeper", "portiere", "img", "image", "foto", "copia", "copy", "final", "def", "jpg", "jpeg", "png", "heic"]);
+const natTok = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\.[a-z0-9]{2,5}$/, "").split(/[^a-z]+/).filter(t => t.length >= 2 && !NAT_STOP.has(t));
+// dal nome del file al ragazzo: tutte le parole del nome nel file, oppure tutte le parole del file nel nome (es. solo il cognome), purché sia uno solo
+function natAbbina(nomeFile, candidati) {
+  const ft = new Set(natTok(nomeFile));
+  if (!ft.size) return null;
+  const uno = l => {
+    const ids = [...new Set(l.map(x => String(x.p.id)))];
+    return ids.length === 1 ? ids[0] : null;
+  };
+  const a = candidati.filter(x => {
+    const pt = natTok(x.p.nome),
+      mt = natTok(x.p.nomeMessaggio);
+    return pt.length && pt.every(t => ft.has(t)) || mt.length >= 2 && mt.every(t => ft.has(t));
+  });
+  if (uno(a)) return uno(a);
+  const b = candidati.filter(x => {
+    const pt = new Set(natTok(x.p.nome));
+    return [...ft].every(t => pt.has(t));
+  });
+  return uno(b);
+}
+function natFileDaBlob(blob, nome) {
+  try {
+    return new File([blob], nome, {
+      type: blob.type || "image/jpeg"
+    });
+  } catch (e) {
+    return blob;
+  }
+}
+const natPuoFile = fl => {
+  try {
+    return !!(fl && navigator.share && navigator.canShare && navigator.canShare({
+      files: [fl]
+    }));
+  } catch (e) {
+    return false;
+  }
+};
 function NatMessaggi({
   gruppi,
   testi,
@@ -39805,6 +39906,27 @@ function NatMessaggi({
     return o;
   });
   const [avviso, setAvviso] = useState("");
+  const [card, setCard] = useState({});
+  const [abbina, setAbbina] = useState(null);
+  const [lavoro, setLavoro] = useState("");
+  const [svuota, setSvuota] = useState(false);
+  useEffect(() => {
+    pcTutte().then(o => setCard(o)).catch(() => {});
+  }, []);
+  const urlCard = useMemo(() => {
+    const o = {};
+    Object.keys(card).forEach(k => {
+      try {
+        o[k] = URL.createObjectURL(card[k]);
+      } catch (e) {}
+    });
+    return o;
+  }, [card]);
+  useEffect(() => () => Object.values(urlCard).forEach(u => {
+    try {
+      URL.revokeObjectURL(u);
+    } catch (e) {}
+  }), [urlCard]);
   const fileImg = useMemo(() => {
     const o = {};
     Object.keys(imgs).forEach(k => {
@@ -39903,10 +40025,14 @@ function NatMessaggi({
       promoRegistro: reg
     });
   };
+  const fileDi = x => {
+    const b = card[String(x.p.id)];
+    return b ? natFileDaBlob(b, `Card_${natNome(x.p).replace(/[^A-Za-z0-9À-ÿ]+/g, "_")}.jpg`) : fileImg[f];
+  };
   const invia = x => {
     salva();
-    const fl = fileImg[f];
-    if (fl && puoCondividere) {
+    const fl = fileDi(x);
+    if (fl && natPuoFile(fl)) {
       navigator.share({
         files: [fl],
         text: msg(x)
@@ -39919,6 +40045,68 @@ function NatMessaggi({
     segna(x, true, false);
     if (fl) setAvviso("Su questo dispositivo l'immagine non si può allegare da qui: in WhatsApp aggiungila dalla galleria con 📎.");
   };
+  const tutti = NAT_GRUPPI.flatMap(gg => gruppi[gg.k] || []);
+  const caricaCard = files => {
+    const l = Array.from(files || []).filter(x => /^image\//.test(x.type) || /\.(jpe?g|png|heic|webp)$/i.test(x.name));
+    if (!l.length) return;
+    setLavoro(`Preparo ${l.length} card…`);
+    const out = [];
+    let fatti = 0;
+    l.forEach((file, i) => natLeggiImg(file, url => {
+      const blob = url ? natImgFile(url, "c") : null;
+      out[i] = {
+        nome: file.name,
+        blob,
+        url: blob ? URL.createObjectURL(blob) : null,
+        pid: blob ? natAbbina(file.name, lista) || natAbbina(file.name, tutti) : null
+      };
+      fatti++;
+      setLavoro(`Preparo ${fatti} di ${l.length} card…`);
+      if (fatti === l.length) {
+        setLavoro("");
+        setAbbina(out.filter(Boolean));
+      }
+    }));
+  };
+  const chiudiAbbina = () => {
+    (abbina || []).forEach(a => {
+      try {
+        a.url && URL.revokeObjectURL(a.url);
+      } catch (e) {}
+    });
+    setAbbina(null);
+  };
+  const salvaAbbina = async () => {
+    const coppie = (abbina || []).filter(a => a.blob && a.pid).map(a => [a.pid, a.blob]);
+    try {
+      await pcSalvaMolte(coppie);
+    } catch (e) {
+      setAvviso("Non sono riuscito a salvare le card su questo dispositivo.");
+      return;
+    }
+    setCard(o => {
+      const n = {
+        ...o
+      };
+      coppie.forEach(([pid, b]) => {
+        n[String(pid)] = b;
+      });
+      return n;
+    });
+    setAvviso(`✓ ${coppie.length} card salvate.`);
+    chiudiAbbina();
+  };
+  const togliCard = pid => {
+    pcTogli(pid).catch(() => {});
+    setCard(o => {
+      const n = {
+        ...o
+      };
+      delete n[String(pid)];
+      return n;
+    });
+  };
+  const conCard = lista.filter(x => card[String(x.p.id)]).length;
   const nInv = lista.filter(fatto).length,
     senzaTel = lista.filter(x => !x.p.telefono).length;
   const prossimo = lista.find(x => x.p.telefono && !fatto(x));
@@ -39990,7 +40178,83 @@ function NatMessaggi({
       mettiImg(e.target.files && e.target.files[0]);
       e.target.value = "";
     }
-  }))), avviso && /*#__PURE__*/React.createElement("p", {
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: "nat-card"
+  }, /*#__PURE__*/React.createElement("b", null, "🎴 Card col nome"), /*#__PURE__*/React.createElement("span", null, conCard, " su ", lista.length, " in questo gruppo", conCard && conCard < lista.length ? ` · ${lista.length - conCard} senza: a loro parte ${imgs[f] ? "l'immagine della fascia" : "solo il testo"}` : ""), /*#__PURE__*/React.createElement("div", {
+    className: "nat-az"
+  }, /*#__PURE__*/React.createElement("label", {
+    className: "hn-gold nat-file"
+  }, "📥 Carica le card (anche tutte insieme)", /*#__PURE__*/React.createElement("input", {
+    type: "file",
+    multiple: true,
+    accept: "image/jpeg,image/png,image/heic,image/*",
+    onChange: e => {
+      caricaCard(e.target.files);
+      e.target.value = "";
+    }
+  })), Object.keys(card).length > 0 && (svuota ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("button", {
+    className: "pkt-b ko",
+    onClick: () => {
+      pcSvuota().catch(() => {});
+      setCard({});
+      setSvuota(false);
+    }
+  }, "Sì, togli tutte (", Object.keys(card).length, ")"), /*#__PURE__*/React.createElement("button", {
+    className: "pkt-b",
+    onClick: () => setSvuota(false)
+  }, "No")) : /*#__PURE__*/React.createElement("button", {
+    className: "hn-ghost",
+    onClick: () => setSvuota(true)
+  }, "🗑️ Togli tutte"))), /*#__PURE__*/React.createElement("p", {
+    className: "hn-mini",
+    style: {
+      margin: 0,
+      whiteSpace: "normal"
+    }
+  }, "Chiama ogni file col nome del ragazzo (es. ", /*#__PURE__*/React.createElement("i", null, "Rossi Mario.jpg"), "): il gestionale lo abbina da solo. Quelli che non riconosce li scegli tu. Le card restano solo su questo dispositivo.")), lavoro && /*#__PURE__*/React.createElement("p", {
+    className: "hn-mini",
+    style: {
+      margin: 0
+    }
+  }, lavoro), abbina && /*#__PURE__*/React.createElement("div", {
+    className: "nat-abb"
+  }, /*#__PURE__*/React.createElement("b", null, "Controlla gli abbinamenti (", abbina.filter(a => a.pid).length, " su ", abbina.length, ")"), abbina.map((a, i) => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    className: "nat-abb-r" + (a.pid ? " ok" : "")
+  }, a.url ? /*#__PURE__*/React.createElement("img", {
+    src: a.url,
+    alt: ""
+  }) : /*#__PURE__*/React.createElement("span", {
+    className: "nat-abb-x"
+  }, "✕"), /*#__PURE__*/React.createElement("span", {
+    className: "nat-abb-n"
+  }, a.nome, !a.blob && /*#__PURE__*/React.createElement("small", null, " · non leggibile")), /*#__PURE__*/React.createElement("select", {
+    className: "hn-input",
+    value: a.pid || "",
+    disabled: !a.blob,
+    onChange: e => setAbbina(l => l.map((y, k) => k === i ? {
+      ...y,
+      pid: e.target.value || null
+    } : y)),
+    "aria-label": "Ragazzo per " + a.nome
+  }, /*#__PURE__*/React.createElement("option", {
+    value: ""
+  }, "— scegli il ragazzo —"), NAT_GRUPPI.map(gg => (gruppi[gg.k] || []).length ? /*#__PURE__*/React.createElement("optgroup", {
+    key: gg.k,
+    label: `${gg.ico} ${gg.nome}`
+  }, (gruppi[gg.k] || []).map(x => /*#__PURE__*/React.createElement("option", {
+    key: x.p.id,
+    value: String(x.p.id)
+  }, x.p.nome, card[String(x.p.id)] ? " (ha già una card)" : ""))) : null)))), /*#__PURE__*/React.createElement("div", {
+    className: "nat-az"
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "hn-gold",
+    disabled: !abbina.some(a => a.pid),
+    onClick: salvaAbbina
+  }, "✓ Salva ", abbina.filter(a => a.pid).length, " card"), /*#__PURE__*/React.createElement("button", {
+    className: "hn-ghost",
+    onClick: chiudiAbbina
+  }, "Annulla"))), avviso && /*#__PURE__*/React.createElement("p", {
     className: "nat-warn",
     style: {
       margin: 0
@@ -40021,7 +40285,7 @@ function NatMessaggi({
   })), prossimo ? /*#__PURE__*/React.createElement("button", {
     className: "hn-gold nat-prossimo",
     onClick: () => invia(prossimo)
-  }, "📲 Invia al prossimo: ", /*#__PURE__*/React.createElement("b", null, natNome(prossimo.p))) : /*#__PURE__*/React.createElement("p", {
+  }, "📲 Invia al prossimo: ", /*#__PURE__*/React.createElement("b", null, natNome(prossimo.p)), card[String(prossimo.p.id)] ? " 🎴" : "") : /*#__PURE__*/React.createElement("p", {
     className: "nat-ok"
   }, lista.length ? "✓ Hai scritto a tutti quelli con il numero." : "Nessuno in questo gruppo."), /*#__PURE__*/React.createElement("p", {
     className: "hn-mini",
@@ -40029,13 +40293,13 @@ function NatMessaggi({
       margin: 0,
       whiteSpace: "normal"
     }
-  }, "Tocca un nome (✎) per scegliere come chiamarlo nel messaggio, es. solo \"Simone\": il gestionale se lo ricorda anche per i prossimi messaggi."), imgs[f] ? /*#__PURE__*/React.createElement("p", {
+  }, "Tocca un nome (✎) per scegliere come chiamarlo nel messaggio, es. solo \"Simone\": il gestionale se lo ricorda anche per i prossimi messaggi."), imgs[f] || conCard > 0 ? /*#__PURE__*/React.createElement("p", {
     className: "hn-mini",
     style: {
       margin: 0,
       whiteSpace: "normal"
     }
-  }, puoCondividere ? /*#__PURE__*/React.createElement(React.Fragment, null, "Con l'immagine si apre \"Condividi\": scegli ", /*#__PURE__*/React.createElement("b", null, "WhatsApp"), ", poi cerca ", /*#__PURE__*/React.createElement("b", null, "il contatto del ragazzo che vedi sul pulsante"), " e invia. Immagine e testo sono già pronti.") : /*#__PURE__*/React.createElement(React.Fragment, null, "Questo dispositivo non può allegare l'immagine da qui: si apre la chat col testo, l'immagine aggiungila da WhatsApp con 📎. Dal telefono invece parte tutto insieme.")) : /*#__PURE__*/React.createElement("p", {
+  }, puoCondividere || natPuoFile(prossimo ? fileDi(prossimo) : null) ? /*#__PURE__*/React.createElement(React.Fragment, null, "Con l'immagine si apre \"Condividi\": scegli ", /*#__PURE__*/React.createElement("b", null, "WhatsApp"), ", poi cerca ", /*#__PURE__*/React.createElement("b", null, "il contatto del ragazzo che vedi sul pulsante"), " e invia. Immagine e testo sono già pronti.") : /*#__PURE__*/React.createElement(React.Fragment, null, "Questo dispositivo non può allegare l'immagine da qui: si apre la chat col testo, l'immagine aggiungila da WhatsApp con 📎. Dal telefono invece parte tutto insieme.")) : /*#__PURE__*/React.createElement("p", {
     className: "hn-mini",
     style: {
       margin: 0,
@@ -40075,7 +40339,38 @@ function NatMessaggi({
         id: x.p.id,
         t: natNome(x.p)
       })
-    }, /*#__PURE__*/React.createElement("span", null, natNome(x.p), " ", /*#__PURE__*/React.createElement("i", null, "✎")), /*#__PURE__*/React.createElement("small", null, x.p.nome)), !x.p.telefono ? /*#__PURE__*/React.createElement("span", {
+    }, /*#__PURE__*/React.createElement("span", null, natNome(x.p), " ", /*#__PURE__*/React.createElement("i", null, "✎")), /*#__PURE__*/React.createElement("small", null, x.p.nome)), urlCard[String(x.p.id)] ? /*#__PURE__*/React.createElement("span", {
+      className: "nat-thumb"
+    }, /*#__PURE__*/React.createElement("img", {
+      src: urlCard[String(x.p.id)],
+      alt: "Card di " + x.p.nome
+    }), /*#__PURE__*/React.createElement("button", {
+      className: "nat-x",
+      title: "Togli la card",
+      onClick: () => togliCard(x.p.id)
+    }, "✕")) : /*#__PURE__*/React.createElement("label", {
+      className: "nat-file nat-addcard",
+      title: "Carica la card di questo ragazzo"
+    }, "🎴+", /*#__PURE__*/React.createElement("input", {
+      type: "file",
+      accept: "image/jpeg,image/png,image/heic,image/*",
+      onChange: e => {
+        const fl = e.target.files && e.target.files[0];
+        e.target.value = "";
+        if (fl) natLeggiImg(fl, url => {
+          const b = url ? natImgFile(url, "c") : null;
+          if (!b) {
+            setAvviso("Non riesco a leggere questa immagine.");
+            return;
+          }
+          pcSalvaMolte([[x.p.id, b]]).catch(() => {});
+          setCard(o => ({
+            ...o,
+            [String(x.p.id)]: b
+          }));
+        });
+      }
+    })), !x.p.telefono ? /*#__PURE__*/React.createElement("span", {
       className: "nat-mot zero"
     }, "📵 manca il numero") : ok ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
       className: "nat-mot ok"
