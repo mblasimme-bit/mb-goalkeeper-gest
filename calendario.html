@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-cW6zMUSviOhXmSdwXDA5OvXjqrFv9/R0SnQK+1Bw4ug=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-aNFBfhjctq72HwOcqUynu7XeBrbCb18OdecONDBBUJE=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Calendario</title>
@@ -1229,6 +1229,42 @@
   .age-prox { background: var(--surface) !important; border-color: var(--oro) !important; }
   html[data-solocal] .mb-brand .mb-tx { font-size: 19px !important; letter-spacing: -.4px !important; }
   html[data-solocal] .mb-topbrand > span { font-size: 15px !important; }
+  /* calendario: piu contrasto */
+  .age-testa { flex-wrap: wrap; row-gap: 8px; } .age-ic { white-space: nowrap; }
+  html[data-tema="chiaro"] .ags-griglia { background: #FFFDF8 !important; border-color: #D9CAAD !important; }
+  html[data-tema="chiaro"] .ags-angolo, html[data-tema="chiaro"] .ags-testa { background: #FBF6EC !important; border-color: #E0D2B8 !important; }
+  html[data-tema="chiaro"] .ags-testa { color: #141210 !important; }
+  html[data-tema="chiaro"] .ags-testa small, html[data-tema="chiaro"] .ags-testa em, html[data-tema="chiaro"] .ags-ore span, html[data-tema="chiaro"] .ags-tuttoil { color: #5E5446 !important; }
+  html[data-tema="chiaro"] .ags-testa.sel { background: #F3E9D6 !important; }
+  .ags-testa.oggi b { background: var(--oro) !important; color: #fff !important; }
+  html[data-tema="scuro"] .ags-testa.oggi b { color: #0A0A0A !important; }
+  html[data-tema="chiaro"] .ags-riga { border-top-color: #EADFCB !important; }
+  html[data-tema="chiaro"] .ags-col { border-left-color: #E6DAC4 !important; }
+  html[data-tema="chiaro"] .ags-col.passato { background: rgba(110,90,50,.045) !important; }
+  html[data-tema="chiaro"] .ags-col.oggi { background: rgba(201,154,62,.08) !important; }
+  .ags-b[data-kind] { border-width: 1px !important; border-left-width: 4px !important; }
+  html[data-tema="chiaro"] .ags-b[data-kind], html[data-tema="chiaro"] .age-blk[data-kind] { color: #141210 !important; }
+  html[data-tema="chiaro"] .ags-b .ags-o, html[data-tema="chiaro"] .age-blk .age-bo { color: #3B3327 !important; opacity: 1 !important; }
+  html[data-tema="chiaro"] .ags-n { font-weight: 750; }
+  html[data-tema="chiaro"] [data-kind="pacchetto"] { background: #D9E8FB !important; border-color: #9FC3EE !important; border-left-color: #2A78D6 !important; }
+  html[data-tema="chiaro"] [data-kind="singola"] { background: #D2F1E7 !important; border-color: #8FD6BF !important; border-left-color: #12876A !important; }
+  html[data-tema="chiaro"] [data-kind="evento"] { background: #F4E4BD !important; border-color: #DDBF78 !important; border-left-color: #A6792B !important; }
+  html[data-tema="chiaro"] [data-kind="camp"] { background: #D8F1DE !important; border-color: #97D2A6 !important; border-left-color: #1F8A4C !important; }
+  html[data-tema="chiaro"] [data-kind="personale"] { background-color: #ECE3D2 !important; border-color: #CDBE9F !important; border-left-color: #6F6249 !important; }
+  html[data-tema="chiaro"] .age-blk[data-kind] { border-left-width: 4px !important; }
+  html[data-tema="scuro"] .ags-b[data-kind], html[data-tema="scuro"] .age-blk[data-kind] { color: #FFFFFF !important; }
+  html[data-tema="scuro"] [data-kind="pacchetto"] { background: #15304F !important; border-color: #2C5A8E !important; border-left-color: #5AA8F0 !important; }
+  html[data-tema="scuro"] [data-kind="singola"] { background: #0F3B33 !important; border-color: #1F6E5F !important; border-left-color: #3DD2BE !important; }
+  html[data-tema="scuro"] [data-kind="evento"] { background: #3A2E14 !important; border-color: #6E5726 !important; border-left-color: #E3B04B !important; }
+  html[data-tema="scuro"] [data-kind="camp"] { background: #153A22 !important; border-color: #2A6B40 !important; border-left-color: #5FD08F !important; }
+  html[data-tema="scuro"] [data-kind="personale"] { background-color: #2B2721 !important; border-color: #4A443A !important; border-left-color: #A99B80 !important; }
+  html[data-tema="scuro"] .ags-b .ags-o { color: #F2D58E !important; }
+  .ags-b[data-kind].fatta, .age-blk[data-kind].spenta { opacity: .5; }
+  html[data-tema="chiaro"] .age-blk.gruppo[data-kind] { border-left-width: 1px !important; }
+  html[data-tema="chiaro"] .age-nome { background: rgba(255,255,255,.65) !important; color: #141210 !important; }
+  html[data-tema="scuro"] .age-nome { background: rgba(0,0,0,.25) !important; }
+  html[data-tema="chiaro"] .age-ora { border-top-color: #E6DAC4 !important; } html[data-tema="chiaro"] .age-ora span { color: #5E5446 !important; }
+  html[data-tema="chiaro"] .age-legenda { color: #5E5446 !important; }
 </style>
 </head>
 <body>
@@ -36136,6 +36172,7 @@ function AgendaSettimanaOrari({
     const spenta = x.voci.every(v => v.stato === "svolta");
     return /*#__PURE__*/React.createElement("button", {
       key: x.k,
+      "data-kind": v0.kind,
       className: "ags-b" + (spenta ? " fatta" : "") + (v0.kind === "personale" ? " pers" : ""),
       style: {
         top: (x.s - ini) * PX + 1,
@@ -36919,6 +36956,7 @@ function AgendaGiorno({
         key: g.k,
         "data-k": muovibile(v) ? v.key : undefined,
         "data-s": g.s,
+        "data-kind": v.kind,
         className: "age-blk" + (v.stato === "assenza" ? " spenta" : "") + (d != null ? " preso" : "") + (muovibile(v) ? " muovi" : ""),
         onClick: () => {
           if (blocca.current) return;
@@ -36943,6 +36981,7 @@ function AgendaGiorno({
     const tutteFatte = g.voci.every(v => v.stato === "svolta");
     return /*#__PURE__*/React.createElement("div", {
       key: g.k,
+      "data-kind": g.voci[0].kind,
       className: "age-blk gruppo" + (tutteFatte ? " fatte" : ""),
       style: {
         top: (g.s - ini) * PX + 3,
