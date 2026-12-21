@@ -311,6 +311,7 @@ function render() {
       <div class="send"><div style="flex:1"><b>${pending.length ? `${pending.length} da mandare al Mac` : 'Tutto mandato al Mac ✓'}</b><div class="muted" style="font-size:12.5px">${pending.length ? 'La sera: Invia → AirDrop → il tuo Mac' : 'Quando segni qualcosa, lo trovi qui'}</div></div>
         ${pending.length ? `<button class="btn" data-a="send">${ic('upload')} Invia</button>` : ''}</div>
       ${pending.length ? `<button class="more" data-a="marksent" style="margin-top:6px">Già arrivati al Mac? Segnali come inviati</button>` : ''}
+      ${(() => { const r = resendList(); return r.length ? `<button class="more resend" data-a="resend" style="margin-top:6px">${ic('upload')} Non sono arrivati al Mac? Rimanda ${r.length === 1 ? 'l\'ultimo' : 'gli ultimi ' + r.length}</button>` : ''; })()}
       ${todays.length ? `<div class="sec" style="margin-top:12px">Oggi · tocca per correggere</div>${todays.map(row).join('')}` : ''}
       ${older.length ? (ui.more ? `<div class="sec" style="margin-top:12px">Giorni prima</div>${older.map(row).join('')}<button class="more" data-a="more">Nascondi i giorni prima</button>` : `<button class="more" data-a="more">Mostra anche gli ultimi 7 giorni (${older.length})</button>`) : ''}
     </div>
@@ -380,6 +381,7 @@ function sheetHTML() {
     <p style="font-size:12.5px;color:${S.key ? 'var(--inc)' : 'var(--exp)'}">${S.key ? '🔒 Firma attiva: il Mac accetta solo i file di questo iPhone' : '⚠ Firma non attiva: carica il file da MBlife'}</p>
     <p style="font-size:12.5px">📷 Le foto degli scontrini restano sul telefono finché non le mandi: arrivano al Mac con l'AirDrop della sera e lì vengono salvate cifrate. Dopo 30 giorni si cancellano anche da qui.</p>
     <button class="btn2" data-a="resend">${ic('repeat')} Rimanda al Mac gli ultimi 7 giorni</button>
+    <button class="btn2" data-a="resend7">${ic('upload')} Rimanda al Mac gli ultimi 7 giorni</button>
     <button class="btn2" data-a="clearsent">${ic('trash')} Cancella dal telefono quelli già inviati</button>
     <p style="font-size:12px;margin-top:14px">${S.items.length} movimenti sul telefono · ${S.items.filter(i => !i.sent).length} da inviare</p>
     <button class="btn2" data-a="close" style="text-align:center">Chiudi</button></div></div>`;
@@ -397,8 +399,15 @@ async function sign(text) {
     return text + '#mblife-firma;' + btoa(String.fromCharCode(...sig)) + '\n'; } catch { return text; }
 }
 function markSent(list, nPhotos = 0) {
+  S.lastSend = {ids:list.map(i => i.id), at:Date.now()};
   list.forEach(i => { i.sent = true; i.fmt = 2; if (i.ph) i.phSent = i.ph; }); save(); ui.sheet = null; render();
-  toast(nPhotos ? `Mandato ✓ con ${nPhotos === 1 ? '1 foto' : nPhotos + ' foto'} · Apri MBlife sul Mac` : 'Mandato ✓ Apri MBlife sul Mac');
+  toast(nPhotos ? `Mandato ✓ con ${nPhotos === 1 ? '1 foto' : nPhotos + ' foto'} · Se AirDrop fallisce: Rimanda` : 'Mandato ✓ Se AirDrop fallisce: tocca Rimanda');
+}
+/** quelli da rimandare se AirDrop è fallito: l'ultimo invio (fino a 3 giorni), altrimenti gli inviati di oggi */
+function resendList() {
+  const L = S.lastSend && Date.now() - S.lastSend.at < 3 * 864e5 ? S.items.filter(i => i.sent && S.lastSend.ids.includes(i.id)) : [];
+  if (L.length) return L;
+  const t = nowStr().slice(0, 10); return S.items.filter(i => i.sent && !i.deleted && i.when.slice(0, 10) === t);
 }
 async function sendList(list, allPhotos = false) {
   if (!list.length) return;
@@ -475,6 +484,8 @@ document.addEventListener('click', e => {
   else if (a === 'more') ui.more = !ui.more;
   else if (a === 'del') { if (!confirm('Eliminare questo movimento?')) return; S.items = S.items.filter(i => i.id !== el.dataset.id); save(); }
   else if (a === 'send') { sendList(S.items.filter(i => !i.sent)); return; }
+  else if (a === 'resend') { const r = resendList(); if (!r.length) return; if (!confirm(`Rimandare ${r.length === 1 ? 'questo movimento' : 'questi ' + r.length + ' movimenti'} al Mac?\n\nQuelli che il Mac ha già (o che hai già inserito a mano) te li mostra come doppioni da non importare.`)) return; sendList(r, true); return; }
+  else if (a === 'resend7') { const lim = Date.now() - 7 * 864e5; const r = S.items.filter(i => i.sent && i.ts > lim); if (!r.length) { toast('Niente da rimandare'); return; } if (!confirm(`Rimandare al Mac tutti i movimenti degli ultimi 7 giorni (${r.length})?\n\nIl Mac salta quelli che ha già.`)) return; ui.sheet = null; sendList(r, true); return; }
   else if (a === 'marksent') { const l = S.items.filter(i => !i.sent); if (!l.length) return; if (!confirm(`Segnare ${l.length === 1 ? 'questo movimento' : 'questi ' + l.length + ' movimenti'} come già arrivati al Mac?\n\nFallo solo se in MBlife sul Mac li vedi già. Se non sei sicuro, rimandali: il Mac salta quelli che ha già.`)) return; markSent(l); return; }
   else if (a === 'resend') { const lim = Date.now() - 7 * 864e5; sendList(S.items.filter(i => i.ts > lim), true); return; }
   else if (a === 'clearsent') { if (!confirm('Cancellare dal telefono i movimenti già mandati al Mac?')) return; S.items = S.items.filter(i => !i.sent); save(); phGC(); toast('Fatto ✓'); }
