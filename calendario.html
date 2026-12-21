@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-fe0lren8cFqO6MM1rSMxwDmoDvcyr1XJAzLMN3unGjs=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-cW6zMUSviOhXmSdwXDA5OvXjqrFv9/R0SnQK+1Bw4ug=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Calendario</title>
@@ -1186,7 +1186,7 @@
   .hh-da { font-size: 12.5px; color: var(--oro); font-weight: 600; }
   .hh-anelli { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; flex: none; }
   .hh-trk { stroke: var(--surface2); }
-  html[data-tema="chiaro"] .hh-trk { stroke: #EFE8DA; }
+  html[data-tema="chiaro"] .hh-trk { stroke: #E6DBC6; }
   html[data-tema="scuro"] .hh-trk { stroke: #24211C; }
   .hh-r1 { stroke: var(--oro); } .hh-r2 { stroke: var(--text-primary); }
   .hh-leg { display: flex; flex-direction: column; gap: 1px; font-size: 11px; color: var(--text-muted); }
@@ -1647,7 +1647,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     }
     if (l < 0.3) {
       var l2 = tipo === "b" ? 1 - l * 0.9 : tipo === "v" ? 1 - l * 0.75 : 1 - l * 0.45;
-      return fuori(hsl2rgb(h, neutro ? Math.min(s, 0.45) : Math.min(s, 0.55), cl(l2, 0, 1)), a, fmt);
+      if (neutro) return fuori(hsl2rgb(40, 0.6, cl(l2, 0, tipo === "s" ? 0.955 : 0.93)), a, fmt);
+      return fuori(hsl2rgb(h, Math.min(s, 0.55), cl(l2, 0, 1)), a, fmt);
     }
     if (neutro && l < 0.6) return fuori(hsl2rgb(h, s, 1 - l), a, fmt);
     return null;
@@ -1750,7 +1751,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       document.documentElement.setAttribute("data-tema", MODO);
       stiliPagina();
       for (var k in vars) document.documentElement.style.setProperty(k, valore(vars[k][0], vars[k][1], MODO));
-      try { var mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute("content", MODO === "chiaro" ? "#FBF8F2" : "#0A0A0A"); } catch (e) {}
+      try { var mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute("content", MODO === "chiaro" ? "#F4EDE0" : "#0A0A0A"); } catch (e) {}
     }
   };
   document.documentElement.setAttribute("data-tema", MODO);
@@ -2144,21 +2145,21 @@ const THEMES = {
     htmlBg: "#0A0A0A"
   },
   chiaro: {
-    "--surface": "#FFFFFF",
-    "--surface2": "#F5F0E6",
-    "--border": "#ECE5D6",
-    "--border-strong": "#DCD2BE",
+    "--surface": "#FBF6EC",
+    "--surface2": "#EFE6D5",
+    "--border": "#E5D9C3",
+    "--border-strong": "#D6C7AA",
     "--text-primary": "#141210",
     "--text-secondary": "#5E574B",
-    "--text-muted": "#8F8573",
-    "--field": "#FFFFFF",
-    "--raise": "#F7F2E8",
-    "--bg": "#FBF8F2",
+    "--text-muted": "#8A7F6B",
+    "--field": "#FFFBF3",
+    "--raise": "#F7F0E2",
+    "--bg": "#F4EDE0",
     "--oro": "#A6792B",
     "--viz-1": "#2a78d6",
     "--viz-2": "#eb6834",
     "--viz-3": "#1baf7a",
-    htmlBg: "#FBF8F2"
+    htmlBg: "#F4EDE0"
   }
 };
 const SFONDI = {
