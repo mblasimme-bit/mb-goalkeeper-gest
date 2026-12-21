@@ -1,0 +1,23 @@
+{
+  "name": "MB Calendario",
+  "short_name": "MB Calendario",
+  "start_url": "calendario.html",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#0d0c0a",
+  "theme_color": "#0d0c0a",
+  "icons": [
+    {
+      "src": "icon-calendario-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-calendario-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

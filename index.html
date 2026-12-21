@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-me2jDd3TbJX3ED0/BYDyUcL2Q0AcVwXdeg1CVEos4Dw=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-7gq4ZJzeMZE4+h9pKHzYBz5EklmkhoRfsu/c5JFUjMU=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Goalkeeper Academy Gest</title>
@@ -734,6 +734,40 @@
   .age-box { background: #241e15; border: 1px solid rgba(212,175,106,.3); border-radius: 18px; padding: 14px; }
   .age-lb { font-size: 11px; font-weight: 800; letter-spacing: .08em; color: #ab9f88; text-transform: uppercase; margin-bottom: 8px; }
   .age-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  /* --- Supercalendario --- */
+  .age-ic.cal-on { border-color: rgba(95,208,143,.55); color: #8fe3b0; }
+  .age-vista.largo { max-width: 460px; }
+  .age-vista:not(.largo) { grid-template-columns: repeat(3, 1fr); }
+  .age-corpo .ags { grid-column: 1 / -1; }
+  .ags-nav b { color: #eadfc6; }
+  @media (max-width: 760px) { .age-testa .age-ic.cal-btn { flex: 1 0 100%; height: 40px; } }
+  .age-riep { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 9px 12px; margin: 0 0 10px; border-radius: 12px; background: rgba(201,162,78,.08); border: 1px solid rgba(201,162,78,.25); font-size: 13px; color: #cbbf9f; }
+  .age-riep b { color: #F3DDA4; } .age-riep em { font-style: normal; color: #f0b56f; } .age-riep.vuoto { color: #8a7d62; justify-content: center; }
+  .ags { margin-top: 4px; }
+  .ags-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; } .ags-nav b { font-size: 15px; } .ags-nav button { width: 40px; height: 36px; border-radius: 10px; border: 1px solid rgba(233,209,159,.18); background: #1c1710; color: #eadfc6; font-size: 18px; cursor: pointer; }
+  .ags-griglia { display: grid; gap: 0; border: 1px solid rgba(233,209,159,.12); border-radius: 14px; overflow: hidden; background: #15110b; }
+  .ags-angolo { border-bottom: 1px solid rgba(233,209,159,.12); }
+  .ags-testa { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 2px; background: #1b160f; border: 0; border-bottom: 1px solid rgba(233,209,159,.12); border-left: 1px solid rgba(233,209,159,.08); color: #eadfc6; cursor: pointer; font-family: inherit; min-width: 0; }
+  .ags-testa small { font-size: 11px; text-transform: uppercase; color: #8a7d62; letter-spacing: .06em; } .ags-testa b { font-size: 18px; } .ags-testa em { font-style: normal; font-size: 10.5px; color: #ab9f88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .ags-testa.oggi b { color: #1a1a1a; background: linear-gradient(135deg,#F3DDA4,#C9A24E); border-radius: 99px; padding: 0 8px; } .ags-testa.sel { background: #231c12; }
+  .ags-tuttoil { font-size: 9.5px; color: #8a7d62; padding: 4px 2px; border-bottom: 1px solid rgba(233,209,159,.08); text-align: center; }
+  .ags-tuttoil-c { display: flex; flex-direction: column; gap: 2px; padding: 3px; border-left: 1px solid rgba(233,209,159,.08); border-bottom: 1px solid rgba(233,209,159,.08); min-width: 0; }
+  .ags-tag { font-size: 11px; text-align: left; padding: 2px 5px; border-radius: 6px; border: 0; border-left: 3px solid; background: rgba(255,255,255,.04); color: #eadfc6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; font-family: inherit; }
+  .ags-ore { position: relative; } .ags-ore span { position: absolute; right: 6px; transform: translateY(-50%); font-size: 10.5px; color: #8a7d62; font-variant-numeric: tabular-nums; } .ags-ore span:first-child { transform: none; }
+  .ags-col { position: relative; border-left: 1px solid rgba(233,209,159,.08); cursor: copy; min-width: 0; } .ags-col.passato { cursor: default; background: rgba(0,0,0,.18); } .ags-col.oggi { background: rgba(201,162,78,.04); }
+  .ags-riga { position: absolute; left: 0; right: 0; border-top: 1px solid rgba(233,209,159,.07); pointer-events: none; }
+  .ags-adesso { position: absolute; left: 0; right: 0; border-top: 2px solid #ff7a5c; z-index: 3; pointer-events: none; } .ags-adesso::before { content: ""; position: absolute; left: -4px; top: -5px; width: 8px; height: 8px; border-radius: 99px; background: #ff7a5c; }
+  .ags-b { position: absolute; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 0; overflow: hidden; padding: 2px 5px; border: 1px solid rgba(255,255,255,.06); border-left: 3px solid; border-radius: 7px; color: #f3ead6; text-align: left; cursor: pointer; font-family: inherit; box-sizing: border-box; }
+  .ags-b:hover { filter: brightness(1.2); } .ags-b.fatta { opacity: .55; } .ags-b.pers { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 6px, transparent 6px 12px); }
+  .ags-o { font-size: 10px; font-weight: 800; color: #F3DDA4; font-variant-numeric: tabular-nums; white-space: nowrap; } .ags-n { font-size: 11.5px; font-weight: 700; line-height: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .cal-passo { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; } .cal-passo > b { flex-shrink: 0; width: 26px; height: 26px; border-radius: 99px; display: grid; place-items: center; background: linear-gradient(135deg,#F3DDA4,#C9A24E); color: #1a1a1a; font-size: 13px; } .cal-passo > div { flex: 1; min-width: 0; } .cal-passo p { margin: 2px 0 8px; font-size: 14px; line-height: 1.45; }
+  .cal-chk { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 13.5px; cursor: pointer; } .cal-chk input { accent-color: #C9A24E; width: 18px; height: 18px; }
+  .cal-ok { padding: 10px 12px; border-radius: 12px; background: rgba(95,208,143,.1); border: 1px solid rgba(95,208,143,.35); color: #8fe3b0; font-weight: 700; font-size: 14px; margin: 8px 0 10px; }
+  .cal-iscriviti { display: block; text-align: center; text-decoration: none; }
+  .cal-guida { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid rgba(233,209,159,.12); } .cal-guida p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.5; color: #cbbf9f; } .cal-guida p:last-child { margin: 0; } .cal-guida b { color: #eadfc6; }
+  .cal-msg { color: #8fe3b0; font-weight: 700; font-size: 14px; } .cal-err { color: #ff9a80; font-weight: 700; font-size: 14px; }
+  @media (max-width: 760px) { .ags-testa b { font-size: 16px; } .ags-n { font-size: 11px; } .ags-o { font-size: 9.5px; } }
+
   .ric-giorni { display: grid; gap: 6px; margin-top: 8px; }
   .ric-g { display: grid; grid-template-columns: 92px 110px minmax(0, 1fr) auto; gap: 6px; align-items: center; } .ric-g b { font-size: 14px; } .ric-g .hn-input { padding: 7px 8px !important; min-width: 0; width: 100%; box-sizing: border-box; } .ric-imp { font-weight: 800; color: #F3DDA4; font-variant-numeric: tabular-nums; }
   .ric-riep { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(201,162,78,.08); border: 1px solid rgba(201,162,78,.25); font-size: 13.5px; } .ric-riep p { margin: 0 0 6px; } .ric-riep p:last-child { margin: 0; }
@@ -2452,6 +2486,7 @@ const sectionLabelStyle = {
   color: "var(--accent-soft, " + goldSoft + ")",
   margin: "0 0 10px"
 };
+const MB_SOLO_CAL = /calendario\.html$/i.test(window.location.pathname) || /(^|[?&])solocal=1/.test(window.location.search);
 const ICONE_MENU = {
   "natale": "<rect x=\"3\" y=\"8\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M12 8v13\"/><path d=\"M3 12h18\"/><path d=\"M12 8c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z\"/>",
   "confronto": "<path d=\"M4 20V10\"/><path d=\"M10 20V4\"/><path d=\"M16 20v-7\"/><path d=\"M22 20H2\"/>",
@@ -5236,8 +5271,13 @@ function GestionalePortieri() {
   const [tentativoCaricamento, setTentativoCaricamento] = useState(0);
   const [saveState, setSaveState] = useState("idle");
   const [view, setView] = useState({
-    page: /(^|[?&])calendario=1/.test(window.location.search) ? "calendario" : (window.matchMedia && window.matchMedia("(max-width: 760px)").matches && ageApriSuTelefono()) ? "agenda" : "lista"
+    page: MB_SOLO_CAL ? "agenda" : /(^|[?&])calendario=1/.test(window.location.search) ? "calendario" : (window.matchMedia && window.matchMedia("(max-width: 760px)").matches && ageApriSuTelefono()) ? "agenda" : "lista"
   });
+  useEffect(() => {
+    if (MB_SOLO_CAL && view.page === "lista") setView({
+      page: "agenda"
+    });
+  }, [view.page]);
   const viewHistoryRef = useRef([]);
   const isGoingBackRef = useRef(false);
   const prevViewKeyRef = useRef(JSON.stringify({
@@ -5892,6 +5932,9 @@ function GestionalePortieri() {
       setRicordatoFino(scade);
     }
   };
+  MB_RICORDA.cambia = cambiaRicorda;
+  MB_RICORDA.attivo = !!ricordatoFino;
+  MB_RICORDA.cifra = !!CRYPTO_STATE.attiva;
   const doLogout = async () => {
     await kcCancella();
     CRYPTO_STATE.ricordato = null;
@@ -7044,6 +7087,77 @@ function GestionalePortieri() {
     });
     if (cambiati) pkSalva(next);
   }, [loading, loadError, pacchetti, settings && settings.autoSvolte, settings && settings.autoSvolteDal]);
+  // Calendario di Mac e iPhone: pubblica il calendario (.ics) quando cambia qualcosa
+  CAL_SYNC.stato = {
+    ...(CAL_SYNC.stato || (() => {
+      try {
+        return JSON.parse(localStorage.getItem("mb-cal-ultimo") || "{}");
+      } catch (e) {
+        return {};
+      }
+    })()),
+    base: dbConfig && dbConfig.project_url
+  };
+  CAL_SYNC.pubblica = async (forza, confAltra) => {
+    if (!dbConfig || !session || !session.access_token || !Array.isArray(pacchetti)) throw new Error("non collegato");
+    const s2 = confAltra ? {
+      ...settings,
+      calFeed: confAltra
+    } : settings;
+    const c = calConf(s2);
+    if (!c.token) throw new Error("manca l'indirizzo");
+    const {
+      testo,
+      n
+    } = calTesto({
+      portieri: portieri || [],
+      pacchetti: pacchetti || [],
+      entrate: entrate || [],
+      eventi: eventi || [],
+      settings: s2
+    });
+    const imp = c.token + calImpronta(testo);
+    if (!forza && CAL_SYNC.ultimaImpronta === imp) return {
+      n,
+      saltato: true
+    };
+    await calCarica({
+      base: dbConfig.project_url,
+      anon: dbConfig.anon_key,
+      token: c.token,
+      accesso: session.access_token,
+      testo
+    });
+    CAL_SYNC.ultimaImpronta = imp;
+    CAL_SYNC.stato = {
+      ...CAL_SYNC.stato,
+      ultimo: Date.now(),
+      n
+    };
+    try {
+      localStorage.setItem("mb-cal-ultimo", JSON.stringify({
+        ultimo: Date.now(),
+        n
+      }));
+    } catch (e) {}
+    return {
+      n
+    };
+  };
+  CAL_SYNC.cancella = token => dbConfig && session && session.access_token ? calCancella({
+    base: dbConfig.project_url,
+    anon: dbConfig.anon_key,
+    token,
+    accesso: session.access_token
+  }) : Promise.resolve();
+  useEffect(() => {
+    const c = calConf(settings);
+    if (loading || loadError || !c.attivo || !c.token || !dbConfig || !session || !session.access_token || !Array.isArray(pacchetti)) return;
+    const t = setTimeout(() => {
+      if (CAL_SYNC.pubblica) CAL_SYNC.pubblica(false).catch(() => {});
+    }, 5000);
+    return () => clearTimeout(t);
+  }, [loading, loadError, portieri, pacchetti, entrate, eventi, settings, dbConfig, session]);
   // Sul telefono, se apri il gestionale nell'orario delle sedute di oggi, parte da "In campo" (una volta per apertura)
   useEffect(() => {
     if (loading || loadError || !Array.isArray(pacchetti) || window.__mbCampoAuto) return;
@@ -8040,7 +8154,7 @@ function GestionalePortieri() {
       flexDirection: "column",
       overflowY: "auto"
     }
-  }, /*#__PURE__*/React.createElement("div", { className: "mb-brand", role: "button", title: "Home", onClick: () => setView({ page: "lista" }), style: { display: "flex", alignItems: "center", gap: 12, padding: "2px 4px 18px", whiteSpace: "nowrap", cursor: "pointer" } }, /*#__PURE__*/React.createElement("img", { src: "icon-1024.png?v=3", alt: "", width: 40, height: 40, style: { width: 40, height: 40, borderRadius: 11, flexShrink: 0, boxShadow: "0 6px 18px rgba(0,0,0,0.45), 0 0 0 1px rgba(233,209,159,0.18)" } }), /*#__PURE__*/React.createElement("span", { className: "mb-tx", style: { fontSize: 24, fontWeight: 800, letterSpacing: "-0.8px", color: textPrimary } }, "MB", /*#__PURE__*/React.createElement("span", { style: { background: "linear-gradient(135deg,#F3DDA4 0%,#D4AF6A 48%,#A47C3B 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } }, "gest"))), /*#__PURE__*/React.createElement(BottoneCerca, null), [["Gestione", [["lista", "🏠 Home", pitch, pitchDim], ["situazione", "🧭 Situazione", goldSoft, goldDim], ["guanti", "🧰 Materiale", goldSoft, goldDim], ["pacchetti", "📦 Pacchetti", sky, skyDim], ["allenamento-mirato", "🎯 Allenamento mirato", coral, coralDim], ["agenda", "📅 Agenda", "#1f9d55", "rgba(31,157,85,0.12)"], ["calendario", "🗓️ Calendario del mese", "#1f9d55", "rgba(31,157,85,0.12)"], ["appuntamenti-pacchetti", "📋 A che punto sono i pacchetti", sky, skyDim], ["storico-assenze", "🚫 Storico assenze", coral, coralDim]]], ["Amministrazione", [["contabilita", "📊 Contabilità", "#1f9d55", "rgba(31,157,85,0.12)"], ["confronto", "📈 Confronto anni", gold, goldDim], ["natale", "🎁 Promozioni", gold, goldDim], ["analisi", "📈 Analisi", "#3987e5", "rgba(57,135,229,0.12)"], ["classifica-presenze", "🏆 Classifica presenze", "#3b82f6", "rgba(59,130,246,0.12)"], ["collega-entrate", "🔗 Ricollega entrate", "#f59e0b", "rgba(245,158,11,0.12)"], ["profili-incompleti", "📋 Profili da completare", "#f59e0b", "rgba(245,158,11,0.12)"], ["estratto-conto", "📑 Estratto conto", "#3b82f6", "rgba(59,130,246,0.12)"], ["spese", "💼 Spese Academy", coral, coralDim], ["insoluti", "⚠️ Insoluti", "#c9522f", coralDim], ["certificati", "🩺 Certificati", "#c9522f", coralDim], ["sponsor", "🤝 Sponsor", "#7a4fa0", "rgba(122,79,160,0.12)"], ["eventi", "🗓️ Eventi", "#7a4fa0", "rgba(122,79,160,0.12)"]]], ["Comunicazioni", [["iscrizioni", "📋 Iscrizioni", sky, skyDim], ["messaggio-inattivi", "👋 Scrivi agli inattivi", whatsapp, whatsappDim], ["dati-fattura", "🧾 Dati per le fatture", goldSoft, goldDim], ["campo", "🥅 In campo", goldSoft, goldDim], ["lavagna", "🎯 Lavagna tecnica", goldSoft, goldDim], ["camp", "🏕️ Camp", goldSoft, goldDim], ["partite-live", "⚽ Partite live", goldSoft, goldDim], ["verifiche", "📈 Verifiche periodiche", whatsapp, whatsappDim], ["richieste", "💬 Richieste e informazioni", gold, goldDim], ["gare", "⚽ Valutazioni gara", pitch, pitchDim], ["note", "📝 Note veloci", lilla, lillaDim], ["documenti", "📄 Documenti", "#c9522f", "rgba(201,82,47,0.12)"]]], ["Sistema", [["database", "☁️ Database", "#3b82f6", "rgba(59,130,246,0.12)"], ["impostazioni", "⚙️ Impostazioni", "#8b5cf6", "rgba(139,92,246,0.12)"]]]].map(([gruppo, voci]) => /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", { className: "mb-brand", role: "button", title: "Home", onClick: () => setView({ page: "lista" }), style: { display: "flex", alignItems: "center", gap: 12, padding: "2px 4px 18px", whiteSpace: "nowrap", cursor: "pointer" } }, /*#__PURE__*/React.createElement("img", { src: "icon-1024.png?v=3", alt: "", width: 40, height: 40, style: { width: 40, height: 40, borderRadius: 11, flexShrink: 0, boxShadow: "0 6px 18px rgba(0,0,0,0.45), 0 0 0 1px rgba(233,209,159,0.18)" } }), /*#__PURE__*/React.createElement("span", { className: "mb-tx", style: { fontSize: 24, fontWeight: 800, letterSpacing: "-0.8px", color: textPrimary } }, "MB", /*#__PURE__*/React.createElement("span", { style: { background: "linear-gradient(135deg,#F3DDA4 0%,#D4AF6A 48%,#A47C3B 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } }, "gest"))), /*#__PURE__*/React.createElement(BottoneCerca, null), (MB_SOLO_CAL ? [["MB Calendario", [["agenda", "📅 Calendario", "#1f9d55", "rgba(31,157,85,0.12)"], ["calendario", "🗓️ Mese", "#1f9d55", "rgba(31,157,85,0.12)"], ["campi", "🏟️ Campi e orari", sky, skyDim], ["campo", "🥅 In campo", goldSoft, goldDim]]], ["Sistema", [["database", "☁️ Account e dispositivo", "#3b82f6", "rgba(59,130,246,0.12)"]]]] : [["Gestione", [["lista", "🏠 Home", pitch, pitchDim], ["situazione", "🧭 Situazione", goldSoft, goldDim], ["guanti", "🧰 Materiale", goldSoft, goldDim], ["pacchetti", "📦 Pacchetti", sky, skyDim], ["allenamento-mirato", "🎯 Allenamento mirato", coral, coralDim], ["agenda", "📅 Agenda", "#1f9d55", "rgba(31,157,85,0.12)"], ["calendario", "🗓️ Calendario del mese", "#1f9d55", "rgba(31,157,85,0.12)"], ["appuntamenti-pacchetti", "📋 A che punto sono i pacchetti", sky, skyDim], ["storico-assenze", "🚫 Storico assenze", coral, coralDim]]], ["Amministrazione", [["contabilita", "📊 Contabilità", "#1f9d55", "rgba(31,157,85,0.12)"], ["confronto", "📈 Confronto anni", gold, goldDim], ["natale", "🎁 Promozioni", gold, goldDim], ["analisi", "📈 Analisi", "#3987e5", "rgba(57,135,229,0.12)"], ["classifica-presenze", "🏆 Classifica presenze", "#3b82f6", "rgba(59,130,246,0.12)"], ["collega-entrate", "🔗 Ricollega entrate", "#f59e0b", "rgba(245,158,11,0.12)"], ["profili-incompleti", "📋 Profili da completare", "#f59e0b", "rgba(245,158,11,0.12)"], ["estratto-conto", "📑 Estratto conto", "#3b82f6", "rgba(59,130,246,0.12)"], ["spese", "💼 Spese Academy", coral, coralDim], ["insoluti", "⚠️ Insoluti", "#c9522f", coralDim], ["certificati", "🩺 Certificati", "#c9522f", coralDim], ["sponsor", "🤝 Sponsor", "#7a4fa0", "rgba(122,79,160,0.12)"], ["eventi", "🗓️ Eventi", "#7a4fa0", "rgba(122,79,160,0.12)"]]], ["Comunicazioni", [["iscrizioni", "📋 Iscrizioni", sky, skyDim], ["messaggio-inattivi", "👋 Scrivi agli inattivi", whatsapp, whatsappDim], ["dati-fattura", "🧾 Dati per le fatture", goldSoft, goldDim], ["campo", "🥅 In campo", goldSoft, goldDim], ["lavagna", "🎯 Lavagna tecnica", goldSoft, goldDim], ["camp", "🏕️ Camp", goldSoft, goldDim], ["partite-live", "⚽ Partite live", goldSoft, goldDim], ["verifiche", "📈 Verifiche periodiche", whatsapp, whatsappDim], ["richieste", "💬 Richieste e informazioni", gold, goldDim], ["gare", "⚽ Valutazioni gara", pitch, pitchDim], ["note", "📝 Note veloci", lilla, lillaDim], ["documenti", "📄 Documenti", "#c9522f", "rgba(201,82,47,0.12)"]]], ["Sistema", [["database", "☁️ Database", "#3b82f6", "rgba(59,130,246,0.12)"], ["impostazioni", "⚙️ Impostazioni", "#8b5cf6", "rgba(139,92,246,0.12)"]]]]).map(([gruppo, voci]) => /*#__PURE__*/React.createElement("div", {
     key: gruppo,
     style: {
       marginBottom: 14
@@ -35084,6 +35198,622 @@ function AgendaApertura() {
     "aria-checked": on
   }, /*#__PURE__*/React.createElement("i", null)));
 }
+// =================== SUPERCALENDARIO ===================
+// 1) Sincronia automatica con il Calendario di Mac e iPhone (iscrizione a un calendario .ics)
+// 2) Vista settimana / 3 giorni a orari
+// 3) Riepilogo della giornata
+
+const CAL_SYNC = {
+  pubblica: null,
+  stato: null
+};
+const CAL_BUCKET = "calendario";
+const CAL_SQL = `-- MBgest · calendario per Mac e iPhone (da eseguire una volta sola)
+insert into storage.buckets (id, name, public)
+values ('calendario', 'calendario', true)
+on conflict (id) do update set public = true;
+
+drop policy if exists "mbgest calendario legge" on storage.objects;
+drop policy if exists "mbgest calendario scrive" on storage.objects;
+drop policy if exists "mbgest calendario aggiorna" on storage.objects;
+drop policy if exists "mbgest calendario cancella" on storage.objects;
+
+create policy "mbgest calendario legge" on storage.objects for select to authenticated using (bucket_id = 'calendario');
+create policy "mbgest calendario scrive" on storage.objects for insert to authenticated with check (bucket_id = 'calendario');
+create policy "mbgest calendario aggiorna" on storage.objects for update to authenticated using (bucket_id = 'calendario') with check (bucket_id = 'calendario');
+create policy "mbgest calendario cancella" on storage.objects for delete to authenticated using (bucket_id = 'calendario');`;
+function calConf(settings) {
+  const c = settings && settings.calFeed || {};
+  return {
+    attivo: !!c.attivo,
+    token: c.token || "",
+    nomi: c.nomi || "iniziali",
+    personali: c.personali !== false,
+    avviso: Number(c.avviso) || 0
+  };
+}
+function calToken() {
+  const a = new Uint8Array(20);
+  crypto.getRandomValues(a);
+  return Array.from(a, x => x.toString(16).padStart(2, "0")).join("");
+}
+function calIndirizzi(base, token) {
+  const pub = `${base}/storage/v1/object/public/${CAL_BUCKET}/${token}.ics`;
+  return {
+    pub,
+    webcal: pub.replace(/^https?:\/\//, "webcal://"),
+    su: `${base}/storage/v1/object/${CAL_BUCKET}/${token}.ics`
+  };
+}
+// il calendario da pubblicare: da 2 mesi fa a 6 mesi avanti, con le stesse regole di "Esporta per iPhone"
+function calTesto({
+  portieri,
+  pacchetti,
+  entrate,
+  eventi,
+  settings
+}) {
+  const c = calConf(settings);
+  const oggi = oggiISO();
+  const da = agePiu(oggi, -60),
+    a = agePiu(oggi, 180);
+  const voci = ageVoci({
+    portieri,
+    pacchetti,
+    entrate,
+    eventi
+  }).filter(v => v.data >= da && v.data <= a);
+  const r = ageIcsTelefono({
+    voci,
+    nomi: c.nomi,
+    personali: c.personali,
+    avviso: c.avviso,
+    settings
+  });
+  const testo = r.testo.replace("X-WR-CALNAME:MBgest", "X-WR-CALNAME:MB Academy\r\nX-WR-CALDESC:Sedute e impegni dal gestionale MBgest\r\nX-WR-TIMEZONE:Europe/Rome\r\nREFRESH-INTERVAL;VALUE=DURATION:PT15M\r\nX-PUBLISHED-TTL:PT15M");
+  return {
+    testo,
+    n: r.n
+  };
+}
+async function calFetch(url, opz, ms) {
+  const c = new AbortController();
+  const t = setTimeout(() => c.abort(), ms || 15000);
+  try {
+    return await fetch(url, {
+      ...opz,
+      signal: c.signal
+    });
+  } finally {
+    clearTimeout(t);
+  }
+}
+const calImpronta = t => t.replace(/^DTSTAMP:.*$/gm, "");
+async function calCarica({
+  base,
+  anon,
+  token,
+  accesso,
+  testo
+}) {
+  const ind = calIndirizzi(base, token);
+  const r = await calFetch(ind.su, {
+    method: "POST",
+    headers: {
+      apikey: anon,
+      Authorization: `Bearer ${accesso}`,
+      "Content-Type": "text/calendar; charset=utf-8",
+      "x-upsert": "true",
+      "cache-control": "max-age=60"
+    },
+    body: new Blob([testo], {
+      type: "text/calendar; charset=utf-8"
+    })
+  });
+  if (!r.ok) {
+    let m = "";
+    try {
+      m = (await r.text()).slice(0, 200);
+    } catch (e) {}
+    const err = new Error(m || String(r.status));
+    err.stato = r.status;
+    err.testo = m;
+    throw err;
+  }
+  return true;
+}
+async function calCancella({
+  base,
+  anon,
+  token,
+  accesso
+}) {
+  try {
+    await calFetch(`${base}/storage/v1/object/${CAL_BUCKET}`, {
+      method: "DELETE",
+      headers: {
+        apikey: anon,
+        Authorization: `Bearer ${accesso}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        prefixes: [`${token}.ics`]
+      })
+    });
+  } catch (e) {}
+}
+function calErrore(e) {
+  const t = String(e && e.testo || e && e.message || "").toLowerCase();
+  if (/bucket not found|bucket_not_found|not found/.test(t) || e && e.stato === 404) return "Supabase non è ancora pronto: fai prima il passo 1 (copia le istruzioni e premi Run).";
+  if (/row-level security|policy|unauthorized|403/.test(t) || e && (e.stato === 403 || e.stato === 401)) return "Supabase non dà il permesso di scrivere: rifai il passo 1 (le istruzioni vanno eseguite tutte), poi riprova.";
+  if (/abort|timeout|failed to fetch|network/.test(t)) return "Connessione assente o lenta: riprova tra poco.";
+  return "Non sono riuscito ad aggiornare il calendario" + (t ? ` (${t.slice(0, 80)})` : "") + ".";
+}
+
+// ---------- scheda "Calendario di Mac e iPhone" ----------
+function AgendaSync({
+  settings,
+  updateSettings,
+  indietro
+}) {
+  const c = calConf(settings);
+  const [msg, setMsg] = useState("");
+  const [err, setErr] = useState("");
+  const [lavoro, setLavoro] = useState(false);
+  const [copiato, setCopiato] = useState("");
+  const [conferma, setConferma] = useState(null);
+  const st = CAL_SYNC.stato || {};
+  const ind = st.base && c.token ? calIndirizzi(st.base, c.token) : null;
+  const salvaConf = patch => updateSettings({
+    calFeed: {
+      ...c,
+      ...patch
+    }
+  });
+  const copia = (testo, k) => {
+    try {
+      Promise.resolve(navigator.clipboard.writeText(testo)).then(() => {
+        setCopiato(k);
+        setTimeout(() => setCopiato(""), 1800);
+      }).catch(() => setErr("Non riesco a copiare: tieni premuto e copia a mano."));
+    } catch (e) {}
+  };
+  const prova = async conf => {
+    if (!CAL_SYNC.pubblica) {
+      setErr("Il gestionale non è collegato a Supabase in questo momento.");
+      return false;
+    }
+    setLavoro(true);
+    setErr("");
+    setMsg("");
+    try {
+      const r = await CAL_SYNC.pubblica(true, conf);
+      setMsg(`✓ Calendario aggiornato: ${r.n} appuntamenti.`);
+      return true;
+    } catch (e) {
+      setErr(calErrore(e));
+      return false;
+    } finally {
+      setLavoro(false);
+    }
+  };
+  const attiva = async () => {
+    const conf = {
+      ...c,
+      attivo: true,
+      token: c.token || calToken()
+    };
+    const ok = await prova(conf);
+    if (ok) updateSettings({
+      calFeed: conf
+    });
+  };
+  const disattiva = async nuovo => {
+    setLavoro(true);
+    if (CAL_SYNC.cancella && c.token) await CAL_SYNC.cancella(c.token);
+    setLavoro(false);
+    if (nuovo) {
+      const conf = {
+        ...c,
+        attivo: true,
+        token: calToken()
+      };
+      const ok = await prova(conf);
+      if (ok) updateSettings({
+        calFeed: conf
+      });
+    } else {
+      updateSettings({
+        calFeed: {
+          ...c,
+          attivo: false,
+          token: ""
+        }
+      });
+      setMsg("Sincronizzazione spenta: il calendario online è stato cancellato. Su Mac e iPhone puoi togliere l'iscrizione \"MB Academy\".");
+    }
+    setConferma(null);
+  };
+  const progetto = st.base ? (st.base.match(/https:\/\/([a-z0-9]+)\.supabase\.co/) || [])[1] : "";
+  const ultimo = st.ultimo ? new Date(st.ultimo) : null;
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "age-sh-t"
+  }, "🔄 Calendario di Mac e iPhone"), /*#__PURE__*/React.createElement("div", {
+    className: "age-sh-s"
+  }, "Le sedute del gestionale compaiono da sole nel Calendario di Mac e iPhone, insieme ai tuoi altri impegni, e nei widget del Calendario. Si aggiorna da solo quando cambi qualcosa nel gestionale."), !c.attivo ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "cal-passo"
+  }, /*#__PURE__*/React.createElement("b", null, "1"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("b", null, "Prepara Supabase"), " (una volta sola): copia le istruzioni, apri Supabase → SQL Editor, incolla e premi ", /*#__PURE__*/React.createElement("b", null, "Run"), "."), /*#__PURE__*/React.createElement("div", {
+    className: "age-chips"
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "on",
+    onClick: () => copia(CAL_SQL, "sql")
+  }, copiato === "sql" ? "✓ Copiate" : "📋 Copia le istruzioni"), progetto && /*#__PURE__*/React.createElement("a", {
+    className: "age-lnk",
+    href: `https://supabase.com/dashboard/project/${progetto}/sql/new`,
+    target: "_blank",
+    rel: "noopener noreferrer"
+  }, "Apri Supabase ›")))), /*#__PURE__*/React.createElement("div", {
+    className: "cal-passo"
+  }, /*#__PURE__*/React.createElement("b", null, "2"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("b", null, "Cosa far vedere"), " nel Calendario Apple (lì i dati non sono cifrati):"), /*#__PURE__*/React.createElement("div", {
+    className: "age-chips"
+  }, [["iniziali", "Iniziali (M.R.)"], ["completo", "Nome"], ["nessuno", "Nessun nome"]].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
+    key: k,
+    className: c.nomi === k ? "on" : "",
+    onClick: () => salvaConf({
+      nomi: k
+    })
+  }, l))), /*#__PURE__*/React.createElement("label", {
+    className: "cal-chk"
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "checkbox",
+    checked: c.personali,
+    onChange: e => salvaConf({
+      personali: e.target.checked
+    })
+  }), " anche i miei impegni personali del gestionale"))), /*#__PURE__*/React.createElement("div", {
+    className: "cal-passo"
+  }, /*#__PURE__*/React.createElement("b", null, "3"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("b", null, "Accendi"), " la sincronizzazione."), /*#__PURE__*/React.createElement("button", {
+    className: "age-btn",
+    disabled: lavoro,
+    onClick: attiva
+  }, lavoro ? "Preparo il calendario…" : "🔄 Attiva la sincronizzazione")))) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "cal-ok"
+  }, "✓ Sincronizzazione attiva", ultimo ? ` · ultimo aggiornamento ${ultimo.toLocaleDateString("it-IT")} ${ultimo.toLocaleTimeString("it-IT", {
+    hour: "2-digit",
+    minute: "2-digit"
+  })}` : "", st.n != null ? ` · ${st.n} appuntamenti` : ""), ind && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("a", {
+    className: "age-btn cal-iscriviti",
+    href: ind.webcal
+  }, "➕ Aggiungi al Calendario di questo dispositivo"), /*#__PURE__*/React.createElement("div", {
+    className: "age-chips",
+    style: {
+      marginTop: 8
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    onClick: () => copia(ind.pub, "url")
+  }, copiato === "url" ? "✓ Copiato" : "📋 Copia l'indirizzo"), /*#__PURE__*/React.createElement("button", {
+    disabled: lavoro,
+    onClick: () => prova(c)
+  }, lavoro ? "Aggiorno…" : "↻ Aggiorna adesso"))), /*#__PURE__*/React.createElement("div", {
+    className: "cal-guida"
+  }, /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("b", null, "Sul Mac"), ": premi \"Aggiungi al Calendario\" → si apre Calendario → ", /*#__PURE__*/React.createElement("b", null, "Iscriviti"), ". Scegli ", /*#__PURE__*/React.createElement("b", null, "Posizione: iCloud"), " (così arriva anche sull'iPhone) e ", /*#__PURE__*/React.createElement("b", null, "Aggiorna: ogni 5 minuti"), ". Fatto una volta sul Mac, sull'iPhone non serve rifarlo."), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("b", null, "Widget"), ": iPhone → tieni premuto sulla Home → ", /*#__PURE__*/React.createElement("b", null, "+"), " → Calendario → \"Prossimo\" o \"Elenco\". Mac → clic su data e ora in alto a destra → Modifica widget → Calendario. Vedrai sedute e altri impegni insieme."), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("b", null, "Altri impegni"), ": aggiungili nel Calendario Apple come sempre, oppure qui nel gestionale come \"Mio impegno\".")), /*#__PURE__*/React.createElement("div", {
+    className: "age-lb",
+    style: {
+      marginTop: 10
+    }
+  }, "Cosa far vedere nel Calendario Apple"), /*#__PURE__*/React.createElement("div", {
+    className: "age-chips"
+  }, [["iniziali", "Iniziali (M.R.)"], ["completo", "Nome"], ["nessuno", "Nessun nome"]].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
+    key: k,
+    className: c.nomi === k ? "on" : "",
+    onClick: () => salvaConf({
+      nomi: k
+    })
+  }, l))), /*#__PURE__*/React.createElement("label", {
+    className: "cal-chk"
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "checkbox",
+    checked: c.personali,
+    onChange: e => salvaConf({
+      personali: e.target.checked
+    })
+  }), " anche i miei impegni personali"), /*#__PURE__*/React.createElement("div", {
+    className: "age-lb",
+    style: {
+      marginTop: 10
+    }
+  }, "Promemoria prima di ogni seduta"), /*#__PURE__*/React.createElement("div", {
+    className: "age-chips"
+  }, [[0, "Nessuno"], [15, "15 min"], [30, "30 min"], [60, "1 ora"]].map(([k, l]) => /*#__PURE__*/React.createElement("button", {
+    key: k,
+    className: c.avviso === k ? "on" : "",
+    onClick: () => salvaConf({
+      avviso: k
+    })
+  }, l))), /*#__PURE__*/React.createElement("div", {
+    className: "age-chips",
+    style: {
+      marginTop: 12
+    }
+  }, conferma === "nuovo" ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
+    className: "age-nota"
+  }, "Il vecchio indirizzo smette di funzionare: dovrai iscriverti di nuovo. Procedo?"), /*#__PURE__*/React.createElement("button", {
+    className: "on",
+    onClick: () => disattiva(true)
+  }, "Sì, cambia"), /*#__PURE__*/React.createElement("button", {
+    onClick: () => setConferma(null)
+  }, "No")) : conferma === "spegni" ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
+    className: "age-nota"
+  }, "Spengo e cancello il calendario online?"), /*#__PURE__*/React.createElement("button", {
+    className: "on",
+    onClick: () => disattiva(false)
+  }, "Sì, spegni"), /*#__PURE__*/React.createElement("button", {
+    onClick: () => setConferma(null)
+  }, "No")) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("button", {
+    onClick: () => setConferma("nuovo")
+  }, "🔁 Cambia indirizzo"), /*#__PURE__*/React.createElement("button", {
+    onClick: () => setConferma("spegni")
+  }, "Spegni"))), /*#__PURE__*/React.createElement("p", {
+    className: "age-nota"
+  }, "L'indirizzo è segreto e lungo 40 caratteri: chi non lo conosce non può vedere il calendario. Se pensi che l'abbia visto qualcuno, premi \"Cambia indirizzo\".")), msg && /*#__PURE__*/React.createElement("p", {
+    className: "cal-msg"
+  }, msg), err && /*#__PURE__*/React.createElement("p", {
+    className: "cal-err"
+  }, err), /*#__PURE__*/React.createElement("button", {
+    className: "age-lnk",
+    onClick: indietro
+  }, "‹ indietro"));
+}
+
+// ---------- riepilogo della giornata ----------
+function ageRiepilogo(voci, data) {
+  const vv = voci.filter(v => v.data === data && v.stato !== "assenza");
+  const sed = vv.filter(v => (v.kind === "pacchetto" || v.kind === "singola") && v.ora);
+  const lavoro = vv.filter(v => v.ora && v.kind !== "personale").map(v => [ageMin(v.ora), ageMin(v.ora) + (v.dur || 60)]).sort((a, b) => a[0] - b[0]);
+  const unione = [];
+  lavoro.forEach(([s, e]) => {
+    const u = unione[unione.length - 1];
+    if (u && s <= u[1]) u[1] = Math.max(u[1], e);else unione.push([s, e]);
+  });
+  const min = unione.reduce((t, [s, e]) => t + (e - s), 0);
+  const pause = [];
+  for (let i = 1; i < unione.length; i++) {
+    const g = unione[i][0] - unione[i - 1][1];
+    if (g >= 15) pause.push(g);
+  }
+  const portieri = new Set(sed.map(v => String(v.p && v.p.id || v.titolo))).size;
+  const incasso = sed.filter(v => v.kind === "singola").reduce((t, v) => t + (Number(v.ent && v.ent.importo) || 0), 0);
+  const daPagare = sed.filter(v => v.kind === "singola" && v.stato === "dapagare").reduce((t, v) => t + (Number(v.ent && v.ent.importo) || 0), 0);
+  const impegni = vv.filter(v => v.kind === "personale").length;
+  const camp = vv.filter(v => v.kind === "camp" || v.kind === "evento").length;
+  return {
+    n: sed.length,
+    portieri,
+    min,
+    da: unione.length ? unione[0][0] : null,
+    a: unione.length ? unione[unione.length - 1][1] : null,
+    pause,
+    incasso,
+    daPagare,
+    impegni,
+    camp
+  };
+}
+const ageOreTesto = m => {
+  const h = Math.floor(m / 60),
+    r = m % 60;
+  return h && r ? `${h}h ${r}'` : h ? `${h} ${h === 1 ? "ora" : "ore"}` : `${r}'`;
+};
+function AgeRiepilogo({
+  voci,
+  giorno
+}) {
+  const r = ageRiepilogo(voci, giorno);
+  if (!r.n && !r.impegni && !r.camp) return /*#__PURE__*/React.createElement("div", {
+    className: "age-riep vuoto"
+  }, "Giornata libera");
+  return /*#__PURE__*/React.createElement("div", {
+    className: "age-riep"
+  }, /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("b", null, r.n), " ", r.n === 1 ? "seduta" : "sedute", r.portieri && r.portieri !== r.n ? ` · ${r.portieri} portieri` : ""), r.min > 0 && /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("b", null, ageOreTesto(r.min)), " in campo"), r.da != null && /*#__PURE__*/React.createElement("span", null, ageHHMM(r.da), " → ", ageHHMM(Math.min(1439, r.a))), r.pause.length > 0 && /*#__PURE__*/React.createElement("span", null, r.pause.length === 1 ? "pausa" : `${r.pause.length} pause`, " ", r.pause.map(ageOreTesto).join(" + ")), r.incasso > 0 && /*#__PURE__*/React.createElement("span", null, "singole ", /*#__PURE__*/React.createElement("b", null, ageEuro(r.incasso)), r.daPagare > 0 ? /*#__PURE__*/React.createElement("em", null, " · da incassare ", ageEuro(r.daPagare)) : null), r.camp > 0 && /*#__PURE__*/React.createElement("span", null, "🏕️ ", r.camp, " ", r.camp === 1 ? "evento" : "eventi"), r.impegni > 0 && /*#__PURE__*/React.createElement("span", null, "🔒 ", r.impegni, " ", r.impegni === 1 ? "impegno" : "impegni"));
+}
+
+// ---------- settimana (o 3 giorni) a orari ----------
+function AgendaSettimanaOrari({
+  voci,
+  tutte,
+  giorni,
+  oggi,
+  adessoMin,
+  orario,
+  settings,
+  apri,
+  nuovo,
+  cambia,
+  passo,
+  giornoSel,
+  scegli
+}) {
+  const conOra = voci.filter(v => giorni.includes(v.data) && v.ora);
+  const senzaOra = voci.filter(v => giorni.includes(v.data) && !v.ora);
+  const oDa = ageMin(orario && orario.da || "14:00") || 840,
+    oA = ageMin(orario && orario.a || "21:00") || 1260;
+  const da = Math.min(oDa, ...conOra.map(v => ageMin(v.ora)));
+  const a = Math.max(oA, ...conOra.map(v => ageMin(v.ora) + (v.dur || 60)));
+  const ini = Math.floor(da / 60) * 60,
+    fine = Math.min(1440, Math.ceil(a / 60) * 60),
+    PX = 1.1;
+  const ore = [];
+  for (let m = ini; m < fine; m += 60) ore.push(m);
+  const colonne = giorni.map(g => {
+    const gruppi = [];
+    conOra.filter(v => v.data === g).sort((x, y) => ageMin(x.ora) - ageMin(y.ora)).forEach(v => {
+      const s = ageMin(v.ora),
+        e = s + (v.dur || 60),
+        insieme = v.kind === "pacchetto" || v.kind === "singola";
+      const gr = insieme && gruppi.find(x => x.insieme && x.s === s && x.e === e);
+      if (gr) gr.voci.push(v);else gruppi.push({
+        k: insieme ? `g${g}${s}-${e}` : v.key,
+        s,
+        e,
+        insieme,
+        voci: [v]
+      });
+    });
+    gruppi.sort((x, y) => x.s - y.s || y.e - x.e);
+    let gr = [],
+      fg = -1;
+    const chiudi = () => {
+      const n = Math.max(1, ...gr.map(x => x.c + 1));
+      gr.forEach(x => {
+        x.n = n;
+      });
+      gr = [];
+    };
+    gruppi.forEach(x => {
+      if (x.s >= fg && gr.length) chiudi();
+      const occ = gr.filter(y => y.e > x.s).map(y => y.c);
+      let c = 0;
+      while (occ.includes(c)) c++;
+      x.c = c;
+      gr.push(x);
+      fg = Math.max(fg, x.e);
+    });
+    if (gr.length) chiudi();
+    return {
+      g,
+      gruppi,
+      r: ageRiepilogo(tutte, g)
+    };
+  });
+  const tocca = (g, e) => {
+    if (g < oggi) return;
+    const box = e.currentTarget.getBoundingClientRect();
+    const m = ini + Math.floor((e.clientY - box.top) / PX / 30) * 30;
+    nuovo(g, ageHHMM(Math.max(ini, Math.min(fine - 30, m))));
+  };
+  const primo = ageD(giorni[0]),
+    ultimo = ageD(giorni[giorni.length - 1]);
+  return /*#__PURE__*/React.createElement("div", {
+    className: "ags"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "ags-nav"
+  }, /*#__PURE__*/React.createElement("button", {
+    onClick: () => cambia(-passo),
+    "aria-label": "Indietro"
+  }, "‹"), /*#__PURE__*/React.createElement("b", null, primo.getDate(), " ", AGE_MM[primo.getMonth()].slice(0, 3), " – ", ultimo.getDate(), " ", AGE_MM[ultimo.getMonth()].slice(0, 3), " ", ultimo.getFullYear()), /*#__PURE__*/React.createElement("button", {
+    onClick: () => cambia(passo),
+    "aria-label": "Avanti"
+  }, "›")), /*#__PURE__*/React.createElement("div", {
+    className: "ags-griglia",
+    style: {
+      gridTemplateColumns: `44px repeat(${giorni.length}, minmax(0, 1fr))`
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "ags-angolo"
+  }), colonne.map(({
+    g,
+    r
+  }) => /*#__PURE__*/React.createElement("button", {
+    key: g,
+    className: "ags-testa" + (g === oggi ? " oggi" : "") + (g === giornoSel ? " sel" : ""),
+    onClick: () => scegli(g)
+  }, /*#__PURE__*/React.createElement("small", null, AGE_GG[ageD(g).getDay()]), /*#__PURE__*/React.createElement("b", null, ageD(g).getDate()), /*#__PURE__*/React.createElement("em", null, r.n ? `${r.n} · ${ageOreTesto(r.min)}` : "libero"))), senzaOra.length > 0 && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "ags-tuttoil"
+  }, "tutto il giorno"), giorni.map(g => /*#__PURE__*/React.createElement("div", {
+    key: g,
+    className: "ags-tuttoil-c"
+  }, senzaOra.filter(v => v.data === g).map(v => /*#__PURE__*/React.createElement("button", {
+    key: v.key,
+    className: "ags-tag",
+    style: {
+      borderColor: AGE_COL[v.kind] || "#888"
+    },
+    onClick: () => apri(v)
+  }, v.kind === "personale" ? "🔒 " : "", v.titolo))))), /*#__PURE__*/React.createElement("div", {
+    className: "ags-ore",
+    style: {
+      height: (fine - ini) * PX
+    }
+  }, ore.map(m => /*#__PURE__*/React.createElement("span", {
+    key: m,
+    style: {
+      top: (m - ini) * PX
+    }
+  }, ageHHMM(m)))), colonne.map(({
+    g,
+    gruppi
+  }) => /*#__PURE__*/React.createElement("div", {
+    key: g,
+    className: "ags-col" + (g === oggi ? " oggi" : "") + (g < oggi ? " passato" : ""),
+    style: {
+      height: (fine - ini) * PX
+    },
+    onClick: e => {
+      if (e.target === e.currentTarget) tocca(g, e);
+    }
+  }, ore.map(m => /*#__PURE__*/React.createElement("i", {
+    key: m,
+    className: "ags-riga",
+    style: {
+      top: (m - ini) * PX
+    }
+  })), g === oggi && adessoMin >= ini && adessoMin <= fine && /*#__PURE__*/React.createElement("i", {
+    className: "ags-adesso",
+    style: {
+      top: (adessoMin - ini) * PX
+    }
+  }), gruppi.map(x => {
+    const v0 = x.voci[0],
+      col = AGE_COL[v0.kind] || "#888";
+    const h = Math.max(18, (x.e - x.s) * PX - 2);
+    const spenta = x.voci.every(v => v.stato === "svolta");
+    return /*#__PURE__*/React.createElement("button", {
+      key: x.k,
+      className: "ags-b" + (spenta ? " fatta" : "") + (v0.kind === "personale" ? " pers" : ""),
+      style: {
+        top: (x.s - ini) * PX + 1,
+        height: h,
+        left: `calc(${x.c / x.n * 100}% + 2px)`,
+        width: `calc(${100 / x.n}% - 4px)`,
+        borderLeftColor: col,
+        background: `${col}22`
+      },
+      onClick: () => x.voci.length === 1 ? apri(v0) : apri(v0, x.voci),
+      title: `${ageHHMM(x.s)}–${ageHHMM(Math.min(1439, x.e))} · ${x.voci.map(v => v.titolo).join(", ")}`
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "ags-o"
+    }, ageHHMM(x.s), h > 34 ? `–${ageHHMM(Math.min(1439, x.e))}` : ""), x.voci.slice(0, Math.max(1, Math.floor((h - 14) / 15))).map(v => /*#__PURE__*/React.createElement("span", {
+      key: v.key,
+      className: "ags-n"
+    }, v.kind === "personale" ? "🔒 " : "", v.p ? ageBreve(v.titolo) : v.titolo, v.stato === "dapagare" ? " €" : "")), x.voci.length > Math.max(1, Math.floor((h - 14) / 15)) && /*#__PURE__*/React.createElement("span", {
+      className: "ags-n"
+    }, "+", x.voci.length - Math.max(1, Math.floor((h - 14) / 15))));
+  })))), /*#__PURE__*/React.createElement("p", {
+    className: "age-nota",
+    style: {
+      marginTop: 6
+    }
+  }, "Tocca uno spazio vuoto per aggiungere un appuntamento a quell'ora · tocca il giorno in alto per aprirlo."));
+}
+
+// ---------- app separata "MB Calendario" ----------
+const MB_RICORDA = {
+  cambia: null,
+  attivo: false,
+  cifra: false
+};
+function AgeFraseBtn() {
+  const [on, setOn] = useState(!!MB_RICORDA.attivo);
+  if (!MB_RICORDA.cifra) return null;
+  return /*#__PURE__*/React.createElement("button", {
+    className: "age-ic" + (on ? " cal-on" : ""),
+    onClick: async () => {
+      if (MB_RICORDA.cambia) await MB_RICORDA.cambia();
+      setOn(!!CRYPTO_STATE.ricordato);
+    },
+    title: on ? "Su questo dispositivo la frase non viene chiesta: tocca per richiederla" : "Tocca per non chiedere più la frase su questo dispositivo"
+  }, on ? "🔒 Richiedi la frase" : "🔓 Non chiedere la frase");
+}
 function PaginaAgenda(props) {
   const {
     portieri,
@@ -35209,8 +35939,13 @@ function PaginaAgenda(props) {
       if (m.removeEventListener) m.removeEventListener("change", f);else m.removeListener(f);
     };
   }, []);
-  const vediLista = largo || vista === "agenda",
-    vediGiorno = largo || vista === "giorno";
+  const settV = vista === "settimana";
+  const vediLista = !settV && (largo || vista === "agenda"),
+    vediGiorno = !settV && (largo || vista === "giorno");
+  const giorniVista = largo ? giorniSett : [giorno, agePiu(giorno, 1), agePiu(giorno, 2)];
+  const cambiaVista = n => {
+    if (largo) vaiSett(n > 0 ? 1 : -1);else spostaGiorno(n);
+  };
   const spostaGiorno = n => {
     const g = agePiu(giorno, n);
     setGiorno(g);
@@ -35302,7 +36037,22 @@ function PaginaAgenda(props) {
       giorno
     }),
     title: "PDF, iPhone"
-  }, "Esporta")), /*#__PURE__*/React.createElement("div", {
+  }, "Esporta"), /*#__PURE__*/React.createElement("button", {
+    className: "age-ic cal-btn" + (calConf(settings).attivo ? " cal-on" : ""),
+    onClick: () => setSheet({
+      tipo: "sync"
+    }),
+    title: "Calendario di Mac e iPhone"
+  }, calConf(settings).attivo ? "\uD83D\uDD04 Calendario Mac e iPhone \u2713" : "\uD83D\uDD04 Calendario Mac e iPhone"), MB_SOLO_CAL && /*#__PURE__*/React.createElement(AgeFraseBtn, null), MB_SOLO_CAL && /*#__PURE__*/React.createElement("a", {
+    className: "age-ic",
+    href: "index.html",
+    style: {
+      textDecoration: "none",
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center"
+    }
+  }, "\u2197 Gestionale")), /*#__PURE__*/React.createElement("div", {
     className: "age-mese"
   }, /*#__PURE__*/React.createElement("button", {
     onClick: () => vaiSett(-1),
@@ -35346,15 +36096,24 @@ function PaginaAgenda(props) {
     key: k,
     className: "age-f" + (filtro === k ? " on" : ""),
     onClick: () => setFiltro(k)
-  }, l))), !largo && /*#__PURE__*/React.createElement("div", {
-    className: "age-vista"
-  }, /*#__PURE__*/React.createElement("button", {
+  }, l))), /*#__PURE__*/React.createElement("div", {
+    className: "age-vista" + (largo ? " largo" : "")
+  }, largo ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("button", {
+    className: !settV ? "on" : "",
+    onClick: () => setVista("giorno")
+  }, "\uD83D\uDCCB Lista e giorno"), /*#__PURE__*/React.createElement("button", {
+    className: settV ? "on" : "",
+    onClick: () => setVista("settimana")
+  }, "\uD83D\uDDD3\uFE0F Settimana a orari")) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("button", {
     className: vista === "giorno" ? "on" : "",
     onClick: () => setVista("giorno")
-  }, "\uD83D\uDD52 Calendario"), /*#__PURE__*/React.createElement("button", {
+  }, "\uD83D\uDD52 Giorno"), /*#__PURE__*/React.createElement("button", {
+    className: settV ? "on" : "",
+    onClick: () => setVista("settimana")
+  }, "\uD83D\uDDD3\uFE0F 3 giorni"), /*#__PURE__*/React.createElement("button", {
     className: vista === "agenda" ? "on" : "",
     onClick: () => setVista("agenda")
-  }, "\uD83D\uDCCB Lista")), prossima && sett <= oggi && oggi <= agePiu(sett, 6) && /*#__PURE__*/React.createElement("button", {
+  }, "\uD83D\uDCCB Lista"))), prossima && sett <= oggi && oggi <= agePiu(sett, 6) && /*#__PURE__*/React.createElement("button", {
     className: "age-prox",
     onClick: () => setSheet({
       tipo: "voce",
@@ -35394,7 +36153,10 @@ function PaginaAgenda(props) {
     className: "age-col-giorno"
   }, largo && /*#__PURE__*/React.createElement("div", {
     className: "age-coltit"
-  }, "\uD83D\uDD52 Il giorno a orari"), /*#__PURE__*/React.createElement(AgendaGiorno, {
+  }, "\uD83D\uDD52 Il giorno a orari"), /*#__PURE__*/React.createElement(AgeRiepilogo, {
+    voci: tutte,
+    giorno: giorno
+  }), /*#__PURE__*/React.createElement(AgendaGiorno, {
     voci: filtrate,
     tutte: tutte,
     giorno: giorno,
@@ -35417,7 +36179,34 @@ function PaginaAgenda(props) {
       data,
       ora
     })
-  }))), /*#__PURE__*/React.createElement(AgendaApertura, null), avviso && /*#__PURE__*/React.createElement("div", {
+  })), settV && /*#__PURE__*/React.createElement(AgendaSettimanaOrari, {
+    voci: filtrate,
+    tutte: tutte,
+    giorni: giorniVista,
+    oggi: oggi,
+    adessoMin: adessoMin,
+    orario: orario,
+    settings: settings,
+    passo: largo ? 7 : 3,
+    cambia: cambiaVista,
+    giornoSel: giorno,
+    scegli: g => {
+      setGiorno(g);
+      setVista(largo ? "giorno" : "giorno");
+    },
+    apri: (v, lista) => setSheet(lista ? {
+      tipo: "gruppo",
+      lista
+    } : {
+      tipo: "voce",
+      v
+    }),
+    nuovo: (data, ora) => setSheet({
+      tipo: "nuovo",
+      data,
+      ora
+    })
+  })), /*#__PURE__*/React.createElement(AgendaApertura, null), avviso && /*#__PURE__*/React.createElement("div", {
     className: "age-avviso"
   }, /*#__PURE__*/React.createElement("span", null, "\u2713 ", avviso.testo), avviso.annulla && /*#__PURE__*/React.createElement("button", {
     onClick: () => {
@@ -36303,6 +37092,12 @@ function AgendaSheet(props) {
       className: "age-lnk",
       onClick: chiudi
     }, "annulla"));
+  } else if (sheet.tipo === "sync") {
+    corpo = /*#__PURE__*/React.createElement(AgendaSync, {
+      settings: settings,
+      updateSettings: props.updateSettings,
+      indietro: chiudi
+    });
   } else if (sheet.tipo === "telefono") {
     corpo = /*#__PURE__*/React.createElement(AgendaTelefono, {
       tutte: tutte,
@@ -36350,6 +37145,10 @@ function AgendaSheet(props) {
         });
       }
     }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDCC4"), /*#__PURE__*/React.createElement("div", null, "PDF del giorno", /*#__PURE__*/React.createElement("small", null, AGE_GGL[ageD(g).getDay()], " ", ageD(g).getDate(), " ", AGE_MM[ageD(g).getMonth()]))), /*#__PURE__*/React.createElement("button", {
+      onClick: () => apriSheet({
+        tipo: "sync"
+      })
+    }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDD04"), /*#__PURE__*/React.createElement("div", null, "Sincronizza con Mac e iPhone", /*#__PURE__*/React.createElement("small", null, "si aggiorna da solo, anche nei widget"))), /*#__PURE__*/React.createElement("button", {
       onClick: () => apriSheet({
         tipo: "telefono"
       })
