@@ -1306,6 +1306,16 @@
   #print-area:not(.doc-foglio) { font-size: 16px; line-height: normal; letter-spacing: -0.08px; }
   .doc-foglio { letter-spacing: -0.08px; }
 </style>
+<style data-mbt="1">
+  /* testata Home come la scheda "Patrimonio netto" di MBlife */
+  html[data-tema="scuro"] .hn-card.hh {
+    background: linear-gradient(135deg, #3D3320 0%, #2E261A 32%, #211C14 66%, #171410 100%) !important;
+    border: 1px solid rgba(233, 209, 159, .14) !important;
+    box-shadow: 0 1px 0 rgba(255, 236, 190, .06) inset, 0 18px 40px rgba(0, 0, 0, .35) !important;
+  }
+  html[data-tema="scuro"] .hn-card.hh .hh-trk { stroke: rgba(0, 0, 0, .28); }
+  html[data-tema="scuro"] .hn-card.hh .hn-ghost { background: rgba(0, 0, 0, .22) !important; border-color: rgba(233, 209, 159, .14) !important; }
+</style>
 </head>
 <body>
 <div id="root">
