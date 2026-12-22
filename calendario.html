@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-aNFBfhjctq72HwOcqUynu7XeBrbCb18OdecONDBBUJE=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-iO1Ot0RAq0jOyoi2XwKmJyMLUfzGQ8X8wEAVGDL+peY=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Calendario</title>
@@ -1266,6 +1266,46 @@
   html[data-tema="chiaro"] .age-ora { border-top-color: #E6DAC4 !important; } html[data-tema="chiaro"] .age-ora span { color: #5E5446 !important; }
   html[data-tema="chiaro"] .age-legenda { color: #5E5446 !important; }
 </style>
+<style data-mbt="1">
+  /* ===== MBLIFE-STILE-IDENTICO: aspetto uguale a MBlife (solo grafica) ===== */
+  html { background-color: #0b0a08; }
+  body { color: var(--text-primary, #f7f1e4); -webkit-font-smoothing: antialiased; letter-spacing: -.005em; font-size: 14px; line-height: 1.45; }
+  ::selection { background: rgba(212,175,106,.35); }
+  /* menu laterale come MBlife */
+  #mb-sidebar { background: color-mix(in srgb, var(--surface) 70%, transparent) !important; border-right: 1px solid var(--border) !important; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+  #mb-sidebar .mb-voce { border-radius: 12px !important; padding: 8px 10px !important; gap: 12px !important; transition: background .15s, color .15s; }
+  #mb-sidebar .mb-voce:hover { background: var(--surface2) !important; color: var(--text-primary) !important; }
+  #mb-sidebar .mb-ic { border-radius: 9px !important; }
+  #mb-sidebar .mb-grp { font-size: 10.5px !important; letter-spacing: 1px !important; color: var(--text-muted) !important; font-weight: 700 !important; }
+  /* pulsanti oro: sfumati come in MBlife */
+  .hn-gold, .mbt-seg.on { background: linear-gradient(135deg,#F3DDA4 0%,#D4AF6A 48%,#A47C3B 100%) !important; color: #1b140a !important; }
+  .hn-gold { box-shadow: 0 8px 22px rgba(212,175,106,.30) !important; }
+  html[data-tema="scuro"] .hh-pross { background: linear-gradient(135deg,#F3DDA4 0%,#D4AF6A 48%,#A47C3B 100%); color: #1b140a; }
+  .hn-card { border-color: var(--border) !important; box-shadow: 0 1px 0 rgba(233,209,159,.06) inset, 0 12px 32px rgba(0,0,0,.4) !important; border-radius: 20px !important; }
+  /* campi: bordo oro quando ci scrivi */
+  input:focus, select:focus, textarea:focus { border-color: #D4AF6A !important; box-shadow: 0 0 0 3px rgba(212,175,106,.18) !important; outline: none !important; }
+  input::placeholder, textarea::placeholder { color: var(--text-muted); }
+  /* titoli come MBlife: carattere Apple in grassetto, niente grazie */
+  :root { --serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif; }
+  .hh-data, .age-testa h1, .mb-pagetitle { font-weight: 800 !important; letter-spacing: -.8px !important; }
+  .hh-data em { font-style: normal; background: linear-gradient(135deg,#F3DDA4 0%,#D4AF6A 48%,#A47C3B 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  /* barre di scorrimento nascoste come in MBlife */
+  * { scrollbar-width: none; } *::-webkit-scrollbar { display: none; }
+  /* ===== tema chiaro come MBlife: menu nero, riquadri oro, sfondo quasi bianco ===== */
+  html[data-tema="chiaro"] { background-color: #fbf8f2; }
+  html[data-tema="chiaro"] #mb-sidebar { background: #15110a !important; border-right: 1px solid #000 !important;
+    --text-primary: #fff8e8; --text-secondary: #efe4ca; --text-muted: #b5a27a; --surface2: #2a2216; --border: rgba(233,209,159,.16); --border-strong: rgba(233,209,159,.26); --field: #1d1810; color: #fff8e8; }
+  html[data-tema="chiaro"] #mb-sidebar .mb-voce:hover { background: #2c2416 !important; color: #fff !important; }
+  html[data-tema="chiaro"] .hn-card { background: linear-gradient(150deg,#f6e3ac 0%,#ebcf8c 55%,#dfbd6f 100%) !important; border-color: rgba(110,72,8,.35) !important;
+    box-shadow: 0 1px 0 rgba(255,250,235,.7) inset, 0 2px 4px rgba(90,60,10,.10), 0 14px 30px rgba(90,60,10,.18) !important; }
+  html[data-tema="chiaro"] .mbt-seg.on, html[data-tema="chiaro"] .hn-gold { color: #1b140a !important; }
+  /* ===== fine MBLIFE-STILE-IDENTICO ===== */
+</style>
+<style data-mbt="1">
+  /* documenti e stampe: misure del testo come prima */
+  #print-area:not(.doc-foglio) { font-size: 16px; line-height: normal; letter-spacing: -0.08px; }
+  .doc-foglio { letter-spacing: -0.08px; }
+</style>
 </head>
 <body>
 <div id="root">
@@ -1651,8 +1691,22 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     var croma = (Math.max(r, g, b) - Math.min(r, g, b)) / 255;
     var neutro = croma < 0.2;
     var oro = !neutro && h >= 24 && h <= 56;
+    // MBLIFE: verde, rosso e blu diventano esattamente quelli di MBlife
+    var fam = neutro || oro ? null : (h >= 95 && h <= 170 && s > 0.35) ? "g" : ((h <= 22 || h >= 345) && s > 0.45) ? "r" : (h >= 190 && h <= 225 && s > 0.4) ? "b" : null;
+    if (fam && tipo !== "o") {
+      var vivi = { g: [46, 212, 122], r: [255, 92, 92], b: [61, 169, 252] }, scuri = { g: [5, 112, 58], r: [179, 20, 29], b: [13, 86, 152] };
+      var P = modo === "scuro" || (tipo === "s" && a < 0.5) ? vivi : scuri;
+      return fuori(P[fam], a, a >= 0.999 ? fmt : "rgba");
+    }
     if (modo === "scuro") {
-      if (neutro) return fuori(hsl2rgb(h, s * 0.45, l), a, fmt);
+      // MBLIFE: i grigi diventano i toni caldi di MBlife (nero caldo, crema, bordi dorati)
+      if (neutro) {
+        if (tipo === "t") return l < 0.5 ? null : fuori(l > 0.8 ? [247, 241, 228] : hsl2rgb(39, 0.16, cl(l, 0.55, 0.75)), a, fmt);
+        if (a < 0.5 && l >= 0.5) return fuori([233, 209, 159], a * 0.9, "rgba");
+        if (l < 0.35) return fuori(hsl2rgb(38, l < 0.02 ? 0 : cl(0.16 + l * 0.6, 0.18, 0.3), l), a, fmt);
+        if (l > 0.8) return fuori(hsl2rgb(42, 0.55, cl(l, 0.88, 0.95)), a, fmt);
+        return fuori(hsl2rgb(39, 0.16, l), a, fmt);
+      }
       if (oro) return fuori(hsl2rgb(40, cl(s * 1.2, 0.55, 0.76), l), a, fmt);
       return null;
     }
@@ -2164,38 +2218,40 @@ const textSecondary = "var(--text-secondary, rgba(235,235,245,0.64))";
 const textMuted = "var(--text-muted, rgba(235,235,245,0.4))";
 const THEMES = {
   scuro: {
-    "--surface": "#171615",
-    "--surface2": "#1F1E1B",
-    "--border": "#262422",
-    "--border-strong": "#3A3733",
-    "--text-primary": "#F5F2EA",
-    "--text-secondary": "#B3AEA3",
-    "--text-muted": "#8E8A80",
-    "--field": "#121110",
-    "--raise": "#22201D",
-    "--bg": "#0A0A0A",
-    "--oro": "#E3B04B",
-    "--viz-1": "#3987e5",
-    "--viz-2": "#d95926",
-    "--viz-3": "#199e70",
-    htmlBg: "#0A0A0A"
+    "--surface": "rgba(26,22,16,0.88)",
+    "--surface2": "#211c14",
+    "--border": "rgba(233,209,159,0.09)",
+    "--border-strong": "rgba(233,209,159,0.18)",
+    "--text-primary": "#f7f1e4",
+    "--text-secondary": "#ab9f88",
+    "--text-muted": "#8f846f",
+    "--field": "#120f0a",
+    "--raise": "#2a2318",
+    "--bg": "#0b0a08",
+    "--oro": "#D4AF6A",
+    "--accent-grad": "linear-gradient(135deg,#F3DDA4 0%,#D4AF6A 48%,#A47C3B 100%)",
+    "--viz-1": "#3DA9FC",
+    "--viz-2": "#FF5C5C",
+    "--viz-3": "#2ED47A",
+    htmlBg: "#0b0a08"
   },
   chiaro: {
-    "--surface": "#FBF6EC",
-    "--surface2": "#EFE6D5",
-    "--border": "#E5D9C3",
-    "--border-strong": "#D6C7AA",
-    "--text-primary": "#141210",
-    "--text-secondary": "#5E574B",
-    "--text-muted": "#8A7F6B",
-    "--field": "#FFFBF3",
-    "--raise": "#F7F0E2",
-    "--bg": "#F4EDE0",
-    "--oro": "#A6792B",
-    "--viz-1": "#2a78d6",
-    "--viz-2": "#eb6834",
-    "--viz-3": "#1baf7a",
-    htmlBg: "#F4EDE0"
+    "--surface": "#ecd294",
+    "--surface2": "#fbf1d6",
+    "--border": "rgba(70,45,5,0.20)",
+    "--border-strong": "rgba(70,45,5,0.34)",
+    "--text-primary": "#140e04",
+    "--text-secondary": "#4a3510",
+    "--text-muted": "#6e5422",
+    "--field": "#fffdf7",
+    "--raise": "#f6e6bb",
+    "--bg": "#fbf8f2",
+    "--oro": "#8a6214",
+    "--accent-grad": "linear-gradient(135deg,#F3DDA4 0%,#D4AF6A 48%,#A47C3B 100%)",
+    "--viz-1": "#0d5698",
+    "--viz-2": "#b3141d",
+    "--viz-3": "#05703a",
+    htmlBg: "#fbf8f2"
   }
 };
 const SFONDI = {
@@ -2263,10 +2319,11 @@ function applyTema(modo, sfondoTema) {
     if (k !== "htmlBg") root.style.setProperty(k, t[k]);
   });
   root.style.backgroundColor = t.htmlBg;
-  root.style.backgroundImage = "none";
-  return prima !== risolto;
   if (risolto === "chiaro") {
-    root.style.backgroundImage = "none";
+    root.style.backgroundImage = "radial-gradient(1000px 600px at 100% -10%,rgba(212,175,106,.16),transparent 60%)";
+    root.style.backgroundAttachment = "scroll";
+    root.style.backgroundSize = "cover";
+    root.style.backgroundRepeat = "no-repeat";
   } else {
     const sf = SFONDI[sfondoTema] || SFONDI.mblife;
     root.style.backgroundImage = sf.css;
@@ -2275,6 +2332,7 @@ function applyTema(modo, sfondoTema) {
     root.style.backgroundPosition = "center";
     root.style.backgroundRepeat = sf.repeat || "no-repeat";
   }
+  return prima !== risolto;
 }
 const pitch = "#9c6b1e";
 const pitchDim = "rgba(156,107,30,0.14)";
