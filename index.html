@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-iO1Ot0RAq0jOyoi2XwKmJyMLUfzGQ8X8wEAVGDL+peY=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-c8HiBMR7OqxaPa8D8zfZQ64ra+gq/9lAeHKsOaFYL0E=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MB Goalkeeper Academy Gest</title>
@@ -1316,6 +1316,24 @@
   html[data-tema="scuro"] .hn-card.hh .hh-trk { stroke: rgba(0, 0, 0, .28); }
   html[data-tema="scuro"] .hn-card.hh .hn-ghost { background: rgba(0, 0, 0, .22) !important; border-color: rgba(233, 209, 159, .14) !important; }
 </style>
+<style data-mbt="1">
+  /* menu laterale a scomparsa */
+  #mb-menu-btn { display: none; }
+  @media (min-width: 1100px) {
+    html:has(#mb-sidebar) #mb-menu-btn { display: flex; align-items: center; justify-content: center; position: fixed; left: 14px; bottom: 14px; z-index: 60; height: 34px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface2); color: var(--text-muted); font: 600 12.5px -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; cursor: pointer; }
+    #mb-menu-btn:hover { color: var(--text-primary); }
+    html[data-menu="fisso"] #mb-sidebar { padding-bottom: 62px !important; }
+    html[data-menu="rail"] #mb-menu-btn { width: 44px; padding: 0; font-size: 17px; }
+    html[data-menu="rail"] #root { padding-left: 72px !important; }
+    html[data-menu="rail"] #mb-sidebar { width: 72px !important; padding: 16px 10px 60px !important; overflow-x: hidden !important; transition: width .18s ease, box-shadow .18s ease; }
+    html[data-menu="rail"] #mb-sidebar:hover, html[data-menu="rail"] #mb-sidebar:focus-within { width: 264px !important; padding: 16px 14px 60px !important; box-shadow: 10px 0 40px rgba(0,0,0,.45) !important; }
+    html[data-menu="rail"] #mb-sidebar .mb-tx, html[data-menu="rail"] #mb-sidebar .mb-ver, html[data-menu="rail"] #mb-sidebar .mb-grp span { opacity: 0 !important; white-space: nowrap !important; transition: opacity .12s ease; }
+    html[data-menu="rail"] #mb-sidebar:hover .mb-tx, html[data-menu="rail"] #mb-sidebar:focus-within .mb-tx, html[data-menu="rail"] #mb-sidebar:hover .mb-ver, html[data-menu="rail"] #mb-sidebar:focus-within .mb-ver, html[data-menu="rail"] #mb-sidebar:hover .mb-grp span, html[data-menu="rail"] #mb-sidebar:focus-within .mb-grp span { opacity: 1 !important; }
+    html[data-menu="rail"] #mb-sidebar .mb-grp { height: 14px !important; overflow: hidden; margin: 8px 0 4px !important; }
+    html[data-menu="rail"] #mb-sidebar:not(:hover):not(:focus-within) .ct-btn { visibility: hidden !important; }
+    html[data-solocal] .mb-agenda.largo, html[data-menu="rail"] .mb-agenda.largo { max-width: none !important; }
+  }
+</style>
 </head>
 <body>
 <div id="root">
@@ -1856,6 +1874,33 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   };
   document.documentElement.setAttribute("data-tema", MODO);
   stiliPagina();
+})();
+(function () {
+  var cal = /calendario\.html$/i.test(location.pathname) || /(^|[?&])solocal=1/.test(location.search);
+  var chiave = cal ? "mb-menu-cal" : "mb-menu-gest", modo = null, b = null;
+  try { modo = localStorage.getItem(chiave); } catch (e) {}
+  if (modo !== "fisso" && modo !== "rail") modo = cal ? "rail" : "fisso";
+  function applica() {
+    document.documentElement.setAttribute("data-menu", modo);
+    if (b) {
+      b.textContent = modo === "rail" ? "\u00BB" : "\u00AB Nascondi menu";
+      var t = modo === "rail" ? "Tieni il menu sempre aperto" : "Nascondi il menu: si apre passandoci sopra";
+      b.title = t; b.setAttribute("aria-label", t);
+    }
+  }
+  function crea() {
+    if (b || !document.body) return;
+    b = document.createElement("button");
+    b.type = "button"; b.id = "mb-menu-btn";
+    b.addEventListener("click", function () {
+      modo = modo === "rail" ? "fisso" : "rail";
+      try { localStorage.setItem(chiave, modo); } catch (e) {}
+      applica(); b.blur();
+    });
+    document.body.appendChild(b); applica();
+  }
+  applica();
+  if (document.body) crea(); else document.addEventListener("DOMContentLoaded", crea);
 })();
 
 const {
