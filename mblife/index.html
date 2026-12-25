@@ -30,9 +30,9 @@ svg.i{width:1em;height:1em;flex-shrink:0}
 .top h1{font-size:20px;margin:0;font-weight:800;letter-spacing:-.4px}.top h1 b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sp{flex:1}
 .ib{width:36px;height:36px;border-radius:12px;border:1px solid var(--line);background:var(--s2);display:grid;place-items:center;font-size:19px;color:var(--muted)}
-.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.seg{display:grid;grid-template-columns:1fr 1fr 1.35fr;background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
 .seg button{border:0;background:none;padding:8px;border-radius:11px;font-weight:750;color:var(--muted)}
-.seg button.on.exp{background:var(--exp);color:#fff}.seg button.on.inc{background:var(--inc);color:#06210f}
+.seg button.on.exp{background:var(--exp);color:#fff}.seg button.on.tr{background:#3DA9FC;color:#04192b}.seg button.on.inc{background:var(--inc);color:#06210f}
 .amount{display:flex;align-items:baseline;justify-content:flex-end;gap:6px;padding:6px 6px 0;min-height:58px}
 .amount .cur{font-size:28px;font-weight:800;color:var(--faint)}
 .amount .v{font-size:44px;font-weight:850;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
@@ -104,6 +104,18 @@ svg.i{width:1em;height:1em;flex-shrink:0}
 .vgo{width:100%;border:0;border-radius:16px;padding:15px;font:inherit;font-size:18px;font-weight:850;background:var(--grad);color:var(--on);margin-top:12px}.vgo:disabled{opacity:.4}
 .vpriv{font-size:12.5px;color:var(--faint);margin-top:12px;line-height:1.45}
 .whenchip{display:flex;align-items:center;justify-content:center;gap:8px;margin:-2px auto 8px;width:max-content;padding:6px 8px 6px 14px;border-radius:999px;background:rgba(255,159,28,.14);border:1px solid rgba(255,159,28,.45);font-weight:800;font-size:14.5px}.whenchip button{border:0;background:rgba(255,255,255,.1);color:inherit;border-radius:50%;width:26px;height:26px;font-size:16px}
+.wg{position:relative;margin:0 0 12px;padding:15px 16px 12px;border-radius:20px;background:linear-gradient(150deg,rgba(212,175,106,.16),rgba(212,175,106,.04) 60%),var(--s2);border:1px solid rgba(212,175,106,.35)}
+.wg-top{display:flex;align-items:flex-end;gap:10px}.wg-l{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.wg-v{font-size:31px;font-weight:850;letter-spacing:-.8px;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:2px}
+.wg-eye{margin-left:auto;border:0;background:rgba(255,255,255,.07);color:var(--muted);width:38px;height:38px;border-radius:50%;font-size:17px;flex:none}
+.wg-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.wg-row div{background:rgba(0,0,0,.18);border-radius:13px;padding:8px 10px}.wg-row span{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}.wg-row b{display:block;font-size:16.5px;font-weight:850;font-variant-numeric:tabular-nums;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wg-row b.exp{color:var(--exp)}.wg-row b.inc{color:var(--inc)}.wg-pots{font-size:13px;font-weight:650;color:var(--muted);margin-top:10px;line-height:1.5}.wg-pots b{color:var(--text)}.wg-foot{font-size:11.5px;color:var(--faint);margin-top:8px}
+.wg-mini{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;font-weight:700;color:var(--muted);margin:-2px 0 12px}.wg-mini b{color:var(--text);font-variant-numeric:tabular-nums}
+.tgl{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--line);background:var(--s2);color:var(--text);font:inherit;font-weight:700;font-size:15.5px;border-radius:14px;padding:13px 14px;margin:6px 0;text-align:left}.tgl .sw{margin-left:auto;width:46px;height:28px;border-radius:999px;background:rgba(255,255,255,.15);position:relative;flex:none}.tgl .sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}.tgl.on .sw{background:var(--inc)}.tgl.on .sw::after{left:21px}
+.it .a.tr,.vrow .amt.tr{color:#3DA9FC}
+.trbox{display:flex;flex-direction:column;gap:2px;margin-bottom:4px}.trlbl{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 2px 6px}
+.chip.on.tr{background:#3DA9FC;border-color:#3DA9FC;color:#04192b}
+.trswap{display:flex;align-items:center;gap:8px;margin:12px 0 2px;border:1px dashed var(--line);background:none;color:var(--muted);font:inherit;font-weight:700;font-size:14px;border-radius:12px;padding:8px 12px}
+.trsum{margin-top:10px;font-size:15px;font-weight:750;text-align:center;color:var(--muted)}.trsum b{color:var(--text)}
 </style>
 </head>
 <body>
@@ -133,7 +145,7 @@ function load() {
   const lim = Date.now() - 30 * 864e5; S.items = S.items.filter(i => !i.sent || i.ts > lim);
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { toast('Memoria piena: invia al Mac e svuota'); } }
-let ui = {kind:'expense', amt:'', cat:null, sub:null, acc:null, note:'', sheet:null, edit:null, more:false, photo:null, when:null, vwords:null, vtext:''};
+let ui = {kind:'expense', amt:'', cat:null, sub:null, acc:null, to:null, note:'', sheet:null, edit:null, more:false, photo:null, when:null, vwords:null, vtext:''};
 /* ---------- foto degli scontrini: restano sul telefono (IndexedDB) finché non le mandi al Mac ---------- */
 const PH = {db:null};
 function phDB() { if (PH.db) return PH.db; PH.db = new Promise((ok, ko) => { const r = indexedDB.open('mbtasca-foto', 1); r.onupgradeneeded = () => r.result.createObjectStore('p'); r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); }); return PH.db; }
@@ -182,6 +194,31 @@ const V_INC = ['entrata', 'entrate', 'entrato', 'entrati', 'incasso', 'incassi',
 const V_EXP = ['spesa', 'speso', 'spese', 'pagato', 'pagata', 'pagati', 'uscita', 'uscite', 'comprato', 'comprata', 'comprati', 'acquisto', 'acquistato'];
 const V_STOP = new Set('ho abbiamo ha hanno mi ti ci si di del della dello dei degli delle da dal dalla dai dagli al alla allo ai agli alle a in nel nella nei con col su sul sulla per il lo la i gli le l un uno una e ed euro eur oggi ieri altro avantieri stamattina stamani stasera che ok poi anche fatto fatta centesimi mezzo virgola circa tipo tra fra sono era come cosa mio mia ma o pagando dato preso messo carta bancomat'.split(' '));
 const V_CASH = ['contanti', 'contante', 'cash', 'tasca'];
+const V_TR = ['trasferito', 'trasferita', 'trasferiti', 'trasferimento', 'trasferisco', 'giroconto', 'girato', 'girati', 'spostato', 'spostati', 'sposto', 'prelevato', 'prelevati', 'prelievo', 'prelevo', 'versato', 'versati', 'versamento'];
+const V_FROM = ['da', 'dal', 'dalla', 'dallo', 'dai', 'dagli'], V_TO = ['a', 'al', 'alla', 'allo', 'ai', 'su', 'sul', 'sulla', 'in', 'nel', 'nella', 'verso'];
+const cashAcc = () => S.accounts.find(x => /cash|contant|tasca/.test(nrmV(x))) || null;
+/** "prelevato 50 euro da Poste" · "giroconto 200 da Revolut a Poste" · "versato 100 sul conto Poste" */
+function voiceTransfer(T, cents, days, verb) {
+  const hits = [];
+  for (const a of S.accounts) { const ws = nrmV(a).split(' '); for (let i = 0; i + ws.length <= T.length; i++) if (!T[i].used && ws.every((w, k) => T[i + k].n === w)) { hits.push({a, i}); for (let k = 0; k < ws.length; k++) T[i + k].used = true; } }
+  const ca = cashAcc();
+  T.forEach((t, i) => { if (!t.used && ca && V_CASH.includes(t.n) && !hits.some(h => h.a === ca)) { hits.push({a:ca, i}); t.used = true; } });
+  hits.sort((x, y) => x.i - y.i);
+  let from = null, to = null;
+  for (const h of hits) { const p = T[h.i - 1] && T[h.i - 1].n; if (V_FROM.includes(p) && !from) from = h.a; else if (V_TO.includes(p) && !to && h.a !== from) to = h.a; }
+  const rest = hits.map(h => h.a).filter(a => a !== from && a !== to);
+  if (/^prelev/.test(verb) && !to && ca && from !== ca) to = ca;
+  if (/^vers/.test(verb) && !from && ca && to !== ca) from = ca;
+  if (!from && rest.length) from = rest.shift();
+  if (!to && rest.length) to = rest.shift();
+  if (!from && /^prelev/.test(verb)) from = S.accounts.find(a => a !== to && a !== ca) || null;
+  if (!from && S.lastAcc && S.lastAcc !== to) from = S.lastAcc;
+  if (from === to) to = null;
+  const words = T.filter(t => !t.used && !V_STOP.has(t.n) && !V_TR.includes(t.n) && tokNum(t.n) == null && t.n.length > 1);
+  let note = words.map(t => t.o).join(' ').trim(); if (note) note = note[0].toUpperCase() + note.slice(1);
+  return {kind:'transfer', cents, cat:null, sub:null, acc:from, to, note, days, words:[]};
+}
+const vReady = i => i.kind === 'transfer' ? !!(i.cents && i.acc && i.to && i.acc !== i.to) : !!(i.cents && i.cat);
 /** parole comuni → indizi di categoria (cerco tra le TUE categorie quella che contiene l'indizio) */
 const V_SYN = {
   benzina:['carburante', 'benzina', 'automobile', 'auto'], gasolio:['carburante', 'benzina', 'automobile', 'auto'], diesel:['carburante', 'automobile', 'auto'], rifornimento:['carburante', 'benzina', 'automobile'], distributore:['carburante', 'benzina', 'automobile'],
@@ -248,6 +285,8 @@ function voiceCat(kind, T) {
 function voiceItem(seg, prevKind) {
   const T = voiceToks(seg); const all = T.map(t => t.n).join(' ');
   const am = voiceAmount(T); am.idx.forEach(i => { T[i].used = true; });
+  const trTok = T.find(t => !t.used && V_TR.includes(t.n));
+  if (trTok) { trTok.used = true; const dd = /(^| )(altro ieri|avantieri|l altro ieri)( |$)/.test(all) ? 2 : /(^| )ieri( |$)/.test(all) ? 1 : 0; return voiceTransfer(T, am.cents, dd, trTok.n); }
   // spesa o entrata: la prima parola chiave che dico
   let kind = null; let kTok = null;
   for (const t of T) { if (t.used) continue; if (V_INC.includes(t.n)) { kind = 'income'; kTok = t; break; } if (V_EXP.includes(t.n)) { kind = 'expense'; kTok = t; break; } }
@@ -274,39 +313,83 @@ function voiceItem(seg, prevKind) {
   return {kind, cents:am.cents, cat:cat ? cat.cat : null, sub:cat ? cat.sub : null, acc, note, days, words:words.map(t => t.n).filter(w => w.length >= 3)};
 }
 /** tutta la frase → lista di movimenti */
-function voiceParse(text) { const out = []; let prev = null; for (const seg of voiceSplit(text)) { const it = voiceItem(seg, prev); prev = it.kind; out.push(it); } return out.filter(i => i.cents || i.cat); }
+function voiceParse(text) { const out = []; let prev = null; for (const seg of voiceSplit(text)) { const it = voiceItem(seg, prev); if (it.kind !== 'transfer') prev = it.kind; out.push(it); } return out.filter(i => i.cents || i.cat); }
 /** imparo: le parole che ho detto → la categoria che alla fine hai scelto */
 function voiceLearn(kind, words, cat) { if (!words || !words.length || !cat) return; S.vmap = S.vmap || {}; for (const w of words) { const k = kind + '|' + w; const m = S.vmap[k]; if (m && m.c === cat) m.n++; else S.vmap[k] = {c:cat, n:1}; } const keys = Object.keys(S.vmap); if (keys.length > 600) keys.slice(0, keys.length - 600).forEach(k => delete S.vmap[k]); }
 const whenDaysAgo = d => { const x = new Date(Date.now() - d * 864e5); return `${x.getFullYear()}-${pad2(x.getMonth() + 1)}-${pad2(x.getDate())} ${pad2(x.getHours())}:${pad2(x.getMinutes())}:${pad2(x.getSeconds())}`; };
+/** i numeri del riquadro: quelli del Mac (dall'ultimo file) + le spese segnate qui dopo */
+function nums() {
+  const t = nowStr().slice(0, 10), live = S.items.filter(i => !i.deleted);
+  const today = live.filter(i => i.when.slice(0, 10) === t).reduce((s, i) => s + (i.kind === 'expense' ? i.cents : 0), 0);
+  const pend = S.items.filter(i => !i.sent).length;
+  const N = {today, pend, snap:null};
+  const sn = S.snap; if (!sn) return N;
+  const at = Date.parse(sn.at) || 0, after = live.filter(i => i.ts > at), d = i => i.kind === 'transfer' ? 0 : i.kind === 'income' ? i.cents : -i.cents;
+  const liqSet = Array.isArray(sn.liqAcc) ? new Set(sn.liqAcc) : null;
+  const dl = i => i.kind !== 'transfer' ? d(i) : liqSet ? (liqSet.has(i.to) ? i.cents : 0) - (liqSet.has(i.acc) ? i.cents : 0) : 0;
+  const dc = i => i.kind !== 'transfer' ? (i.acc === S.cashName ? d(i) : 0) : (i.to === S.cashName ? i.cents : 0) - (i.acc === S.cashName ? i.cents : 0);
+  const mk = t.slice(0, 7);
+  N.snap = {at, liq:sn.liq + after.reduce((s, i) => s + dl(i), 0), n:after.length,
+    cash:S.cashName && sn.acc && S.cashName in sn.acc ? sn.acc[S.cashName] + after.reduce((s, i) => s + dc(i), 0) : null,
+    month:sn.month && sn.month.key === mk ? sn.month.inc - sn.month.exp + after.filter(i => i.when.slice(0, 7) === mk).reduce((s, i) => s + d(i), 0) : null,
+    mname:new Date().toLocaleDateString('it-IT', {month:'long'}), pots:(sn.pots || []).filter(p => p.bal)};
+  return N;
+}
+const hid = v => S.hideNums ? '••••' : v;
+const sgn = c => (c > 0 ? '+' : c < 0 ? '−' : '') + fmt(Math.abs(c)).replace(/\s/g, '\u00a0');
+function numsHTML() {
+  const N = nums(), sn = N.snap;
+  const when = sn ? new Date(sn.at).toLocaleDateString('it-IT', {weekday:'short', day:'numeric', month:'numeric'}) + ', ' + new Date(sn.at).toLocaleTimeString('it-IT', {hour:'2-digit', minute:'2-digit'}) : '';
+  return `<div class="wg">
+    <div class="wg-top"><div><div class="wg-l">${sn ? 'Disponibile' : 'Oggi hai speso'}</div><div class="wg-v">${hid(sn ? fmt(sn.liq) : fmt(N.today))}</div></div>
+      <button class="wg-eye" data-a="eye" aria-label="${S.hideNums ? 'Mostra' : 'Nascondi'} i numeri">${S.hideNums ? '🙈' : '👁'}</button></div>
+    <div class="wg-row">
+      ${sn ? `<div><span>Oggi</span><b class="exp">${hid(N.today ? sgn(-N.today) : '0 €')}</b></div>` : ''}
+      ${sn && sn.month != null ? `<div><span>${sn.mname}</span><b class="${sn.month >= 0 ? 'inc' : 'exp'}">${hid(sgn(sn.month))}</b></div>` : sn && sn.cash != null ? `<div><span>Contanti</span><b>${hid(fmt(sn.cash))}</b></div>` : ''}
+      ${sn && sn.month != null && sn.cash != null ? `<div><span>Contanti</span><b>${hid(fmt(sn.cash))}</b></div>` : ''}
+      <div><span>Da mandare</span><b>${N.pend}</b></div>
+    </div>
+    ${sn && sn.pots.length ? `<div class="wg-pots">${sn.pots.map(p => `${esc(p.name)} <b>${hid(fmt(p.bal))}</b>`).join(' · ')}</div>` : ''}
+    <div class="wg-foot">${sn ? `Numeri del Mac di ${when}${sn.n ? ` + ${sn.n} ${sn.n === 1 ? 'movimento segnato' : 'movimenti segnati'} qui dopo` : ''}` : 'Per vedere saldo e mese: sul Mac fai <b>File per l\'iPhone</b> e caricalo dalle impostazioni'}</div>
+  </div>`;
+}
+function numsMini() { const N = nums(), sn = N.snap;
+  return `<div class="wg-mini">${sn ? `<span>Disponibile <b>${hid(fmt(sn.liq))}</b></span>` : ''}<span>Oggi <b>${hid(N.today ? sgn(-N.today) : '0 €')}</b></span>${sn && sn.month != null ? `<span>${sn.mname} <b>${hid(sgn(sn.month))}</b></span>` : ''}</div>`; }
 function catsSorted() { const list = S.cats[ui.kind] || []; return list.slice().sort((a, b) => (S.use[ui.kind + '|' + b.name] || 0) - (S.use[ui.kind + '|' + a.name] || 0)); }
 function render() {
   const cats = catsSorted(); const sel = cats.find(c => c.name === ui.cat);
   if (!ui.acc || !S.accounts.includes(ui.acc)) ui.acc = S.lastAcc && S.accounts.includes(S.lastAcc) ? S.lastAcc : S.accounts[0];
+  const TR = ui.kind === 'transfer';
+  if (TR && (!ui.to || ui.to === ui.acc || !S.accounts.includes(ui.to))) ui.to = (S.lastTo && S.lastTo !== ui.acc && S.accounts.includes(S.lastTo)) ? S.lastTo : S.accounts.find(a => a !== ui.acc) || null;
   const pending = S.items.filter(i => !i.sent);
   const todayKey = nowStr().slice(0, 10); const todays = S.items.filter(i => i.when.slice(0, 10) === todayKey).sort((a, b) => b.ts - a.ts);
   const lim7 = Date.now() - 7 * 864e5; const older = S.items.filter(i => i.when.slice(0, 10) !== todayKey && i.ts > lim7).sort((a, b) => b.ts - a.ts);
   const editing = ui.edit ? S.items.find(i => i.id === ui.edit) : null;
   const colorOf = (k, n) => (S.cats[k] || []).find(c => c.name === n.split(' › ')[0]) || {icon:'tags', color:'#94A3B8'};
-  const row = i => { const c = colorOf(i.kind, i.cat); const st = i.deleted ? (i.sent ? 'annullato sul Mac' : 'da annullare sul Mac') : i.sent ? 'inviato' : i.rev > 1 ? 'corretto, da rimandare' : '';
-    return `<div class="it ${i.sent ? 'sent' : ''} ${i.deleted ? 'del' : ''}" data-a="${i.deleted && i.sent ? '' : 'edit'}" data-id="${i.id}"><span class="b" style="--c:${c.color}">${ic(c.icon)}</span><div class="m"><div class="t1">${esc(i.note || i.cat)}</div><div class="t2">${i.when.slice(0, 10) !== todayKey ? i.when.slice(8, 10) + '/' + i.when.slice(5, 7) + ' ' : ''}${i.when.slice(11, 16)} · ${esc(i.cat)} · ${esc(i.acc)}${st ? ' · ' + st : ''}</div></div><span class="a ${i.kind === 'income' ? 'inc' : 'exp'}">${i.ph ? '📷 ' : ''}${i.cents ? (i.kind === 'income' ? '+' : '−') + fmt(i.cents) : '<span class="muted" style="font-size:12px">da leggere</span>'}</span>${i.deleted && i.sent ? '' : `<span class="ed">${ic('pencil')}</span>`}</div>`; };
+  const row = i => { const c = i.kind === 'transfer' ? {icon:'transfer', color:'#3DA9FC'} : colorOf(i.kind, i.cat); const st = i.deleted ? (i.sent ? 'annullato sul Mac' : 'da annullare sul Mac') : i.sent ? 'inviato' : i.rev > 1 ? 'corretto, da rimandare' : '';
+    return `<div class="it ${i.sent ? 'sent' : ''} ${i.deleted ? 'del' : ''}" data-a="${i.deleted && i.sent ? '' : 'edit'}" data-id="${i.id}"><span class="b" style="--c:${c.color}">${ic(c.icon)}</span><div class="m"><div class="t1">${esc(i.note || (i.kind === 'transfer' ? 'Trasferimento' : i.cat))}</div><div class="t2">${i.when.slice(0, 10) !== todayKey ? i.when.slice(8, 10) + '/' + i.when.slice(5, 7) + ' ' : ''}${i.when.slice(11, 16)} · ${i.kind === 'transfer' ? `${esc(i.acc)} → ${esc(i.to)}` : `${esc(i.cat)} · ${esc(i.acc)}`}${st ? ' · ' + st : ''}</div></div><span class="a ${i.kind === 'income' ? 'inc' : i.kind === 'transfer' ? 'tr' : 'exp'}">${i.ph ? '📷 ' : ''}${i.cents ? (i.kind === 'income' ? '+' : i.kind === 'transfer' ? '' : '−') + fmt(i.cents) : '<span class="muted" style="font-size:12px">da leggere</span>'}</span>${i.deleted && i.sent ? '' : `<span class="ed">${ic('pencil')}</span>`}</div>`; };
   $('#app').innerHTML = `
     <div class="top"><span class="logo"><img src="icon-180.png" alt=""></span><h1>MB<b>life</b></h1><span class="sp"></span><button class="ib" data-a="settings" aria-label="Impostazioni">${ic('settings')}</button></div>
     ${editing ? `<div class="editbar">✏️ <b>Stai correggendo il movimento del ${editing.when.slice(8, 10)}/${editing.when.slice(5, 7)} alle ${editing.when.slice(11, 16)}${editing.sent ? ' (già mandato: il Mac lo correggerà)' : ''}</b><button data-a="editcancel">Annulla</button><button class="del" data-a="editdel">Elimina</button></div>` : ''}
-    ${editing ? '' : `<button class="vbtn" data-a="voice"><span class="mic">${ic('mic')}</span><span>Dillo a voce<small>“spesa 12 euro al bar in contanti”</small></span></button>`}
-    <div class="seg"><button class="${ui.kind === 'expense' ? 'on exp' : ''}" data-a="kind" data-k="expense">Spesa</button><button class="${ui.kind === 'income' ? 'on inc' : ''}" data-a="kind" data-k="income">Entrata</button></div>
+    ${editing ? '' : numsHTML()}
+    ${editing ? '' : `<button class="vbtn" data-a="voice"><span class="mic">${ic('mic')}</span><span>Dillo a voce<small>“spesa 12 euro al bar in contanti” · “prelevato 50 euro”</small></span></button>`}
+    <div class="seg"><button class="${ui.kind === 'expense' ? 'on exp' : ''}" data-a="kind" data-k="expense">Spesa</button><button class="${ui.kind === 'income' ? 'on inc' : ''}" data-a="kind" data-k="income">Entrata</button><button class="${TR ? 'on tr' : ''}" data-a="kind" data-k="transfer">Trasferimento</button></div>
     <div class="amount"><span class="cur">€</span><span class="v ${ui.amt ? '' : 'zero'}">${amtLabel()}</span></div>
     ${ui.when && !editing ? `<div class="whenchip">📅 ${ui.when.slice(0, 10) === whenDaysAgo(1).slice(0, 10) ? 'Ieri' : 'Il ' + ui.when.slice(8, 10) + '/' + ui.when.slice(5, 7)}<button data-a="whenrm" aria-label="Oggi">×</button></div>` : ''}
-    <div class="sec sech"><span>Categoria</span><button class="srchbtn" data-a="catsearch">${ic('search')} Cerca</button></div>
+    ${TR ? `<div class="trbox"><div class="trlbl">Da</div><div class="row">${S.accounts.map(a => `<button class="chip ${ui.acc === a ? 'on' : ''}" data-a="acc" data-n="${esc(a)}">${esc(a)}</button>`).join('')}</div>
+      <div class="trlbl">A</div><div class="row">${S.accounts.map(a => `<button class="chip ${ui.to === a ? 'on tr' : ''}" data-a="to" data-n="${esc(a)}" ${a === ui.acc ? 'disabled style="opacity:.35"' : ''}>${esc(a)}</button>`).join('')}</div>
+      <button class="trswap" data-a="trswap">⇅ Inverti</button>
+      ${ui.acc && ui.to ? `<div class="trsum"><b>${esc(ui.acc)}</b> → <b>${esc(ui.to)}</b>${amtCents() ? ` · <b>${fmt(amtCents())}</b>` : ''}</div>` : ''}</div>` : `<div class="sec sech"><span>Categoria</span><button class="srchbtn" data-a="catsearch">${ic('search')} Cerca</button></div>
     <div class="cats">${cats.map(c => `<button class="cat ${ui.cat === c.name ? 'on' : ''}" data-a="cat" data-n="${esc(c.name)}" style="--c:${c.color}"><span class="b">${ic(c.icon)}</span><span>${esc(c.name)}</span></button>`).join('')}</div>
     ${sel ? `<div class="picked"><span class="b" style="--c:${sel.color}">${ic(sel.icon)}</span>${esc(sel.name)}${ui.sub ? ` <span class="muted">›</span> ${esc(ui.sub)}` : ''}</div>` : ''}
     ${sel && sel.subs && sel.subs.length ? `<div class="subs">${sel.subs.map(s => `<button class="chip ${ui.sub === s ? 'on' : ''}" data-a="sub" data-n="${esc(s)}">${esc(s)}</button>`).join('')}</div>` : ''}
     <div class="sec">Conto</div>
-    <div class="row">${S.accounts.map(a => `<button class="chip ${ui.acc === a ? 'on' : ''}" data-a="acc" data-n="${esc(a)}">${esc(a)}</button>`).join('')}</div>
+    <div class="row">${S.accounts.map(a => `<button class="chip ${ui.acc === a ? 'on' : ''}" data-a="acc" data-n="${esc(a)}">${esc(a)}</button>`).join('')}</div>`}
     <input class="note" id="note" placeholder="Nota (facoltativa)" value="${esc(ui.note)}" autocomplete="off" enterkeyhint="done">
-    <div class="photo"><label class="${ui.photo ? 'on' : ''}">${ic('camera')} ${ui.photo ? 'Rifai foto' : 'Scontrino'}<input type="file" id="ph-in" accept="image/*" hidden></label>
-      ${ui.photo ? `<img class="th" src="${ui.photo.url}" alt=""><button class="rm" data-a="phrm" aria-label="Togli la foto">×</button><small>${amtCents() ? 'La foto va al Mac con il movimento' : 'Puoi lasciare l\'importo vuoto: lo legge il Mac dalla foto'}</small>` : '<small>Foto dello scontrino: il Mac legge il totale</small>'}</div>
+    ${TR ? '' : `<div class="photo"><label class="${ui.photo ? 'on' : ''}">${ic('camera')} ${ui.photo ? 'Rifai foto' : 'Scontrino'}<input type="file" id="ph-in" accept="image/*" hidden></label>
+      ${ui.photo ? `<img class="th" src="${ui.photo.url}" alt=""><button class="rm" data-a="phrm" aria-label="Togli la foto">×</button><small>${amtCents() ? 'La foto va al Mac con il movimento' : 'Puoi lasciare l\'importo vuoto: lo legge il Mac dalla foto'}</small>` : '<small>Foto dello scontrino: il Mac legge il totale</small>'}</div>`}
     <div class="pad">${['1','2','3','4','5','6','7','8','9',',','0','⌫'].map(k => `<button data-a="key" data-k="${k}">${k}</button>`).join('')}</div>
-    <button class="save" data-a="save" ${(amtCents() || ui.photo) && ui.cat ? '' : 'disabled'}>${editing ? 'Salva la correzione' : ui.kind === 'expense' ? 'Segna la spesa' : 'Segna l\'entrata'}</button>
+    <button class="save" data-a="save" ${TR ? (amtCents() && ui.acc && ui.to && ui.acc !== ui.to ? '' : 'disabled') : (amtCents() || ui.photo) && ui.cat ? '' : 'disabled'}>${editing ? 'Salva la correzione' : TR ? 'Segna il trasferimento' : ui.kind === 'expense' ? 'Segna la spesa' : 'Segna l\'entrata'}</button>
     <div class="card">
       <div class="send"><div style="flex:1"><b>${pending.length ? `${pending.length} da mandare al Mac` : 'Tutto mandato al Mac ✓'}</b><div class="muted" style="font-size:12.5px">${pending.length ? 'La sera: Invia → AirDrop → il tuo Mac' : 'Quando segni qualcosa, lo trovi qui'}</div></div>
         ${pending.length ? `<button class="btn" data-a="send">${ic('upload')} Invia</button>` : ''}</div>
@@ -349,21 +432,24 @@ function catRows(q) {
 /** anteprima di quello che ho capito */
 function voiceRows(list) {
   if (!list.length) return '<p class="vhint" style="text-align:center">Qui vedi cosa ho capito, mentre parli.</p>';
-  return list.map((i, n) => { const c = (S.cats[i.kind] || []).find(x => x.name === i.cat) || {icon:'tags', color:'#94A3B8'};
+  return list.map((i, n) => { if (i.kind === 'transfer') { const bits = [`${i.acc ? esc(i.acc) : '<span class="miss">da?</span>'} → ${i.to ? esc(i.to) : '<span class="miss">a?</span>'}`]; if (i.days) bits.push(i.days === 1 ? 'ieri' : `${i.days} giorni fa`); if (i.note) bits.push(esc(i.note));
+      return `<div class="vrow" data-a="vone" data-n="${n}"><span class="b" style="--c:#3DA9FC">${ic('transfer')}</span><div class="m"><div class="t1">Trasferimento</div><div class="t2">${bits.join(' · ')}</div></div><span class="amt tr">${i.cents ? fmt(i.cents) : '<span class="miss">€ ?</span>'}</span></div>`; }
+    const c = (S.cats[i.kind] || []).find(x => x.name === i.cat) || {icon:'tags', color:'#94A3B8'};
     const bits = [i.cat ? esc(i.cat + (i.sub ? ' › ' + i.sub : '')) : '<span class="miss">categoria?</span>', esc(i.acc || ui.acc || S.lastAcc || S.accounts[0])]; if (i.days) bits.push(i.days === 1 ? 'ieri' : `${i.days} giorni fa`); if (i.note) bits.push(esc(i.note));
     return `<div class="vrow" data-a="vone" data-n="${n}"><span class="b" style="--c:${c.color}">${ic(c.icon)}</span><div class="m"><div class="t1">${i.kind === 'income' ? 'Entrata' : 'Spesa'}</div><div class="t2">${bits.join(' · ')}</div></div><span class="amt ${i.kind === 'income' ? 'inc' : 'exp'}">${i.cents ? fmt(i.cents) : '<span class="miss">€ ?</span>'}</span></div>`; }).join('');
 }
-function voiceFoot(list) { const ok = list.filter(i => i.cents && i.cat).length;
+function voiceFoot(list) { const ok = list.filter(vReady).length;
   if (!list.length) return '<button class="vgo" disabled>Scrivi o detta qualcosa</button>';
   if (list.length === 1) return `<button class="vgo" data-a="vone" data-n="0">${ok ? 'Va bene: controlla e segna' : 'Completa a mano'}</button>`;
   return `<button class="vgo" data-a="vall" ${ok ? '' : 'disabled'}>Segna ${ok === list.length ? 'tutti e ' + ok : ok + ' su ' + list.length}</button><p class="vhint" style="text-align:center">Tocca una riga per controllarla prima.</p>`; }
 function sheetHTML() {
   if (ui.sheet === 'voice') { const list = voiceParse(ui.vtext); return `<div class="sheet full"><div data-stop="1">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><h2 style="margin:0;flex:1">Dimmi cosa è successo</h2><button class="srchbtn" data-a="close" style="border-color:var(--line);background:none">Chiudi</button></div>
+ ${numsMini()}
     <textarea class="vin" id="vin" placeholder="Tocca 🎤 sulla tastiera e parla…" autocomplete="off" autocorrect="off" enterkeyhint="done">${esc(ui.vtext)}</textarea>
     <div id="vprev">${voiceRows(list)}</div><div id="vfoot">${voiceFoot(list)}</div>
-    ${ui.vtext ? '' : `<div id="vhelp"><p class="vhint">Il <b>microfono</b> è sulla tastiera, in basso. Dì importo, categoria e conto come ti viene. Anche più movimenti insieme, separati da “poi”.</p>
-    <div class="vex">${['spesa 12 euro e 50 al bar in contanti', 'incassato 40 euro quota Rossi su Revolut', 'benzina 30 euro, poi pizza 18 euro', 'ieri spesa all\'Esselunga 47,80'].map(x => `<button data-a="vex" data-t="${esc(x)}">“${esc(x)}”</button>`).join('')}</div></div>`}
+    ${ui.vtext ? '' : `<div id="vhelp"><p class="vhint">Il <b>microfono</b> è sulla tastiera, in basso. Dì importo, categoria e conto come ti viene. Per spostare soldi: “giroconto 100 da Revolut a Poste”. Anche più movimenti insieme, separati da “poi”.</p>
+    <div class="vex">${['spesa 12 euro e 50 al bar in contanti', 'incassato 40 euro quota Rossi su Revolut', 'benzina 30 euro, poi pizza 18 euro', 'ieri spesa all\'Esselunga 47,80', 'prelevato 50 euro da Poste'].map(x => `<button data-a="vex" data-t="${esc(x)}">“${esc(x)}”</button>`).join('')}</div></div>`}
     <p class="vpriv">🔒 La frase la capisce il telefono da solo: nessun dato va su internet. Impara dalle tue correzioni: se cambi categoria, la prossima volta la indovina.</p></div></div>`; }
   if (ui.sheet === 'newcat') return `<div class="sheet full"><div data-stop="1">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><h2 style="margin:0;flex:1">Dove metto “${esc(ui.newName)}”?</h2><button class="srchbtn" data-a="catsearch" style="border-color:var(--line);background:none">Indietro</button></div>
@@ -376,21 +462,22 @@ function sheetHTML() {
     <div id="cs-list">${catRows('')}</div></div></div>`;
   if (ui.sheet === 'settings') return `<div class="sheet" data-a="close"><div data-stop="1"><h2>Impostazioni</h2>
     <p>Le spese restano <b>solo su questo iPhone</b>: nessun dato va su internet. Le mandi al Mac con AirDrop e MBlife le aggiunge da sola.</p>
-    <label class="btn2" style="display:block">${ic('download')} Carica categorie e conti da MBlife<input type="file" id="cfgfile" accept=".json,application/json" hidden></label>
+    <button class="tgl ${S.autoVoice !== false ? 'on' : ''}" data-a="autovoice">🎤 Apri subito il microfono quando apri l'app<span class="sw"></span></button>
+    <label class="btn2" style="display:block">${ic('download')} Carica categorie, conti e numeri da MBlife<input type="file" id="cfgfile" accept=".json,application/json" hidden></label>
     <p style="font-size:12.5px">Sul Mac: MBlife → Backup e impostazioni → <b>File per l'iPhone</b> → mandalo con AirDrop → qui scegli il file. Poi cancella quel file da File: contiene la chiave della firma.</p>
     <p style="font-size:12.5px;color:${S.key ? 'var(--inc)' : 'var(--exp)'}">${S.key ? '🔒 Firma attiva: il Mac accetta solo i file di questo iPhone' : '⚠ Firma non attiva: carica il file da MBlife'}</p>
     <p style="font-size:12.5px">📷 Le foto degli scontrini restano sul telefono finché non le mandi: arrivano al Mac con l'AirDrop della sera e lì vengono salvate cifrate. Dopo 30 giorni si cancellano anche da qui.</p>
-    <button class="btn2" data-a="resend">${ic('repeat')} Rimanda al Mac gli ultimi 7 giorni</button>
     <button class="btn2" data-a="resend7">${ic('upload')} Rimanda al Mac gli ultimi 7 giorni</button>
     <button class="btn2" data-a="clearsent">${ic('trash')} Cancella dal telefono quelli già inviati</button>
     <p style="font-size:12px;margin-top:14px">${S.items.length} movimenti sul telefono · ${S.items.filter(i => !i.sent).length} da inviare</p>
     <button class="btn2" data-a="close" style="text-align:center">Chiudi</button></div></div>`;
   return '';
 }
-const oldLine = i => [i.when, i.kind === 'income' ? 'Entrata' : 'Spesa', (i.cents / 100).toFixed(2).replace('.', ','), i.cat, i.acc, (i.note || '').replace(/[;\r\n]/g, ' ')].join(';');
+const KLBL = i => i.kind === 'income' ? 'Entrata' : i.kind === 'transfer' ? 'Trasferimento' : 'Spesa';
+const oldLine = i => [i.when, KLBL(i), (i.cents / 100).toFixed(2).replace('.', ','), i.kind === 'transfer' ? i.to : i.cat, i.acc, (i.note || '').replace(/[;\r\n]/g, ' ')].join(';');
 const b64u = t => btoa(unescape(encodeURIComponent(t)));
 /** ogni riga porta id e versione del movimento: se lo correggi dopo averlo mandato, il Mac aggiorna quello giusto invece di aggiungerne un altro */
-function fileText(list) { return list.slice().sort((a, b) => a.ts - b.ts).map(i => [i.when, i.deleted ? 'Annulla' : i.kind === 'income' ? 'Entrata' : 'Spesa', (i.cents / 100).toFixed(2).replace('.', ','), i.cat, i.acc, (i.note || '').replace(/[;\r\n]/g, ' '), 'id:' + i.id, 'v:' + (i.rev || 1), ...(i.prev ? ['p:' + b64u(i.prev)] : []), ...(i.ph && !i.deleted ? ['f:' + i.ph] : []), ...(i.nc && !i.deleted ? ['nc:1'] : [])].join(';')).join('\n') + '\n'; }
+function fileText(list) { return list.slice().sort((a, b) => a.ts - b.ts).map(i => [i.when, i.deleted ? 'Annulla' : KLBL(i), (i.cents / 100).toFixed(2).replace('.', ','), i.kind === 'transfer' ? i.to : i.cat, i.acc, (i.note || '').replace(/[;\r\n]/g, ' '), 'id:' + i.id, 'v:' + (i.rev || 1), ...(i.prev ? ['p:' + b64u(i.prev)] : []), ...(i.ph && !i.deleted ? ['f:' + i.ph] : []), ...(i.nc && !i.deleted ? ['nc:1'] : [])].join(';')).join('\n') + '\n'; }
 /** firma il file con la chiave ricevuta da MBlife: così il Mac sa che arriva davvero da questo iPhone */
 async function sign(text) {
   if (!S.key || !(window.crypto && crypto.subtle)) return text;
@@ -432,11 +519,16 @@ function importCfg(text) {
     S.cats = {expense:map('expense'), income:map('income')}; mergeNewCats(); if (Array.isArray(o.accounts) && o.accounts.length) S.accounts = o.accounts.filter(a => typeof a === 'string').map(a => a.slice(0, 40));
     if (o.cash && S.accounts.includes(o.cash)) S.lastAcc = S.lastAcc || o.cash;
     if (typeof o.key === 'string' && o.key.length >= 40) S.key = o.key;
-    save(); ui.sheet = null; ui.cat = null; render(); toast(`Caricate ${S.cats.expense.length + S.cats.income.length} categorie ✓`);
+    if (o.cash && typeof o.cash === 'string') S.cashName = o.cash.slice(0, 40);
+    if (o.snap && typeof o.snap.liq === 'number' && typeof o.snap.at === 'string') { const sn = o.snap, num = v => typeof v === 'number' && isFinite(v) ? Math.round(v) : 0;
+      S.snap = {at:sn.at.slice(0, 40), liq:num(sn.liq), liqAcc:Array.isArray(sn.liqAcc) ? sn.liqAcc.filter(x => typeof x === 'string').slice(0, 30).map(x => x.slice(0, 40)) : null, month:sn.month && typeof sn.month.key === 'string' ? {key:sn.month.key.slice(0, 7), inc:num(sn.month.inc), exp:num(sn.month.exp)} : null,
+        acc:Object.fromEntries(Object.entries(sn.acc || {}).filter(([k]) => typeof k === 'string').slice(0, 30).map(([k, v]) => [k.slice(0, 40), num(v)])),
+        pots:(Array.isArray(sn.pots) ? sn.pots : []).slice(0, 12).map(p => ({name:String(p.name || '').slice(0, 40), bal:num(p.bal)}))}; }
+    save(); ui.sheet = null; ui.cat = null; render(); toast(`Caricate ${S.cats.expense.length + S.cats.income.length} categorie` + (o.snap ? ' e i numeri del Mac' : '') + ' ✓');
   } catch { toast('Questo non è il file di MBlife per l\'iPhone'); }
 }
 /** riempio il modulo con quello che ho capito: tu controlli e tocchi Segna */
-function voiceToForm(it) { ui.edit = null; ui.kind = it.kind; ui.amt = it.cents ? (it.cents / 100).toFixed(2).replace('.', ',').replace(/,00$/, '') : ''; ui.cat = it.cat; ui.sub = it.sub; if (it.acc) ui.acc = it.acc; ui.note = it.note || ''; ui.when = it.days ? whenDaysAgo(it.days) : null; ui.vwords = it.words; }
+function voiceToForm(it) { ui.edit = null; ui.kind = it.kind; ui.to = it.to || null; ui.amt = it.cents ? (it.cents / 100).toFixed(2).replace('.', ',').replace(/,00$/, '') : ''; ui.cat = it.cat; ui.sub = it.sub; if (it.acc) ui.acc = it.acc; ui.note = it.note || ''; ui.when = it.days ? whenDaysAgo(it.days) : null; ui.vwords = it.words; }
 /** il testo cambia mentre detti: aggiorno solo l'anteprima, così la tastiera resta aperta */
 function voiceWire() { const t = $('#vin'); if (!t) return; t.focus(); const L = t.value.length; try { t.setSelectionRange(L, L); } catch {}
   const upd = () => { ui.vtext = t.value; const list = voiceParse(ui.vtext); $('#vprev').innerHTML = voiceRows(list); $('#vfoot').innerHTML = voiceFoot(list); const h = $('#vhelp'); if (h) h.style.display = ui.vtext ? 'none' : ''; };
@@ -448,23 +540,32 @@ document.addEventListener('click', e => {
   if (a === 'kind') { ui.kind = el.dataset.k; ui.cat = null; ui.sub = null; }
   else if (a === 'cat') { ui.cat = ui.cat === el.dataset.n ? null : el.dataset.n; ui.sub = null; }
   else if (a === 'sub') ui.sub = ui.sub === el.dataset.n ? null : el.dataset.n;
-  else if (a === 'acc') ui.acc = el.dataset.n;
+  else if (a === 'acc') { ui.acc = el.dataset.n; if (ui.to === ui.acc) ui.to = null; }
+  else if (a === 'to') { if (el.dataset.n !== ui.acc) ui.to = el.dataset.n; }
+  else if (a === 'trswap') { if (ui.acc && ui.to) [ui.acc, ui.to] = [ui.to, ui.acc]; }
   else if (a === 'key') { const k = el.dataset.k; let v = ui.amt;
     if (k === '⌫') v = v.slice(0, -1);
     else if (k === ',') { if (!v.includes(',')) v = (v || '0') + ','; }
     else { if (v.includes(',') && v.split(',')[1].length >= 2) return; if (v === '0') v = ''; if (v.replace(',', '').length >= 8) return; v += k; }
     ui.amt = v; }
   else if (a === 'phrm') { setPhoto(null); }
-  else if (a === 'save' && ui.edit) { const cents = amtCents(); const it = S.items.find(i => i.id === ui.edit); if ((!cents && !ui.photo) || !ui.cat || !it) return;
+  else if (a === 'save' && ui.edit) { const cents = amtCents(); const it = S.items.find(i => i.id === ui.edit); if (!it) return;
+    if (ui.kind === 'transfer' ? !(cents && ui.acc && ui.to && ui.acc !== ui.to) : ((!cents && !ui.photo) || !ui.cat)) return;
     if (it.sent && !it.fmt && !it.prev) it.prev = oldLine(it);   // mandato con la versione vecchia: il Mac lo ritrova da questa riga
     const wasSent = it.sent;
-    if (ui.photo && ui.photo.fresh) { phPut(it.id, ui.photo.blob).catch(() => toast('Foto non salvata: memoria piena?')); it.ph = ui.photo.h; }
+    if (ui.kind === 'transfer' && it.ph) { phDel(it.id).catch(() => {}); delete it.ph; }
+    else if (ui.photo && ui.photo.fresh) { phPut(it.id, ui.photo.blob).catch(() => toast('Foto non salvata: memoria piena?')); it.ph = ui.photo.h; }
     else if (!ui.photo && it.ph) { phDel(it.id).catch(() => {}); delete it.ph; }
-    Object.assign(it, {kind:ui.kind, cents, cat:ui.sub ? `${ui.cat} › ${ui.sub}` : ui.cat, acc:ui.acc, note:(ui.note || '').trim(), nc:isNewCat(ui.kind, ui.cat, ui.sub)});
+    if (ui.kind === 'transfer') { Object.assign(it, {kind:'transfer', cents, cat:'', acc:ui.acc, to:ui.to, note:(ui.note || '').trim()}); delete it.nc; S.lastTo = ui.to; }
+    else { Object.assign(it, {kind:ui.kind, cents, cat:ui.sub ? `${ui.cat} › ${ui.sub}` : ui.cat, acc:ui.acc, note:(ui.note || '').trim(), nc:isNewCat(ui.kind, ui.cat, ui.sub)}); delete it.to; }
     setPhoto(null);
     if (wasSent) { it.sent = false; it.rev = (it.rev || 1) + 1; }
     S.lastAcc = ui.acc; save(); ui.edit = null; ui.amt = ''; ui.note = ''; ui.cat = null; ui.sub = null;
     toast(wasSent ? 'Corretto ✓ Rimandalo al Mac: aggiornerà quello giusto' : 'Corretto ✓'); }
+  else if (a === 'save' && ui.kind === 'transfer') { const cents = amtCents(); if (!(cents && ui.acc && ui.to && ui.acc !== ui.to)) return;
+    S.items.push({id:Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ts:Date.now(), when:ui.when || nowStr(), kind:'transfer', cents, cat:'', acc:ui.acc, to:ui.to, note:(ui.note || '').trim(), sent:false, rev:1});
+    S.lastAcc = ui.acc; S.lastTo = ui.to; save(); ui.amt = ''; ui.note = ''; ui.when = null; ui.vwords = null; setPhoto(null);
+    toast(`Segnato ${fmt(cents)} · ${ui.acc} → ${ui.to} ✓`); if (navigator.vibrate) navigator.vibrate(15); }
   else if (a === 'save') { const cents = amtCents(); if ((!cents && !ui.photo) || !ui.cat) return;
     const it = {id:Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ts:Date.now(), when:ui.when || nowStr(), kind:ui.kind, cents, cat:ui.sub ? `${ui.cat} › ${ui.sub}` : ui.cat, acc:ui.acc, note:(ui.note || '').trim(), sent:false, rev:1, nc:isNewCat(ui.kind, ui.cat, ui.sub)};
     if (ui.photo) { it.ph = ui.photo.h; phPut(it.id, ui.photo.blob).catch(() => toast('Foto non salvata: memoria piena?')); }
@@ -473,7 +574,7 @@ document.addEventListener('click', e => {
   else if (a === 'edit') { const it = S.items.find(i => i.id === el.dataset.id); if (!it || (it.deleted && it.sent)) return;
     if (it.deleted) { it.deleted = false; }   // tocco su uno “da annullare”: lo riprendo
     setPhoto(null); if (it.ph) phGet(it.id).then(b => { if (b && ui.edit === it.id) { setPhoto({blob:b, url:URL.createObjectURL(b), h:it.ph, fresh:false}); render(); } }).catch(() => {});
-    ui.when = null; ui.vwords = null; ui.edit = it.id; ui.kind = it.kind; ui.amt = it.cents ? (it.cents / 100).toFixed(2).replace('.', ',').replace(/,00$/, '') : ''; const [c, sub] = it.cat.split(' › '); ui.cat = c; ui.sub = sub || null; ui.acc = it.acc; ui.note = it.note || '';
+    ui.when = null; ui.vwords = null; ui.edit = it.id; ui.kind = it.kind; ui.amt = it.cents ? (it.cents / 100).toFixed(2).replace('.', ',').replace(/,00$/, '') : ''; const [c, sub] = (it.cat || '').split(' › '); ui.cat = it.kind === 'transfer' ? null : c; ui.sub = it.kind === 'transfer' ? null : sub || null; ui.acc = it.acc; ui.to = it.to || null; ui.note = it.note || '';
     window.scrollTo({top:0, behavior:'smooth'}); }
   else if (a === 'editcancel') { ui.when = null; ui.vwords = null; ui.edit = null; ui.amt = ''; ui.note = ''; ui.cat = null; ui.sub = null; setPhoto(null); }
   else if (a === 'editdel') { const it = S.items.find(i => i.id === ui.edit); if (!it) return;
@@ -487,7 +588,6 @@ document.addEventListener('click', e => {
   else if (a === 'resend') { const r = resendList(); if (!r.length) return; if (!confirm(`Rimandare ${r.length === 1 ? 'questo movimento' : 'questi ' + r.length + ' movimenti'} al Mac?\n\nQuelli che il Mac ha già (o che hai già inserito a mano) te li mostra come doppioni da non importare.`)) return; sendList(r, true); return; }
   else if (a === 'resend7') { const lim = Date.now() - 7 * 864e5; const r = S.items.filter(i => i.sent && i.ts > lim); if (!r.length) { toast('Niente da rimandare'); return; } if (!confirm(`Rimandare al Mac tutti i movimenti degli ultimi 7 giorni (${r.length})?\n\nIl Mac salta quelli che ha già.`)) return; ui.sheet = null; sendList(r, true); return; }
   else if (a === 'marksent') { const l = S.items.filter(i => !i.sent); if (!l.length) return; if (!confirm(`Segnare ${l.length === 1 ? 'questo movimento' : 'questi ' + l.length + ' movimenti'} come già arrivati al Mac?\n\nFallo solo se in MBlife sul Mac li vedi già. Se non sei sicuro, rimandali: il Mac salta quelli che ha già.`)) return; markSent(l); return; }
-  else if (a === 'resend') { const lim = Date.now() - 7 * 864e5; sendList(S.items.filter(i => i.ts > lim), true); return; }
   else if (a === 'clearsent') { if (!confirm('Cancellare dal telefono i movimenti già mandati al Mac?')) return; S.items = S.items.filter(i => !i.sent); save(); phGC(); toast('Fatto ✓'); }
   else if (a === 'settings') ui.sheet = 'settings';
   else if (a === 'catsearch') { ui.sheet = 'cats'; render(); const i = $('#cs-in'); if (i) { i.focus(); i.oninput = () => { $('#cs-list').innerHTML = catRows(i.value); }; i.onkeydown = e => { if (e.key === 'Enter') { const b = $('#cs-list .cs-row'); if (b) b.click(); } }; } return; }
@@ -499,18 +599,27 @@ document.addEventListener('click', e => {
   else if (a === 'pickcat') { ui.cat = el.dataset.n; ui.sub = el.dataset.s || null; ui.sheet = null; if (navigator.vibrate) navigator.vibrate(10); }
   else if (a === 'voice') { ui.sheet = 'voice'; ui.vtext = ''; render(); voiceWire(); return; }
   else if (a === 'vex') { ui.vtext = el.dataset.t; render(); voiceWire(); return; }
-  else if (a === 'vone') { const it = voiceParse(ui.vtext)[+el.dataset.n]; if (!it) return; voiceToForm(it); ui.sheet = null; toast(it.cents && it.cat ? 'Controlla e tocca Segna ✓' : 'Completa quello che manca'); }
+  else if (a === 'vone') { const it = voiceParse(ui.vtext)[+el.dataset.n]; if (!it) return; voiceToForm(it); ui.sheet = null; toast(vReady(it) ? 'Controlla e tocca Segna ✓' : 'Completa quello che manca'); }
   else if (a === 'vall') { const list = voiceParse(ui.vtext); let n = 0, tot = 0; const rest = [];
-    for (const it of list) { if (!(it.cents && it.cat)) { rest.push(it); continue; }
-      const x = {id:Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ts:Date.now() + n, when:it.days ? whenDaysAgo(it.days) : nowStr(), kind:it.kind, cents:it.cents, cat:it.sub ? `${it.cat} › ${it.sub}` : it.cat, acc:it.acc || S.lastAcc || S.accounts[0], note:it.note || '', sent:false, rev:1, nc:isNewCat(it.kind, it.cat, it.sub)};
+    for (const it of list) { if (!vReady(it)) { rest.push(it); continue; }
+      const base = {id:Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ts:Date.now() + n, when:it.days ? whenDaysAgo(it.days) : nowStr(), kind:it.kind, cents:it.cents, note:it.note || '', sent:false, rev:1};
+      if (it.kind === 'transfer') { S.items.push({...base, cat:'', acc:it.acc, to:it.to}); n++; tot += it.cents; continue; }
+      const x = {...base, cat:it.sub ? `${it.cat} › ${it.sub}` : it.cat, acc:it.acc || S.lastAcc || S.accounts[0], nc:isNewCat(it.kind, it.cat, it.sub)};
       S.items.push(x); S.use[it.kind + '|' + it.cat] = (S.use[it.kind + '|' + it.cat] || 0) + 1; voiceLearn(it.kind, it.words, x.cat); n++; tot += it.cents; }
     save(); ui.sheet = null; ui.vtext = ''; if (rest.length) voiceToForm(rest[0]);
     toast(`Segnati ${n} movimenti ✓` + (rest.length ? ' · completa l\'ultimo' : '')); if (navigator.vibrate) navigator.vibrate(15); }
   else if (a === 'whenrm') ui.when = null;
+  else if (a === 'eye') { S.hideNums = !S.hideNums; save(); }
+  else if (a === 'autovoice') { S.autoVoice = S.autoVoice === false; save(); toast(S.autoVoice ? 'All\'apertura trovi subito il microfono' : 'All\'apertura trovi la schermata normale'); }
   else if (a === 'close') ui.sheet = null;
   render();
 });
 load(); render(); phGC();
+/** come un widget: apri l'app e trovi subito il microfono (spegnibile dalle impostazioni) */
+function quickVoice() { if (S.autoVoice === false || ui.sheet || ui.edit) return; ui.sheet = 'voice'; ui.vtext = ''; render(); voiceWire(); }
+quickVoice();
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => { if (document.hidden) { hiddenAt = Date.now(); return; } if (hiddenAt && Date.now() - hiddenAt > 45e3) { if (ui.sheet === 'voice' && !ui.vtext) ui.sheet = null; render(); quickVoice(); } });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
