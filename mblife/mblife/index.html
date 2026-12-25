@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MBlife">
+<meta name="theme-color" content="#0b0a08">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<title>MBlife</title>
+<style>
+:root{--gold:#D4AF6A;--gold2:#E9D19F;--grad:linear-gradient(135deg,#F3DDA4 0%,#D4AF6A 48%,#A47C3B 100%);--on:#1b140a;
+  --bg:#0b0a08;--s1:rgba(30,25,18,.92);--s2:#231e16;--s3:#2c251a;--line:rgba(233,209,159,.12);--text:#f7f1e4;--muted:#ab9f88;--faint:#756b58;
+  --inc:#2ED47A;--exp:#FF5C5C;--safe-b:env(safe-area-inset-bottom);--safe-t:env(safe-area-inset-top)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+body{background:radial-gradient(700px 420px at 100% -5%,rgba(212,175,106,.28),transparent 62%),radial-gradient(600px 400px at -10% 105%,rgba(212,175,106,.14),transparent 60%),linear-gradient(180deg,#15120c,#0b0a08 60%);background-attachment:fixed}
+button,input{font:inherit;color:inherit}
+svg.i{width:1em;height:1em;flex-shrink:0}
+#app{max-width:520px;margin:0 auto;padding:calc(var(--safe-t) + 10px) 14px calc(var(--safe-b) + 14px);display:flex;flex-direction:column;min-height:100%}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.top .logo{width:30px;height:30px;border-radius:10px;overflow:hidden;box-shadow:0 6px 16px rgba(212,175,106,.3)}.top .logo img{width:100%;height:100%;display:block}
+.top h1{font-size:20px;margin:0;font-weight:800;letter-spacing:-.4px}.top h1 b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sp{flex:1}
+.ib{width:36px;height:36px;border-radius:12px;border:1px solid var(--line);background:var(--s2);display:grid;place-items:center;font-size:19px;color:var(--muted)}
+.seg{display:grid;grid-template-columns:1fr 1fr 1.35fr;background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.seg button{border:0;background:none;padding:8px;border-radius:11px;font-weight:750;color:var(--muted)}
+.seg button.on.exp{background:var(--exp);color:#fff}.seg button.on.tr{background:#3DA9FC;color:#04192b}.seg button.on.inc{background:var(--inc);color:#06210f}
+.amount{display:flex;align-items:baseline;justify-content:flex-end;gap:6px;padding:6px 6px 0;min-height:58px}
+.amount .cur{font-size:28px;font-weight:800;color:var(--faint)}
+.amount .v{font-size:44px;font-weight:850;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
+.amount .v.zero{color:var(--faint)}
+.sec{font-size:10.5px;font-weight:750;letter-spacing:.8px;text-transform:uppercase;color:var(--faint);margin:4px 2px 4px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;scroll-snap-type:x proximity}.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;width:84px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 3px;border-radius:14px;border:1px solid transparent;background:none;scroll-snap-align:start}
+.cat .b{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:22px;background:var(--c);box-shadow:0 5px 14px -4px var(--c)}
+.cat span{font-size:13.5px;font-weight:700;line-height:1.15;text-align:center;color:var(--muted);max-width:84px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cat.on{background:var(--s3);border-color:var(--gold)}.cat.on span{color:var(--text)}
+.subs{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 4px}
+.subs .chip{font-size:15px;padding:9px 14px}
+.sech{display:flex;align-items:center;justify-content:space-between}
+.srchbtn{display:flex;align-items:center;gap:6px;border:1px solid var(--gold);background:rgba(212,175,106,.12);color:var(--text);border-radius:12px;padding:7px 12px;font:inherit;font-size:15px;font-weight:750}
+.srchbtn svg{width:17px;height:17px}
+.picked{display:flex;align-items:center;gap:10px;margin:4px 0 6px;font-size:18px;font-weight:800}
+.picked .b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:16px;background:var(--c);flex:none}
+.cs-in{width:100%;box-sizing:border-box;background:var(--s2);border:1px solid var(--gold);border-radius:14px;color:var(--text);font:inherit;font-size:20px;font-weight:650;padding:14px 16px;outline:0;margin-bottom:8px}
+.cs-row{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:var(--text);font:inherit;text-align:left;padding:13px 4px}
+.cs-row .b{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;background:var(--c);flex:none}
+.cs-row .n{font-size:19px;font-weight:750;line-height:1.2}.cs-row .n small{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+.cs-row.on{background:rgba(212,175,106,.12);border-radius:12px}
+.sheet.full{align-items:stretch}.sheet.full>div{max-height:none;height:100%;border-radius:0;padding-top:calc(env(safe-area-inset-top) + 14px)}
+.chip{border:1px solid var(--line);background:var(--s2);border-radius:20px;padding:6px 13px;font-weight:650;font-size:13.5px;color:var(--muted)}
+.chip.on{background:var(--grad);color:var(--on);border-color:transparent}
+.row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
+.note{width:100%;border:1px solid var(--line);background:var(--s2);border-radius:12px;padding:9px 12px;font-size:16px;outline:none;margin-top:8px}
+.note:focus{border-color:var(--gold)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.pad button{border:0;background:var(--s2);border:1px solid var(--line);border-radius:13px;padding:8px 0;font-size:22px;font-weight:650}
+.pad button:active{background:var(--s3)}
+.save{margin-top:8px;width:100%;border:0;border-radius:16px;padding:14px;font-size:17px;font-weight:800;background:var(--grad);color:var(--on);box-shadow:0 10px 26px -8px rgba(212,175,106,.6)}
+.save:disabled{opacity:.4;box-shadow:none}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:14px}
+.it{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.it:last-child{border-bottom:0}
+.it .b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:15px;background:var(--c);flex:none}
+.it .m{flex:1;min-width:0}.it .t1{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.it .t2{font-size:12px;color:var(--muted)}
+.it .a{font-weight:800;font-variant-numeric:tabular-nums}.it .x{border:0;background:none;color:var(--faint);font-size:18px;padding:4px 6px}
+.it.sent{opacity:.5}.it.del .m,.it.del .a{text-decoration:line-through;opacity:.6}
+.it{cursor:pointer}.it .ed{color:var(--faint);font-size:14px;padding:4px}
+.editbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:color-mix(in srgb,#D4AF6A 14%,transparent);border:1px solid color-mix(in srgb,#D4AF6A 45%,transparent);border-radius:14px;padding:10px 12px;margin:4px 0 10px;font-size:13.5px}
+.editbar b{flex:1;min-width:150px}.editbar button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:6px 10px;font-weight:700;font-size:13px}.editbar .del{color:var(--exp)}
+.photo{display:flex;align-items:center;gap:10px;margin-top:8px}
+.photo label{display:flex;align-items:center;gap:8px;border:1px dashed var(--line);background:var(--s2);border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px;color:var(--muted)}
+.photo label.on{border-style:solid;border-color:var(--gold);color:var(--text)}
+.photo .th{width:46px;height:46px;border-radius:10px;object-fit:cover;border:1px solid var(--line)}
+.photo .rm{border:0;background:none;color:var(--faint);font-size:20px;padding:4px 8px}
+.photo small{color:var(--muted);font-size:12px;line-height:1.3;flex:1}
+.more{width:100%;margin-top:8px;border:1px dashed var(--line);background:none;color:var(--muted);border-radius:12px;padding:8px;font-weight:700;font-size:13px}
+.send{display:flex;align-items:center;gap:10px}
+.send .btn{border:0;border-radius:14px;padding:12px 16px;font-weight:800;background:var(--grad);color:var(--on)}
+.btn2{border:1px solid var(--line);background:var(--s2);border-radius:12px;padding:10px 14px;font-weight:700}
+.muted{color:var(--muted)}.inc{color:var(--inc)}.exp{color:var(--exp)}
+.toast{position:fixed;left:50%;bottom:calc(var(--safe-b) + 24px);transform:translateX(-50%);background:#2a2318;border:1px solid var(--gold);color:var(--text);padding:12px 18px;border-radius:14px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.5);z-index:50;transition:opacity .3s}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;z-index:40}
+.sheet>div{background:#16130e;border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:18px 16px calc(var(--safe-b) + 18px);width:100%;max-width:520px;margin:0 auto;max-height:88vh;overflow:auto}
+.sheet h2{margin:0 0 10px;font-size:19px}
+.sheet p{color:var(--muted);font-size:14px;margin:6px 0 12px}
+.sheet .btn2{width:100%;margin-top:8px;text-align:left}
+.vbtn{display:flex;align-items:center;gap:12px;width:100%;margin:2px 0 12px;padding:13px 16px;border-radius:16px;border:1px solid var(--gold);background:linear-gradient(135deg,rgba(212,175,106,.20),rgba(212,175,106,.06));color:var(--text);font:inherit;font-weight:800;font-size:17px;text-align:left}
+.vbtn .mic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:var(--on);font-size:20px;flex:none;box-shadow:0 6px 16px rgba(212,175,106,.35)}
+.vbtn small{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-top:1px}
+.vin{width:100%;box-sizing:border-box;min-height:118px;background:var(--s2);border:1.5px solid var(--gold);border-radius:16px;color:var(--text);font:inherit;font-size:21px;font-weight:650;line-height:1.35;padding:14px 16px;outline:0;resize:none}
+.vhint{font-size:14.5px;color:var(--muted);margin:10px 2px 4px;line-height:1.45}.vhint b{color:var(--text)}
+.vex{display:flex;flex-direction:column;gap:6px;margin:8px 0 4px}.vex button{border:1px dashed var(--line);background:none;color:var(--muted);border-radius:12px;padding:9px 12px;font:inherit;font-size:14.5px;text-align:left}
+.vrow{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line)}.vrow .b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:19px;background:var(--c);flex:none}
+.vrow .m{flex:1;min-width:0}.vrow .t1{font-size:17px;font-weight:800}.vrow .t2{font-size:13.5px;color:var(--muted);font-weight:600;margin-top:2px}.vrow .miss{color:var(--warn,#FF9F1C)}
+.vrow .amt{font-size:18px;font-weight:850;font-variant-numeric:tabular-nums}.vrow .amt.exp{color:var(--exp)}.vrow .amt.inc{color:var(--inc)}
+.vgo{width:100%;border:0;border-radius:16px;padding:15px;font:inherit;font-size:18px;font-weight:850;background:var(--grad);color:var(--on);margin-top:12px}.vgo:disabled{opacity:.4}
+.vpriv{font-size:12.5px;color:var(--faint);margin-top:12px;line-height:1.45}
+.whenchip{display:flex;align-items:center;justify-content:center;gap:8px;margin:-2px auto 8px;width:max-content;padding:6px 8px 6px 14px;border-radius:999px;background:rgba(255,159,28,.14);border:1px solid rgba(255,159,28,.45);font-weight:800;font-size:14.5px}.whenchip button{border:0;background:rgba(255,255,255,.1);color:inherit;border-radius:50%;width:26px;height:26px;font-size:16px}
+.wg{position:relative;margin:0 0 12px;padding:15px 16px 12px;border-radius:20px;background:linear-gradient(150deg,rgba(212,175,106,.16),rgba(212,175,106,.04) 60%),var(--s2);border:1px solid rgba(212,175,106,.35)}
+.wg-top{display:flex;align-items:flex-end;gap:10px}.wg-l{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.wg-v{font-size:31px;font-weight:850;letter-spacing:-.8px;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:2px}
+.wg-eye{margin-left:auto;border:0;background:rgba(255,255,255,.07);color:var(--muted);width:38px;height:38px;border-radius:50%;font-size:17px;flex:none}
+.wg-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.wg-row div{background:rgba(0,0,0,.18);border-radius:13px;padding:8px 10px}.wg-row span{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}.wg-row b{display:block;font-size:16.5px;font-weight:850;font-variant-numeric:tabular-nums;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wg-row b.exp{color:var(--exp)}.wg-row b.inc{color:var(--inc)}.wg-pots{font-size:13px;font-weight:650;color:var(--muted);margin-top:10px;line-height:1.5}.wg-pots b{color:var(--text)}.wg-foot{font-size:11.5px;color:var(--faint);margin-top:8px}
+.wg-mini{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;font-weight:700;color:var(--muted);margin:-2px 0 12px}.wg-mini b{color:var(--text);font-variant-numeric:tabular-nums}
+.tgl{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--line);background:var(--s2);color:var(--text);font:inherit;font-weight:700;font-size:15.5px;border-radius:14px;padding:13px 14px;margin:6px 0;text-align:left}.tgl .sw{margin-left:auto;width:46px;height:28px;border-radius:999px;background:rgba(255,255,255,.15);position:relative;flex:none}.tgl .sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}.tgl.on .sw{background:var(--inc)}.tgl.on .sw::after{left:21px}
+.it .a.tr,.vrow .amt.tr{color:#3DA9FC}
+.trbox{display:flex;flex-direction:column;gap:2px;margin-bottom:4px}.trlbl{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 2px 6px}
+.chip.on.tr{background:#3DA9FC;border-color:#3DA9FC;color:#04192b}
+.trswap{display:flex;align-items:center;gap:8px;margin:12px 0 2px;border:1px dashed var(--line);background:none;color:var(--muted);font:inherit;font-weight:700;font-size:14px;border-radius:12px;padding:8px 12px}
+.trsum{margin-top:10px;font-size:15px;font-weight:750;text-align:center;color:var(--muted)}.trsum b{color:var(--text)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+const ICONS = {"car": "<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"></path><circle cx=\"7\" cy=\"17\" r=\"2\"></circle><path d=\"M9 17h6\"></path><circle cx=\"17\" cy=\"17\" r=\"2\"></circle>", "grad": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"></path><path d=\"M22 10v6\"></path><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"></path>", "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"></path><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"></path>", "basket": "<path d=\"m15 11-1 9\"></path><path d=\"m19 11-4-7\"></path><path d=\"M2 11h20\"></path><path d=\"m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4\"></path><path d=\"M4.5 15.5h15\"></path><path d=\"m5 11 4-7\"></path><path d=\"m9 11 1 9\"></path>", "cigarette": "<path d=\"M17 12H3a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h14\"></path><path d=\"M18 8c0-2.5-2-2.5-2-5\"></path><path d=\"M21 16a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"></path><path d=\"M22 8c0-2.5-2-2.5-2-5\"></path><path d=\"M7 12v4\"></path>", "user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"></path><circle cx=\"12\" cy=\"7\" r=\"4\"></circle>", "coffee": "<path d=\"M10 2v2\"></path><path d=\"M14 2v2\"></path><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"></path><path d=\"M6 2v2\"></path>", "martini": "<path d=\"M8 22h8\"></path><path d=\"M12 11v11\"></path><path d=\"m19 3-7 8-7-8Z\"></path>", "ball": "<path d=\"M11.1 7.1a16.55 16.55 0 0 1 10.9 4\"></path><path d=\"M12 12a12.6 12.6 0 0 1-8.7 5\"></path><path d=\"M16.8 13.6a16.55 16.55 0 0 1-9 7.5\"></path><path d=\"M20.7 17a12.8 12.8 0 0 0-8.7-5 13.3 13.3 0 0 1 0-10\"></path><path d=\"M6.3 3.8a16.55 16.55 0 0 0 1.9 11.5\"></path><circle cx=\"12\" cy=\"12\" r=\"10\"></circle>", "baby": "<path d=\"M9 12h.01\"></path><path d=\"M15 12h.01\"></path><path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\"></path><path d=\"M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\"></path>", "dining": "<path d=\"m16 2-2.3 2.3a3 3 0 0 0 0 4.2l1.8 1.8a3 3 0 0 0 4.2 0L22 8\"></path><path d=\"M15 15 3.3 3.3a4.2 4.2 0 0 0 0 6l7.3 7.3c.7.7 2 .7 2.8 0L15 15Zm0 0 7 7\"></path><path d=\"m2.1 21.8 6.4-6.3\"></path><path d=\"m19 5-7 7\"></path>", "utensils": "<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"></path><path d=\"M7 2v20\"></path><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\"></path>", "brush": "<path d=\"m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08\"></path><path d=\"M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z\"></path>", "umbrella": "<path d=\"M22 12a10.06 10.06 1 0 0-20 0Z\"></path><path d=\"M12 12v8a2 2 0 0 0 4 0\"></path><path d=\"M12 2v1\"></path>", "coins": "<circle cx=\"8\" cy=\"8\" r=\"6\"></circle><path d=\"M18.09 10.37A6 6 0 1 1 10.34 18\"></path><path d=\"M7 6h1v4\"></path><path d=\"m16.71 13.88.7.71-2.82 2.82\"></path>", "cupsoda": "<path d=\"m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8\"></path><path d=\"M5 8h14\"></path><path d=\"M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0\"></path><path d=\"m12 8 1-6h2\"></path>", "receipt": "<path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\"></path><path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\"></path><path d=\"M12 17.5v-11\"></path>", "wine": "<path d=\"M8 22h8\"></path><path d=\"M7 10h10\"></path><path d=\"M12 15v7\"></path><path d=\"M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z\"></path>", "droplet": "<path d=\"M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z\"></path>", "zap": "<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"></path>", "sofa": "<path d=\"M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3\"></path><path d=\"M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z\"></path><path d=\"M4 18v2\"></path><path d=\"M20 18v2\"></path><path d=\"M12 4v9\"></path>", "shirt": "<path d=\"M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z\"></path>", "heart": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"></path>", "plane": "<path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z\"></path>", "ferris": "<circle cx=\"12\" cy=\"12\" r=\"2\"></circle><path d=\"M12 2v4\"></path><path d=\"m6.8 15-3.5 2\"></path><path d=\"m20.7 7-3.5 2\"></path><path d=\"M6.8 9 3.3 7\"></path><path d=\"m20.7 17-3.5-2\"></path><path d=\"m9 22 3-8 3 8\"></path><path d=\"M8 22h8\"></path><path d=\"M18 18.7a9 9 0 1 0-12 0\"></path>", "music": "<path d=\"M9 18V5l12-2v13\"></path><circle cx=\"6\" cy=\"18\" r=\"3\"></circle><circle cx=\"18\" cy=\"16\" r=\"3\"></circle>", "landmark": "<line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\"></line><line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\"></line><line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\"></line><line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\"></line><line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\"></line><polygon points=\"12 2 20 7 4 7\"></polygon>", "building": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" ry=\"2\"></rect><path d=\"M9 22v-4h6v4\"></path><path d=\"M8 6h.01\"></path><path d=\"M16 6h.01\"></path><path d=\"M12 6h.01\"></path><path d=\"M12 10h.01\"></path><path d=\"M12 14h.01\"></path><path d=\"M16 10h.01\"></path><path d=\"M16 14h.01\"></path><path d=\"M8 10h.01\"></path><path d=\"M8 14h.01\"></path>", "package": "<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"></path><path d=\"M12 22V12\"></path><path d=\"m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7\"></path><path d=\"m7.5 4.27 9 5.15\"></path>", "phone": "<rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\"></rect><path d=\"M12 18h.01\"></path>", "spray": "<path d=\"M3 3h.01\"></path><path d=\"M7 5h.01\"></path><path d=\"M11 7h.01\"></path><path d=\"M3 7h.01\"></path><path d=\"M7 9h.01\"></path><path d=\"M3 11h.01\"></path><rect width=\"4\" height=\"4\" x=\"15\" y=\"5\"></rect><path d=\"m19 9 2 2v10c0 .6-.4 1-1 1h-6c-.6 0-1-.4-1-1V11l2-2\"></path><path d=\"m13 14 8-2\"></path><path d=\"m13 19 8-2\"></path>", "hotel": "<path d=\"M10 22v-6.57\"></path><path d=\"M12 11h.01\"></path><path d=\"M12 7h.01\"></path><path d=\"M14 15.43V22\"></path><path d=\"M15 16a5 5 0 0 0-6 0\"></path><path d=\"M16 11h.01\"></path><path d=\"M16 7h.01\"></path><path d=\"M8 11h.01\"></path><path d=\"M8 7h.01\"></path><rect x=\"4\" y=\"2\" width=\"16\" height=\"20\" rx=\"2\"></rect>", "bed": "<path d=\"M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8\"></path><path d=\"M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4\"></path><path d=\"M12 4v6\"></path><path d=\"M2 18h20\"></path>", "key": "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"></path><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"></circle>", "trophy": "<path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\"></path><path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\"></path><path d=\"M4 22h16\"></path><path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\"></path><path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\"></path><path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\"></path>", "taxi": "<path d=\"M10 2h4\"></path><path d=\"m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8\"></path><path d=\"M7 14h.01\"></path><path d=\"M17 14h.01\"></path><rect width=\"18\" height=\"8\" x=\"3\" y=\"10\" rx=\"2\"></rect><path d=\"M5 18v2\"></path><path d=\"M19 18v2\"></path>", "briefcase": "<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"></path><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"></rect>", "gift": "<rect x=\"3\" y=\"8\" width=\"18\" height=\"4\" rx=\"1\"></rect><path d=\"M12 8v13\"></path><path d=\"M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7\"></path><path d=\"M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5\"></path>", "trending": "<polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\"></polyline><polyline points=\"16 7 22 7 22 13\"></polyline>", "piggy": "<path d=\"M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z\"></path><path d=\"M2 9v1c0 1.1.9 2 2 2h1\"></path><path d=\"M16 11h.01\"></path>", "building2": "<path d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\"></path><path d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\"></path><path d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\"></path><path d=\"M10 6h4\"></path><path d=\"M10 10h4\"></path><path d=\"M10 14h4\"></path><path d=\"M10 18h4\"></path>", "handcoins": "<path d=\"M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17\"></path><path d=\"m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\"></path><path d=\"m2 16 6 6\"></path><circle cx=\"16\" cy=\"9\" r=\"2.9\"></circle><circle cx=\"6\" cy=\"5\" r=\"3\"></circle>", "footprints": "<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z\"></path><path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z\"></path><path d=\"M16 17h4\"></path><path d=\"M4 13h4\"></path>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"></path><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"></path>", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"></path>", "croissant": "<path d=\"m4.6 13.11 5.79-3.21c1.89-1.05 4.79 1.78 3.71 3.71l-3.22 5.81C8.8 23.16.79 15.23 4.6 13.11Z\"></path><path d=\"m10.5 9.5-1-2.29C9.2 6.48 8.8 6 8 6H4.5C2.79 6 2 6.5 2 8.5a7.71 7.71 0 0 0 2 4.83\"></path><path d=\"M8 6c0-1.55.24-4-2-4-2 0-2.5 2.17-2.5 4\"></path><path d=\"m14.5 13.5 2.29 1c.73.3 1.21.7 1.21 1.5v3.5c0 1.71-.5 2.5-2.5 2.5a7.71 7.71 0 0 1-4.83-2\"></path><path d=\"M18 16c1.55 0 4-.24 4 2 0 2-2.17 2.5-4 2.5\"></path>", "wheat": "<path d=\"M2 22 16 8\"></path><path d=\"M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z\"></path><path d=\"M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z\"></path><path d=\"M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z\"></path><path d=\"M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z\"></path><path d=\"M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z\"></path><path d=\"M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z\"></path><path d=\"M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z\"></path>", "check": "<path d=\"M20 6 9 17l-5-5\"></path>", "book": "<path d=\"M12 7v14\"></path><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"></path>", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"></path><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"></path>", "card": "<rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\"></rect><line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\"></line>", "folder": "<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"></path>", "banknote": "<rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\"></rect><circle cx=\"12\" cy=\"12\" r=\"2\"></circle><path d=\"M6 12h.01M18 12h.01\"></path>", "dashboard": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"></rect><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"></rect>", "list": "<path d=\"M10 12h11\"></path><path d=\"M10 18h11\"></path><path d=\"M10 6h11\"></path><path d=\"M4 10h2\"></path><path d=\"M4 6h1v4\"></path><path d=\"M6 18H4c0-1 2-2 2-3s-1-1.5-2-1\"></path>", "tags": "<path d=\"m15 5 6.3 6.3a2.4 2.4 0 0 1 0 3.4L17 19\"></path><path d=\"M9.586 5.586A2 2 0 0 0 8.172 5H3a1 1 0 0 0-1 1v5.172a2 2 0 0 0 .586 1.414L8.29 18.29a2.426 2.426 0 0 0 3.42 0l3.58-3.58a2.426 2.426 0 0 0 0-3.42z\"></path><circle cx=\"6.5\" cy=\"9.5\" r=\".5\" fill=\"currentColor\"></circle>", "moon": "<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"></path>", "chart": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"></path><path d=\"M18 17V9\"></path><path d=\"M13 17V5\"></path><path d=\"M8 17v-3\"></path>", "settings": "<path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle>", "plus": "<path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path>", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\"></circle><path d=\"m21 21-4.3-4.3\"></path>", "left": "<path d=\"m15 18-6-6 6-6\"></path>", "right": "<path d=\"m9 18 6-6-6-6\"></path>", "x": "<path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path>", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"></path><path d=\"m15 5 4 4\"></path>", "trash": "<path d=\"M3 6h18\"></path><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"></path><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"></path><line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\"></line><line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\"></line>", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"></rect><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"></path>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"></circle><path d=\"M12 2v2\"></path><path d=\"M12 20v2\"></path><path d=\"m4.93 4.93 1.41 1.41\"></path><path d=\"m17.66 17.66 1.41 1.41\"></path><path d=\"M2 12h2\"></path><path d=\"M20 12h2\"></path><path d=\"m6.34 17.66-1.41 1.41\"></path><path d=\"m19.07 4.93-1.41 1.41\"></path>", "dumbbell": "<path d=\"M14.4 14.4 9.6 9.6\"></path><path d=\"M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z\"></path><path d=\"m21.5 21.5-1.4-1.4\"></path><path d=\"M3.9 3.9 2.5 2.5\"></path><path d=\"M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z\"></path>", "dog": "<path d=\"M11.25 16.25h1.5L12 17z\"></path><path d=\"M16 14v.5\"></path><path d=\"M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.702 11.702 0 0 0-.493-3.309\"></path><path d=\"M8 14v.5\"></path><path d=\"M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.497 7.497 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5\"></path>", "fuel": "<line x1=\"3\" x2=\"15\" y1=\"22\" y2=\"22\"></line><line x1=\"4\" x2=\"14\" y1=\"9\" y2=\"9\"></line><path d=\"M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18\"></path><path d=\"M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5\"></path>", "bus": "<path d=\"M8 6v6\"></path><path d=\"M15 6v6\"></path><path d=\"M2 12h19.6\"></path><path d=\"M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3\"></path><circle cx=\"7\" cy=\"18\" r=\"2\"></circle><path d=\"M9 18h5\"></path><circle cx=\"16\" cy=\"18\" r=\"2\"></circle>", "pill": "<path d=\"m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z\"></path><path d=\"m8.5 8.5 7 7\"></path>", "stetho": "<path d=\"M11 2v2\"></path><path d=\"M5 2v2\"></path><path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\"></path><path d=\"M8 15a6 6 0 0 0 12 0v-3\"></path><circle cx=\"20\" cy=\"10\" r=\"2\"></circle>", "gamepad": "<line x1=\"6\" x2=\"10\" y1=\"11\" y2=\"11\"></line><line x1=\"8\" x2=\"8\" y1=\"9\" y2=\"13\"></line><line x1=\"15\" x2=\"15.01\" y1=\"12\" y2=\"12\"></line><line x1=\"18\" x2=\"18.01\" y1=\"10\" y2=\"10\"></line><path d=\"M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z\"></path>", "film": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"></rect><path d=\"M7 3v18\"></path><path d=\"M3 7.5h4\"></path><path d=\"M3 12h18\"></path><path d=\"M3 16.5h4\"></path><path d=\"M17 3v18\"></path><path d=\"M17 7.5h4\"></path><path d=\"M17 16.5h4\"></path>", "tv": "<rect width=\"20\" height=\"15\" x=\"2\" y=\"7\" rx=\"2\" ry=\"2\"></rect><polyline points=\"17 2 12 7 7 2\"></polyline>", "wifi": "<path d=\"M12 20h.01\"></path><path d=\"M2 8.82a15 15 0 0 1 20 0\"></path><path d=\"M5 12.859a10 10 0 0 1 14 0\"></path><path d=\"M8.5 16.429a5 5 0 0 1 7 0\"></path>", "scissors": "<circle cx=\"6\" cy=\"6\" r=\"3\"></circle><path d=\"M8.12 8.12 12 12\"></path><path d=\"M20 4 8.12 15.88\"></path><circle cx=\"6\" cy=\"18\" r=\"3\"></circle><path d=\"M14.8 14.8 20 20\"></path>", "sparkles": "<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path>", "school": "<path d=\"M14 22v-4a2 2 0 1 0-4 0v4\"></path><path d=\"m18 10 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.382a1 1 0 0 1 .553-.894L6 10\"></path><path d=\"M18 5v17\"></path><path d=\"m4 6 7.106-3.553a2 2 0 0 1 1.788 0L20 6\"></path><path d=\"M6 5v17\"></path><circle cx=\"12\" cy=\"9\" r=\"2\"></circle>", "ticket": "<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"></path><path d=\"M13 5v2\"></path><path d=\"M13 17v2\"></path><path d=\"M13 11v2\"></path>", "beer": "<path d=\"M17 11h1a3 3 0 0 1 0 6h-1\"></path><path d=\"M9 12v6\"></path><path d=\"M13 12v6\"></path><path d=\"M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z\"></path><path d=\"M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\"></path>", "pizza": "<path d=\"m12 14-1 1\"></path><path d=\"m13.75 18.25-1.25 1.42\"></path><path d=\"M17.775 5.654a15.68 15.68 0 0 0-12.121 12.12\"></path><path d=\"M18.8 9.3a1 1 0 0 0 2.1 7.7\"></path><path d=\"M21.964 20.732a1 1 0 0 1-1.232 1.232l-18-5a1 1 0 0 1-.695-1.232A19.68 19.68 0 0 1 15.732 2.037a1 1 0 0 1 1.232.695z\"></path>", "sandwich": "<path d=\"m2.37 11.223 8.372-6.777a2 2 0 0 1 2.516 0l8.371 6.777\"></path><path d=\"M21 15a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-5.25\"></path><path d=\"M3 15a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h9\"></path><path d=\"m6.67 15 6.13 4.6a2 2 0 0 0 2.8-.4l3.15-4.2\"></path><rect width=\"20\" height=\"4\" x=\"2\" y=\"11\" rx=\"1\"></rect>", "apple": "<path d=\"M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z\"></path><path d=\"M10 2c1 .5 2 2 2 5\"></path>", "cart": "<circle cx=\"8\" cy=\"21\" r=\"1\"></circle><circle cx=\"19\" cy=\"21\" r=\"1\"></circle><path d=\"M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12\"></path>", "bag": "<path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z\"></path><path d=\"M3 6h18\"></path><path d=\"M16 10a4 4 0 0 1-8 0\"></path>", "gem": "<path d=\"M6 3h12l4 6-10 13L2 9Z\"></path><path d=\"M11 3 8 9l4 13 4-13-3-6\"></path><path d=\"M2 9h20\"></path>", "hammer": "<path d=\"m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9\"></path><path d=\"m18 15 4-4\"></path><path d=\"m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5\"></path>", "wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\"></path>", "bulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"></path><path d=\"M9 18h6\"></path><path d=\"M10 22h4\"></path>", "flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"></path>", "laptop": "<path d=\"M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16\"></path>", "cat": "<path d=\"M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z\"></path><path d=\"M8 14v.5\"></path><path d=\"M16 14v.5\"></path><path d=\"M11.25 16.25h1.5L12 17l-.75-.75Z\"></path>", "paw": "<circle cx=\"11\" cy=\"4\" r=\"2\"></circle><circle cx=\"18\" cy=\"8\" r=\"2\"></circle><circle cx=\"20\" cy=\"16\" r=\"2\"></circle><path d=\"M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z\"></path>", "bike": "<circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\"></circle><circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\"></circle><circle cx=\"15\" cy=\"5\" r=\"1\"></circle><path d=\"M12 17.5V14l-3-3 4-3 2 3h2\"></path>", "train": "<path d=\"M8 3.1V7a4 4 0 0 0 8 0V3.1\"></path><path d=\"m9 15-1-1\"></path><path d=\"m15 15 1-1\"></path><path d=\"M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z\"></path><path d=\"m8 19-2 3\"></path><path d=\"m16 19 2 3\"></path>", "ship": "<path d=\"M12 10.189V14\"></path><path d=\"M12 2v3\"></path><path d=\"M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6\"></path><path d=\"M19.38 20A11.6 11.6 0 0 0 21 14l-8.188-3.639a2 2 0 0 0-1.624 0L3 14a11.6 11.6 0 0 0 2.81 7.76\"></path><path d=\"M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"></path>", "mountain": "<path d=\"m8 3 4 8 5-5 5 15H2L8 3z\"></path>", "tent": "<path d=\"M3.5 21 14 3\"></path><path d=\"M20.5 21 10 3\"></path><path d=\"M15.5 21 12 15l-3.5 6\"></path><path d=\"M2 21h20\"></path>", "palm": "<path d=\"M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4\"></path><path d=\"M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3\"></path><path d=\"M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35\"></path><path d=\"M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14\"></path>", "calc": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"></rect><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"></line><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\"></line><path d=\"M16 10h.01\"></path><path d=\"M12 10h.01\"></path><path d=\"M8 10h.01\"></path><path d=\"M12 14h.01\"></path><path d=\"M8 14h.01\"></path><path d=\"M12 18h.01\"></path><path d=\"M8 18h.01\"></path>", "file": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"></path><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"></path><path d=\"M10 9H8\"></path><path d=\"M16 13H8\"></path><path d=\"M16 17H8\"></path>", "percent": "<line x1=\"19\" x2=\"5\" y1=\"5\" y2=\"19\"></line><circle cx=\"6.5\" cy=\"6.5\" r=\"2.5\"></circle><circle cx=\"17.5\" cy=\"17.5\" r=\"2.5\"></circle>", "transfer": "<path d=\"M8 3 4 7l4 4\"></path><path d=\"M4 7h16\"></path><path d=\"m16 21 4-4-4-4\"></path><path d=\"M20 17H4\"></path>", "dollar": "<circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\"></path><path d=\"M12 18V6\"></path>", "euro": "<path d=\"M4 10h12\"></path><path d=\"M4 14h9\"></path><path d=\"M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2\"></path>", "shield": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"></path>", "pulse": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"></path><path d=\"M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\"></path>", "glasses": "<circle cx=\"6\" cy=\"15\" r=\"4\"></circle><circle cx=\"18\" cy=\"15\" r=\"4\"></circle><path d=\"M14 15a2 2 0 0 0-2-2 2 2 0 0 0-2 2\"></path><path d=\"M2.5 13 5 7c.7-1.3 1.4-2 3-2\"></path><path d=\"M21.5 13 19 7c-.7-1.3-1.5-2-3-2\"></path>", "camera": "<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"></path><circle cx=\"12\" cy=\"13\" r=\"3\"></circle>", "headphones": "<path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\"></path>", "bath": "<path d=\"M10 4 8 6\"></path><path d=\"M17 19v2\"></path><path d=\"M2 12h20\"></path><path d=\"M7 19v2\"></path><path d=\"M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5\"></path>", "flower": "<path d=\"M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1\"></path><circle cx=\"12\" cy=\"8\" r=\"2\"></circle><path d=\"M12 10v12\"></path><path d=\"M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z\"></path><path d=\"M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z\"></path>", "leaf": "<path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z\"></path><path d=\"M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12\"></path>", "handheart": "<path d=\"M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16\"></path><path d=\"m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\"></path><path d=\"m2 15 6 6\"></path><path d=\"M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z\"></path>", "award": "<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"></path><circle cx=\"12\" cy=\"8\" r=\"6\"></circle>", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\"></circle><circle cx=\"12\" cy=\"12\" r=\"6\"></circle><circle cx=\"12\" cy=\"12\" r=\"2\"></circle>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"></circle><polyline points=\"12 6 12 12 16 14\"></polyline>", "calendar": "<path d=\"M8 2v4\"></path><path d=\"M16 2v4\"></path><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"></rect><path d=\"M3 10h18\"></path><path d=\"M8 14h.01\"></path><path d=\"M12 14h.01\"></path><path d=\"M16 14h.01\"></path><path d=\"M8 18h.01\"></path><path d=\"M12 18h.01\"></path><path d=\"M16 18h.01\"></path>", "download": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"7 10 12 15 17 10\"></polyline><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"></line>", "upload": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"17 8 12 3 7 8\"></polyline><line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\"></line>", "lock": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"></rect><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"></path>", "dots": "<circle cx=\"12\" cy=\"12\" r=\"1\"></circle><circle cx=\"19\" cy=\"12\" r=\"1\"></circle><circle cx=\"5\" cy=\"12\" r=\"1\"></circle>", "help": "<circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"></path><path d=\"M12 17h.01\"></path>", "shapes": "<path d=\"M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z\"></path><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"></rect><circle cx=\"17.5\" cy=\"17.5\" r=\"3.5\"></circle>", "scale": "<path d=\"m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\"></path><path d=\"m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\"></path><path d=\"M7 21h10\"></path><path d=\"M12 3v18\"></path><path d=\"M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2\"></path>", "cake": "<path d=\"M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8\"></path><path d=\"M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1\"></path><path d=\"M2 21h20\"></path><path d=\"M7 8v3\"></path><path d=\"M12 8v3\"></path><path d=\"M17 8v3\"></path><path d=\"M7 4h.01\"></path><path d=\"M12 4h.01\"></path><path d=\"M17 4h.01\"></path>", "icecream": "<path d=\"m7 11 4.08 10.35a1 1 0 0 0 1.84 0L17 11\"></path><path d=\"M17 7A5 5 0 0 0 7 7\"></path><path d=\"M17 7a2 2 0 0 1 0 4H7a2 2 0 0 1 0-4\"></path>", "soup": "<path d=\"M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z\"></path><path d=\"M7 21h10\"></path><path d=\"M19.5 12 22 6\"></path><path d=\"M16.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.73 1.62\"></path><path d=\"M11.25 3c.27.1.8.53.74 1.36-.05.83-.93 1.2-.98 2.02-.06.78.33 1.24.72 1.62\"></path><path d=\"M6.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.74 1.62\"></path>", "cookie": "<path d=\"M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5\"></path><path d=\"M8.5 8.5v.01\"></path><path d=\"M16 15.5v.01\"></path><path d=\"M12 12v.01\"></path><path d=\"M11 17v.01\"></path><path d=\"M7 14v.01\"></path>", "popcorn": "<path d=\"M18 8a2 2 0 0 0 0-4 2 2 0 0 0-4 0 2 2 0 0 0-4 0 2 2 0 0 0-4 0 2 2 0 0 0 0 4\"></path><path d=\"M10 22 9 8\"></path><path d=\"m14 22 1-14\"></path><path d=\"M20 8c.5 0 .9.4.8 1l-2.6 12c-.1.5-.7 1-1.2 1H7c-.6 0-1.1-.4-1.2-1L3.2 9c-.1-.6.3-1 .8-1Z\"></path>", "bread": "<path d=\"m4.6 13.11 5.79-3.21c1.89-1.05 4.79 1.78 3.71 3.71l-3.22 5.81C8.8 23.16.79 15.23 4.6 13.11Z\"></path><path d=\"m10.5 9.5-1-2.29C9.2 6.48 8.8 6 8 6H4.5C2.79 6 2 6.5 2 8.5a7.71 7.71 0 0 0 2 4.83\"></path><path d=\"M8 6c0-1.55.24-4-2-4-2 0-2.5 2.17-2.5 4\"></path><path d=\"m14.5 13.5 2.29 1c.73.3 1.21.7 1.21 1.5v3.5c0 1.71-.5 2.5-2.5 2.5a7.71 7.71 0 0 1-4.83-2\"></path><path d=\"M18 16c1.55 0 4-.24 4 2 0 2-2.17 2.5-4 2.5\"></path>", "adjust": "<line x1=\"21\" x2=\"14\" y1=\"4\" y2=\"4\"></line><line x1=\"10\" x2=\"3\" y1=\"4\" y2=\"4\"></line><line x1=\"21\" x2=\"12\" y1=\"12\" y2=\"12\"></line><line x1=\"8\" x2=\"3\" y1=\"12\" y2=\"12\"></line><line x1=\"21\" x2=\"16\" y1=\"20\" y2=\"20\"></line><line x1=\"12\" x2=\"3\" y1=\"20\" y2=\"20\"></line><line x1=\"14\" x2=\"14\" y1=\"2\" y2=\"6\"></line><line x1=\"8\" x2=\"8\" y1=\"10\" y2=\"14\"></line><line x1=\"16\" x2=\"16\" y1=\"18\" y2=\"22\"></line>", "alarm": "<circle cx=\"12\" cy=\"13\" r=\"8\"></circle><path d=\"M12 9v4l2 2\"></path><path d=\"M5 3 2 6\"></path><path d=\"m22 6-3-3\"></path><path d=\"M6.38 18.7 4 21\"></path><path d=\"M17.64 18.67 20 21\"></path>", "repeat": "<path d=\"m17 2 4 4-4 4\"></path><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"></path><path d=\"m7 22-4-4 4-4\"></path><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"></path>", "calclock": "<path d=\"M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5\"></path><path d=\"M16 2v4\"></path><path d=\"M8 2v4\"></path><path d=\"M3 10h5\"></path><path d=\"M17.5 17.5 16 16.3V14\"></path><circle cx=\"16\" cy=\"16\" r=\"6\"></circle>", "skip": "<polygon points=\"5 4 15 12 5 20 5 4\"></polygon><line x1=\"19\" x2=\"19\" y1=\"5\" y2=\"19\"></line>", "up": "<path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path>", "down": "<path d=\"m7 7 10 10\"></path><path d=\"M17 7v10H7\"></path>", "ok": "<circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"m9 12 2 2 4-4\"></path>", "alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"></path><path d=\"M12 9v4\"></path><path d=\"M12 17h.01\"></path>", "pie": "<path d=\"M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z\"></path><path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\"></path>", "gauge": "<path d=\"m12 14 4-4\"></path><path d=\"M3.34 19a10 10 0 1 1 17.32 0\"></path>", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle>", "mic": "<rect x=\"9\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M5 10a7 7 0 0 0 14 0\"/><path d=\"M12 17v4\"/><path d=\"M8 21h8\"/>"};
+const ic = n => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n] || ICONS.tags}</svg>`;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = s => document.querySelector(s);
+const pad2 = n => String(n).padStart(2, '0');
+const nowStr = () => { const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`; };
+const fmt = c => new Intl.NumberFormat('it-IT', {style:'currency', currency:'EUR'}).format(c / 100);
+const KEY = 'mbtasca.v1';
+/* categorie di partenza (poi le carichi da MBlife sul Mac) */
+const DEF = {expense:[['Bar','coffee','#C08457'],['Spesa','basket','#2ED47A'],['Pranzi fuori','utensils','#F97316'],['Cene fuori','dining','#F43F5E'],['Aperitivo','martini','#FF4D9D'],['Spuntino','cupsoda','#EAB308'],['Automobile','car','#4E7CFF'],['Sigarette','cigarette','#94A3B8'],['Academy','ball','#FFC233'],['Casa','house','#FF8A3D'],['Personale','user','#2BB3FF'],['Abbigliamento','shirt','#EC4899'],['Divertimenti','ferris','#D946EF'],['Cellulare','phone','#3B82F6'],['Bollette','zap','#F59E0B'],['Taxi','taxi','#FACC15'],['Varie','package','#A0AEC0']],
+  income:[['Academy','ball','#FFC233'],['Stipendio','briefcase','#2ED47A'],['Regali','gift','#FF4D9D'],['Altro','coins','#14B8A6']]};
+let S;
+function load() {
+  try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { S = null; }
+  if (!S || typeof S !== 'object') S = {};
+  S.items = Array.isArray(S.items) ? S.items : [];
+  if (!S.cats) S.cats = {expense:DEF.expense.map(([name, icon, color]) => ({name, icon, color, subs:[]})), income:DEF.income.map(([name, icon, color]) => ({name, icon, color, subs:[]}))};
+  if (!S.accounts) S.accounts = ['Cash', 'Revolut', 'Poste', 'PayPal'];
+  S.use = S.use || {}; S.newCats = S.newCats && typeof S.newCats === 'object' ? S.newCats : {};
+  // tengo gli inviati solo 30 giorni
+  const lim = Date.now() - 30 * 864e5; S.items = S.items.filter(i => !i.sent || i.ts > lim);
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { toast('Memoria piena: invia al Mac e svuota'); } }
+let ui = {kind:'expense', amt:'', cat:null, sub:null, acc:null, to:null, note:'', sheet:null, edit:null, more:false, photo:null, when:null, vwords:null, vtext:''};
+/* ---------- foto degli scontrini: restano sul telefono (IndexedDB) finché non le mandi al Mac ---------- */
+const PH = {db:null};
+function phDB() { if (PH.db) return PH.db; PH.db = new Promise((ok, ko) => { const r = indexedDB.open('mbtasca-foto', 1); r.onupgradeneeded = () => r.result.createObjectStore('p'); r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); }); return PH.db; }
+async function phOp(mode, fn) { const d = await phDB(); return new Promise((ok, ko) => { const tx = d.transaction('p', mode); const r = fn(tx.objectStore('p')); tx.oncomplete = () => ok(r && r.result); tx.onerror = () => ko(tx.error); }); }
+const phPut = (id, blob) => phOp('readwrite', st => st.put(blob, id));
+const phGet = id => phOp('readonly', st => st.get(id));
+const phDel = id => phOp('readwrite', st => st.delete(id));
+const phKeys = () => phOp('readonly', st => st.getAllKeys());
+/** tolgo dal telefono le foto dei movimenti che non ci sono più */
+async function phGC() { try { const keep = new Set(S.items.filter(i => i.ph).map(i => i.id)); for (const k of await phKeys() || []) if (!keep.has(k)) await phDel(k); } catch {} }
+/** foto → JPEG leggero (lato lungo 1600 px): basta per leggere il totale e pesa poco */
+async function shrink(file) {
+  const url = URL.createObjectURL(file);
+  try { const img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ko(new Error('foto')); i.src = url; });
+    const r = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)); const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * r); c.height = Math.round(img.naturalHeight * r);
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    return await new Promise(ok => c.toBlob(ok, 'image/jpeg', .78)); } finally { URL.revokeObjectURL(url); }
+}
+async function hashHex(blob) { const h = new Uint8Array(await crypto.subtle.digest('SHA-256', await blob.arrayBuffer())); return [...h].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 32); }
+function setPhoto(p) { if (ui.photo && ui.photo.url) URL.revokeObjectURL(ui.photo.url); ui.photo = p; }
+function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => { d.style.opacity = '0'; setTimeout(() => d.remove(), 300); }, 1800); }
+const amtCents = () => { if (!ui.amt) return 0; const [i, d = ''] = ui.amt.split(','); return (parseInt(i || '0', 10) * 100) + parseInt((d + '00').slice(0, 2), 10); };
+const amtLabel = () => { if (!ui.amt) return '0'; const [i, d] = ui.amt.split(','); const ii = (i || '0').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return d !== undefined ? ii + ',' + d : ii; };
+/* ---------- voce: capisco una frase dettata ("spesa 12 euro e 50 al bar in contanti") — tutto sul telefono ---------- */
+const nrmV = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, ' ');
+const V_UNITS = {zero:0, due:2, tre:3, quattro:4, cinque:5, sei:6, sette:7, otto:8, nove:9, dieci:10, undici:11, dodici:12, tredici:13, quattordici:14, quindici:15, sedici:16, diciassette:17, diciotto:18, diciannove:19, uno:1, un:1, una:1};
+const V_TENS = [['venti', 20], ['vent', 20], ['trenta', 30], ['trent', 30], ['quaranta', 40], ['quarant', 40], ['cinquanta', 50], ['cinquant', 50], ['sessanta', 60], ['sessant', 60], ['settanta', 70], ['settant', 70], ['ottanta', 80], ['ottant', 80], ['novanta', 90], ['novant', 90]];
+/** "trentacinque" → 35, "centoventi" → 120, "duemilacinquecento" → 2500; null se non è un numero */
+function wordNum(w) {
+  if (!w) return 0;
+  if (w in V_UNITS) return V_UNITS[w];
+  let i = w.indexOf('mila'); if (i > 0) { const a = wordNum(w.slice(0, i)), b = wordNum(w.slice(i + 4)); return a == null || b == null ? null : a * 1000 + b; }
+  if (w.startsWith('mille')) { const b = wordNum(w.slice(5)); return b == null ? null : 1000 + b; }
+  i = w.indexOf('cento'); if (i >= 0) { const a = i ? wordNum(w.slice(0, i)) : 1, b = wordNum(w.slice(i + 5)); return a == null || b == null || a > 9 ? null : a * 100 + b; }
+  for (const [p, v] of V_TENS) if (w.startsWith(p)) { const r = w.slice(p.length); if (!r) return v; const u = V_UNITS[r]; return u != null && u < 10 && u > 0 ? v + u : null; }
+  return null;
+}
+/** un pezzo di testo → numero (12 · 12,50 · 1.200 · dodici); null se non lo è */
+function tokNum(t, next) {
+  if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(t)) return parseFloat(t.replace(/\./g, '').replace(',', '.'));
+  if (/^\d+([.,]\d{1,2})?$/.test(t)) return parseFloat(t.replace(',', '.'));
+  if ((t === 'un' || t === 'uno' || t === 'una') && next !== 'euro') return null;
+  const n = wordNum(t); return n == null || t.length < 2 ? null : n;
+}
+const V_INC = ['entrata', 'entrate', 'entrato', 'entrati', 'incasso', 'incassi', 'incassato', 'incassata', 'incassati', 'ricevuto', 'ricevuti', 'ricevuta', 'guadagnato', 'accredito', 'accreditato', 'rimborso', 'rimborsato', 'stipendio'];
+const V_EXP = ['spesa', 'speso', 'spese', 'pagato', 'pagata', 'pagati', 'uscita', 'uscite', 'comprato', 'comprata', 'comprati', 'acquisto', 'acquistato'];
+const V_STOP = new Set('ho abbiamo ha hanno mi ti ci si di del della dello dei degli delle da dal dalla dai dagli al alla allo ai agli alle a in nel nella nei con col su sul sulla per il lo la i gli le l un uno una e ed euro eur oggi ieri altro avantieri stamattina stamani stasera che ok poi anche fatto fatta centesimi mezzo virgola circa tipo tra fra sono era come cosa mio mia ma o pagando dato preso messo carta bancomat'.split(' '));
+const V_CASH = ['contanti', 'contante', 'cash', 'tasca'];
+const V_TR = ['trasferito', 'trasferita', 'trasferiti', 'trasferimento', 'trasferisco', 'giroconto', 'girato', 'girati', 'spostato', 'spostati', 'sposto', 'prelevato', 'prelevati', 'prelievo', 'prelevo', 'versato', 'versati', 'versamento'];
+const V_FROM = ['da', 'dal', 'dalla', 'dallo', 'dai', 'dagli'], V_TO = ['a', 'al', 'alla', 'allo', 'ai', 'su', 'sul', 'sulla', 'in', 'nel', 'nella', 'verso'];
+const cashAcc = () => S.accounts.find(x => /cash|contant|tasca/.test(nrmV(x))) || null;
+/** "prelevato 50 euro da Poste" · "giroconto 200 da Revolut a Poste" · "versato 100 sul conto Poste" */
+function voiceTransfer(T, cents, days, verb) {
+  const hits = [];
+  for (const a of S.accounts) { const ws = nrmV(a).split(' '); for (let i = 0; i + ws.length <= T.length; i++) if (!T[i].used && ws.every((w, k) => T[i + k].n === w)) { hits.push({a, i}); for (let k = 0; k < ws.length; k++) T[i + k].used = true; } }
+  const ca = cashAcc();
+  T.forEach((t, i) => { if (!t.used && ca && V_CASH.includes(t.n) && !hits.some(h => h.a === ca)) { hits.push({a:ca, i}); t.used = true; } });
+  hits.sort((x, y) => x.i - y.i);
+  let from = null, to = null;
+  for (const h of hits) { const p = T[h.i - 1] && T[h.i - 1].n; if (V_FROM.includes(p) && !from) from = h.a; else if (V_TO.includes(p) && !to && h.a !== from) to = h.a; }
+  const rest = hits.map(h => h.a).filter(a => a !== from && a !== to);
+  if (/^prelev/.test(verb) && !to && ca && from !== ca) to = ca;
+  if (/^vers/.test(verb) && !from && ca && to !== ca) from = ca;
+  if (!from && rest.length) from = rest.shift();
+  if (!to && rest.length) to = rest.shift();
+  if (!from && /^prelev/.test(verb)) from = S.accounts.find(a => a !== to && a !== ca) || null;
+  if (!from && S.lastAcc && S.lastAcc !== to) from = S.lastAcc;
+  if (from === to) to = null;
+  const words = T.filter(t => !t.used && !V_STOP.has(t.n) && !V_TR.includes(t.n) && tokNum(t.n) == null && t.n.length > 1);
+  let note = words.map(t => t.o).join(' ').trim(); if (note) note = note[0].toUpperCase() + note.slice(1);
+  return {kind:'transfer', cents, cat:null, sub:null, acc:from, to, note, days, words:[]};
+}
+const vReady = i => i.kind === 'transfer' ? !!(i.cents && i.acc && i.to && i.acc !== i.to) : !!(i.cents && i.cat);
+/** parole comuni → indizi di categoria (cerco tra le TUE categorie quella che contiene l'indizio) */
+const V_SYN = {
+  benzina:['carburante', 'benzina', 'automobile', 'auto'], gasolio:['carburante', 'benzina', 'automobile', 'auto'], diesel:['carburante', 'automobile', 'auto'], rifornimento:['carburante', 'benzina', 'automobile'], distributore:['carburante', 'benzina', 'automobile'],
+  parcheggio:['parcheggio', 'automobile', 'auto'], autostrada:['automobile', 'auto'], telepass:['automobile', 'auto'], meccanico:['automobile', 'auto'], bollo:['automobile', 'auto'], gommista:['automobile', 'auto'], lavaggio:['automobile', 'auto'],
+  caffe:['bar', 'colazione'], cornetto:['bar', 'colazione'], cappuccino:['bar', 'colazione'], colazione:['colazione', 'bar'], bar:['bar'],
+  supermercato:['spesa', 'supermercato', 'alimentari'], esselunga:['spesa'], conad:['spesa'], coop:['spesa'], lidl:['spesa'], carrefour:['spesa'], eurospin:['spesa'], despar:['spesa'], pam:['spesa'], tuodi:['spesa'], alimentari:['spesa', 'alimentari'], frutta:['spesa'],
+  pizza:['cene fuori', 'pizzeria', 'ristorant'], pizzeria:['cene fuori', 'pizzeria', 'ristorant'], ristorante:['ristorant', 'cene fuori', 'pranzi fuori'], trattoria:['ristorant', 'cene fuori'], cena:['cene fuori', 'cena'], pranzo:['pranzi fuori', 'pranzo'], sushi:['cene fuori', 'ristorant'], panino:['spuntino', 'pranzi fuori'], tramezzino:['spuntino', 'bar'],
+  aperitivo:['aperitivo'], spritz:['aperitivo'], birra:['aperitivo', 'dopo cena'], drink:['dopo cena', 'aperitivo'], cocktail:['dopo cena', 'aperitivo'],
+  sigarette:['sigarette', 'tabacc'], tabacchi:['sigarette', 'tabacc'], tabaccaio:['sigarette', 'tabacc'], iqos:['sigarette'],
+  farmacia:['farmacia', 'salute', 'medic'], medicine:['farmacia', 'salute', 'medic'], medico:['salute', 'medic'], dottore:['salute', 'medic'], dentista:['salute', 'dentist'], analisi:['salute', 'medic'],
+  luce:['bollette', 'luce'], gas:['bollette', 'gas'], bolletta:['bollette'], acqua:['bollette'], internet:['bollette', 'internet'], telefono:['telefono', 'bollette'], ricarica:['telefono', 'ricarica'],
+  affitto:['affitto', 'casa'], condominio:['casa', 'condominio'], mobili:['arredamento', 'casa'], ikea:['arredamento', 'casa'],
+  vestiti:['abbigliamento'], scarpe:['abbigliamento'], maglia:['abbigliamento'], pantaloni:['abbigliamento'], giacca:['abbigliamento'], zara:['abbigliamento'],
+  quota:['academy'], quote:['academy'], allenamento:['academy'], iscrizione:['academy'], portieri:['academy'], guanti:['academy', 'materiale'], torneo:['academy'],
+  stipendio:['stipendio'], regalo:['regali'], tommaso:['tommaso'], netflix:['abbonament'], spotify:['abbonament'], abbonamento:['abbonament'], amazon:['amazon', 'acquisti'], palestra:['palestra', 'sport'], barbiere:['personale', 'barbiere'], parrucchiere:['personale']
+};
+/** spezzo la frase in movimenti: "…, poi …" / "… e poi …" / punto. Un pezzo senza importo resta attaccato al movimento accanto */
+function voiceSplit(text) {
+  const parts = String(text || '').split(/(?:\.\s+|\.$|;|\n|,\s+|\s+e poi\s+|\s+poi\s+|\s+e anche\s+|\s+inoltre\s+)/i).map(s => s.trim()).filter(Boolean);
+  const out = []; let buf = null;
+  for (const p of parts) { const has = voiceAmount(voiceToks(p)).cents > 0;
+    if (!buf) { buf = {t:p, has}; continue; }
+    if (has && buf.has) { out.push(buf.t); buf = {t:p, has}; } else { buf.t += ' ' + p; buf.has = buf.has || has; } }
+  if (buf) out.push(buf.t); return out;
+}
+/** parole della frase: originale (per la nota) e normalizzata (per capire) */
+function voiceToks(seg) {
+  const raw = String(seg).replace(/€\s*(\d[\d.,]*\d|\d)/g, '$1 € ').replace(/(\d)\s*€/g, '$1 € ').replace(/(\d)\s*(euro|eur)\b/gi, '$1 $2').split(/\s+/).filter(Boolean);
+  return raw.map(o => { const clean = o.replace(/^[("“«]+|[)"”»!?:]+$|[.,](?=$)/g, '').replace(/^(l|all|dall|dell|nell|sull|un|d)['’](?=\S)/i, ''); let n = nrmV(clean).replace(/[^a-z0-9.,]/g, ''); if (n === '€' || clean === '€') n = 'euro'; if (n === 'eur') n = 'euro'; return {o:clean, n, used:false}; }).filter(t => t.n || t.o === '€');
+}
+/** importo: "12,50" · "12 euro e 50" · "dodici e mezzo" · "mille e duecento" — preferisco il numero vicino a "euro" */
+function voiceAmount(T) {
+  const groups = [];
+  for (let i = 0; i < T.length; i++) {
+    const v = tokNum(T[i].n, T[i + 1] && T[i + 1].n); if (v == null) continue;
+    let val = v, j = i + 1, euro = false; const idx = [i];
+    if (T[j] && T[j].n === 'euro') { euro = true; idx.push(j); j++; }
+    if (T[j] && (T[j].n === 'e' || T[j].n === 'virgola') && T[j + 1]) {
+      const m = T[j + 1].n === 'mezzo' ? 'half' : tokNum(T[j + 1].n);
+      if (m === 'half') { val = v + .5; idx.push(j, j + 1); j += 2; }
+      else if (m != null && Number.isInteger(m) && Number.isInteger(v)) { val = m >= 100 ? v + m : v + (T[j].n === 'virgola' && m < 10 && T[j + 1].n.length === 1 ? m / 10 : m / 100); idx.push(j, j + 1); j += 2; if (T[j] && (T[j].n === 'centesimi' || T[j].n === 'euro')) { if (T[j].n === 'euro') euro = true; idx.push(j); j++; } }
+    }
+    if (!euro && i > 0 && T[i - 1].n === 'euro') { euro = true; idx.push(i - 1); }
+    groups.push({cents:Math.round(val * 100), euro, idx}); i = j - 1;
+  }
+  const g = groups.find(x => x.euro) || groups[0];
+  return g ? g : {cents:0, idx:[]};
+}
+/** categorie del telefono pronte per il confronto */
+function voiceCatList(kind) { const out = []; for (const c of S.cats[kind] || []) { out.push({cat:c.name, sub:null, n:nrmV(c.name)}); for (const s of c.subs || []) out.push({cat:c.name, sub:s, n:nrmV(s)}); } return out; }
+const hasPhrase = (text, ph) => !!ph && new RegExp('(^| )' + ph.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '( |$)').test(text);
+/** la categoria migliore per queste parole, tra quelle di "kind" */
+function voiceCat(kind, T) {
+  const L = voiceCatList(kind); const live = T.filter(t => !t.used); const text = live.map(t => t.n).join(' ');
+  let best = null; const take = (e, score, why) => { if (e && (!best || score > best.score)) best = {cat:e.cat, sub:e.sub, score, why}; };
+  for (const e of L) if (hasPhrase(text, e.n)) take(e, (e.sub ? 100 : 90) + e.n.length, e.n);
+  const vm = S.vmap || {};
+  for (const t of live) { const m = vm[kind + '|' + t.n]; if (m) { const [cat, sub] = m.c.split(' › '); const e = L.find(x => x.cat === cat && (x.sub || null) === (sub || null)); take(e, 80 + Math.min(m.n, 9), t.n); } }
+  for (const t of live) for (const h of V_SYN[t.n] || []) { const e = L.find(x => !x.sub && x.n === h) || L.find(x => !x.sub && x.n.includes(h)) || L.find(x => x.sub && x.n.includes(h)); if (e) { take(e, 60 - V_SYN[t.n].indexOf(h), t.n); break; } }
+  for (const t of live) if (t.n.length >= 5 && !V_STOP.has(t.n)) for (const e of L) for (const w of e.n.split(' ')) if (w.length >= 5 && w.slice(0, 5) === t.n.slice(0, 5)) take(e, 40, t.n);
+  return best;
+}
+/** un pezzo di frase → {kind, cents, cat, sub, acc, note, days, words} */
+function voiceItem(seg, prevKind) {
+  const T = voiceToks(seg); const all = T.map(t => t.n).join(' ');
+  const am = voiceAmount(T); am.idx.forEach(i => { T[i].used = true; });
+  const trTok = T.find(t => !t.used && V_TR.includes(t.n));
+  if (trTok) { trTok.used = true; const dd = /(^| )(altro ieri|avantieri|l altro ieri)( |$)/.test(all) ? 2 : /(^| )ieri( |$)/.test(all) ? 1 : 0; return voiceTransfer(T, am.cents, dd, trTok.n); }
+  // spesa o entrata: la prima parola chiave che dico
+  let kind = null; let kTok = null;
+  for (const t of T) { if (t.used) continue; if (V_INC.includes(t.n)) { kind = 'income'; kTok = t; break; } if (V_EXP.includes(t.n)) { kind = 'expense'; kTok = t; break; } }
+  const shopping = /(^| )(la|fatto la|fare la) spesa( |$)/.test(all) || /spesa (al|alla|da|dal) (super|esselunga|conad|coop|lidl|carrefour|eurospin|pam|despar)/.test(all);
+  if (kTok && !(kTok.n === 'spesa' && shopping)) kTok.used = true;
+  if (kTok && kTok.n === 'stipendio') kTok.used = false;
+  // conto
+  let acc = null;
+  for (const a of S.accounts) { const an = nrmV(a); const ws = an.split(' '); for (let i = 0; i + ws.length <= T.length; i++) if (ws.every((w, k) => T[i + k].n === w)) { acc = a; for (let k = 0; k < ws.length; k++) T[i + k].used = true; } }
+  if (!acc) { const ti = T.findIndex(t => V_CASH.includes(t.n) && !t.used); if (ti >= 0) { const a = S.accounts.find(x => /cash|contant/.test(nrmV(x))); if (a) { acc = a; T[ti].used = true; } } }
+  if (!acc) { const ti = T.findIndex(t => (t.n === 'carta' || t.n === 'bancomat') && !t.used); if (ti >= 0) { const a = S.accounts.find(x => /carta|bancomat/.test(nrmV(x))); if (a) { acc = a; T[ti].used = true; } } }
+  // giorno
+  let days = 0; if (/(^| )(altro ieri|avantieri|l altro ieri)( |$)/.test(all)) days = 2; else if (/(^| )ieri( |$)/.test(all)) days = 1;
+  // categoria: se non ho detto spesa/entrata, provo tutte e due
+  let cat = null;
+  if (kind) cat = voiceCat(kind, T);
+  else { const ce = voiceCat('expense', T), ci = voiceCat('income', T);
+    if (ci && ci.score >= 80 && (!ce || ci.score > ce.score)) { kind = 'income'; cat = ci; } else if (ce && (!ci || ce.score >= ci.score || ci.score < 80)) { kind = 'expense'; cat = ce; } else { const ue = ce ? (S.use['expense|' + ce.cat] || 0) : -1, ui2 = ci ? (S.use['income|' + ci.cat] || 0) : -1; kind = ui2 > ue ? 'income' : ue > ui2 ? 'expense' : prevKind || 'expense'; cat = (kind === 'income' ? ci : ce) || null; } }
+  if (cat) T.forEach(t => { if (!t.used && hasPhrase(cat.why, t.n) && (nrmV(cat.sub || cat.cat).includes(t.n))) t.used = true; });
+  // nota: le parole che restano (nomi di negozi, persone…)
+  const words = T.filter(t => !t.used && !V_STOP.has(t.n) && !V_EXP.includes(t.n) && !V_INC.includes(t.n) && tokNum(t.n) == null && t.n.length > 1);
+  let note = words.map(t => t.o).join(' ').trim(); if (note) note = note[0].toUpperCase() + note.slice(1);
+  if (cat && nrmV(note) === nrmV(cat.sub || cat.cat)) note = '';
+  return {kind, cents:am.cents, cat:cat ? cat.cat : null, sub:cat ? cat.sub : null, acc, note, days, words:words.map(t => t.n).filter(w => w.length >= 3)};
+}
+/** tutta la frase → lista di movimenti */
+function voiceParse(text) { const out = []; let prev = null; for (const seg of voiceSplit(text)) { const it = voiceItem(seg, prev); if (it.kind !== 'transfer') prev = it.kind; out.push(it); } return out.filter(i => i.cents || i.cat); }
+/** imparo: le parole che ho detto → la categoria che alla fine hai scelto */
+function voiceLearn(kind, words, cat) { if (!words || !words.length || !cat) return; S.vmap = S.vmap || {}; for (const w of words) { const k = kind + '|' + w; const m = S.vmap[k]; if (m && m.c === cat) m.n++; else S.vmap[k] = {c:cat, n:1}; } const keys = Object.keys(S.vmap); if (keys.length > 600) keys.slice(0, keys.length - 600).forEach(k => delete S.vmap[k]); }
+const whenDaysAgo = d => { const x = new Date(Date.now() - d * 864e5); return `${x.getFullYear()}-${pad2(x.getMonth() + 1)}-${pad2(x.getDate())} ${pad2(x.getHours())}:${pad2(x.getMinutes())}:${pad2(x.getSeconds())}`; };
+/** i numeri del riquadro: quelli del Mac (dall'ultimo file) + le spese segnate qui dopo */
+function nums() {
+  const t = nowStr().slice(0, 10), live = S.items.filter(i => !i.deleted);
+  const today = live.filter(i => i.when.slice(0, 10) === t).reduce((s, i) => s + (i.kind === 'expense' ? i.cents : 0), 0);
+  const pend = S.items.filter(i => !i.sent).length;
+  const N = {today, pend, snap:null};
+  const sn = S.snap; if (!sn) return N;
+  const at = Date.parse(sn.at) || 0, after = live.filter(i => i.ts > at), d = i => i.kind === 'transfer' ? 0 : i.kind === 'income' ? i.cents : -i.cents;
+  const liqSet = Array.isArray(sn.liqAcc) ? new Set(sn.liqAcc) : null;
+  const dl = i => i.kind !== 'transfer' ? d(i) : liqSet ? (liqSet.has(i.to) ? i.cents : 0) - (liqSet.has(i.acc) ? i.cents : 0) : 0;
+  const dc = i => i.kind !== 'transfer' ? (i.acc === S.cashName ? d(i) : 0) : (i.to === S.cashName ? i.cents : 0) - (i.acc === S.cashName ? i.cents : 0);
+  const mk = t.slice(0, 7);
+  N.snap = {at, liq:sn.liq + after.reduce((s, i) => s + dl(i), 0), n:after.length,
+    cash:S.cashName && sn.acc && S.cashName in sn.acc ? sn.acc[S.cashName] + after.reduce((s, i) => s + dc(i), 0) : null,
+    month:sn.month && sn.month.key === mk ? sn.month.inc - sn.month.exp + after.filter(i => i.when.slice(0, 7) === mk).reduce((s, i) => s + d(i), 0) : null,
+    mname:new Date().toLocaleDateString('it-IT', {month:'long'}), pots:(sn.pots || []).filter(p => p.bal)};
+  return N;
+}
+const hid = v => S.hideNums ? '••••' : v;
+const sgn = c => (c > 0 ? '+' : c < 0 ? '−' : '') + fmt(Math.abs(c)).replace(/\s/g, '\u00a0');
+function numsHTML() {
+  const N = nums(), sn = N.snap;
+  const when = sn ? new Date(sn.at).toLocaleDateString('it-IT', {weekday:'short', day:'numeric', month:'numeric'}) + ', ' + new Date(sn.at).toLocaleTimeString('it-IT', {hour:'2-digit', minute:'2-digit'}) : '';
+  return `<div class="wg">
+    <div class="wg-top"><div><div class="wg-l">${sn ? 'Disponibile' : 'Oggi hai speso'}</div><div class="wg-v">${hid(sn ? fmt(sn.liq) : fmt(N.today))}</div></div>
+      <button class="wg-eye" data-a="eye" aria-label="${S.hideNums ? 'Mostra' : 'Nascondi'} i numeri">${S.hideNums ? '🙈' : '👁'}</button></div>
+    <div class="wg-row">
+      ${sn ? `<div><span>Oggi</span><b class="exp">${hid(N.today ? sgn(-N.today) : '0 €')}</b></div>` : ''}
+      ${sn && sn.month != null ? `<div><span>${sn.mname}</span><b class="${sn.month >= 0 ? 'inc' : 'exp'}">${hid(sgn(sn.month))}</b></div>` : sn && sn.cash != null ? `<div><span>Contanti</span><b>${hid(fmt(sn.cash))}</b></div>` : ''}
+      ${sn && sn.month != null && sn.cash != null ? `<div><span>Contanti</span><b>${hid(fmt(sn.cash))}</b></div>` : ''}
+      <div><span>Da mandare</span><b>${N.pend}</b></div>
+    </div>
+    ${sn && sn.pots.length ? `<div class="wg-pots">${sn.pots.map(p => `${esc(p.name)} <b>${hid(fmt(p.bal))}</b>`).join(' · ')}</div>` : ''}
+    <div class="wg-foot">${sn ? `Numeri del Mac di ${when}${sn.n ? ` + ${sn.n} ${sn.n === 1 ? 'movimento segnato' : 'movimenti segnati'} qui dopo` : ''}` : 'Per vedere saldo e mese: sul Mac fai <b>File per l\'iPhone</b> e caricalo dalle impostazioni'}</div>
+  </div>`;
+}
+function numsMini() { const N = nums(), sn = N.snap;
+  return `<div class="wg-mini">${sn ? `<span>Disponibile <b>${hid(fmt(sn.liq))}</b></span>` : ''}<span>Oggi <b>${hid(N.today ? sgn(-N.today) : '0 €')}</b></span>${sn && sn.month != null ? `<span>${sn.mname} <b>${hid(sgn(sn.month))}</b></span>` : ''}</div>`; }
+function catsSorted() { const list = S.cats[ui.kind] || []; return list.slice().sort((a, b) => (S.use[ui.kind + '|' + b.name] || 0) - (S.use[ui.kind + '|' + a.name] || 0)); }
+function render() {
+  const cats = catsSorted(); const sel = cats.find(c => c.name === ui.cat);
+  if (!ui.acc || !S.accounts.includes(ui.acc)) ui.acc = S.lastAcc && S.accounts.includes(S.lastAcc) ? S.lastAcc : S.accounts[0];
+  const TR = ui.kind === 'transfer';
+  if (TR && (!ui.to || ui.to === ui.acc || !S.accounts.includes(ui.to))) ui.to = (S.lastTo && S.lastTo !== ui.acc && S.accounts.includes(S.lastTo)) ? S.lastTo : S.accounts.find(a => a !== ui.acc) || null;
+  const pending = S.items.filter(i => !i.sent);
+  const todayKey = nowStr().slice(0, 10); const todays = S.items.filter(i => i.when.slice(0, 10) === todayKey).sort((a, b) => b.ts - a.ts);
+  const lim7 = Date.now() - 7 * 864e5; const pendOld = pending.filter(i => i.when.slice(0, 10) !== todayKey).sort((a, b) => b.ts - a.ts);
+  const older = S.items.filter(i => i.when.slice(0, 10) !== todayKey && i.ts > lim7 && i.sent).sort((a, b) => b.ts - a.ts);
+  const editing = ui.edit ? S.items.find(i => i.id === ui.edit) : null;
+  const colorOf = (k, n) => (S.cats[k] || []).find(c => c.name === n.split(' › ')[0]) || {icon:'tags', color:'#94A3B8'};
+  const row = i => { const c = i.kind === 'transfer' ? {icon:'transfer', color:'#3DA9FC'} : colorOf(i.kind, i.cat); const st = i.deleted ? (i.sent ? 'annullato sul Mac' : 'da annullare sul Mac') : i.sent ? 'inviato' : i.rev > 1 ? 'corretto, da rimandare' : '';
+    return `<div class="it ${i.sent ? 'sent' : ''} ${i.deleted ? 'del' : ''}" data-a="${i.deleted && i.sent ? '' : 'edit'}" data-id="${i.id}"><span class="b" style="--c:${c.color}">${ic(c.icon)}</span><div class="m"><div class="t1">${esc(i.note || (i.kind === 'transfer' ? 'Trasferimento' : i.cat))}</div><div class="t2">${i.when.slice(0, 10) !== todayKey ? i.when.slice(8, 10) + '/' + i.when.slice(5, 7) + ' ' : ''}${i.when.slice(11, 16)} · ${i.kind === 'transfer' ? `${esc(i.acc)} → ${esc(i.to)}` : `${esc(i.cat)} · ${esc(i.acc)}`}${st ? ' · ' + st : ''}</div></div><span class="a ${i.kind === 'income' ? 'inc' : i.kind === 'transfer' ? 'tr' : 'exp'}">${i.ph ? '📷 ' : ''}${i.cents ? (i.kind === 'income' ? '+' : i.kind === 'transfer' ? '' : '−') + fmt(i.cents) : '<span class="muted" style="font-size:12px">da leggere</span>'}</span>${i.deleted && i.sent ? '' : `<span class="ed">${ic('pencil')}</span>`}</div>`; };
+  $('#app').innerHTML = `
+    <div class="top"><span class="logo"><img src="icon-180.png" alt=""></span><h1>MB<b>life</b></h1><span class="sp"></span><button class="ib" data-a="settings" aria-label="Impostazioni">${ic('settings')}</button></div>
+    ${editing ? `<div class="editbar">✏️ <b>Stai correggendo il movimento del ${editing.when.slice(8, 10)}/${editing.when.slice(5, 7)} alle ${editing.when.slice(11, 16)}${editing.sent ? ' (già mandato: il Mac lo correggerà)' : ''}</b><button data-a="editcancel">Annulla</button><button class="del" data-a="editdel">Elimina</button></div>` : ''}
+    ${editing ? '' : numsHTML()}
+    ${editing ? '' : `<button class="vbtn" data-a="voice"><span class="mic">${ic('mic')}</span><span>Dillo a voce<small>“spesa 12 euro al bar in contanti” · “prelevato 50 euro”</small></span></button>`}
+    <div class="seg"><button class="${ui.kind === 'expense' ? 'on exp' : ''}" data-a="kind" data-k="expense">Spesa</button><button class="${ui.kind === 'income' ? 'on inc' : ''}" data-a="kind" data-k="income">Entrata</button><button class="${TR ? 'on tr' : ''}" data-a="kind" data-k="transfer">Trasferimento</button></div>
+    <div class="amount"><span class="cur">€</span><span class="v ${ui.amt ? '' : 'zero'}">${amtLabel()}</span></div>
+    ${ui.when && !editing ? `<div class="whenchip">📅 ${ui.when.slice(0, 10) === whenDaysAgo(1).slice(0, 10) ? 'Ieri' : 'Il ' + ui.when.slice(8, 10) + '/' + ui.when.slice(5, 7)}<button data-a="whenrm" aria-label="Oggi">×</button></div>` : ''}
+    ${TR ? `<div class="trbox"><div class="trlbl">Da</div><div class="row">${S.accounts.map(a => `<button class="chip ${ui.acc === a ? 'on' : ''}" data-a="acc" data-n="${esc(a)}">${esc(a)}</button>`).join('')}</div>
+      <div class="trlbl">A</div><div class="row">${S.accounts.map(a => `<button class="chip ${ui.to === a ? 'on tr' : ''}" data-a="to" data-n="${esc(a)}" ${a === ui.acc ? 'disabled style="opacity:.35"' : ''}>${esc(a)}</button>`).join('')}</div>
+      <button class="trswap" data-a="trswap">⇅ Inverti</button>
+      ${ui.acc && ui.to ? `<div class="trsum"><b>${esc(ui.acc)}</b> → <b>${esc(ui.to)}</b>${amtCents() ? ` · <b>${fmt(amtCents())}</b>` : ''}</div>` : ''}</div>` : `<div class="sec sech"><span>Categoria</span><button class="srchbtn" data-a="catsearch">${ic('search')} Cerca</button></div>
+    <div class="cats">${cats.map(c => `<button class="cat ${ui.cat === c.name ? 'on' : ''}" data-a="cat" data-n="${esc(c.name)}" style="--c:${c.color}"><span class="b">${ic(c.icon)}</span><span>${esc(c.name)}</span></button>`).join('')}</div>
+    ${sel ? `<div class="picked"><span class="b" style="--c:${sel.color}">${ic(sel.icon)}</span>${esc(sel.name)}${ui.sub ? ` <span class="muted">›</span> ${esc(ui.sub)}` : ''}</div>` : ''}
+    ${sel && sel.subs && sel.subs.length ? `<div class="subs">${sel.subs.map(s => `<button class="chip ${ui.sub === s ? 'on' : ''}" data-a="sub" data-n="${esc(s)}">${esc(s)}</button>`).join('')}</div>` : ''}
+    <div class="sec">Conto</div>
+    <div class="row">${S.accounts.map(a => `<button class="chip ${ui.acc === a ? 'on' : ''}" data-a="acc" data-n="${esc(a)}">${esc(a)}</button>`).join('')}</div>`}
+    <input class="note" id="note" placeholder="Nota (facoltativa)" value="${esc(ui.note)}" autocomplete="off" enterkeyhint="done">
+    ${TR ? '' : `<div class="photo"><label class="${ui.photo ? 'on' : ''}">${ic('camera')} ${ui.photo ? 'Rifai foto' : 'Scontrino'}<input type="file" id="ph-in" accept="image/*" hidden></label>
+      ${ui.photo ? `<img class="th" src="${ui.photo.url}" alt=""><button class="rm" data-a="phrm" aria-label="Togli la foto">×</button><small>${amtCents() ? 'La foto va al Mac con il movimento' : 'Puoi lasciare l\'importo vuoto: lo legge il Mac dalla foto'}</small>` : '<small>Foto dello scontrino: il Mac legge il totale</small>'}</div>`}
+    <div class="pad">${['1','2','3','4','5','6','7','8','9',',','0','⌫'].map(k => `<button data-a="key" data-k="${k}">${k}</button>`).join('')}</div>
+    <button class="save" data-a="save" ${TR ? (amtCents() && ui.acc && ui.to && ui.acc !== ui.to ? '' : 'disabled') : (amtCents() || ui.photo) && ui.cat ? '' : 'disabled'}>${editing ? 'Salva la correzione' : TR ? 'Segna il trasferimento' : ui.kind === 'expense' ? 'Segna la spesa' : 'Segna l\'entrata'}</button>
+    <div class="card">
+      <div class="send"><div style="flex:1"><b>${pending.length ? `${pending.length} da mandare al Mac` : 'Tutto mandato al Mac ✓'}</b><div class="muted" style="font-size:12.5px">${pending.length ? 'La sera: Invia → AirDrop → il tuo Mac' : 'Quando segni qualcosa, lo trovi qui'}</div></div>
+        ${pending.length ? `<button class="btn" data-a="send">${ic('upload')} Invia</button>` : ''}</div>
+      ${pending.length ? `<button class="more" data-a="marksent" style="margin-top:6px">Già arrivati al Mac? Segnali come inviati</button>` : ''}
+      ${(() => { const r = resendList(); return r.length ? `<button class="more resend" data-a="resend" style="margin-top:6px">${ic('upload')} Non sono arrivati al Mac? Rimanda ${r.length === 1 ? 'l\'ultimo' : 'gli ultimi ' + r.length}</button>` : ''; })()}
+      ${todays.length ? `<div class="sec" style="margin-top:12px">Oggi · tocca per correggere</div>${todays.map(row).join('')}` : ''}
+      ${pendOld.length ? `<div class="sec" style="margin-top:12px">Giorni prima · ancora da mandare</div>${pendOld.map(row).join('')}` : ''}
+      ${older.length ? (ui.more ? `<div class="sec" style="margin-top:12px">Giorni prima · già mandati</div>${older.map(row).join('')}<button class="more" data-a="more">Nascondi i giorni prima</button>` : `<button class="more" data-a="more">Mostra i giorni prima già mandati (${older.length})</button>`) : ''}
+    </div>
+    ${ui.sheet ? sheetHTML() : ''}`;
+  const n = $('#note'); if (n) n.oninput = () => { ui.note = n.value; };
+  const pi = $('#ph-in'); if (pi) pi.onchange = async () => { const f = pi.files[0]; if (!f) return;
+    try { const blob = await shrink(f); setPhoto({blob, url:URL.createObjectURL(blob), h:await hashHex(blob), fresh:true}); render(); } catch { toast('Non riesco a leggere la foto'); } };
+  const f = $('#cfgfile'); if (f) f.onchange = () => { const file = f.files[0]; if (!file) return; const r = new FileReader(); r.onload = () => importCfg(r.result); r.readAsText(file); };
+}
+/** la categoria è nata sul telefono? allora la riga lo dice al Mac (nc:1), che la crea se non c'è */
+const isNewCat = (k, cat, sub) => !!(S.newCats[k + '|' + cat] || (sub && S.newCats[k + '|' + cat + ' › ' + sub])) || undefined;
+/** dopo aver caricato le categorie dal Mac: rimetto quelle nate qui che il Mac non ha ancora */
+function mergeNewCats() {
+  for (const key of Object.keys(S.newCats || {})) { const [k, full] = [key.slice(0, key.indexOf('|')), key.slice(key.indexOf('|') + 1)]; const [top, sub] = full.split(' › ');
+    const list = S.cats[k] = S.cats[k] || []; let c = list.find(x => nrmS(x.name) === nrmS(top));
+    if (!sub) { if (c) { delete S.newCats[key]; continue; } list.push({name:top, icon:'tags', color:'#94A3B8', subs:[]}); continue; }
+    if (!c) continue; c.subs = c.subs || []; if (c.subs.some(x => nrmS(x) === nrmS(sub))) delete S.newCats[key]; else c.subs.push(sub); }
+}
+const cleanCat = x => String(x || '').replace(/[;›>\/\\\r\n\t<]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40).replace(/^./, c => c.toUpperCase());
+const nrmS = x => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+/** righe della ricerca categorie: categorie e sottocategorie, grandi, le più usate prima */
+function catRows(q) {
+  const w = nrmS(q), out = [];
+  for (const c of catsSorted()) {
+    const hitC = !w || nrmS(c.name).includes(w);
+    if (hitC) out.push({c, sub:null});
+    for (const sb of c.subs || []) if ((w && nrmS(sb).includes(w)) || (w && hitC)) out.push({c, sub:sb});
+  }
+  const name = cleanCat(q);
+  const exact = name && catsSorted().some(c => nrmS(c.name) === nrmS(name) || (c.subs || []).some(x => nrmS(x) === nrmS(name)));
+  const addBtn = name && !exact ? `<button class="cs-row" data-a="newcat" data-n="${esc(name)}" style="--c:#D4AF6A"><span class="b">＋</span><span class="n">Aggiungi “${esc(name)}”<small>categoria nuova: arriva anche sul Mac</small></span></button>` : '';
+  if (!out.length) return `<p style="font-size:16px;text-align:center;margin:24px 0 10px">Nessuna categoria con “${esc(q)}”</p>${addBtn}`;
+  return addBtn + out.map(({c, sub}) => `<button class="cs-row ${ui.cat === c.name && (ui.sub || null) === sub ? 'on' : ''}" data-a="pickcat" data-n="${esc(c.name)}" data-s="${esc(sub || '')}" style="--c:${c.color}${sub ? ';padding-left:26px' : ''}"><span class="b">${ic(c.icon)}</span><span class="n">${sub ? `${esc(sub)}<small>in ${esc(c.name)}</small>` : esc(c.name)}</span></button>`).join('');
+}
+/** anteprima di quello che ho capito */
+function voiceRows(list) {
+  if (!list.length) return '<p class="vhint" style="text-align:center">Qui vedi cosa ho capito, mentre parli.</p>';
+  return list.map((i, n) => { if (i.kind === 'transfer') { const bits = [`${i.acc ? esc(i.acc) : '<span class="miss">da?</span>'} → ${i.to ? esc(i.to) : '<span class="miss">a?</span>'}`]; if (i.days) bits.push(i.days === 1 ? 'ieri' : `${i.days} giorni fa`); if (i.note) bits.push(esc(i.note));
+      return `<div class="vrow" data-a="vone" data-n="${n}"><span class="b" style="--c:#3DA9FC">${ic('transfer')}</span><div class="m"><div class="t1">Trasferimento</div><div class="t2">${bits.join(' · ')}</div></div><span class="amt tr">${i.cents ? fmt(i.cents) : '<span class="miss">€ ?</span>'}</span></div>`; }
+    const c = (S.cats[i.kind] || []).find(x => x.name === i.cat) || {icon:'tags', color:'#94A3B8'};
+    const bits = [i.cat ? esc(i.cat + (i.sub ? ' › ' + i.sub : '')) : '<span class="miss">categoria?</span>', esc(i.acc || ui.acc || S.lastAcc || S.accounts[0])]; if (i.days) bits.push(i.days === 1 ? 'ieri' : `${i.days} giorni fa`); if (i.note) bits.push(esc(i.note));
+    return `<div class="vrow" data-a="vone" data-n="${n}"><span class="b" style="--c:${c.color}">${ic(c.icon)}</span><div class="m"><div class="t1">${i.kind === 'income' ? 'Entrata' : 'Spesa'}</div><div class="t2">${bits.join(' · ')}</div></div><span class="amt ${i.kind === 'income' ? 'inc' : 'exp'}">${i.cents ? fmt(i.cents) : '<span class="miss">€ ?</span>'}</span></div>`; }).join('');
+}
+function voiceFoot(list) { const ok = list.filter(vReady).length;
+  if (!list.length) return '<button class="vgo" disabled>Scrivi o detta qualcosa</button>';
+  if (list.length === 1) return `<button class="vgo" data-a="vone" data-n="0">${ok ? 'Va bene: controlla e segna' : 'Completa a mano'}</button>`;
+  return `<button class="vgo" data-a="vall" ${ok ? '' : 'disabled'}>Segna ${ok === list.length ? 'tutti e ' + ok : ok + ' su ' + list.length}</button><p class="vhint" style="text-align:center">Tocca una riga per controllarla prima.</p>`; }
+function sheetHTML() {
+  if (ui.sheet === 'voice') { const list = voiceParse(ui.vtext); return `<div class="sheet full"><div data-stop="1">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><h2 style="margin:0;flex:1">Dimmi cosa è successo</h2><button class="srchbtn" data-a="close" style="border-color:var(--line);background:none">Chiudi</button></div>
+ ${numsMini()}
+    <textarea class="vin" id="vin" placeholder="Tocca 🎤 sulla tastiera e parla…" autocomplete="off" autocorrect="off" enterkeyhint="done">${esc(ui.vtext)}</textarea>
+    <div id="vprev">${voiceRows(list)}</div><div id="vfoot">${voiceFoot(list)}</div>
+    ${ui.vtext ? '' : `<div id="vhelp"><p class="vhint">Il <b>microfono</b> è sulla tastiera, in basso. Dì importo, categoria e conto come ti viene. Per spostare soldi: “giroconto 100 da Revolut a Poste”. Anche più movimenti insieme, separati da “poi”.</p>
+    <div class="vex">${['spesa 12 euro e 50 al bar in contanti', 'incassato 40 euro quota Rossi su Revolut', 'benzina 30 euro, poi pizza 18 euro', 'ieri spesa all\'Esselunga 47,80', 'prelevato 50 euro da Poste'].map(x => `<button data-a="vex" data-t="${esc(x)}">“${esc(x)}”</button>`).join('')}</div></div>`}
+    <p class="vpriv">🔒 La frase la capisce il telefono da solo: nessun dato va su internet. Impara dalle tue correzioni: se cambi categoria, la prossima volta la indovina.</p></div></div>`; }
+  if (ui.sheet === 'newcat') return `<div class="sheet full"><div data-stop="1">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><h2 style="margin:0;flex:1">Dove metto “${esc(ui.newName)}”?</h2><button class="srchbtn" data-a="catsearch" style="border-color:var(--line);background:none">Indietro</button></div>
+    <p style="font-size:15px">Come <b>categoria nuova</b>, oppure <b>dentro</b> una categoria che c'è già (sottocategoria). Quando mandi i movimenti, MBlife sul Mac la crea uguale.</p>
+    <button class="cs-row" data-a="mkcat" data-p="" style="--c:#D4AF6A"><span class="b">＋</span><span class="n">Categoria nuova<small>${ui.kind === 'income' ? 'tra le entrate' : 'tra le spese'}</small></span></button>
+    ${catsSorted().map(c => `<button class="cs-row" data-a="mkcat" data-p="${esc(c.name)}" style="--c:${c.color}"><span class="b">${ic(c.icon)}</span><span class="n"><small>dentro</small>${esc(c.name)}</span></button>`).join('')}</div></div>`;
+  if (ui.sheet === 'cats') return `<div class="sheet full"><div data-stop="1">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><h2 style="margin:0;flex:1">${ui.kind === 'income' ? 'Categoria dell\'entrata' : 'Categoria della spesa'}</h2><button class="srchbtn" data-a="close" style="border-color:var(--line);background:none">Chiudi</button></div>
+    <input class="cs-in" id="cs-in" type="search" placeholder="Scrivi: benzina, spesa, academy…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+    <div id="cs-list">${catRows('')}</div></div></div>`;
+  if (ui.sheet === 'settings') return `<div class="sheet" data-a="close"><div data-stop="1"><h2>Impostazioni</h2>
+    <p>Le spese restano <b>solo su questo iPhone</b>: nessun dato va su internet. Le mandi al Mac con AirDrop e MBlife le aggiunge da sola.</p>
+    <button class="tgl ${S.autoVoice !== false ? 'on' : ''}" data-a="autovoice">🎤 Apri subito il microfono quando apri l'app<span class="sw"></span></button>
+    <label class="btn2" style="display:block">${ic('download')} Carica categorie, conti e numeri da MBlife<input type="file" id="cfgfile" accept=".json,application/json" hidden></label>
+    <p style="font-size:12.5px">Sul Mac: MBlife → Backup e impostazioni → <b>File per l'iPhone</b> → mandalo con AirDrop → qui scegli il file. Poi cancella quel file da File: contiene la chiave della firma.</p>
+    <p style="font-size:12.5px;color:${S.key ? 'var(--inc)' : 'var(--exp)'}">${S.key ? '🔒 Firma attiva: il Mac accetta solo i file di questo iPhone' : '⚠ Firma non attiva: carica il file da MBlife'}</p>
+    <p style="font-size:12.5px">📷 Le foto degli scontrini restano sul telefono finché non le mandi: arrivano al Mac con l'AirDrop della sera e lì vengono salvate cifrate. Dopo 30 giorni si cancellano anche da qui.</p>
+    <button class="btn2" data-a="resend7">${ic('upload')} Rimanda al Mac gli ultimi 7 giorni</button>
+    <button class="btn2" data-a="clearsent">${ic('trash')} Cancella dal telefono quelli già inviati</button>
+    <p style="font-size:12px;margin-top:14px">${S.items.length} movimenti sul telefono · ${S.items.filter(i => !i.sent).length} da inviare</p>
+    <button class="btn2" data-a="close" style="text-align:center">Chiudi</button></div></div>`;
+  return '';
+}
+const KLBL = i => i.kind === 'income' ? 'Entrata' : i.kind === 'transfer' ? 'Trasferimento' : 'Spesa';
+const oldLine = i => [i.when, KLBL(i), (i.cents / 100).toFixed(2).replace('.', ','), i.kind === 'transfer' ? i.to : i.cat, i.acc, (i.note || '').replace(/[;\r\n]/g, ' ')].join(';');
+const b64u = t => btoa(unescape(encodeURIComponent(t)));
+/** ogni riga porta id e versione del movimento: se lo correggi dopo averlo mandato, il Mac aggiorna quello giusto invece di aggiungerne un altro */
+function fileText(list) { return list.slice().sort((a, b) => a.ts - b.ts).map(i => [i.when, i.deleted ? 'Annulla' : KLBL(i), (i.cents / 100).toFixed(2).replace('.', ','), i.kind === 'transfer' ? i.to : i.cat, i.acc, (i.note || '').replace(/[;\r\n]/g, ' '), 'id:' + i.id, 'v:' + (i.rev || 1), ...(i.prev ? ['p:' + b64u(i.prev)] : []), ...(i.ph && !i.deleted ? ['f:' + i.ph] : []), ...(i.nc && !i.deleted ? ['nc:1'] : [])].join(';')).join('\n') + '\n'; }
+/** firma il file con la chiave ricevuta da MBlife: così il Mac sa che arriva davvero da questo iPhone */
+async function sign(text) {
+  if (!S.key || !(window.crypto && crypto.subtle)) return text;
+  try { const k = await crypto.subtle.importKey('raw', Uint8Array.from(atob(S.key), c => c.charCodeAt(0)), {name:'HMAC', hash:'SHA-256'}, false, ['sign']);
+    const sig = new Uint8Array(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(text)));
+    return text + '#mblife-firma;' + btoa(String.fromCharCode(...sig)) + '\n'; } catch { return text; }
+}
+function markSent(list, nPhotos = 0) {
+  S.lastSend = {ids:list.map(i => i.id), at:Date.now()};
+  list.forEach(i => { i.sent = true; i.fmt = 2; if (i.ph) i.phSent = i.ph; }); save(); ui.sheet = null; render();
+  toast(nPhotos ? `Mandato ✓ con ${nPhotos === 1 ? '1 foto' : nPhotos + ' foto'} · Se AirDrop fallisce: Rimanda` : 'Mandato ✓ Se AirDrop fallisce: tocca Rimanda');
+}
+/** quelli da rimandare se AirDrop è fallito: l'ultimo invio (fino a 3 giorni), altrimenti gli inviati di oggi */
+function resendList() {
+  const L = S.lastSend && Date.now() - S.lastSend.at < 3 * 864e5 ? S.items.filter(i => i.sent && S.lastSend.ids.includes(i.id)) : [];
+  if (L.length) return L;
+  const t = nowStr().slice(0, 10); return S.items.filter(i => i.sent && !i.deleted && i.when.slice(0, 10) === t);
+}
+async function sendList(list, allPhotos = false) {
+  if (!list.length) return;
+  const text = await sign(fileText(list)); const name = 'MBlife-movimenti.txt';
+  const file = new File([text], name, {type:'text/plain'});
+  const photos = [];
+  for (const i of list) if (i.ph && !i.deleted && (allPhotos || i.phSent !== i.ph)) { try { const b = await phGet(i.id); if (b) photos.push(new File([b], `MBlife-scontrino-${i.id}.jpg`, {type:'image/jpeg'})); } catch {} }
+  const files = [file, ...photos];
+  try {
+    if (navigator.canShare && navigator.canShare({files})) { await navigator.share({files, title:'MBlife'}); }
+    else { for (const f of files) { const url = URL.createObjectURL(f); const a = document.createElement('a'); a.href = url; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000); } }
+    markSent(list, photos.length);
+  } catch (e) {
+    // con AirDrop l'iPhone a volte dice "annullato" anche quando il file è arrivato: chiedo
+    if (e && e.name === 'AbortError') { if (confirm('Il Mac ha ricevuto il file?\n\nSe sì, li segno come inviati. Se non sei sicuro, premi Annulla e rimandali: il Mac salta da solo quelli che ha già.')) markSent(list, photos.length); return; }
+    toast('Invio non riuscito: riprova'); }
+}
+function importCfg(text) {
+  try {
+    const o = JSON.parse(text); if (!o || o.kind !== 'mblife-phone-config') throw 0;
+    const map = k => (Array.isArray(o.categories[k]) ? o.categories[k] : []).filter(c => c && typeof c.name === 'string').map(c => ({name:c.name.slice(0, 60), icon:ICONS[c.icon] ? c.icon : 'tags', color:/^#[0-9a-fA-F]{3,8}$/.test(c.color) ? c.color : '#94A3B8', subs:Array.isArray(c.subs) ? c.subs.filter(x => typeof x === 'string').map(x => x.slice(0, 60)) : []}));
+    S.cats = {expense:map('expense'), income:map('income')}; mergeNewCats(); if (Array.isArray(o.accounts) && o.accounts.length) S.accounts = o.accounts.filter(a => typeof a === 'string').map(a => a.slice(0, 40));
+    if (o.cash && S.accounts.includes(o.cash)) S.lastAcc = S.lastAcc || o.cash;
+    if (typeof o.key === 'string' && o.key.length >= 40) S.key = o.key;
+    if (o.cash && typeof o.cash === 'string') S.cashName = o.cash.slice(0, 40);
+    if (o.snap && typeof o.snap.liq === 'number' && typeof o.snap.at === 'string') { const sn = o.snap, num = v => typeof v === 'number' && isFinite(v) ? Math.round(v) : 0;
+      S.snap = {at:sn.at.slice(0, 40), liq:num(sn.liq), liqAcc:Array.isArray(sn.liqAcc) ? sn.liqAcc.filter(x => typeof x === 'string').slice(0, 30).map(x => x.slice(0, 40)) : null, month:sn.month && typeof sn.month.key === 'string' ? {key:sn.month.key.slice(0, 7), inc:num(sn.month.inc), exp:num(sn.month.exp)} : null,
+        acc:Object.fromEntries(Object.entries(sn.acc || {}).filter(([k]) => typeof k === 'string').slice(0, 30).map(([k, v]) => [k.slice(0, 40), num(v)])),
+        pots:(Array.isArray(sn.pots) ? sn.pots : []).slice(0, 12).map(p => ({name:String(p.name || '').slice(0, 40), bal:num(p.bal)}))}; }
+    save(); ui.sheet = null; ui.cat = null; render(); toast(`Caricate ${S.cats.expense.length + S.cats.income.length} categorie` + (o.snap ? ' e i numeri del Mac' : '') + ' ✓');
+  } catch { toast('Questo non è il file di MBlife per l\'iPhone'); }
+}
+/** riempio il modulo con quello che ho capito: tu controlli e tocchi Segna */
+function voiceToForm(it) { ui.edit = null; ui.kind = it.kind; ui.to = it.to || null; ui.amt = it.cents ? (it.cents / 100).toFixed(2).replace('.', ',').replace(/,00$/, '') : ''; ui.cat = it.cat; ui.sub = it.sub; if (it.acc) ui.acc = it.acc; ui.note = it.note || ''; ui.when = it.days ? whenDaysAgo(it.days) : null; ui.vwords = it.words; }
+/** il testo cambia mentre detti: aggiorno solo l'anteprima, così la tastiera resta aperta */
+function voiceWire() { const t = $('#vin'); if (!t) return; t.focus(); const L = t.value.length; try { t.setSelectionRange(L, L); } catch {}
+  const upd = () => { ui.vtext = t.value; const list = voiceParse(ui.vtext); $('#vprev').innerHTML = voiceRows(list); $('#vfoot').innerHTML = voiceFoot(list); const h = $('#vhelp'); if (h) h.style.display = ui.vtext ? 'none' : ''; };
+  t.oninput = upd; t.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); t.blur(); } }; }
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]'); if (!el) return;
+  if (el.dataset.a === 'close' && e.target.closest('[data-stop]') && !e.target.closest('button[data-a=close]')) return;
+  const a = el.dataset.a;
+  if (a === 'kind') { ui.kind = el.dataset.k; ui.cat = null; ui.sub = null; }
+  else if (a === 'cat') { ui.cat = ui.cat === el.dataset.n ? null : el.dataset.n; ui.sub = null; }
+  else if (a === 'sub') ui.sub = ui.sub === el.dataset.n ? null : el.dataset.n;
+  else if (a === 'acc') { ui.acc = el.dataset.n; if (ui.to === ui.acc) ui.to = null; }
+  else if (a === 'to') { if (el.dataset.n !== ui.acc) ui.to = el.dataset.n; }
+  else if (a === 'trswap') { if (ui.acc && ui.to) [ui.acc, ui.to] = [ui.to, ui.acc]; }
+  else if (a === 'key') { const k = el.dataset.k; let v = ui.amt;
+    if (k === '⌫') v = v.slice(0, -1);
+    else if (k === ',') { if (!v.includes(',')) v = (v || '0') + ','; }
+    else { if (v.includes(',') && v.split(',')[1].length >= 2) return; if (v === '0') v = ''; if (v.replace(',', '').length >= 8) return; v += k; }
+    ui.amt = v; }
+  else if (a === 'phrm') { setPhoto(null); }
+  else if (a === 'save' && ui.edit) { const cents = amtCents(); const it = S.items.find(i => i.id === ui.edit); if (!it) return;
+    if (ui.kind === 'transfer' ? !(cents && ui.acc && ui.to && ui.acc !== ui.to) : ((!cents && !ui.photo) || !ui.cat)) return;
+    if (it.sent && !it.fmt && !it.prev) it.prev = oldLine(it);   // mandato con la versione vecchia: il Mac lo ritrova da questa riga
+    const wasSent = it.sent;
+    if (ui.kind === 'transfer' && it.ph) { phDel(it.id).catch(() => {}); delete it.ph; }
+    else if (ui.photo && ui.photo.fresh) { phPut(it.id, ui.photo.blob).catch(() => toast('Foto non salvata: memoria piena?')); it.ph = ui.photo.h; }
+    else if (!ui.photo && it.ph) { phDel(it.id).catch(() => {}); delete it.ph; }
+    if (ui.kind === 'transfer') { Object.assign(it, {kind:'transfer', cents, cat:'', acc:ui.acc, to:ui.to, note:(ui.note || '').trim()}); delete it.nc; S.lastTo = ui.to; }
+    else { Object.assign(it, {kind:ui.kind, cents, cat:ui.sub ? `${ui.cat} › ${ui.sub}` : ui.cat, acc:ui.acc, note:(ui.note || '').trim(), nc:isNewCat(ui.kind, ui.cat, ui.sub)}); delete it.to; }
+    setPhoto(null);
+    if (wasSent) { it.sent = false; it.rev = (it.rev || 1) + 1; }
+    S.lastAcc = ui.acc; save(); ui.edit = null; ui.amt = ''; ui.note = ''; ui.cat = null; ui.sub = null;
+    toast(wasSent ? 'Corretto ✓ Rimandalo al Mac: aggiornerà quello giusto' : 'Corretto ✓'); }
+  else if (a === 'save' && ui.kind === 'transfer') { const cents = amtCents(); if (!(cents && ui.acc && ui.to && ui.acc !== ui.to)) return;
+    S.items.push({id:Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ts:Date.now(), when:ui.when || nowStr(), kind:'transfer', cents, cat:'', acc:ui.acc, to:ui.to, note:(ui.note || '').trim(), sent:false, rev:1});
+    S.lastAcc = ui.acc; S.lastTo = ui.to; save(); ui.amt = ''; ui.note = ''; ui.when = null; ui.vwords = null; setPhoto(null);
+    toast(`Segnato ${fmt(cents)} · ${ui.acc} → ${ui.to} ✓`); if (navigator.vibrate) navigator.vibrate(15); }
+  else if (a === 'save') { const cents = amtCents(); if ((!cents && !ui.photo) || !ui.cat) return;
+    const it = {id:Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ts:Date.now(), when:ui.when || nowStr(), kind:ui.kind, cents, cat:ui.sub ? `${ui.cat} › ${ui.sub}` : ui.cat, acc:ui.acc, note:(ui.note || '').trim(), sent:false, rev:1, nc:isNewCat(ui.kind, ui.cat, ui.sub)};
+    if (ui.photo) { it.ph = ui.photo.h; phPut(it.id, ui.photo.blob).catch(() => toast('Foto non salvata: memoria piena?')); }
+    S.items.push(it); S.use[ui.kind + '|' + ui.cat] = (S.use[ui.kind + '|' + ui.cat] || 0) + 1; S.lastAcc = ui.acc; if (ui.vwords) voiceLearn(ui.kind, ui.vwords, it.cat); save();
+    ui.amt = ''; ui.note = ''; ui.cat = null; ui.sub = null; ui.when = null; ui.vwords = null; setPhoto(null); toast(cents ? `Segnato ${fmt(cents)} ✓` : 'Segnato con la foto ✓ L\'importo lo legge il Mac'); if (navigator.vibrate) navigator.vibrate(15); }
+  else if (a === 'edit') { const it = S.items.find(i => i.id === el.dataset.id); if (!it || (it.deleted && it.sent)) return;
+    if (it.deleted) { it.deleted = false; }   // tocco su uno “da annullare”: lo riprendo
+    setPhoto(null); if (it.ph) phGet(it.id).then(b => { if (b && ui.edit === it.id) { setPhoto({blob:b, url:URL.createObjectURL(b), h:it.ph, fresh:false}); render(); } }).catch(() => {});
+    ui.when = null; ui.vwords = null; ui.edit = it.id; ui.kind = it.kind; ui.amt = it.cents ? (it.cents / 100).toFixed(2).replace('.', ',').replace(/,00$/, '') : ''; const [c, sub] = (it.cat || '').split(' › '); ui.cat = it.kind === 'transfer' ? null : c; ui.sub = it.kind === 'transfer' ? null : sub || null; ui.acc = it.acc; ui.to = it.to || null; ui.note = it.note || '';
+    window.scrollTo({top:0, behavior:'smooth'}); }
+  else if (a === 'editcancel') { ui.when = null; ui.vwords = null; ui.edit = null; ui.amt = ''; ui.note = ''; ui.cat = null; ui.sub = null; setPhoto(null); }
+  else if (a === 'editdel') { const it = S.items.find(i => i.id === ui.edit); if (!it) return;
+    if (it.sent || it.fmt || it.rev > 1) { if (!confirm('Eliminare questo movimento? Quando lo rimandi, il Mac lo toglie.')) return;
+      if (it.sent && !it.fmt && !it.prev) it.prev = oldLine(it); it.deleted = true; it.sent = false; it.rev = (it.rev || 1) + 1; toast('Eliminato ✓ Rimanda al Mac per toglierlo anche lì'); }
+    else { if (!confirm('Eliminare questo movimento?')) return; S.items = S.items.filter(i => i.id !== it.id); }
+    save(); ui.edit = null; ui.amt = ''; ui.note = ''; ui.cat = null; ui.sub = null; setPhoto(null); phGC(); }
+  else if (a === 'more') ui.more = !ui.more;
+  else if (a === 'del') { if (!confirm('Eliminare questo movimento?')) return; S.items = S.items.filter(i => i.id !== el.dataset.id); save(); }
+  else if (a === 'send') { sendList(S.items.filter(i => !i.sent)); return; }
+  else if (a === 'resend') { const r = resendList(); if (!r.length) return; if (!confirm(`Rimandare ${r.length === 1 ? 'questo movimento' : 'questi ' + r.length + ' movimenti'} al Mac?\n\nQuelli che il Mac ha già (o che hai già inserito a mano) te li mostra come doppioni da non importare.`)) return; sendList(r, true); return; }
+  else if (a === 'resend7') { const lim = Date.now() - 7 * 864e5; const r = S.items.filter(i => i.sent && i.ts > lim); if (!r.length) { toast('Niente da rimandare'); return; } if (!confirm(`Rimandare al Mac tutti i movimenti degli ultimi 7 giorni (${r.length})?\n\nIl Mac salta quelli che ha già.`)) return; ui.sheet = null; sendList(r, true); return; }
+  else if (a === 'marksent') { const l = S.items.filter(i => !i.sent); if (!l.length) return; if (!confirm(`Segnare ${l.length === 1 ? 'questo movimento' : 'questi ' + l.length + ' movimenti'} come già arrivati al Mac?\n\nFallo solo se in MBlife sul Mac li vedi già. Se non sei sicuro, rimandali: il Mac salta quelli che ha già.`)) return; markSent(l); return; }
+  else if (a === 'clearsent') { if (!confirm('Cancellare dal telefono i movimenti già mandati al Mac?')) return; S.items = S.items.filter(i => !i.sent); save(); phGC(); toast('Fatto ✓'); }
+  else if (a === 'settings') ui.sheet = 'settings';
+  else if (a === 'catsearch') { ui.sheet = 'cats'; render(); const i = $('#cs-in'); if (i) { i.focus(); i.oninput = () => { $('#cs-list').innerHTML = catRows(i.value); }; i.onkeydown = e => { if (e.key === 'Enter') { const b = $('#cs-list .cs-row'); if (b) b.click(); } }; } return; }
+  else if (a === 'newcat') { ui.newName = el.dataset.n; ui.sheet = 'newcat'; }
+  else if (a === 'mkcat') { const name = cleanCat(ui.newName); const list = S.cats[ui.kind] = S.cats[ui.kind] || []; const par = el.dataset.p; if (!name) return;
+    if (!par) { if (!list.some(c => nrmS(c.name) === nrmS(name))) list.push({name, icon:'tags', color:'#94A3B8', subs:[]}); ui.cat = name; ui.sub = null; S.newCats[ui.kind + '|' + name] = 1; }
+    else { const c = list.find(x => x.name === par); if (!c) return; c.subs = c.subs || []; if (!c.subs.some(x => nrmS(x) === nrmS(name))) c.subs.push(name); ui.cat = par; ui.sub = name; S.newCats[ui.kind + '|' + par + ' › ' + name] = 1; }
+    S.use[ui.kind + '|' + ui.cat] = (S.use[ui.kind + '|' + ui.cat] || 0) + 1; save(); ui.sheet = null; toast(`“${name}” aggiunta ✓`); }
+  else if (a === 'pickcat') { ui.cat = el.dataset.n; ui.sub = el.dataset.s || null; ui.sheet = null; if (navigator.vibrate) navigator.vibrate(10); }
+  else if (a === 'voice') { ui.sheet = 'voice'; ui.vtext = ''; render(); voiceWire(); return; }
+  else if (a === 'vex') { ui.vtext = el.dataset.t; render(); voiceWire(); return; }
+  else if (a === 'vone') { const it = voiceParse(ui.vtext)[+el.dataset.n]; if (!it) return; voiceToForm(it); ui.sheet = null; toast(vReady(it) ? 'Controlla e tocca Segna ✓' : 'Completa quello che manca'); }
+  else if (a === 'vall') { const list = voiceParse(ui.vtext); let n = 0, tot = 0; const rest = [];
+    for (const it of list) { if (!vReady(it)) { rest.push(it); continue; }
+      const base = {id:Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ts:Date.now() + n, when:it.days ? whenDaysAgo(it.days) : nowStr(), kind:it.kind, cents:it.cents, note:it.note || '', sent:false, rev:1};
+      if (it.kind === 'transfer') { S.items.push({...base, cat:'', acc:it.acc, to:it.to}); n++; tot += it.cents; continue; }
+      const x = {...base, cat:it.sub ? `${it.cat} › ${it.sub}` : it.cat, acc:it.acc || S.lastAcc || S.accounts[0], nc:isNewCat(it.kind, it.cat, it.sub)};
+      S.items.push(x); S.use[it.kind + '|' + it.cat] = (S.use[it.kind + '|' + it.cat] || 0) + 1; voiceLearn(it.kind, it.words, x.cat); n++; tot += it.cents; }
+    save(); ui.sheet = null; ui.vtext = ''; if (rest.length) voiceToForm(rest[0]);
+    toast(`Segnati ${n} movimenti ✓` + (rest.length ? ' · completa l\'ultimo' : '')); if (navigator.vibrate) navigator.vibrate(15); }
+  else if (a === 'whenrm') ui.when = null;
+  else if (a === 'eye') { S.hideNums = !S.hideNums; save(); }
+  else if (a === 'autovoice') { S.autoVoice = S.autoVoice === false; save(); toast(S.autoVoice ? 'All\'apertura trovi subito il microfono' : 'All\'apertura trovi la schermata normale'); }
+  else if (a === 'close') ui.sheet = null;
+  render();
+});
+load(); render(); phGC();
+/** come un widget: apri l'app e trovi subito il microfono (spegnibile dalle impostazioni) */
+function quickVoice() { if (S.autoVoice === false || ui.sheet || ui.edit) return; ui.sheet = 'voice'; ui.vtext = ''; render(); voiceWire(); }
+quickVoice();
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => { if (document.hidden) { hiddenAt = Date.now(); return; } if (hiddenAt && Date.now() - hiddenAt > 45e3) { if (ui.sheet === 'voice' && !ui.vtext) ui.sheet = null; render(); quickVoice(); } });
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
