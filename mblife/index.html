@@ -363,7 +363,8 @@ function render() {
   if (TR && (!ui.to || ui.to === ui.acc || !S.accounts.includes(ui.to))) ui.to = (S.lastTo && S.lastTo !== ui.acc && S.accounts.includes(S.lastTo)) ? S.lastTo : S.accounts.find(a => a !== ui.acc) || null;
   const pending = S.items.filter(i => !i.sent);
   const todayKey = nowStr().slice(0, 10); const todays = S.items.filter(i => i.when.slice(0, 10) === todayKey).sort((a, b) => b.ts - a.ts);
-  const lim7 = Date.now() - 7 * 864e5; const older = S.items.filter(i => i.when.slice(0, 10) !== todayKey && i.ts > lim7).sort((a, b) => b.ts - a.ts);
+  const lim7 = Date.now() - 7 * 864e5; const pendOld = pending.filter(i => i.when.slice(0, 10) !== todayKey).sort((a, b) => b.ts - a.ts);
+  const older = S.items.filter(i => i.when.slice(0, 10) !== todayKey && i.ts > lim7 && i.sent).sort((a, b) => b.ts - a.ts);
   const editing = ui.edit ? S.items.find(i => i.id === ui.edit) : null;
   const colorOf = (k, n) => (S.cats[k] || []).find(c => c.name === n.split(' › ')[0]) || {icon:'tags', color:'#94A3B8'};
   const row = i => { const c = i.kind === 'transfer' ? {icon:'transfer', color:'#3DA9FC'} : colorOf(i.kind, i.cat); const st = i.deleted ? (i.sent ? 'annullato sul Mac' : 'da annullare sul Mac') : i.sent ? 'inviato' : i.rev > 1 ? 'corretto, da rimandare' : '';
@@ -396,7 +397,8 @@ function render() {
       ${pending.length ? `<button class="more" data-a="marksent" style="margin-top:6px">Già arrivati al Mac? Segnali come inviati</button>` : ''}
       ${(() => { const r = resendList(); return r.length ? `<button class="more resend" data-a="resend" style="margin-top:6px">${ic('upload')} Non sono arrivati al Mac? Rimanda ${r.length === 1 ? 'l\'ultimo' : 'gli ultimi ' + r.length}</button>` : ''; })()}
       ${todays.length ? `<div class="sec" style="margin-top:12px">Oggi · tocca per correggere</div>${todays.map(row).join('')}` : ''}
-      ${older.length ? (ui.more ? `<div class="sec" style="margin-top:12px">Giorni prima</div>${older.map(row).join('')}<button class="more" data-a="more">Nascondi i giorni prima</button>` : `<button class="more" data-a="more">Mostra anche gli ultimi 7 giorni (${older.length})</button>`) : ''}
+      ${pendOld.length ? `<div class="sec" style="margin-top:12px">Giorni prima · ancora da mandare</div>${pendOld.map(row).join('')}` : ''}
+      ${older.length ? (ui.more ? `<div class="sec" style="margin-top:12px">Giorni prima · già mandati</div>${older.map(row).join('')}<button class="more" data-a="more">Nascondi i giorni prima</button>` : `<button class="more" data-a="more">Mostra i giorni prima già mandati (${older.length})</button>`) : ''}
     </div>
     ${ui.sheet ? sheetHTML() : ''}`;
   const n = $('#note'); if (n) n.oninput = () => { ui.note = n.value; };
