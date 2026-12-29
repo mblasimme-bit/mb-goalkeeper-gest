@@ -3,7 +3,7 @@
   "short_name": "MB Lavagna",
   "description": "Lavagna tattica per preparatori dei portieri",
   "start_url": "lavagna.html",
-  "scope": "./",
+  "scope": "lavagna.html",
   "display": "standalone",
   "display_override": [
     "window-controls-overlay",
