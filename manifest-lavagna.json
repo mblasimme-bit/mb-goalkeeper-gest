@@ -1,0 +1,35 @@
+{
+  "name": "MB Lavagna",
+  "short_name": "MB Lavagna",
+  "description": "Lavagna tattica per preparatori dei portieri",
+  "start_url": "lavagna.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone"
+  ],
+  "background_color": "#0b0a08",
+  "theme_color": "#0b0a08",
+  "orientation": "any",
+  "lang": "it",
+  "icons": [
+    {
+      "src": "icon-lavagna-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-lavagna-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-lavagna-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
