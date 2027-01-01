@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-husJJBKxp0Nun8OOu83ZAnwG9ZkrDgo9rhXO1dXjY1w=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-Ij+M4lii1Up5xTPzXJzucKoizqER0D+p721DKBjlwkc=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>MB Calendario</title>
@@ -2820,13 +2820,8 @@ function MbCampoData(props) {
     const n = nativo.current;
     if (!n || disabled) return;
     try {
-      n.showPicker();
-    } catch (x) {
-      try {
-        n.focus();
-        n.click();
-      } catch (y) {}
-    }
+      if (n.showPicker) n.showPicker();
+    } catch (x) {}
   };
   const st = style || {};
   const cls = className || "";
@@ -2872,26 +2867,24 @@ function MbCampoData(props) {
       boxSizing: "border-box",
       borderColor: errato ? "#c9522f" : st.borderColor
     }
-  }), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    tabIndex: -1,
-    onClick: apri,
-    disabled: disabled,
-    "aria-label": "Apri il calendario",
+  }), /*#__PURE__*/React.createElement("span", {
     title: "Apri il calendario",
     style: {
+      position: "relative",
       flex: "0 0 auto",
-      width: 32,
-      height: 32,
+      width: 34,
+      height: 34,
       display: "flex",
       alignItems: "center",
       justifyContent: "center",
-      background: "transparent",
-      border: 0,
-      cursor: disabled ? "default" : "pointer",
-      fontSize: 16,
-      padding: 0,
-      opacity: 0.85
+      fontSize: 17,
+      opacity: disabled ? 0.4 : 0.9,
+      cursor: disabled ? "default" : "pointer"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    "aria-hidden": "true",
+    style: {
+      pointerEvents: "none"
     }
   }, "📅"), /*#__PURE__*/React.createElement("input", {
     ref: nativo,
@@ -2900,22 +2893,28 @@ function MbCampoData(props) {
     value: iso,
     min: min,
     max: max,
-    tabIndex: -1,
-    "aria-hidden": "true",
+    disabled: disabled,
+    "aria-label": "Apri il calendario",
     onChange: e => emetti(e.target.value),
+    onClick: apri,
     style: {
       position: "absolute",
-      right: 0,
-      bottom: 0,
-      width: 1,
-      height: 1,
-      opacity: 0,
-      pointerEvents: "none",
+      inset: 0,
+      width: "100%",
+      height: "100%",
+      opacity: 0.011,
+      cursor: disabled ? "default" : "pointer",
       border: 0,
       padding: 0,
-      margin: 0
+      margin: 0,
+      fontSize: 16,
+      background: "transparent",
+      color: "transparent",
+      WebkitAppearance: "none",
+      appearance: "none",
+      colorScheme: "light dark"
     }
-  }));
+  })));
 }
 // tutti i campi data del gestionale diventano campi da scrivere a mano
 (function () {
