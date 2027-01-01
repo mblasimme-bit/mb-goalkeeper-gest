@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-AL2zBueVZtthIfdxwsowSNe0DA2sx/BTPni02FSt/9c=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Unxw2h67a3O2shSYYZfKbF80nOZfn9rK/xTsvnUxN0=' 'sha256-NfT5dPSyvNRNpzljNH+JUuNB+DkJ5EmCJ9Tia5j2bw0=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-r6JUZEqzykbKZcXdaU281dsXeiPeQQMJVoXyEKnm93c=' 'sha256-wZweCdE82WDNIIlsCjAOz6kj/pfcnOttZlJA88jvOpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://xvevxohwcozcwgrewmnt.supabase.co data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>MB Calendario</title>
@@ -2529,7 +2529,6 @@ function ricavaIncassi(guanti, pacchetti, entrate, eventi, sponsorComm) {
   const vendite = guanti.filter(g => g.tipo === "vendita").map(g => ({
     data: g.data,
     importo: Number(g.importo) || 0,
-    portiereId: g.portiereId != null && g.portiereId !== "" ? g.portiereId : undefined,
     fonte: "Materiale",
     dettaglio: g.nome,
     sourceType: "materiale",
@@ -2656,87 +2655,6 @@ function ricavaIncassi(guanti, pacchetti, entrate, eventi, sponsorComm) {
   return [...vendite, ...daPacchetti, ...manuali, ...daEventi, ...daSponsor];
 }
 
-
-// ---------- PRESENZE: un solo modo di contarle in tutto il gestionale ----------
-// Sedute dei pacchetti fatte (le assenze "perse" non contano), sedute singole vere (non i pagamenti di Camp,
-// materiale o altro, non le analisi video) e giorni di Camp. Solo fino a oggi.
-// Camp: contano le presenze segnate; se in un giorno di Camp già passato non hai segnato nessuna presenza,
-// valgono gli iscritti confermati a quel giorno.
-function mbSingolaPresenza(e) {
-  return !!e && e.portiereId != null && e.portiereId !== "" && !!e.data && !e.campId && (!e.fonte || e.fonte === "Seduta singola") && e.tipoSeduta !== "Analisi video";
-}
-function mbPresenze(pacchetti, entrate, eventi, oggi) {
-  oggi = oggi || oggiISO();
-  const out = [];
-  (pacchetti || []).forEach(pk => {
-    if (!pk || pk.portiereId == null || pk.portiereId === "") return;
-    const perse = new Set((pk.assenze || []).filter(a => a && a.tipo === "persa").map(a => a.data));
-    new Set(pk.sedute || []).forEach(d => {
-      if (d && d <= oggi && !perse.has(d)) out.push({ pid: String(pk.portiereId), d, tipo: "pk" });
-    });
-  });
-  (entrate || []).forEach(e => {
-    if (mbSingolaPresenza(e) && e.data <= oggi) out.push({ pid: String(e.portiereId), d: e.data, tipo: "sg" });
-  });
-  (eventi || []).forEach(c => {
-    if (!c || c.tipo !== "camp") return;
-    const isc = c.iscritti || [];
-    new Set(c.giorni || []).forEach(g => {
-      if (!g || g > oggi) return;
-      const segnati = isc.some(i => (i.presenze || []).includes(g));
-      if (!segnati && g >= oggi) return;
-      isc.forEach(i => {
-        if (i.portiereId == null || i.portiereId === "") return;
-        if (segnati ? (i.presenze || []).includes(g) : (i.giorni || []).includes(g)) out.push({ pid: String(i.portiereId), d: g, tipo: "camp" });
-      });
-    });
-  });
-  return out;
-}
-// Quote di Camp non ancora pagate (per Insoluti e Prossimi incassi)
-function mbCampDaIncassare(eventi, portieri) {
-  const out = [];
-  (eventi || []).forEach(c => {
-    if (!c || c.tipo !== "camp") return;
-    (c.iscritti || []).forEach(i => {
-      if (i.pagato || !(i.giorni || []).length) return;
-      const q = campQuota(c, i);
-      if (!(q > 0.009)) return;
-      const p = i.portiereId != null && i.portiereId !== "" ? (portieri || []).find(x => String(x.id) === String(i.portiereId)) : null;
-      const gi = (i.giorni || []).slice().sort();
-      out.push({
-        tipo: "camp",
-        id: `${c.id}-${i.id}`,
-        campId: c.id,
-        portiereId: p ? p.id : null,
-        nome: p ? p.nome : i.nome || "—",
-        importo: q,
-        data: gi[0],
-        dettaglio: `${/^camp\b/i.test(c.titolo || "") ? c.titolo : "Camp" + (c.titolo ? " " + c.titolo : "")} · ${gi.length} ${gi.length === 1 ? "giorno" : "giorni"}`
-      });
-    });
-  });
-  return out;
-}
-// Spese degli eventi e dei Camp, come le mostra la Contabilità
-function mbSpeseEventi(eventi) {
-  return (eventi || []).filter(ev => ev && ev.speseReale && Number(ev.speseReale) > 0).map(ev => ({
-    id: `evento-${ev.id}`,
-    categoria: "eventi",
-    data: ev.dataInizio || ((ev.giorni || []).slice().sort()[0]) || "",
-    importo: Number(ev.speseReale) || 0,
-    note: ev.titolo,
-    sourceType: "evento-spesa",
-    eventoId: ev.id
-  }));
-}
-// Categoria di un incasso: i pagamenti dei Camp hanno la loro voce, non finiscono tra le sedute singole
-function mbCatIncasso(v, key) {
-  if (key === "camp") return v.sourceType === "manuale" && v.fonte === "Camp";
-  if (key === "manuale") return v.sourceType === "manuale" && v.fonte !== "Camp";
-  return v.sourceType === key;
-}
-
 // Pacchetti e sedute registrati ma NON ancora pagati: non contano nel bilancio finché non vengono saldati.
 // Riconosce lo stato "non pagato" in modo tollerante: sia il booleano false, sia eventuali
 // varianti come la stringa "false" (può capitare a seconda di come il dato è transitato).
@@ -2823,7 +2741,7 @@ function suggerisciPortiere(testo, portieri) {
 function eDavveroPagato(v) {
   return !eNonPagato(v);
 }
-function ricavaInsoluti(pacchetti, entrate, portieri, eventi) {
+function ricavaInsoluti(pacchetti, entrate, portieri) {
   const nomePortiere = id => {
     const p = portieri.find(pp => String(pp.id) === String(id));
     return p ? p.nome : "—";
@@ -2847,10 +2765,9 @@ function ricavaInsoluti(pacchetti, entrate, portieri, eventi) {
     data: e.data,
     dettaglio: (e.note || "Seduta singola") + (e.acconto ? ` · acconto già versato €${Number(e.acconto).toFixed(2)}` : "")
   }));
-  const daCamp = mbCampDaIncassare(eventi, portieri).filter(v => (v.data || "") <= oggi);
-  return [...daPacchetti, ...daSedute, ...daCamp].sort((a, b) => (a.data || "").localeCompare(b.data || ""));
+  return [...daPacchetti, ...daSedute].sort((a, b) => (a.data || "").localeCompare(b.data || ""));
 }
-function ricavaProssimiIncassi(pacchetti, entrate, portieri, eventi) {
+function ricavaProssimiIncassi(pacchetti, entrate, portieri) {
   const nomePortiere = id => {
     const p = portieri.find(pp => String(pp.id) === String(id));
     return p ? p.nome : "—";
@@ -2874,8 +2791,7 @@ function ricavaProssimiIncassi(pacchetti, entrate, portieri, eventi) {
     data: e.data,
     dettaglio: (e.note || "Seduta singola") + (e.acconto ? ` · acconto già versato €${Number(e.acconto).toFixed(2)}` : "")
   }));
-  const daCamp = mbCampDaIncassare(eventi, portieri).filter(v => (v.data || "") >= oggi);
-  return [...daPacchetti, ...daSedute, ...daCamp].sort((a, b) => (a.data || "").localeCompare(b.data || ""));
+  return [...daPacchetti, ...daSedute].sort((a, b) => (a.data || "").localeCompare(b.data || ""));
 }
 function raggruppaPerMese(voci, campoImporto) {
   const byMonth = {};
@@ -5846,7 +5762,6 @@ function GestionalePortieri() {
   const [estrattoMetodi, setEstrattoMetodi] = useState(new Set());
   const [estrattoTipo, setEstrattoTipo] = useState("tutti"); // tutti | incassi | spese
   const [classificaOrdine, setClassificaOrdine] = useState("decrescente"); // decrescente | crescente
-  const [classificaPeriodo, setClassificaPeriodo] = useState("stagione"); // stagione | anno | 12mesi | sempre
   const [storicoAperto, setStoricoAperto] = useState(null);
   const [storicoSoloAssenze, setStoricoSoloAssenze] = useState(false);
   const [storicoQuery, setStoricoQuery] = useState("");
@@ -5948,8 +5863,8 @@ function GestionalePortieri() {
       etichetta
     });
   };
-  const insolutiList = portieri && pacchetti && entrate ? ricavaInsoluti(pacchetti, entrate, portieri, eventi || []) : [];
-  const prossimiIncassiList = portieri && pacchetti && entrate ? ricavaProssimiIncassi(pacchetti, entrate, portieri, eventi || []) : [];
+  const insolutiList = portieri && pacchetti && entrate ? ricavaInsoluti(pacchetti, entrate, portieri) : [];
+  const prossimiIncassiList = portieri && pacchetti && entrate ? ricavaProssimiIncassi(pacchetti, entrate, portieri) : [];
   const insolutiTotale = insolutiList.reduce((s, i) => s + i.importo, 0);
   const [showPagamentoForm, setShowPagamentoForm] = useState(false);
   const [pagamentoJustSaved, setPagamentoJustSaved] = useState(false);
@@ -10246,14 +10161,7 @@ function GestionalePortieri() {
       metodoPagamento: s.metodoPagamento || null,
       movimento: "spesa"
     }));
-    const usciteEventi = mbSpeseEventi(eventi).map(s => ({
-      data: s.data,
-      importo: s.importo,
-      causale: `Evento — ${s.note || "spese"}`,
-      metodoPagamento: null,
-      movimento: "spesa"
-    }));
-    let movimenti = [...venditePortieri, ...incassiDaRicavo, ...uscite, ...usciteEventi];
+    let movimenti = [...venditePortieri, ...incassiDaRicavo, ...uscite];
     if (estrattoDataDa) movimenti = movimenti.filter(m => m.data >= estrattoDataDa);
     if (estrattoDataA) movimenti = movimenti.filter(m => m.data <= estrattoDataA);
     if (estrattoMetodi.size > 0) movimenti = movimenti.filter(m => m.metodoPagamento && estrattoMetodi.has(m.metodoPagamento));
@@ -10551,62 +10459,22 @@ function GestionalePortieri() {
   }
   if (view.page === "classifica-presenze") {
     const oggi = oggiISO();
-    const per = classificaPeriodo === "sempre" ? {
-      da: "0000-00-00",
-      a: oggi,
-      et: "da sempre"
-    } : natPeriodo(classificaPeriodo, oggi);
-    const tutte = mbPresenze(pacchetti, entrate, eventi || [], oggi);
-    const perId = {};
-    tutte.forEach(x => {
-      const r = perId[x.pid] || (perId[x.pid] = {
-        pk: 0,
-        sg: 0,
-        camp: 0,
-        ultima: null
-      });
-      if (!r.ultima || x.d > r.ultima) r.ultima = x.d;
-      if (x.d >= per.da && x.d <= per.a) r[x.tipo]++;
-    });
     const classifica = portieri.map(p => {
-      const r = perId[String(p.id)] || {
-        pk: 0,
-        sg: 0,
-        camp: 0,
-        ultima: null
-      };
-      const presenze = r.pk + r.sg + r.camp;
-      const giorniDaUltima = r.ultima ? Math.floor((new Date(oggi) - new Date(r.ultima)) / (1000 * 60 * 60 * 24)) : null;
+      const dateEntrate = entrate.filter(e => String(e.portiereId) === String(p.id)).map(e => e.data);
+      const dateSedutePacchetti = pacchetti.filter(pk => String(pk.portiereId) === String(p.id)).flatMap(pk => pk.sedute || []);
+      const tutteLeDate = [...dateEntrate, ...dateSedutePacchetti].filter(Boolean).sort();
+      const presenze = tutteLeDate.length;
+      const ultima = tutteLeDate.length > 0 ? tutteLeDate[tutteLeDate.length - 1] : null;
+      const giorniDaUltima = ultima ? Math.floor((new Date(oggi) - new Date(ultima)) / (1000 * 60 * 60 * 24)) : null;
       return {
         portiere: p,
         presenze,
-        pk: r.pk,
-        sg: r.sg,
-        camp: r.camp,
-        ultima: r.ultima,
+        ultima,
         giorniDaUltima
       };
     });
-    classifica.sort((a, b) => (classificaOrdine === "decrescente" ? b.presenze - a.presenze : a.presenze - b.presenze) || String(a.portiere.nome || "").localeCompare(String(b.portiere.nome || "")));
+    classifica.sort((a, b) => classificaOrdine === "decrescente" ? b.presenze - a.presenze : a.presenze - b.presenze);
     const inattivi = classifica.filter(c => c.giorniDaUltima === null || c.giorniDaUltima > 30);
-    const totale = classifica.reduce((s, c) => s + c.presenze, 0);
-    const chip = (k, l) => /*#__PURE__*/React.createElement("button", {
-      key: k,
-      onClick: () => setClassificaPeriodo(k),
-      style: {
-        flex: "1 1 0",
-        minWidth: 0,
-        padding: "8px 6px",
-        borderRadius: 9,
-        fontSize: 12.5,
-        cursor: "pointer",
-        border: `1px solid ${classificaPeriodo === k ? gold : border}`,
-        background: classificaPeriodo === k ? goldDim : surface2,
-        color: classificaPeriodo === k ? goldSoft : textPrimary,
-        fontWeight: classificaPeriodo === k ? 700 : 500
-      }
-    }, l);
-    const dettaglio = c => [c.pk ? `${c.pk} in pacchetto` : null, c.sg ? `${c.sg} singol${c.sg === 1 ? "a" : "e"}` : null, c.camp ? `${c.camp} ${c.camp === 1 ? "giorno" : "giorni"} di Camp` : null].filter(Boolean).join(" · ");
     return /*#__PURE__*/React.createElement("div", {
       style: {
         padding: 20,
@@ -10619,20 +10487,7 @@ function GestionalePortieri() {
       style: {
         height: 18
       }
-    }), /*#__PURE__*/React.createElement("div", {
-      className: "no-print",
-      style: {
-        display: "flex",
-        gap: 6,
-        marginBottom: 10
-      }
-    }, chip("stagione", "Stagione"), chip("anno", "Anno solare"), chip("12mesi", "Ultimi 12 mesi"), chip("sempre", "Da sempre")), /*#__PURE__*/React.createElement("p", {
-      style: {
-        margin: "0 0 14px",
-        fontSize: 12.5,
-        color: textMuted
-      }
-    }, per.et, " · ", totale, " presenze in tutto"), inattivi.length > 0 && /*#__PURE__*/React.createElement("div", {
+    }), inattivi.length > 0 && /*#__PURE__*/React.createElement("div", {
       className: "no-print",
       style: {
         ...cardStyle,
@@ -10647,7 +10502,7 @@ function GestionalePortieri() {
         fontWeight: 700,
         color: coral
       }
-    }, "⚠️ ", inattivi.length, " portiere/i senza presenze da oltre 30 giorni (o mai registrate) — buoni candidati per un contatto commerciale.")), /*#__PURE__*/React.createElement("div", {
+    }, "⚠️ ", inattivi.length, " portiere/i senza sedute da oltre 30 giorni (o mai registrate) — buoni candidati per un contatto commerciale.")), /*#__PURE__*/React.createElement("div", {
       className: "no-print",
       style: {
         display: "flex",
@@ -10722,19 +10577,13 @@ function GestionalePortieri() {
         textOverflow: "ellipsis",
         whiteSpace: "nowrap"
       }
-    }, c.portiere.nome), c.presenze > 0 && /*#__PURE__*/React.createElement("p", {
-      style: {
-        margin: "2px 0 0",
-        fontSize: 12,
-        color: textSecondary
-      }
-    }, dettaglio(c)), /*#__PURE__*/React.createElement("p", {
+    }, c.portiere.nome), /*#__PURE__*/React.createElement("p", {
       style: {
         margin: "2px 0 0",
         fontSize: 12,
         color: c.giorniDaUltima === null || c.giorniDaUltima > 30 ? coral : textMuted
       }
-    }, c.ultima ? `Ultima presenza: ${formatData(c.ultima)} (${c.giorniDaUltima}g fa)` : "Nessuna presenza registrata"))), /*#__PURE__*/React.createElement("span", {
+    }, c.ultima ? `Ultima seduta: ${formatData(c.ultima)} (${c.giorniDaUltima}g fa)` : "Nessuna seduta registrata"))), /*#__PURE__*/React.createElement("span", {
       style: {
         fontSize: 20,
         fontWeight: 800,
@@ -10742,14 +10591,7 @@ function GestionalePortieri() {
         flexShrink: 0,
         marginLeft: 10
       }
-    }, c.presenze))), /*#__PURE__*/React.createElement("p", {
-      style: {
-        margin: "14px 2px 0",
-        fontSize: 12,
-        color: textMuted,
-        lineHeight: 1.5
-      }
-    }, "Presenze = sedute dei pacchetti fatte (le assenze perse non contano), sedute singole e giorni di Camp. Per i Camp contano le presenze segnate; nei giorni passati senza nessuna presenza segnata valgono gli iscritti confermati."));
+    }, c.presenze))));
   }
   if (view.page === "storico-assenze") {
     const gruppi = {};
@@ -12012,7 +11854,7 @@ function GestionalePortieri() {
     }, "Documento riepilogativo generato da MB Goalkeeper Academy Gest.")));
   }
   if (view.page === "progressi" || view.page === "progressi-genitori") {
-    return /*#__PURE__*/React.createElement(PaginaProgressi, { id: view.id, genitori: view.page === "progressi-genitori", portieri, pacchetti, entrate, eventi: eventi || [], garePending, settings, setView, updatePortiere, Menu, TopBar, printStyle, goBack, handleShare, handlePrint, bg });
+    return /*#__PURE__*/React.createElement(PaginaProgressi, { id: view.id, genitori: view.page === "progressi-genitori", portieri, pacchetti, entrate, garePending, settings, setView, updatePortiere, Menu, TopBar, printStyle, goBack, handleShare, handlePrint, bg });
   }
   if (view.page === "resoconto-seduta") {
     const pr = portieri.find(x => String(x.id) === String(view.id));
@@ -12099,7 +11941,6 @@ function GestionalePortieri() {
       portieri: portieri,
       pacchetti: pacchetti,
       entrate: entrate,
-      eventi: eventi || [],
       settings: settings,
       updateSettings: updateSettings,
       updatePortiere: updatePortiere,
@@ -14151,13 +13992,6 @@ Matteo`;
     setVoceInModifica(null);
   };
   const segnaPagatoVoce = i => {
-    if (i.tipo === "camp") {
-      setView({
-        page: "camp",
-        id: i.campId
-      });
-      return;
-    }
     if (i.tipo === "pacchetto") modificaPacchetto(i.id, {
       pagato: true,
       dataPagamento: oggiISO()
@@ -14303,7 +14137,7 @@ Matteo`;
         cursor: "pointer",
         flexShrink: 0
       }
-    }, i.tipo === "camp" ? "🏕️ Apri il Camp" : "✅ Segna pagato")), /*#__PURE__*/React.createElement("div", {
+    }, "✅ Segna pagato")), /*#__PURE__*/React.createElement("div", {
       className: "no-print",
       style: {
         display: "flex",
@@ -14322,10 +14156,10 @@ Matteo`;
         border: `1px solid ${whatsapp}`,
         textDecoration: "none"
       }
-    }, "💬 Promemoria"), i.tipo !== "camp" && /*#__PURE__*/React.createElement("button", {
+    }, "💬 Promemoria"), /*#__PURE__*/React.createElement("button", {
       onClick: () => iniziaModificaVoce(i),
       style: btnPiccolo
-    }, "✎ Modifica"), i.tipo !== "camp" && /*#__PURE__*/React.createElement("button", {
+    }, "✎ Modifica"), /*#__PURE__*/React.createElement("button", {
       onClick: () => eliminaVoce(i),
       style: {
         ...btnPiccolo,
@@ -16207,10 +16041,6 @@ Matteo`;
   const idInsoluti = new Set(insolutiList.map(i => String(i.portiereId)));
   const idCertScad = new Set(certificatiInScadenza.map(c => String(c.portiereId)));
   const statoPortieri = {};
-  const giorniCampPer = {};
-  mbPresenze([], [], eventi || [], oggiPortieri).forEach(x => {
-    (giorniCampPer[x.pid] || (giorniCampPer[x.pid] = [])).push(x.d);
-  });
   portieri.forEach(p => {
     const pid = String(p.id);
     const suoiPk = pacchetti.filter(pk => String(pk.portiereId) === pid).map(pk => ({
@@ -16221,7 +16051,7 @@ Matteo`;
     const attivi = suoiPk.filter(x => x.fatte < (x.pk.numeroSedute || 0)).sort(perData);
     const daRinn = suoiPk.filter(x => x.pk.numeroSedute && x.fatte >= x.pk.numeroSedute && !x.pk.rinnovato).sort(perData);
     const scelto = attivi[0] || daRinn[0] || null;
-    const date = [...entrate.filter(e => String(e.portiereId) === pid).map(e => e.data), ...suoiPk.flatMap(x => x.pk.sedute || []), ...(giorniCampPer[pid] || [])].filter(d => d && d <= oggiPortieri).sort();
+    const date = [...entrate.filter(e => String(e.portiereId) === pid).map(e => e.data), ...suoiPk.flatMap(x => x.pk.sedute || [])].filter(d => d && d <= oggiPortieri).sort();
     const ultima = date.length ? date[date.length - 1] : null;
     const giorni = ultima ? Math.floor((new Date(oggiPortieri) - new Date(ultima)) / 86400000) : null;
     statoPortieri[pid] = {
@@ -19130,7 +18960,7 @@ function anNumeriCalcola({
   const fino = anno === annoOggi ? oggi.slice(5) : "12-31";
   const inAnno = (d, a) => d && Number(d.slice(0, 4)) === a;
   const pari = (d, a) => inAnno(d, a) && d.slice(5) <= fino && d <= oggi;
-  const singola = e => mbSingolaPresenza(e);
+  const singola = e => e && e.portiereId != null && e.portiereId !== "" && (e.fonte === "Seduta singola" || e.tipoSeduta);
   // sedute davvero svolte (le assenze "perse" non contano), con durata
   const sed = [];
   (pacchetti || []).forEach(pk => {
@@ -19244,7 +19074,7 @@ function anNumeriCalcola({
   // programmato e proiezione
   let daIncassare = 0;
   try {
-    daIncassare = ricavaProssimiIncassi(pacchetti || [], entrate || [], portieri || [], eventi || []).reduce((s, x) => s + (Number(x.importo) || 0), 0);
+    daIncassare = ricavaProssimiIncassi(pacchetti || [], entrate || [], portieri || []).reduce((s, x) => s + (Number(x.importo) || 0), 0);
   } catch (e) {}
   const giorniPassati = anno === annoOggi ? Math.max(1, anGiorni(`${anno}-01-01`, oggi) + 1) : 365;
   const proiezSed = anno === annoOggi ? Math.round(sedA.length / giorniPassati * 365) : sedAnnoIntero.length;
@@ -19506,23 +19336,20 @@ function PaginaAnalisi({
       }
     });
     const generiche = new Set((entrate || []).filter(e => e.senzaPortiere).map(e => e.id));
-    const gruppo = v => v.sourceType === "pacchetto" ? "Pacchetti" : v.sourceType === "manuale" && v.fonte === "Camp" ? "Camp" : v.sourceType === "manuale" ? v.portiereId == null || v.portiereId === "" ? generiche.has(v.sourceId) ? "Altri incassi" : "Non collegati" : "Sedute singole" : v.sourceType === "materiale" ? "Materiale" : v.sourceType === "sponsor" ? "Sponsor" : "Eventi";
+    const gruppo = v => v.sourceType === "pacchetto" ? "Pacchetti" : v.sourceType === "manuale" ? v.portiereId == null || v.portiereId === "" ? generiche.has(v.sourceId) ? "Altri incassi" : "Non collegati" : "Sedute singole" : v.sourceType === "materiale" ? "Materiale" : v.sourceType === "sponsor" ? "Sponsor" : "Eventi";
     incassi.forEach(v => {
       v.gruppo = gruppo(v);
     });
-    // sedute svolte fino a oggi: pacchetti (date segnate, senza le assenze perse) + sedute singole vere
+    // sedute svolte: pacchetti (date segnate) + sedute singole registrate
     const sedute = [];
-    (pacchetti || []).forEach(pk => {
-      const perse = new Set((pk.assenze || []).filter(a => a && a.tipo === "persa").map(a => a.data));
-      new Set(pk.sedute || []).forEach(d => d && d <= oggi && !perse.has(d) && sedute.push({
-        data: d,
-        portiereId: pk.portiereId,
-        orario: pk.tipo === "speciale" ? ((pk.pianificazione || []).find(x => x.data === d) || {}).orario : orarioPkData(pk, d),
-        tipo: "pacchetto"
-      }));
-    });
+    (pacchetti || []).forEach(pk => (pk.sedute || []).forEach(d => d && sedute.push({
+      data: d,
+      portiereId: pk.portiereId,
+      orario: pk.tipo === "speciale" ? ((pk.pianificazione || []).find(x => x.data === d) || {}).orario : orarioPkData(pk, d),
+      tipo: "pacchetto"
+    })));
     (entrate || []).forEach(e => {
-      if (mbSingolaPresenza(e) && e.data <= oggi) sedute.push({
+      if (e.data && e.portiereId != null) sedute.push({
         data: e.data,
         portiereId: e.portiereId,
         orario: e.orario || null,
@@ -19566,19 +19393,18 @@ function PaginaAnalisi({
       incassi,
       sedute
     } = base;
-    const speseTutte = [...(spese || []), ...mbSpeseEventi(eventi)];
     const anniSet = new Set([annoOggi]);
     incassi.forEach(v => v.data && anniSet.add(Number(v.data.slice(0, 4))));
-    speseTutte.forEach(s => s.data && anniSet.add(Number(s.data.slice(0, 4))));
+    (spese || []).forEach(s => s.data && anniSet.add(Number(s.data.slice(0, 4))));
     const anni = [...anniSet].filter(a => a > 2000 && a <= annoOggi).sort((a, b) => b - a);
     const dellAnno = a => v => v.data && Number(v.data.slice(0, 4)) === a;
     const fino = anno === annoOggi ? oggi.slice(5) : "12-31";
     const allaData = a => v => dellAnno(a)(v) && v.data.slice(5) <= fino;
     const somma = arr => arr.reduce((s, v) => s + (Number(v.importo) || 0), 0);
     const inc = incassi.filter(dellAnno(anno)),
-      spe = speseTutte.filter(dellAnno(anno));
+      spe = (spese || []).filter(dellAnno(anno));
     const incPrecPari = somma(incassi.filter(allaData(anno - 1))),
-      spePrecPari = somma(speseTutte.filter(allaData(anno - 1)));
+      spePrecPari = somma((spese || []).filter(allaData(anno - 1)));
     const totInc = somma(inc),
       totSpe = somma(spe);
     const mesi = AN_MESI.map((m, i) => {
@@ -19589,7 +19415,7 @@ function PaginaAnalisi({
         etichetta: m,
         etichettaLunga: `${m} ${anno}`,
         inc: somma(incassi.filter(v => v.data && v.data.startsWith(k))),
-        spe: somma(speseTutte.filter(s => s.data && s.data.startsWith(k))),
+        spe: somma((spese || []).filter(s => s.data && s.data.startsWith(k))),
         incPrec: somma(incassi.filter(v => v.data && v.data.startsWith(kp))),
         sed: sedute.filter(s => s.data.startsWith(k)).length
       };
@@ -19626,7 +19452,7 @@ function PaginaAnalisi({
     });
     const sedAnno = sedute.filter(dellAnno(anno));
     const incSedute = (perGruppo["Pacchetti"] || 0) + (perGruppo["Sedute singole"] || 0);
-    const daIncassare = (entrate || []).filter(e => eNonPagato(e.pagato)).reduce((s, e) => s + Math.max(0, (Number(e.importo) || 0) - (Number(e.acconto) || 0)), 0) + (pacchetti || []).filter(pk => eNonPagato(pk.pagato)).reduce((s, pk) => s + Math.max(0, (Number(pk.importoTotale) || 0) - (Number(pk.acconto) || 0)), 0) + mbCampDaIncassare(eventi, portieri).reduce((s, v) => s + v.importo, 0);
+    const daIncassare = (entrate || []).filter(e => eNonPagato(e.pagato)).reduce((s, e) => s + Math.max(0, (Number(e.importo) || 0) - (Number(e.acconto) || 0)), 0) + (pacchetti || []).filter(pk => eNonPagato(pk.pagato)).reduce((s, pk) => s + Math.max(0, (Number(pk.importoTotale) || 0) - (Number(pk.acconto) || 0)), 0);
     const nonCollegati = incassi.filter(v => v.gruppo === "Non collegati"); // tutti gli anni
     const ordina = o => Object.entries(o).map(([nome, valore]) => ({
       nome,
@@ -19652,7 +19478,7 @@ function PaginaAnalisi({
       },
       mesiPassati: anno === annoOggi ? meseOggi : 12
     };
-  }, [base, spese, eventi, portieri, anno, annoOggi, oggi, entrate, pacchetti]);
+  }, [base, spese, anno, annoOggi, oggi, entrate, pacchetti]);
 
   // ===== CLIENTI =====
   const clienti = useMemo(() => {
@@ -22278,7 +22104,6 @@ function PaginaMessaggioInattivi({
   portieri,
   pacchetti,
   entrate,
-  eventi,
   settings,
   updateSettings,
   updatePortiere,
@@ -22318,13 +22143,6 @@ function PaginaMessaggioInattivi({
       tocca(e.portiereId, e.data);
       if (e.portiereId != null && e.data > oggi) futuro.add(String(e.portiereId));
     });
-    // i giorni di Camp contano come presenze; chi è iscritto a un Camp che deve ancora arrivare non è inattivo
-    mbPresenze([], [], eventi || [], oggi).forEach(x => tocca(x.pid, x.d));
-    (eventi || []).forEach(c => {
-      if (c && c.tipo === "camp") (c.iscritti || []).forEach(i => {
-        if (i.portiereId != null && i.portiereId !== "" && (i.giorni || []).some(g => g >= oggi)) futuro.add(String(i.portiereId));
-      });
-    });
     return portieri.map(p => {
       const u = ultima.get(String(p.id));
       return u ? {
@@ -22336,7 +22154,7 @@ function PaginaMessaggioInattivi({
       ...x,
       scrittoIl: x.p.ultimoMessaggioInattivi || null
     })).filter(x => !nascondiScritti || !x.scrittoIl || x.scrittoIl === oggi || giorni(x.scrittoIl, oggi) > 30).sort((a, b) => a.fermo - b.fermo);
-  }, [portieri, pacchetti, entrate, eventi, oggi, minGg, maxGg, nascondiScritti]);
+  }, [portieri, pacchetti, entrate, oggi, minGg, maxGg, nascondiScritti]);
   const nomeDi = p => nomi[p.id] ?? p.nomeMessaggio ?? nomeCapitalizzato(p.nome);
   const tonoDi = p => toni[p.id] || p.tonoMessaggio || "cordiale";
   const messaggioPer = p => personalizzati[p.id] ?? testoTono(tonoDi(p)).split("{nome}").join(nomeDi(p));
@@ -22771,19 +22589,18 @@ const pgMedia = arr => arr.length ? arr.reduce((s, x) => s + x, 0) / arr.length 
 function progressiDi(p, {
   pacchetti,
   entrate,
-  eventi,
   garePending
 }) {
   const oggi = oggiISO();
-  const mie = mbPresenze(pacchetti, entrate, eventi || [], oggi).filter(x => x.pid === String(p.id));
-  const date = mie.map(x => x.d);
+  const date = [];
   let assenze = 0;
   (pacchetti || []).filter(pk => String(pk.portiereId) === String(p.id)).forEach(pk => {
-    assenze += (pk.assenze || []).filter(a => a && a.data && a.data <= oggi).length;
+    (pk.sedute || []).forEach(d => d && d <= oggi && date.push(d));
+    assenze += (pk.assenze || []).length;
   });
+  (entrate || []).filter(e => String(e.portiereId) === String(p.id) && e.data && e.data <= oggi).forEach(e => date.push(e.data));
   date.sort();
-  const giorniCamp = mie.filter(x => x.tipo === "camp").length;
-  const sedute = date.length - giorniCamp;
+  const sedute = date.length;
   const prima = date[0] || null;
   const mesi = prima ? Math.max(1, Math.round(pgGiorni(prima, oggi) / 30.4)) : 0;
 
@@ -22856,7 +22673,6 @@ function progressiDi(p, {
   const note = diario.filter(v => v.nota).slice(-4).reverse();
   return {
     sedute,
-    giorniCamp,
     assenze,
     presenza: sedute + assenze ? Math.round(sedute / (sedute + assenze) * 100) : null,
     prima,
@@ -23030,7 +22846,7 @@ function ProgressiVista({
       gap: 10,
       textAlign: "left"
     }
-  }, kpi(d.sedute, "sedute fatte", d.giorniCamp ? `+ ${d.giorniCamp} ${d.giorniCamp === 1 ? "giorno" : "giorni"} di Camp` : null), !genitori && kpi(d.presenza != null ? `${d.presenza}%` : "—", "presenza", d.assenze ? `${d.assenze} ${d.assenze === 1 ? "assenza" : "assenze"}` : "nessuna assenza"), kpi(d.gare.length, "partite valutate"), kpi(d.ultime3 != null ? fmtMedia(d.ultime3) : "—", "voto partite (ultime 3)", freccia == null ? null : Math.abs(freccia) < 0.05 ? "= stabile" : freccia > 0 ? `▲ +${fmtMedia(freccia)} rispetto a prima` : `▼ ${fmtMedia(freccia)} rispetto a prima`, freccia == null || Math.abs(freccia) < 0.05 ? null : freccia > 0 ? "#1f9d55" : "#d95926"))), /*#__PURE__*/React.createElement("div", {
+  }, kpi(d.sedute, "sedute fatte"), !genitori && kpi(d.presenza != null ? `${d.presenza}%` : "—", "presenza", d.assenze ? `${d.assenze} ${d.assenze === 1 ? "assenza" : "assenze"}` : "nessuna assenza"), kpi(d.gare.length, "partite valutate"), kpi(d.ultime3 != null ? fmtMedia(d.ultime3) : "—", "voto partite (ultime 3)", freccia == null ? null : Math.abs(freccia) < 0.05 ? "= stabile" : freccia > 0 ? `▲ +${fmtMedia(freccia)} rispetto a prima` : `▼ ${fmtMedia(freccia)} rispetto a prima`, freccia == null || Math.abs(freccia) < 0.05 ? null : freccia > 0 ? "#1f9d55" : "#d95926"))), /*#__PURE__*/React.createElement("div", {
     style: card
   }, titolo("A che punto è", "Dal diario delle sedute. Il riquadro tratteggiato indica dov'era circa un mese prima."), d.categorie.length === 0 ? /*#__PURE__*/React.createElement("p", {
     style: {
@@ -23361,7 +23177,6 @@ function PaginaProgressi({
   portieri,
   pacchetti,
   entrate,
-  eventi,
   garePending,
   settings,
   setView,
@@ -23379,9 +23194,8 @@ function PaginaProgressi({
   const d = useMemo(() => p ? progressiDi(p, {
     pacchetti,
     entrate,
-    eventi,
     garePending
-  }) : null, [p, pacchetti, entrate, eventi, garePending]);
+  }) : null, [p, pacchetti, entrate, garePending]);
   if (!p) return /*#__PURE__*/React.createElement("div", {
     style: {
       padding: 40,
@@ -29443,20 +29257,19 @@ function CalendarioCompleto({
       assenze = 0;
     voci.forEach(v => {
       if (!nelMese(v.data)) return;
-      const persa = v.tipo === "svolta" && v.pk && (v.pk.assenze || []).some(a => a && a.tipo === "persa" && a.data === v.data);
-      if (persa) assenze++;else if (v.tipo === "svolta") fattePk++;else if (v.tipo === "programmata") daFare++;else if (v.tipo === "assenza") assenze++;
+      if (v.tipo === "svolta") fattePk++;else if (v.tipo === "programmata") daFare++;else if (v.tipo === "assenza") assenze++;
     });
-    const singole = (entrate || []).filter(e => nelMese(e.data) && mbSingolaPresenza(e));
+    const singole = (entrate || []).filter(e => nelMese(e.data) && e.portiereId != null);
     const nuoviPk = (pacchetti || []).filter(pk => nelMese(pk.dataInizio));
     const incassi = ricavaIncassi(guanti || [], pacchetti || [], entrate || [], [], sponsorComm || []).filter(x => nelMese(x.data));
     const eventiIncasso = (eventi || []).filter(ev => ev.incassoReale && nelMese(ev.dataInizio)).reduce((t, ev) => t + (Number(ev.incassoReale) || 0), 0);
     const somma = arr => arr.reduce((t, x) => t + (Number(x.importo) || 0), 0);
     const daPk = somma(incassi.filter(x => x.sourceType === "pacchetto"));
-    const daSingole = somma(incassi.filter(x => mbCatIncasso(x, "manuale")));
-    const altro = somma(incassi.filter(x => x.sourceType !== "pacchetto" && !mbCatIncasso(x, "manuale"))) + eventiIncasso;
+    const daSingole = somma(incassi.filter(x => x.sourceType === "manuale"));
+    const altro = somma(incassi.filter(x => x.sourceType !== "pacchetto" && x.sourceType !== "manuale")) + eventiIncasso;
     const daIncassareSingole = singole.filter(e => eNonPagato(e.pagato)).reduce((t, e) => t + Math.max(0, (Number(e.importo) || 0) - (Number(e.acconto) || 0)), 0);
-    const daIncassarePk = (pacchetti || []).filter(pk => nelMese(pk.dataScadenzaSaldo || pk.dataInizio) && eNonPagato(pk.pagato)).reduce((t, pk) => t + Math.max(0, (Number(pk.importoTotale) || 0) - (Number(pk.acconto) || 0)), 0);
-    const speseMese = [...(spese || []), ...mbSpeseEventi(eventi)].filter(sp => nelMese(sp.data));
+    const daIncassarePk = (pacchetti || []).filter(pk => nelMese(pk.dataScadenzaSaldo) && eNonPagato(pk.pagato)).reduce((t, pk) => t + Math.max(0, (Number(pk.importoTotale) || 0) - (Number(pk.acconto) || 0)), 0);
+    const speseMese = (spese || []).filter(sp => nelMese(sp.data));
     const totSpese = somma(speseMese);
     const perCat = {};
     speseMese.forEach(sp => {
@@ -29476,13 +29289,13 @@ function CalendarioCompleto({
       daSingole,
       altro,
       entrato,
-      daIncassare: daIncassareSingole + daIncassarePk + mbCampDaIncassare(eventi, portieri).filter(v => nelMese(v.data)).reduce((t, v) => t + v.importo, 0),
+      daIncassare: daIncassareSingole + daIncassarePk,
       totSpese,
       nSpese: speseMese.length,
       topCat,
       saldo: entrato - totSpese
     };
-  }, [voci, dRif, entrate, pacchetti, guanti, sponsorComm, eventi, spese, portieri]);
+  }, [voci, dRif, entrate, pacchetti, guanti, sponsorComm, eventi, spese]);
   const euro = n => "€" + (Math.round(n * 100) / 100).toLocaleString("it-IT", {
     minimumFractionDigits: 0,
     maximumFractionDigits: 2
@@ -29679,7 +29492,7 @@ function CalendarioCompleto({
         textTransform: "uppercase",
         letterSpacing: "0.06em"
       }
-    }, "Sedute"), riga("Fatte in totale", r.fattePk + r.singoleN), riga("dei pacchetti", r.fattePk, null, true), riga("singole", r.singoleN, null, true), riga("Ancora da fare", r.daFare), r.assenze > 0 && riga("Assenze", r.assenze, coral), titoletto("Pacchetti"), riga("Nuovi pacchetti", r.nuoviPk), r.valoreNuoviPk > 0 && riga("valore", euro(r.valoreNuoviPk), null, true), titoletto("Soldi del mese"), riga("Incassato", euro(r.entrato), "#1f9d55"), riga("da pacchetti", euro(r.daPk), null, true), riga("da sedute singole", euro(r.daSingole), null, true), r.altro > 0 && riga("altro (Camp, materiale, eventi, sponsor)", euro(r.altro), null, true), riga("Spese", euro(r.totSpese), r.totSpese > 0 ? coral : null), r.topCat.map(([k, v]) => /*#__PURE__*/React.createElement(React.Fragment, {
+    }, "Sedute"), riga("Fatte in totale", r.fattePk + r.singoleN), riga("dei pacchetti", r.fattePk, null, true), riga("singole", r.singoleN, null, true), riga("Ancora da fare", r.daFare), r.assenze > 0 && riga("Assenze", r.assenze, coral), titoletto("Pacchetti"), riga("Nuovi pacchetti", r.nuoviPk), r.valoreNuoviPk > 0 && riga("valore", euro(r.valoreNuoviPk), null, true), titoletto("Soldi del mese"), riga("Incassato", euro(r.entrato), "#1f9d55"), riga("da pacchetti", euro(r.daPk), null, true), riga("da sedute singole", euro(r.daSingole), null, true), r.altro > 0 && riga("altro (materiale, eventi, sponsor)", euro(r.altro), null, true), riga("Spese", euro(r.totSpese), r.totSpese > 0 ? coral : null), r.topCat.map(([k, v]) => /*#__PURE__*/React.createElement(React.Fragment, {
       key: k
     }, riga(k, euro(v), null, true))), /*#__PURE__*/React.createElement("div", {
       style: {
@@ -30137,9 +29950,8 @@ function RiepilogoAcademy({
   etichetta
 }) {
   const somma = (keys, campo) => (categorie || []).filter(c => keys.includes(c.key)).reduce((s, c) => s + (Number(c[campo]) || 0), 0);
-  const academyM = somma(["manuale", "pacchetto", "camp"], "mese"),
-    academyT = somma(["manuale", "pacchetto", "camp"], "totale");
-  const campM = somma(["camp"], "mese");
+  const academyM = somma(["manuale", "pacchetto"], "mese"),
+    academyT = somma(["manuale", "pacchetto"], "totale");
   const matM = somma(["materiale"], "mese"),
     matT = somma(["materiale"], "totale");
   const altroM = somma(["evento-incasso", "sponsor"], "mese"),
@@ -30185,7 +29997,7 @@ function RiepilogoAcademy({
       gap: 8,
       marginTop: 12
     }
-  }, blocco(`⚽ Academy ${etichetta}`, academyM, academyT, `singole ${mostra(singoleM)} + pacchetti ${mostra(pacchettiM)}${campM > 0.009 ? ` + Camp ${mostra(campM)}` : ""}`), blocco(`🧤 Materiale ${etichetta}`, matM, matT), (altroM > 0.009 || altroT > 0.009) && blocco(`🎟️ Eventi e sponsor`, altroM, altroT));
+  }, blocco(`⚽ Academy ${etichetta}`, academyM, academyT, `singole ${mostra(singoleM)} + pacchetti ${mostra(pacchettiM)}`), blocco(`🧤 Materiale ${etichetta}`, matM, matT), (altroM > 0.009 || altroT > 0.009) && blocco(`🎟️ Eventi e sponsor`, altroM, altroT));
 }
 // --- Testata delle schermate di accesso, come la schermata di blocco di MBlife ---
 function AccessoTesta() {
@@ -40753,15 +40565,31 @@ function natCalcola({
         r(pk.portiereId).perse++;
         return;
       }
+      const x = r(pk.portiereId);
+      x.pk++;
       usato = true;
+      if (d > x.ultima) x.ultima = d;
     });
     if (usato || pk.dataInizio && pk.dataInizio >= da && pk.dataInizio <= a) r(pk.portiereId).nPk++;
   });
-  mbPresenze(pacchetti, entrate, eventi, a < oggiISO() ? a : oggiISO()).forEach(v => {
-    if (v.d < da || v.d > a) return;
-    const x = r(v.pid);
-    if (v.tipo === "pk") x.pk++;else if (v.tipo === "sg") x.sing++;else x.camp++;
-    if (v.d > x.ultima) x.ultima = v.d;
+  (entrate || []).forEach(e => {
+    if (valido(e.portiereId) && (!e.fonte || e.fonte === "Seduta singola") && e.data >= da && e.data <= a && e.data <= oggiISO()) {
+      const x = r(e.portiereId);
+      x.sing++;
+      if (e.data > x.ultima) x.ultima = e.data;
+    }
+  });
+  (eventi || []).forEach(c => {
+    if (c && c.tipo === "camp") (c.iscritti || []).forEach(i => {
+      if (!valido(i.portiereId)) return;
+      (i.presenze || []).forEach(d => {
+        if (d >= da && d <= a) {
+          const x = r(i.portiereId);
+          x.camp++;
+          if (d > x.ultima) x.ultima = d;
+        }
+      });
+    });
   });
   ricavaIncassi(guanti || [], pacchetti || [], entrate || [], eventi || [], sponsorComm || []).forEach(v => {
     if (v.data && v.data >= da && v.data <= a && valido(v.portiereId)) r(v.portiereId).soldi += Number(v.importo) || 0;
@@ -42779,7 +42607,7 @@ function PaginaContabilita({
   const incassiVoci = useMemo(() => {
     let list = incassiVociAll;
     if (categoriaAttiva && categoriaAttiva.tipo === "incasso") {
-      list = list.filter(v => mbCatIncasso(v, categoriaAttiva.key));
+      list = list.filter(v => v.sourceType === categoriaAttiva.key);
     }
     if (periodoDa || periodoA) list = list.filter(v => dentroPeriodo(v.data));
     if (!qNorm) return list;
@@ -42808,7 +42636,7 @@ function PaginaContabilita({
   const speseFiltrate = useMemo(() => {
     let list = speseAll;
     if (categoriaAttiva && categoriaAttiva.tipo === "spesa") {
-      list = list.filter(s => categoriaAttiva.key === "__altre" ? s.sourceType === "spesa" && !OPTS.categoriaSpesa.includes(s.categoria) : s.categoria === categoriaAttiva.key);
+      list = list.filter(s => s.categoria === categoriaAttiva.key);
     }
     if (periodoDa || periodoA) list = list.filter(s => dentroPeriodo(s.data));
     if (!qNorm) return list;
@@ -42899,13 +42727,12 @@ function PaginaContabilita({
     const [anno, mese] = meseSelezionato.split("-").map(Number);
     return `${MESI[mese - 1]} ${anno}`;
   })();
-  const sommaTipo = tipo => sommaPerPeriodo(incassiVociAll.filter(v => mbCatIncasso(v, tipo)).map(v => ({
+  const sommaTipo = tipo => sommaPerPeriodo(incassiVociAll.filter(v => v.sourceType === tipo).map(v => ({
     data: v.data,
     importo: v.importo
   })));
   const catSedute = useMemo(() => sommaTipo("manuale"), [incassiVociAll, meseSelezionato]);
   const catPacchetti = useMemo(() => sommaTipo("pacchetto"), [incassiVociAll, meseSelezionato]);
-  const catCamp = useMemo(() => sommaTipo("camp"), [incassiVociAll, meseSelezionato]);
   const catMateriale = useMemo(() => sommaTipo("materiale"), [incassiVociAll, meseSelezionato]);
   const catEventiIncassi = useMemo(() => sommaTipo("evento-incasso"), [incassiVociAll, meseSelezionato]);
   const catSponsor = useMemo(() => sommaTipo("sponsor"), [incassiVociAll, meseSelezionato]);
@@ -42937,15 +42764,6 @@ function PaginaContabilita({
       tipo: "incasso",
       key: "pacchetto",
       label: "Pacchetti"
-    })
-  }, {
-    nome: "Camp",
-    key: "camp",
-    ...catCamp,
-    onClick: () => setCategoriaAttiva({
-      tipo: "incasso",
-      key: "camp",
-      label: "Camp"
     })
   }, {
     nome: "Materiale",
@@ -42986,31 +42804,15 @@ function PaginaContabilita({
       label: c.nome.charAt(0).toUpperCase() + c.nome.slice(1)
     })
   })), {
-    nome: "Eventi e Camp (spese)",
+    nome: "Eventi (spese)",
     key: "eventi",
     ...catEventiSpese,
     onClick: () => setCategoriaAttiva({
       tipo: "spesa",
       key: "eventi",
-      label: "Eventi e Camp (spese)"
+      label: "Eventi (spese)"
     })
-  }, ...(() => {
-    // spese con una categoria fuori elenco (vecchie o importate): restano nel riepilogo
-    const altre = sommaPerPeriodo(spese.filter(s => !OPTS.categoriaSpesa.includes(s.categoria)).map(s => ({
-      data: s.data,
-      importo: s.importo
-    })));
-    return altre.totale > 0.009 ? [{
-      nome: "Altre spese",
-      key: "__altre",
-      ...altre,
-      onClick: () => setCategoriaAttiva({
-        tipo: "spesa",
-        key: "__altre",
-        label: "Altre spese"
-      })
-    }] : [];
-  })()];
+  }];
   const riepilogoIncassiMese = categorieIncassi.reduce((s, c) => s + c.mese, 0);
   const riepilogoIncassiTotale = categorieIncassi.reduce((s, c) => s + c.totale, 0);
   const riepilogoUsciteMese = categorieUscite.reduce((s, c) => s + c.mese, 0);
@@ -43253,7 +43055,7 @@ function PaginaContabilita({
       color: textSecondary,
       margin: 0
     }
-  }, "Panoramica di incassi (sedute, pacchetti, Camp, materiale, eventi) e spese, mese per mese"), /*#__PURE__*/React.createElement("button", {
+  }, "Panoramica di incassi (vendite materiale + pacchetti) e spese, mese per mese"), /*#__PURE__*/React.createElement("button", {
     onClick: () => updateSettings({
       nascondiImportiContabilita: !nascosti
     }),
